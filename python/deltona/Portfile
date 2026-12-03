@@ -4,6 +4,7 @@ PortSystem          1.0
 
 name                deltona
 version             1.0
+revision            1
 categories          python sysutils
 platforms           any
 supported_archs     noarch
@@ -61,7 +62,7 @@ set commands {
     ke-ebook-ex
     kill-gamescope
     kill-wine
-    make-rclone-bisync-service
+    list-luks-dead-disks
     merge-dependabot-prs
     merge-pre-commit-prs
     mp4json
@@ -73,12 +74,13 @@ set commands {
     patch-uiso-font
     pl2json
     rclone-bisyncd
+    rclone-download
     rclone-drive-changes
-    remove-rclone-bisync-service
     remove-trailing-commas
     retry-gh-jobs
     sanitize
     set-wine-fonts
+    show-disks
     show-info-json
     slug-rename
     slugify
