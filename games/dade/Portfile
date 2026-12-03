@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           python 1.0
 
-github.setup        Tatsh dade 0.3.0 v
+github.setup        Tatsh dade 0.4.0 v
 github.tarball_from archive
 revision            0
 platforms           darwin linux freebsd
@@ -16,9 +16,9 @@ description         Extract and convert assets from a collection of PC and conso
 long_description    ${description}
 homepage            https://tatsh.github.io/dade/
 
-checksums           rmd160  c0ab66b20ee3e9585e91c8802d81f3649858a0a4 \
-                    sha256  f5a1c3c305d77d8e230f30fb85873093d58cb9cfd4790ac9a9c508ada6d25a57 \
-                    size    3128503
+checksums           rmd160  d00331ff7f9d7bed4e4d071b21b639f1e3e29651 \
+                    sha256  b4147d6291ea425e4c5005b0f9884c9f7056741730efb43c29e153b5df66acb5 \
+                    size    3244118
 
 # The PyPI sdist lacks the password cracker's OpenCL kernel (kernel.cl): ".gitignore" ignores
 # *.cl, so hatch leaves it out of both the sdist and the wheel. Build from the tag instead, with
@@ -35,6 +35,7 @@ depends_run-append \
     port:py${python.version}-bascom \
     port:py${python.version}-click \
     port:py${python.version}-cryptography \
+    port:py${python.version}-defusedxml \
     port:py${python.version}-jinja2 \
     port:py${python.version}-mido \
     port:py${python.version}-numpy \
@@ -51,11 +52,18 @@ post-destroot {
 
 test.run            yes
 # Rich wraps output at the terminal width, which splits the long build paths tests look for.
-test.env-append     COLUMNS=1000
+test.env-append     COLUMNS=1000 \
+                    PYTHONPATH=${worksrcpath}
 # MacPorts clears addopts, which carries --import-mode=importlib for the relative test imports.
 # The device listing and auto-backend tests need CuPy (CUDA).
 test.args-append    -p no:cacheprovider --import-mode=importlib \
                     -k {'not test_crack_main_list_devices and not test_crack_auto_backend_falls_back_to_cpu'}
+# These tests create files whose names differ only in case, which the default case-insensitive
+# APFS volume cannot hold apart.
+foreach t {test_skin2glb_writes_a_rigged_character test_skin2glb_finds_a_second_game_skeleton
+           test_skin2glb_adds_every_clip_on_request test_find_path_ignores_case} {
+    test.args-append --deselect tests/maxpayne/test_skin2glb.py::${t}
+}
 depends_test-append \
     port:py${python.version}-mock \
     port:py${python.version}-pytest-asyncio \
