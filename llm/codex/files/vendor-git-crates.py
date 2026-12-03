@@ -63,8 +63,8 @@ def package_version(crate_dir: Path, checkout: Path) -> str:
     return str(version)
 
 
-def resolve_dependency(name: str, dependency: Any, base: Path, workspace: Any,
-                       workspace_dir: Path, checkout: Path, url: str, rev: str) -> Any:
+def resolve_dependency(name: str, dependency: Any, base: Path, workspace: Any, workspace_dir: Path,
+                       checkout: Path, url: str, rev: str) -> Any:
     if inherits(dependency):
         inherited = workspace['dependencies'][dependency.get('package', name)]
         if isinstance(inherited, str):
@@ -92,9 +92,9 @@ def normalize(crate_dir: Path, destination: Path, checkout: Path, url: str, rev:
     manifest_path = destination / 'Cargo.toml'
     document = load(manifest_path)
     workspace = find_workspace(crate_dir, checkout)
-    workspace_dir = next((d for d in (crate_dir, *crate_dir.parents)
-                          if (d / 'Cargo.toml').is_file() and 'workspace' in load(d / 'Cargo.toml')),
-                         crate_dir)
+    workspace_dir = next(
+        (d for d in (crate_dir, *crate_dir.parents)
+         if (d / 'Cargo.toml').is_file() and 'workspace' in load(d / 'Cargo.toml')), crate_dir)
     package = document['package']
     for key in list(package):
         if inherits(package[key]):
@@ -116,11 +116,8 @@ def normalize(crate_dir: Path, destination: Path, checkout: Path, url: str, rev:
                 table[section][name] = resolve_dependency(name, dependency, crate_dir, workspace,
                                                           workspace_dir, checkout, url, rev)
     manifest_path.write_text(tomlkit.dumps(document), encoding='utf-8')
-    (destination / '.cargo-checksum.json').write_text(json.dumps({
-        'files': {},
-        'package': None
-    }),
-                                                    encoding='utf-8')
+    checksums = json.dumps({'files': {}, 'package': None})
+    (destination / '.cargo-checksum.json').write_text(checksums, encoding='utf-8')
 
 
 def main() -> int:
