@@ -154,7 +154,6 @@ binpath
 binutils
 bioacoustic
 biojppm
-bisync
 bisyncd
 bitfield
 bitflags
@@ -1217,6 +1216,7 @@ luabridge
 luajit
 lufia
 lugaresi
+luks
 luma
 lunasvg
 lunchy
@@ -1266,6 +1266,7 @@ matrixmultiply
 matthewbauer
 mattn
 mawen
+maxpayne
 mbedcrypto
 mbedtls
 mcuadros
