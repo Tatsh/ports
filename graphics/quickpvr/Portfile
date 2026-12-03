@@ -1,0 +1,59 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        Tatsh quickpvr 0.0.1 v
+github.tarball_from archive
+categories          graphics aqua
+# The QuickLook app extensions need macOS 12.
+platforms           {darwin >= 21}
+license             BSD zlib
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         QuickLook previews and a converter for PowerVR and Sega Dreamcast PVR \
+                    textures.
+long_description    QuickPVR provides Finder previews and thumbnails (QuickLook app extensions, \
+                    plus a legacy generator for macOS 14 and earlier) and a viewer for PowerVR \
+                    textures (PVR v2, PVR v3, Apple PVRTC) and Sega Dreamcast PVRT textures and \
+                    texture packs. It also installs pvr2png, which converts them to PNG.
+
+# The argparse wanted is p-ranav's, which clashes with the headers of MacPorts' cpp-argparse-dev
+# (a different library), so it is used from its own distfile instead.
+set argparse_version 3.2
+master_sites-append https://github.com/p-ranav/argparse/archive/refs/tags/v${argparse_version}.tar.gz?dummy=:argparse
+distfiles-append    argparse-${argparse_version}.tar.gz:argparse
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  d2f63b09755eaf116ffd35456bc61360864568e5 \
+                    sha256  6ff93a49fd3cf81a62ec5c26872e925d9fecb7a586d3f3aa3fe23b2635762b1e \
+                    size    1712595 \
+                    argparse-3.2.tar.gz \
+                    rmd160  767bfadc992b0c1016087981bf019c8f469f1239 \
+                    sha256  9dcb3d8ce0a41b2a48ac8baa54b51a9f1b6a2c52dd374e28cc713bab0568ec98 \
+                    size    123731
+
+depends_build-append \
+                    port:stb
+depends_lib-append  port:spdlog
+
+compiler.cxx_standard 2023
+# <expected> is header-only, but the macOS 13 SDK's libc++ predates it.
+if {${os.platform} eq "darwin" && ${os.major} == 22} {
+    configure.sdk_version 14
+}
+
+configure.args-append \
+                    -DBUILD_TESTING=ON \
+                    -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
+                    -DFETCHCONTENT_SOURCE_DIR_ARGPARSE=${workpath}/argparse-${argparse_version} \
+                    -DQUICKPVR_INSTALL_APPDIR=${applications_dir} \
+                    -Dfmt_DIR=${prefix}/lib/libfmt12/cmake/fmt
+
+test.run            yes
+test.target         test
+
+notes "
+Open ${applications_dir}/QuickPVR.app once to register its QuickLook extensions. If previews do\
+not appear, enable them in System Settings > General > Login Items & Extensions > Quick Look.
+"
