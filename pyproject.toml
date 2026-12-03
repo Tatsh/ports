@@ -66,6 +66,12 @@ exclude = [
 ]
 line-length = 100
 
+[tool.ruff.lint.isort]
+case-sensitive = true
+combine-as-imports = true
+from-first = true
+order-by-type = true
+
 [tool.yapf]
 align_closing_bracket_with_visual_indent = true
 allow_multiline_dictionary_keys = false
