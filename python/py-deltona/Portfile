@@ -4,8 +4,8 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-deltona
-version             0.5.1
-revision            1
+version             0.6.0
+revision            0
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -18,9 +18,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            deltona-${version}
 
-checksums           rmd160  9cde8aac7d4999086f49e76dc48831096053b30e \
-                    sha256  1e74cd2fb725472636a86bbf41361db1c7e3a23a197c631bcabe582c233a78c9 \
-                    size    316127
+checksums           rmd160  e4c665b8858c0bd92739152d517cca2cb84e4ef5 \
+                    sha256  01ee03e9ae44a302cf087ce804222f9895537628b653c36b77a77c9df275c8cb \
+                    size    343399
 
 # Wine prefixes in ~/Library/Application Support/wineprefixes and the rclone stamp in ~/Library/Caches on macOS.
 patchfiles          patch-macos-paths.diff
