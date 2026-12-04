@@ -87,7 +87,6 @@ asgiwebdav
 ashpd
 asio
 assetcatalog
-assocs
 astc
 astd
 astdr
@@ -329,7 +328,6 @@ crossflash
 crossplatformbuild
 crossterm
 cryoglyph
-cryptenroll
 cryptopp
 csscolorparser
 cssq
@@ -726,7 +724,6 @@ gamecontrollerdb
 gamecube
 gamedb
 gamemode
-gamescope
 gandarez
 gaussfilt
 gcdb
@@ -1256,7 +1253,6 @@ luabridge
 luajit
 lufia
 lugaresi
-luks
 luma
 lunasvg
 lunchy
