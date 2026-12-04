@@ -4,7 +4,7 @@ PortSystem          1.0
 
 name                deltona
 version             1.0
-revision            1
+revision            2
 categories          python sysutils
 platforms           any
 supported_archs     noarch
@@ -36,13 +36,10 @@ set commands {
     check-bookmarks-html
     chrome-bisect-flags
     chrome-dump
-    clean-old-kernels-modules
-    connect-g603
     cssq
     deltona
     display-info-json
     encode-dashcam
-    fix-mime-assocs
     fix-pwa-icon
     flac-dir-finalize
     fullwidth2ascii
@@ -53,16 +50,13 @@ set commands {
     gogextract
     hlg2sdr
     htmltree
-    inhibit-notifications
     is-ascii
     is-bin
     json2yaml
     kconfig-to-commands
     kconfig-to-json
     ke-ebook-ex
-    kill-gamescope
     kill-wine
-    list-luks-dead-disks
     merge-dependabot-prs
     merge-pre-commit-prs
     mp4json
@@ -80,13 +74,11 @@ set commands {
     retry-gh-jobs
     sanitize
     set-wine-fonts
-    show-disks
     show-info-json
     slug-rename
     slugify
     smv
     supported-audio-input-formats
-    systemd-reset-tpm-cryptenroll
     tbc2srt
     title-fixer
     trim
@@ -96,10 +88,8 @@ set commands {
     underscorize
     unix2wine
     unpack-0day
-    unregister-wine-assocs
     upload-to-imgbb
     urldecode
-    wait-for-disc
     where-from
     winegoginstall
     wineshell
