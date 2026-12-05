@@ -670,6 +670,7 @@ fluxsmooth
 flycast
 flycut
 flyinghead
+fmodules
 fmpeg
 fmsx
 fmtc
@@ -678,6 +679,7 @@ fmtlib
 fmts
 fnmatch
 fobgui
+fobjc
 foldhash
 fomit
 fontconfig
@@ -860,6 +862,7 @@ herbygillot
 herumi
 hetelek
 hexf
+hidpi
 hinnant
 hinterwaeldlers
 hkdf
@@ -1038,6 +1041,7 @@ kinnay
 kirito
 kiyamou
 klauspost
+knightynite
 knownhosts
 kokke
 konst
