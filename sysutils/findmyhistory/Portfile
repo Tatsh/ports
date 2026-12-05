@@ -1,0 +1,62 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        fjxmlzn FindMyHistory 555d7fda9b5ae6d247a112b3a9b48c025eadce08
+github.tarball_from archive
+name                findmyhistory
+version             20241006
+revision            0
+
+categories          sysutils
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             MIT
+# macOS 14 encrypts the Find My cache.
+platforms           {darwin < 23}
+supported_archs     noarch
+
+description         Records the location and battery history of devices in Find My
+long_description    FindMyHistory logs the location, location accuracy, battery level, and \
+                    battery status of the devices and AirTags shown in Find My, to CSV files or \
+                    to InfluxDB. It reads the cache of the Find My app, which must be running. \
+                    The terminal needs Full Disk Access, and macOS 14 and later encrypt the \
+                    cache, so only macOS 13 and earlier are supported.
+
+checksums           rmd160  96e9aad8208b5c8b94188b48db60bb9a496ecd87 \
+                    sha256  6c314dffea10acb7915915de6a972733df2cd4a34d06c6b79af5ddab61277fc8 \
+                    size    50847
+
+set python_branch   3.14
+set python_version  [string map {. {}} ${python_branch}]
+
+depends_run         port:python${python_version} \
+                    port:py${python_version}-influxdb-client \
+                    port:py${python_version}-tabulate
+
+use_configure       no
+build {}
+
+destroot {
+    set libexec_dir ${prefix}/libexec/${name}
+    xinstall -d ${destroot}${libexec_dir}/lib
+    xinstall -m 0644 ${worksrcpath}/main.py ${destroot}${libexec_dir}
+    xinstall -m 0644 {*}[glob ${worksrcpath}/lib/*.py] ${destroot}${libexec_dir}/lib
+
+    set wrapper [open ${destroot}${prefix}/bin/${name} w]
+    puts ${wrapper} "#!/bin/sh"
+    puts ${wrapper} "exec ${prefix}/bin/python${python_branch} ${libexec_dir}/main.py \"\$@\""
+    close ${wrapper}
+    file attributes ${destroot}${prefix}/bin/${name} -permissions 0755
+
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE.txt README.md ${destroot}${prefix}/share/doc/${name}
+}
+
+notes "
+Run ${name} with Find My open. The terminal that runs it needs Full Disk Access (System\
+Settings, Privacy & Security). Logs are written to the log directory under the current\
+directory unless --log_folder is given.
+"
+
+livecheck.type      none
