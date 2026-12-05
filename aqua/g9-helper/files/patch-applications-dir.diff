@@ -1,0 +1,25 @@
+--- App/Sources/HiDPIDisplayApp.swift
++++ App/Sources/HiDPIDisplayApp.swift
+@@ -55,11 +55,11 @@
+         }
+ 
+         // Use the installed app's executable path (not the running one, in case we're in a build dir)
+-        let execPath = "/Applications/G9 Helper.app/Contents/MacOS/HiDPIDisplay"
++        let execPath = "@APPLICATIONS_DIR@/G9 Helper.app/Contents/MacOS/HiDPIDisplay"
+         guard FileManager.default.fileExists(atPath: execPath) else {
+             // Writing a plist pointing at a missing binary would silently do
+             // nothing at login; fail so the caller shows the install alert.
+-            debugLog("Launch agent install failed: app not found at /Applications/G9 Helper.app")
++            debugLog("Launch agent install failed: app not found at @APPLICATIONS_DIR@/G9 Helper.app")
+             return false
+         }
+ 
+@@ -1859,7 +1859,7 @@
+         if !success {
+             let alert = NSAlert()
+             alert.messageText = wasInstalled ? "Could Not Disable Start at Login" : "Could Not Enable Start at Login"
+-            alert.informativeText = "Make sure G9 Helper.app is installed in /Applications and try again."
++            alert.informativeText = "Make sure G9 Helper.app is installed in @APPLICATIONS_DIR@ and try again."
+             alert.alertStyle = .warning
+             alert.addButton(withTitle: "OK")
+             alert.runModal()

@@ -1,0 +1,82 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        knightynite HiDPIVirtualDisplay 1.2.7 v
+github.tarball_from archive
+name                g9-helper
+revision            0
+
+categories          aqua sysutils
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             MIT
+platforms           {darwin >= 21}
+supported_archs     arm64 x86_64
+
+description         Menu bar app for HiDPI scaling on large monitors such as the Samsung Odyssey G9
+long_description    G9 Helper gives HiDPI (Retina) rendering to monitors that macOS does not \
+                    offer it for, such as the Samsung Odyssey G9. It creates a virtual display \
+                    with HiDPI enabled and mirrors it to the physical monitor. The \
+                    hidpi-virtual-display command-line tool creates and mirrors such displays \
+                    from a terminal.
+homepage            https://knightynite.github.io/HiDPIVirtualDisplay/
+
+checksums           rmd160  28185132a5f1d089a0986153c1607f53aa2c8c15 \
+                    sha256  5c9838eabcc728906acc039528f1414e4c8de1d9d600488f0e16680c8e2c450f \
+                    size    4770914
+
+# Start at Login points the launch agent at the app in ${applications_dir}.
+patchfiles          patch-applications-dir.diff \
+                    patch-disable-update-check.diff
+
+post-patch {
+    reinplace "s|@APPLICATIONS_DIR@|${applications_dir}|g" \
+        ${worksrcpath}/App/Sources/HiDPIDisplayApp.swift
+}
+
+use_configure       no
+universal_variant   no
+
+set app_name        "G9 Helper"
+
+build {
+    set target ${configure.build_arch}-apple-macosx${macosx_deployment_target}
+    set app_dir ${worksrcpath}/App
+    xinstall -d ${app_dir}/build ${worksrcpath}/build
+
+    # The app's Objective-C manages memory by hand, and the command-line tool's uses ARC.
+    system -W ${app_dir} "xcrun clang -O2 -c -fno-objc-arc -fobjc-arc-exceptions -target ${target} \
+        Sources/VirtualDisplayManager.m -o build/VirtualDisplayManager.o"
+    system -W ${app_dir} "xcrun swiftc -O -target ${target} -parse-as-library \
+        Sources/HiDPIDisplayApp.swift build/VirtualDisplayManager.o \
+        -import-objc-header Sources/BridgingHeader.h -framework Foundation -framework AppKit \
+        -framework CoreGraphics -framework IOKit -framework SwiftUI -o build/HiDPIDisplay"
+
+    system -W ${worksrcpath} "xcrun clang -O2 -c -fobjc-arc -fmodules -target ${target} \
+        Sources/VirtualDisplayManager.m -o build/VirtualDisplayManager.o"
+    system -W ${worksrcpath} "xcrun swiftc -O -target ${target} \
+        Sources/main.swift build/VirtualDisplayManager.o \
+        -import-objc-header Sources/BridgingHeader.h -framework Foundation \
+        -framework CoreGraphics -o build/hidpi-virtual-display"
+
+    set contents "${app_dir}/build/${app_name}.app/Contents"
+    xinstall -d ${contents}/MacOS ${contents}/Resources
+    xinstall -m 0755 ${app_dir}/build/HiDPIDisplay ${contents}/MacOS
+    xinstall -m 0644 ${app_dir}/Info.plist ${contents}
+    xinstall -m 0644 ${app_dir}/Resources/AppIcon.icns ${contents}/Resources
+
+    # Ad hoc signatures with the entitlements of the upstream builds.
+    system -W ${app_dir} "codesign --force --sign - \
+        --entitlements HiDPIVirtualDisplay.entitlements [shellescape ${app_dir}/build/${app_name}.app]"
+    system -W ${worksrcpath} "codesign --force --sign - \
+        --entitlements HiDPIVirtualDisplay.entitlements build/hidpi-virtual-display"
+}
+
+destroot {
+    xinstall -d ${destroot}${applications_dir}
+    copy "${worksrcpath}/App/build/${app_name}.app" ${destroot}${applications_dir}
+    xinstall -m 0755 ${worksrcpath}/build/hidpi-virtual-display ${destroot}${prefix}/bin
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}
+}

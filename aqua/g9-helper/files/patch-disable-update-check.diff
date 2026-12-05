@@ -1,0 +1,16 @@
+--- App/Sources/HiDPIDisplayApp.swift
++++ App/Sources/HiDPIDisplayApp.swift
+@@ -386,11 +386,11 @@
+         debugLog("UpdateChecker initialized, current version: \(currentVersion)")
+     }
+ 
+-    // Check if auto-update is enabled (default: true)
++    // Check if auto-update is enabled (default: false, as MacPorts provides updates)
+     var autoCheckEnabled: Bool {
+         get {
+             if UserDefaults.standard.object(forKey: kAutoCheckUpdatesKey) == nil {
+-                return true  // Default to enabled
++                return false
+             }
+             return UserDefaults.standard.bool(forKey: kAutoCheckUpdatesKey)
+         }
