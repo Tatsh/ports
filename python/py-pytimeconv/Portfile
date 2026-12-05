@@ -1,0 +1,22 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-pytimeconv
+version             0.0.2
+platforms           {darwin any}
+license             MIT
+supported_archs     noarch
+categories-append   multimedia
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Convert between frames, seconds, and timestamps
+long_description    pytimeconv converts between frame numbers, seconds, and timestamps for a \
+                    given frame rate.
+homepage            https://github.com/Ichunjo/pytimeconv
+
+checksums           rmd160  4c2e8fec0e3d03e53a5ed8440f054234ade9ddf6 \
+                    sha256  7c0bf0919cabe9358383c515132e0711f53692f12378114fc6b17f6664274b4e \
+                    size    3295
+
+python.versions         313 314 315
