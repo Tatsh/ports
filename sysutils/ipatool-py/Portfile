@@ -1,0 +1,54 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        NyaMisty ipatool-py d4ff581f110d184229aa92477a5e3b4e81099b9a
+github.tarball_from archive
+version             20250328
+revision            0
+
+categories          sysutils
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+# The repository has no licence.
+license             Restrictive
+platforms           {darwin any}
+supported_archs     noarch
+
+description         Downloads IPA files of iOS apps from the App Store
+long_description    IPATool-py looks up apps on the App Store, lists their version history, \
+                    purchases free apps, and downloads their IPA files, including old versions \
+                    through an iTunes server. This is a Python version of IPATool.
+
+checksums           rmd160  d6f39b194f3a0107ee26ccba723cccd7658311bb \
+                    sha256  f81846e10aba93d6110da7ef9f0de14617a729bfce09f0335ee87d6e358e06b7 \
+                    size    87774
+
+set python_branch   3.14
+set python_version  [string map {. {}} ${python_branch}]
+
+depends_run         port:python${python_version} \
+                    port:py${python_version}-requests \
+                    port:py${python_version}-rich \
+                    port:py${python_version}-urllib3
+
+use_configure       no
+build {}
+
+destroot {
+    set libexec_dir ${prefix}/libexec/${name}
+    xinstall -d ${destroot}${libexec_dir}
+    xinstall -m 0644 ${worksrcpath}/main.py ${destroot}${libexec_dir}
+    copy ${worksrcpath}/reqs ${destroot}${libexec_dir}
+
+    set wrapper [open ${destroot}${prefix}/bin/${name} w]
+    puts ${wrapper} "#!/bin/sh"
+    puts ${wrapper} "exec ${prefix}/bin/python${python_branch} ${libexec_dir}/main.py \"\$@\""
+    close ${wrapper}
+    file attributes ${destroot}${prefix}/bin/${name} -permissions 0755
+
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}
+}
+
+livecheck.type      none
