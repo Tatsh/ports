@@ -1,0 +1,31 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-influxdb-client
+version             1.50.0
+platforms           {darwin any}
+license             MIT
+supported_archs     noarch
+categories-append   databases
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         InfluxDB 2.0 Python client library
+long_description    Client library for InfluxDB 2.0 and later. It writes and queries data, and \
+                    manages buckets, organisations, and other resources.
+homepage            https://github.com/influxdata/influxdb-client-python
+
+checksums           rmd160  99b0ae62c9306e37037b8703bfe6315fb332f482 \
+                    sha256  c2a4906573097103fa6f9a2ab08efe2eb48c2fed60b8129a3e320affde445743 \
+                    size    386749
+
+python.versions         313 314 315
+python.rootname         influxdb_client
+
+if {$subport ne $name} {
+    depends_run-append \
+        port:py${python.version}-certifi \
+        port:py${python.version}-dateutil \
+        port:py${python.version}-reactivex \
+        port:py${python.version}-urllib3
+}
