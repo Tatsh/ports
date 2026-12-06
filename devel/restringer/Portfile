@@ -1,0 +1,21 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           nodejs 1.0
+
+name                restringer
+version             2.3.0
+revision            0
+
+license             MIT
+description         JavaScript deobfuscator
+long_description    REstringer deobfuscates JavaScript with an emphasis on reconstructing \
+                    strings. Its unsafe passes evaluate code in a Node.js subprocess by \
+                    default. The optional isolated-vm sandbox is not part of this port.
+homepage            https://github.com/HumanSecurity/restringer
+
+checksums           rmd160  6ad4898870ab92a44bd3aabb181cb5dea0a5201a \
+                    sha256  e1cc3e774773cf248a47e8f8c6e19fb75449bd15d576a2153f50a628172d98c0 \
+                    size    539768
+
+nodejs.bins         {restringer node_modules/restringer/bin/deobfuscate.js}
