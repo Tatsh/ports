@@ -1,0 +1,69 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+# The commit that llvm-mos-sdk 23.4.0 was released with. llvm-mos has no versioned releases.
+github.setup        llvm-mos llvm-mos a40207a371b60ff787ece46817d9c0f62eada719
+github.tarball_from archive
+version             20261025
+revision            0
+
+categories          lang devel
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             {NCSA Apache-2}
+
+description         LLVM for the MOS 6502 and related processors
+long_description    LLVM-MOS is a port of LLVM, Clang, and LLD to the MOS 6502 and related \
+                    processors. It is installed in ${prefix}/libexec/${name}, with its tools \
+                    linked into ${prefix}/bin with a mos- prefix. Linking complete programs \
+                    for a target system also needs llvm-mos-sdk.
+
+checksums           rmd160  945922540284b4f68b1bc3adb5307b56c3694207 \
+                    sha256  e8f4c9ee807c368ac39e507555f0e87701505b7f705b115f1b67a2dce3ce5d96 \
+                    size    322856885
+
+depends_build-append \
+                    port:python314
+
+compiler.cxx_standard   2017
+
+set llvm_mos_prefix ${prefix}/libexec/${name}
+
+cmake.generator     Ninja
+cmake.source_dir    ${worksrcpath}/llvm
+cmake.build_type    MinSizeRel
+cmake.install_prefix ${llvm_mos_prefix}
+cmake.install_rpath ${llvm_mos_prefix}/lib
+
+configure.pre_args-prepend \
+                    -C ${worksrcpath}/clang/cmake/caches/MOS.cmake
+configure.args-append \
+                    -DPython3_EXECUTABLE=${prefix}/bin/python3.14 \
+                    -DLLVM_INCLUDE_BENCHMARKS=OFF \
+                    -DLLVM_INCLUDE_DOCS=OFF \
+                    -DLLVM_INCLUDE_EXAMPLES=OFF \
+                    -DLLVM_INCLUDE_TESTS=OFF \
+                    -DLLVM_PARALLEL_LINK_JOBS=1
+
+build.target        distribution
+destroot.target     install-distribution
+
+post-destroot {
+    # Link each tool into bin with a mos- prefix. Clang picks the target from the name it is run
+    # as, so a tool that already has the prefix (such as mos-clang) is linked under its own name.
+    set links [dict create]
+    foreach tool [lsort [glob -tails -directory ${destroot}${llvm_mos_prefix}/bin *]] {
+        if {[string match mos-* ${tool}]} {
+            dict set links ${tool} ${tool}
+        } elseif {![dict exists ${links} mos-${tool}]} {
+            dict set links mos-${tool} ${tool}
+        }
+    }
+    dict for {link tool} ${links} {
+        ln -s ${llvm_mos_prefix}/bin/${tool} ${destroot}${prefix}/bin/${link}
+    }
+}
+
+livecheck.type      none
