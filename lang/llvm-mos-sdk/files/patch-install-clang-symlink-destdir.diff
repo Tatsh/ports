@@ -1,0 +1,12 @@
+--- cmake/install-clang-symlink.cmake.orig
++++ cmake/install-clang-symlink.cmake
+@@ -4,7 +4,8 @@
+   set(file mos-${platform}-${suffix})
+   message(STATUS "Creating symlink ${file}")
+ 
++  file(MAKE_DIRECTORY "$ENV{DESTDIR}${bindir}")
+   execute_process(
+     COMMAND ${CMAKE_COMMAND} -E create_symlink mos-${suffix} ${file}
+-    WORKING_DIRECTORY ${bindir})
++    WORKING_DIRECTORY "$ENV{DESTDIR}${bindir}")
+ endfunction()

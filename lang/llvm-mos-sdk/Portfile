@@ -1,0 +1,53 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        llvm-mos llvm-mos-sdk 23.4.0 v
+github.tarball_from archive
+revision            0
+
+categories          lang devel
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             {Apache-2 BSD MIT ISC public-domain}
+
+description         Platform libraries and headers for the llvm-mos 6502 toolchain
+long_description    The llvm-mos SDK provides the C and C++ libraries, linker scripts, and \
+                    headers for the systems that llvm-mos targets, such as the Commodore 64, \
+                    Atari 2600 and 8-bit computers, NES, and Apple II. Each system has a \
+                    clang wrapper, such as mos-c64-clang, that compiles and links for it.
+
+checksums           rmd160  854c869205b5f2d5635fe47ef79317f9809194a9 \
+                    sha256  0b6a78a196fcc5d91c0e89bacef96f03c137ac62018ccef9f068148dd759a001 \
+                    size    639764
+
+set llvm_mos_prefix ${prefix}/libexec/llvm-mos
+
+# Built by, and installed into, the matching llvm-mos compiler.
+depends_lib-append  port:llvm-mos
+
+# The platform clang wrappers are made by install(SCRIPT), which does not honour DESTDIR.
+patchfiles          patch-install-clang-symlink-destdir.diff
+
+cmake.build_type    MinSizeRel
+cmake.install_prefix ${llvm_mos_prefix}
+
+configure.args-append \
+                    -DLLVM_MOS=${llvm_mos_prefix} \
+                    -DLLVM_MOS_BOOTSTRAP_COMPILER=OFF \
+                    -DLLVM_MOS_BUILD_EXAMPLES=OFF
+
+post-destroot {
+    # The clang wrappers for each system, and the host tools, linked into bin with a mos- prefix.
+    # Clang reads the .cfg files from its own directory.
+    foreach tool [glob -tails -directory ${destroot}${llvm_mos_prefix}/bin *] {
+        if {[file extension ${tool}] eq ".cfg"} {
+            continue
+        }
+        set link [expr {[string match mos-* ${tool}] ? ${tool} : "mos-${tool}"}]
+        ln -s ${llvm_mos_prefix}/bin/${tool} ${destroot}${prefix}/bin/${link}
+    }
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} AUTHORS LICENSE README.md ${destroot}${prefix}/share/doc/${name}
+}
