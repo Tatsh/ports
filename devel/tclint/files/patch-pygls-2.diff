@@ -1,0 +1,41 @@
+--- src/tclint/cli/tclsp.py.orig
++++ src/tclint/cli/tclsp.py
+@@ -6,7 +6,7 @@
+ from typing import Optional
+ 
+ from lsprotocol import types as lsp
+-from pygls.server import LanguageServer
++from pygls.lsp.server import LanguageServer
+ from pygls.uris import to_fs_path
+ from pygls.workspace import TextDocument
+ 
+@@ -108,6 +108,11 @@
+ 
+         self.plugin_manager = PluginManager()
+ 
++    def show_message(self, message: str):
++        self.window_show_message(
++            lsp.ShowMessageParams(type=lsp.MessageType.Info, message=message)
++        )
++
+     def get_roots(self) -> list[Path]:
+         """Returns root folders currently open in the workspace."""
+         roots = []
+@@ -365,7 +370,7 @@
+     ls.invalid_configs = set()
+ 
+     if ls.client_supports_refresh:
+-        ls.lsp.send_request(lsp.WORKSPACE_DIAGNOSTIC_REFRESH, None)
++        ls.workspace_diagnostic_refresh(None)
+ 
+ 
+ @server.feature(lsp.TEXT_DOCUMENT_FORMATTING)
+@@ -482,7 +487,7 @@
+                     lsp.FileSystemWatcher(glob_pattern=str(settings.config_file))
+                 )
+ 
+-        ls.register_capability(
++        ls.client_register_capability(
+             lsp.RegistrationParams(
+                 registrations=[
+                     lsp.Registration(
