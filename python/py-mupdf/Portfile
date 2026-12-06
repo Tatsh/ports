@@ -1,0 +1,106 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-mupdf
+version             2.2
+revision            0
+categories          python graphics
+maintainers         nomaintainer
+license             AGPL-3+
+
+description         Python bindings for MuPDF, a lightweight PDF, XPS, \
+                    and E-book viewer, renderer and toolkit
+long_description    PyMuPDF adds Python bindings and abstractions to MuPDF, \
+                    a lightweight PDF, XPS, and eBook viewer, renderer \
+                    and toolkit. Both PyMuPDF and MuPDF are maintained \
+                    and developed by Artifex Software, Inc. \
+                    \
+                    MuPDF can access files in PDF, XPS, OpenXPS, CBZ, EPUB \
+                    and FB2 (eBooks) formats, and it is known for its top \
+                    performance and exceptional rendering quality. \
+                    \
+                    With PyMuPDF you can access files with extensions \
+                    like .pdf, .xps, .oxps, .cbz, .fb2 or .epub. In addition, \
+                    about 10 popular image formats can also be handled \
+                    like documents: .png, .jpg, .bmp, .tiff etc.
+
+homepage            https://pymupdf.readthedocs.io
+
+python.rootname     pymupdf
+
+# PyMuPDF is built with the exact MuPDF release it requires, and with MuPDF's C++ and Python
+# bindings, which port:mupdf does not build.
+set mupdf_version   1.28.6
+set mupdf_distname  mupdf-${mupdf_version}-source
+master_sites-append https://mupdf.com/downloads/archive/:mupdf
+distfiles-append    ${mupdf_distname}.tar.gz:mupdf
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  5e1a336761244696cf71597d9567d1163fc082bd \
+                    sha256  593ad37f814496e359dea5c4d7532856842988bf35320cb3e25d03e9438ae236 \
+                    size    88978161 \
+                    ${mupdf_distname}.tar.gz \
+                    rmd160  160bcf0df528843c64dbcba365891adfe5dc049c \
+                    sha256  dc85000640a45d90ca9b77b061f6ca67cce0c4d4fbecf8819647baf573eef101 \
+                    size    68924915
+
+# swig 4.4 gives director errors with Python earlier than 3.13 on macOS.
+python.versions     313 314
+
+if {${name} ne ${subport}} {
+    depends_build-append \
+                    port:py${python.version}-clang \
+                    port:py${python.version}-pipcl \
+                    port:swig-python
+
+    # The build asks for the pip packages libclang and swig; their ports are used instead.
+    build.args-append \
+                    --skip-dependency-check
+
+    configure.cxxflags-append \
+                    -std=c++17
+
+    build.env-append \
+                    PYMUPDF_SETUP_MUPDF_BUILD=${workpath}/${mupdf_distname} \
+                    PYMUPDF_SETUP_MUPDF_TESSERACT=0 \
+                    PYMUPDF_SETUP_PY_LIMITED_API=0 \
+                    PYMUPDF_SETUP_REQUIRE_LAYOUT_4LLM=0 \
+                    PYMUPDF_SETUP_SWIG=${prefix}/bin/swig
+
+    post-patch {
+        set wrap_dir ${workpath}/${mupdf_distname}/scripts/wrap
+
+        # The wrapper otherwise runs itself again in a new venv and installs what it needs there
+        # with pip.
+        reinplace {/^autovenv\.enter()$/d} ${wrap_dir}/__main__.py
+
+        # Build the C++ bindings with the port's flags, which set the C++ standard (Apple clang
+        # defaults to C++98), instead of -O2.
+        reinplace "s/self.cpp_flags = '-O2 -DNDEBUG'/self.cpp_flags = '-DNDEBUG ' + os.environ.get('CXXFLAGS', '')/" \
+            ${wrap_dir}/state.py
+
+        # libclang does not find its own headers without the resource directory of the clang
+        # that py-clang uses.
+        set fp [open ${python.pkgd}/clang/cindex.py]
+        set cindex [read ${fp}]
+        close ${fp}
+        if {![regexp {library_path = '([^']+)'} ${cindex} -> libclang_dir]} {
+            return -code error "cannot find the libclang directory of py${python.version}-clang"
+        }
+        set resource_dir [exec [file dirname ${libclang_dir}]/bin/clang -print-resource-dir]
+        set fp [open ${wrap_dir}/cpp.py]
+        set cpp [read ${fp}]
+        close ${fp}
+        if {![regsub {\n(\s*)'-D', 'FZ_FUNCTION=',} ${cpp} \
+                "&\n\\1'-resource-dir', '${resource_dir}'," cpp]} {
+            return -code error "cannot add the libclang resource directory"
+        }
+        set fp [open ${wrap_dir}/cpp.py w]
+        puts -nonewline ${fp} ${cpp}
+        close ${fp}
+    }
+}
+
+livecheck.type      pypi
