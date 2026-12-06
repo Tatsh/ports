@@ -1,0 +1,36 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                aws-ec2-instance-connect-cli
+version             1.0.3
+platforms           {darwin any}
+license             Apache-2
+supported_archs     noarch
+categories          net python
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         SSH and SFTP to EC2 instances through EC2 Instance Connect
+long_description    The EC2 Instance Connect CLI provides mssh and msftp, which push a \
+                    one-time SSH key to an EC2 instance through EC2 Instance Connect and then \
+                    run ssh or sftp with an interface close to that of the standard tools.
+homepage            https://github.com/aws/aws-ec2-instance-connect-cli
+
+python.rootname     ec2instanceconnectcli
+master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
+distname            ${python.rootname}-${version}
+
+checksums           rmd160  74d4f7d5a1f55370ec3968756b93e5c5258b54c9 \
+                    sha256  fd4e7d6baa1dd09236ed51d7f81bee7bfeed432fa2c14fa0f32b7dfc681da07e \
+                    size    21970
+
+python.default_version  314
+
+depends_run-append \
+    port:py${python.version}-botocore \
+    port:py${python.version}-cryptography
+
+post-destroot {
+    # Windows scripts.
+    delete {*}[glob ${destroot}${prefix}/bin/*.cmd ${destroot}${python.prefix}/bin/*.cmd]
+}
