@@ -111,6 +111,7 @@ autograd
 automagic
 autoreconf
 autotools
+autovenv
 avcodec
 avformat
 avutil
@@ -254,6 +255,7 @@ chlumsky
 choco
 chrono
 chumsky
+cindex
 circl
 citra
 citraroom
@@ -407,6 +409,7 @@ debouncer
 debugid
 debuginfod
 debugserver
+declang
 decli
 decomp
 decompollaborate
@@ -510,6 +513,7 @@ doptimize
 dosx
 dotenv
 dotenvy
+dougn
 dpackage
 dpatches
 dphysics
@@ -601,6 +605,7 @@ enumflags
 envrc
 epaint
 epezent
+epub
 errno
 esac
 esaxx
@@ -937,6 +942,7 @@ inscriptis
 insta
 installbuilder
 installdir
+instanceconnectcli
 intellivision
 interner
 interp
@@ -1256,6 +1262,7 @@ lsdvd
 lsearch
 lsenv
 lsort
+lsprotocol
 lstsq
 lsusb
 luabridge
@@ -1396,10 +1403,12 @@ mpls
 mqtt
 msdf
 msdfgen
+msftp
 msgp
 msgspec
 msmoosh
 msplit
+mssh
 msvc
 mtree
 muda
@@ -1412,6 +1421,7 @@ multilib
 multimap
 multiversion
 munnerz
+mupdf
 mupen
 musepack
 musicbrainzngs
@@ -1523,6 +1533,7 @@ nvmrc
 nvscaler
 nygard
 obfstr
+obfuscator
 objc
 objcc
 objcopy
@@ -1536,6 +1547,7 @@ ocsp
 offscreen
 olefile
 ollama
+ollvm
 omnilib
 omnisharp
 onedev
@@ -1568,6 +1580,7 @@ oscrypt
 otool
 outref
 oxffaa
+oxps
 oyvindln
 packagefiles
 packetline
@@ -1616,6 +1629,7 @@ phhusson
 philhofer
 picofe
 pilrc
+pipcl
 pipx
 pixbuf
 pjbgf
@@ -1717,6 +1731,7 @@ pyftdi
 pygfxd
 pyghidra
 pyghidraw
+pygls
 pygments
 pygnuutils
 pyhamcrest
@@ -1729,6 +1744,7 @@ pylzham
 pylzss
 pymatting
 pymobiledevice
+pymupdf
 pypackages
 pyparsebluray
 pypdfium
@@ -1875,6 +1891,7 @@ resb
 reshade
 resolv
 respx
+restringer
 resvg
 retargetable
 retroachievements
@@ -2151,6 +2168,9 @@ targetdeps
 tatsh
 tauri
 tblib
+tclfmt
+tclint
+tclsp
 tdir
 teakra
 teardown
@@ -2221,6 +2241,7 @@ toupper
 tqdm
 tracelogging
 trimleft
+trimpath
 triomphe
 trollrestore
 trollstore
