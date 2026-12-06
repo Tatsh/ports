@@ -1,0 +1,31 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-pipcl
+version             13
+platforms           {darwin any}
+license             AGPL-3
+supported_archs     noarch
+categories-append   devel
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Python packaging operations, including PEP 517 support, for setup.py scripts
+long_description    pipcl implements PEP 517 build backends in setup.py scripts. PyMuPDF \
+                    builds with it.
+homepage            https://github.com/ArtifexSoftware/pipcl
+
+checksums           rmd160  e15c81c2480b89c788aa0717ef4868caf1fa89b6 \
+                    sha256  286aba9785463c83659a565210a82a77896195d3303bff0542e825479b56daf2 \
+                    size    79063
+
+python.versions     313 314 315
+
+if {$subport ne $name} {
+    # pipcl builds itself.
+    depends_build-append \
+        port:py${python.version}-packaging
+    depends_run-append \
+        port:py${python.version}-packaging \
+        port:py${python.version}-pip
+}
