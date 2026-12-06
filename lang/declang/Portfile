@@ -1,0 +1,122 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        DeNA DeClang 1.0.0 swift5.10-v
+github.tarball_from archive
+name                declang
+revision            0
+
+categories          lang devel
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             {Apache-2 NCSA}
+
+description         Anti-hacking compiler based on Clang and Obfuscator-LLVM
+long_description    DeClang is a C, C++, and Objective-C compiler based on the Swift 5.10 fork of \
+                    Clang and extended from Obfuscator-LLVM. It obfuscates the functions \
+                    selected in a JSON configuration with control flow flattening and other \
+                    passes. It targets macOS, iOS, Android, and Linux on ARM and x86.
+
+checksums           rmd160  f619849d5d235445a8cbca9157fb89ab79d49811 \
+                    sha256  e5e489e3b42b10baf006acfc752e3dae26589a2afd9ba86dacd1b110844bb047 \
+                    size    171132883
+
+depends_build-append \
+                    port:go \
+                    port:python314
+
+compiler.cxx_standard   2017
+
+set declang_dir     ${prefix}/libexec/${name}
+
+cmake.generator     Ninja
+cmake.source_dir    ${worksrcpath}/llvm
+cmake.build_type    Release
+cmake.install_prefix ${declang_dir}/compiler
+
+configure.args-append \
+                    -DPython3_EXECUTABLE=${prefix}/bin/python3.14 \
+                    -DLLVM_ENABLE_PROJECTS=clang \
+                    -DLLVM_TARGETS_TO_BUILD="AArch64\;ARM\;X86" \
+                    -DLLVM_ENABLE_DUMP=ON \
+                    -DLLVM_ENABLE_LIBXML2=OFF \
+                    -DLLVM_ENABLE_ZSTD=OFF \
+                    -DLLVM_INCLUDE_BENCHMARKS=OFF \
+                    -DLLVM_INCLUDE_DOCS=OFF \
+                    -DLLVM_INCLUDE_EXAMPLES=OFF \
+                    -DLLVM_INCLUDE_TESTS=OFF \
+                    -DLLVM_INSTALL_TOOLCHAIN_ONLY=ON \
+                    -DLLVM_PARALLEL_LINK_JOBS=1 \
+                    -DLLVM_DISTRIBUTION_COMPONENTS="clang\;clang-resource-headers" \
+                    -DCLANG_LINKS_TO_CREATE="clang++\;clang-cpp"
+
+# Link the open source obfuscation passes into the tree, as script/build.sh does.
+post-patch {
+    ln -s ../../../AntiHackOSS/clang/DeClangExtraProcess.cpp \
+        ${worksrcpath}/clang/lib/Driver/DeClangExtraProcess.cpp
+    ln -s ../../../AntiHackOSS/src ${worksrcpath}/llvm/lib/Transforms/AntiHack
+    ln -s ../../../../AntiHackOSS/include ${worksrcpath}/llvm/include/llvm/Transforms/AntiHack
+    ln -s AntiHackOSS ${worksrcpath}/AntiHack
+}
+
+build.target        distribution
+destroot.target     install-distribution
+
+post-build {
+    system -W ${worksrcpath}/AntiHackOSS/tools/config \
+        "GO111MODULE=off GOCACHE=[shellescape ${workpath}/.gocache] GOFLAGS=-trimpath \
+        ${prefix}/bin/go build -o gen_config GenConfig.go"
+}
+
+post-destroot {
+    set config_src ${worksrcpath}/AntiHackOSS/tools/config
+    set gen_config_arch [expr {${configure.build_arch} eq "arm64" ? "AppleSilicon" : "Intel"}]
+    xinstall -d ${destroot}${declang_dir}/gen_config/bin/macOS/${gen_config_arch} \
+        ${destroot}${declang_dir}/script
+    xinstall -m 0755 ${config_src}/gen_config \
+        ${destroot}${declang_dir}/gen_config/bin/macOS/${gen_config_arch}
+    xinstall -m 0755 ${config_src}/gen_config.sh ${destroot}${declang_dir}
+    xinstall -m 0644 ${config_src}/config.pre.json ${destroot}${declang_dir}
+    xinstall -m 0644 {*}[glob ${worksrcpath}/script/*setup.sh ${worksrcpath}/script/*unset.sh] \
+        ${destroot}${declang_dir}/script
+
+    # This Clang does not find the macOS SDK by itself, so the wrappers set SDKROOT when it is not
+    # set. Builds that pass -isysroot, such as those from Xcode, are not affected.
+    foreach {wrapper_name tool} {declang clang declang++ clang++} {
+        set wrapper [open ${destroot}${prefix}/bin/${wrapper_name} w]
+        puts ${wrapper} "#!/bin/sh"
+        puts ${wrapper} "if \[ -z \"\$\{SDKROOT\}\" \]; then"
+        puts ${wrapper} "    SDKROOT=\$(/usr/bin/xcrun --show-sdk-path 2>/dev/null) && export SDKROOT"
+        puts ${wrapper} "fi"
+        puts ${wrapper} "exec ${declang_dir}/compiler/bin/${tool} \"\$@\""
+        close ${wrapper}
+        file attributes ${destroot}${prefix}/bin/${wrapper_name} -permissions 0755
+    }
+    set wrapper [open ${destroot}${prefix}/bin/declang-gen-config w]
+    puts ${wrapper} "#!/bin/sh"
+    puts ${wrapper} "exec ${declang_dir}/gen_config.sh \"\$@\""
+    close ${wrapper}
+    file attributes ${destroot}${prefix}/bin/declang-gen-config -permissions 0755
+
+    set doc_dir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${doc_dir}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE.txt README.md README_JP.md ${doc_dir}
+    xinstall -m 0644 -W ${worksrcpath}/AntiHackOSS LICENSE-DeClang LICENSE-ollvm ${doc_dir}
+}
+
+notes "
+DeClang reads its configuration from \$DECLANG_HOME/.DeClang/config.json, or\
+~/.DeClang/config.json when DECLANG_HOME is not set. Copy\
+${declang_dir}/config.pre.json to that directory, edit it, and run declang-gen-config to\
+generate config.json. Then compile with declang or declang++.
+
+The Xcode and Android NDK setup scripts in ${declang_dir}/script expect the compiler in\
+~/.DeClang/compiler. Link it there with:
+
+    ln -s ${declang_dir}/compiler ~/.DeClang/compiler
+"
+
+# Tags are prefixed with the Swift version, which changes.
+livecheck.type      none
