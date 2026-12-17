@@ -3,9 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/wakatime/wakatime-cli 2.28.4 v
+go.setup            github.com/wakatime/wakatime-cli 2.28.5 v
 github.livecheck.regex  {([0-9]+\.[0-9]+\.[0-9]+)}
-revision            1
+revision            0
 categories          devel
 maintainers         {gmail.com:audvare @Tatsh}
 license             BSD
@@ -14,9 +14,9 @@ description         Time tracking for coding.
 long_description    ${description}
 
 checksums           ${distname}${extract.suffix} \
-                        rmd160  0dec7df4d50f80130e7b91e4034d5053a84c3eb1 \
-                        sha256  bf0dc13416b3749ebe190b1ca884fad3efd91110c096635370edfad3723be34b \
-                        size    709146
+                        rmd160  c79d87e80a7dabeb7dce9e8fe8674e261b1b3c4b \
+                        sha256  64d80eae74587966bf4f8f7a9ba8a323df609f5c7fa5e133eccbd48b97f9f094 \
+                        size    709531
 
 # Without ~/.wakatime.cfg, use ~/Library/Application Support/wakatime on macOS.
 patchfiles          patch-macos-config-dir.diff
@@ -55,25 +55,25 @@ go.vendors          modernc.org/sqlite \
                         sha256  075d06238281bccfa51b3574a3bae793e1ff358846ba9e47d8786f2dee3d41a9 \
                         size    60887 \
                     golang.org/x/text \
-                        lock    v0.43.0 \
-                        rmd160  c41d464475010b28049f857a1835cfc11659d489 \
-                        sha256  9c0870bb9fcf5822f6ca770669ba5f1095f82b37dc0e4ce731bea533cdfda54b \
-                        size    6768792 \
+                        lock    v0.44.0 \
+                        rmd160  5fc849102460bd309cedf713c4c60e040c054e9a \
+                        sha256  08fda631faff1132d0a5b1af6c367a289eba143ebc4ae5de8f3e03fd180b3496 \
+                        size    6769272 \
                     golang.org/x/sys \
-                        lock    v0.49.0 \
-                        rmd160  6ed878be1d13d77e0d3edddde72f331e07838490 \
-                        sha256  a3b736fb807cc342af8da79303e000c845e6d7a3acda8b6404de1477dad0d580 \
-                        size    1574657 \
+                        lock    v0.50.0 \
+                        rmd160  f38345c9b21f668844a67b744684cc93797946ee \
+                        sha256  52402b0d9bcfd84a1f2843565865fdc16157e2aa4d1f9d6e0aae91829f3b136f \
+                        size    1578413 \
                     golang.org/x/net \
-                        lock    v0.61.0 \
-                        rmd160  638acc56111c3dff1700c86be4ebd5e92e4e8f7c \
-                        sha256  2348b791d421bee770375279a2a7550dcd0664a0634fd3b1c712485d14171879 \
-                        size    1410957 \
+                        lock    v0.64.0 \
+                        rmd160  bdf29796ca5550dc9adb175ead802bd5132e78a9 \
+                        sha256  9fd02fa00657d565b6afb10769434767b5f97fdd3061ee1c53ec91d6b08d05a5 \
+                        size    1415735 \
                     golang.org/x/crypto \
-                        lock    v0.58.0 \
-                        rmd160  d28a3b1db2bae18ae35d0360cfc88a219e208cdc \
-                        sha256  ff0fd89fb74658f3648ad504dd7c09225742f53dc3476cf9123b44419349ea51 \
-                        size    2192966 \
+                        lock    v0.60.0 \
+                        rmd160  d4a43888f08db64a88d4048fa7a5a6bb532a3f5d \
+                        sha256  1d4ace788cf61dca5c6c06d1b061c9921a0360a6fbbdacc11f1249bea422c009 \
+                        size    2060399 \
                     go.yaml.in/yaml/v3 \
                         repo    github.com/yaml/go-yaml \
                         lock    v3.0.5 \
@@ -189,10 +189,10 @@ go.vendors          modernc.org/sqlite \
                         sha256  815510d12f36bbb2a45cd45021c65d1eaf7b035942c6694629a188ceb3ef43bf \
                         size    4410 \
                     github.com/klauspost/compress \
-                        lock    v1.20.1 \
-                        rmd160  d76892205c498e6668abd6d290d93955c96a6324 \
-                        sha256  b6e0bcd422afb5b8df01e7792ea94fefe682b5bebb2dd69b33527842f0ab4db9 \
-                        size    39482923 \
+                        lock    v1.20.2 \
+                        rmd160  86485557b5089557fd8b29bde09ba7d105f30740 \
+                        sha256  e23d72dc1f970c5b5023cf153a1e9e3fedaf3353ddc481d2b4670a0f6e6ff232 \
+                        size    39492120 \
                     github.com/kevinburke/ssh_config \
                         lock    68fe499c7888 \
                         rmd160  91c4290f85308bfb8afe768bea66baa93ed63d2f \
