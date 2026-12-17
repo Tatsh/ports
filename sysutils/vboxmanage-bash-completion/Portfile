@@ -1,0 +1,35 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        gryf vboxmanage-bash-completion 7.2.22
+github.tarball_from archive
+revision            0
+
+categories          sysutils emulators
+platforms           any
+supported_archs     noarch
+license             BSD
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Bash completion for VirtualBox's VBoxManage command
+long_description    Completion of VBoxManage subcommands, options, and the names of VMs, \
+                    disks and other objects of the running VirtualBox installation.
+
+checksums           rmd160  b260d158a107b86d11865f8325366c677edfea37 \
+                    sha256  e41a5c71d49864aabeb765055674cef8b186ae2f93e754cb1dc304746117e17f \
+                    size    1625636
+
+depends_run         path:etc/bash_completion:bash-completion
+
+use_configure       no
+build {}
+
+destroot {
+    # No vboxmanage link: VirtualBox installs VBoxManage, and the default file system is case
+    # insensitive, so bash-completion finds this file for vboxmanage anyway.
+    set dir ${prefix}/share/bash-completion/completions
+    xinstall -d ${destroot}${dir} ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/VBoxManage ${destroot}${dir}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.rst ${destroot}${prefix}/share/doc/${name}
+}
