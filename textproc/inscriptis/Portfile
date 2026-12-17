@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                inscriptis
-version             2.7.7
+version             2.9.0
 platforms           darwin linux freebsd
 license             Apache-2
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            inscriptis-${version}
 
-checksums           rmd160  9d0b492e6727a27872004041270a5244aea8caec \
-                    sha256  d98d6a2e06dbc21f087a6938efa59fb5746483c0e4ee2174a93936633c5fab2d \
-                    size    1599339
+checksums           rmd160  15f597f6a5ddd83548e1ee0629aa0d95496accdd \
+                    sha256  745ccb07b23642df9a6e62b17e63c6cc1345ceb27cdb530bf3faf0ce7c8d7e33 \
+                    size    1613178
 
 python.default_version  313
 python.pep517_backend   hatch
