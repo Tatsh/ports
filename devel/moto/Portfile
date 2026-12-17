@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                moto
-version             5.2.5
+version             5.2.7
 platforms           darwin linux freebsd
 license             Apache-2
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            moto-${version}
 
-checksums           rmd160  e98ed246d7721f7e38dd20ce4b6b92bbe460bcf2 \
-                    sha256  391857257d5dac144334013c2c10e599def5f0562f553e979160140bd7bd9cf6 \
-                    size    9249364
+checksums           rmd160  3865a14b3cf770b760a96751ff086d79933337de \
+                    sha256  f8bb0cb3812a5416cd40bd9587acf76ec6151ad40112900d21cae8a42d39bb69 \
+                    size    10047455
 
 python.default_version  313
 python.pep517_backend   setuptools
