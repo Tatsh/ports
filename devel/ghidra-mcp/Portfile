@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           ghidra_extension 1.0
 
-github.setup        bethington ghidra-mcp 7.0.0 v
+github.setup        bethington ghidra-mcp 7.2.0 v
 github.tarball_from archive
 name                ghidra-mcp
 license             Apache-2
@@ -12,13 +12,11 @@ maintainers         {gmail.com:audvare @Tatsh} openmaintainer
 description         Ghidra extension exposing an MCP server for LLM-assisted reverse engineering.
 long_description    ${description}
 
-checksums           rmd160  79b8548b2ff9646999acf462cbc868c64e81ba98 \
-                    sha256  7d5446d8b89e83f85ee6f3767288eef3d5bf098e0920da15df6fe1dc2b5eeaa0 \
-                    size    2395245
+checksums           rmd160  4afe9f2eb712077d4a3a537889c0203eaac09514 \
+                    sha256  b41547bc5505f741f79973c8b4d1895cbf3b090b1e2f4bd553cc998cb050e8d6 \
+                    size    2795120
 
 ghidra_extension.name GhidraMCP
-
-patchfiles          patch-ghidra-12.2.diff
 
 post-patch {
     set gv [ghidra_extension::property application.version]
