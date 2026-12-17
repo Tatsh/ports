@@ -1,0 +1,49 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-playwright
+version             1.66.0
+platforms           {darwin any}
+license             Apache-2
+supported_archs     noarch
+categories-append   www devel
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         High-level API to automate web browsers
+long_description    Playwright for Python automates Chromium, Firefox and WebKit with a \
+                    single API. The driver (playwright-core) comes from the source \
+                    distribution and runs with the MacPorts Node.js. Browsers are not \
+                    included: run 'playwright install' (for example 'playwright install \
+                    chromium') to download them into ~/Library/Caches/ms-playwright.
+homepage            https://playwright.dev/python/
+master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
+
+checksums           rmd160  1cf1c2447a56c6baca7f66327549a12bcb3c01c2 \
+                    sha256  fcc49836e79b31e96d8b91e7bd4059d56f74e16640a146f818a10e623a1185ee \
+                    size    10315011
+
+python.versions         313 314 315
+python.pep517_backend   setuptools
+
+# Upstream pins exact build requirement versions; auditwheel is optional (it only rewrites the
+# wheel's RECORD) and is not in MacPorts.
+post-patch {
+    reinplace -E {/^requires *=/s/, *"auditwheel[^"]*"//} ${worksrcpath}/pyproject.toml
+    reinplace -E {/^requires *=/s/==[^"]*"/"/g} ${worksrcpath}/pyproject.toml
+}
+
+if {$subport ne $name} {
+    depends_build-append \
+        port:py${python.version}-setuptools_scm \
+        port:py${python.version}-wheel
+    depends_run-append \
+        path:bin/node:nodejs24 \
+        port:py${python.version}-greenlet
+
+    # The wheel built from the sdist has the driver without Node.js; it is found next to the
+    # driver as driver/node.
+    post-destroot {
+        ln -s ${prefix}/bin/node ${destroot}${python.pkgd}/playwright/driver/node
+    }
+}
