@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           ghidra_extension 1.0
 
-github.setup        Cuyler36 Ghidra-GameCube-Loader 1.3.1
+github.setup        Cuyler36 Ghidra-GameCube-Loader 1.3.2
 github.tarball_from archive
 name                ghidra-gamecube-loader
 license             Apache-2
@@ -19,10 +19,10 @@ master_sites-append https://repo1.maven.org/maven2/at/yawk/lz4/lz4-java/${lz4_ve
 distfiles-append    lz4-java-${lz4_version}.jar:lz4
 extract.only        ${distname}${extract.suffix}
 
-checksums           Ghidra-GameCube-Loader-1.3.1.tar.gz \
-                    rmd160  d8f15793266707c75cdaf4d883436cefe2979546 \
-                    sha256  bf5e0efc286a4cd20457fa71b0a4fff960a9721205a617cb85f9270233db0a8c \
-                    size    125959 \
+checksums           Ghidra-GameCube-Loader-1.3.2.tar.gz \
+                    rmd160  46373455f8d604646688c4e1f558db090f96d124 \
+                    sha256  67f3fc67bcb1385a61da7dcb714c832c4143cd4f5d698b31d89c453cca7fa807 \
+                    size    131626 \
                     lz4-java-1.10.2.jar \
                     rmd160  8d2fc2ad187a8649dda5fa516b3b632bf345b6c8 \
                     sha256  252dabd586d22149a31661a8afc1a50747714eb1a298bd4a6e780c8c91a13866 \
