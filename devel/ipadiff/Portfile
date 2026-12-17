@@ -3,8 +3,8 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/Xplo8E/ipadiff fda9b001d9b38122e544ecfa5ad4e53c97b694f8
-version             20260522
+go.setup            github.com/Xplo8E/ipadiff 64afc5b9980bafb903a5ff7097375ae11dac936f
+version             20261114
 categories          devel
 maintainers         {gmail.com:audvare @Tatsh} openmaintainer
 license             MIT
@@ -15,9 +15,9 @@ long_description    ${description} The optional hermes-diff sidecar (for Hermes 
                     React Native bundles) is not packaged, and ipadiff skips that step without it.
 
 checksums           ${distname}${extract.suffix} \
-                        rmd160  12e3cea850eb177f1b02b1dafef0609b9435b4d5 \
-                        sha256  3127fa87d9bd4cff1adf94e5e8104d90633fce57cee7ab6efeebabe5c67875fc \
-                        size    64579
+                        rmd160  aec59f8fe2f79ae3a1cc830f05d4d22fbc103088 \
+                        sha256  9b018a2067895b1a84f4dedb851cc9609d6957509bf79c8240f7d7c8ee68bb7a \
+                        size    103471
 
 go.vendors          golang.org/x/sys \
                         lock    v0.42.0 \
@@ -70,15 +70,15 @@ go.vendors          golang.org/x/sys \
                         sha256  57741e21e3eb587434739b0e97026f3ab8c07b5b2cebbaf1f95e847e6d782cec \
                         size    42934 \
                     github.com/blacktop/go-macho \
-                        lock    v1.1.272 \
-                        rmd160  5a8d97d90f1b730e731db61651da0d941db060a5 \
-                        sha256  473249cc09b3452c66eef50de8a7c03895420c42c5b5b9f0713d0429ba6d064e \
-                        size    243951 \
+                        lock    v1.1.296 \
+                        rmd160  db5ac615479af028fb20188aa00bc96c9ffbdab2 \
+                        sha256  2b3688d8e6d5d793c5b0c6fecc1385c9a9be5695dcbb821f1fc6401412d0f72f \
+                        size    343710 \
                     github.com/blacktop/go-dwarf \
-                        lock    v1.0.14 \
-                        rmd160  36d63ac46f49e72bea5ee2dfa8e2e81a3ae2c1d7 \
-                        sha256  5f05ca3cbae657ca7cd153c59119ab40a7aa15d076280b40e199e3171e9d8069 \
-                        size    133998 \
+                        lock    v1.1.0 \
+                        rmd160  81fe942f94fe711858e6d8fc4071e931f820b39b \
+                        sha256  6d44b7723449d99cbd42e0aeed9fb7d95537f7353da5771a5133760d991c4dcd \
+                        size    145736 \
                     github.com/apex/log \
                         lock    v1.9.0 \
                         rmd160  db8d16bcf0b7ea316e152eaef95aee474984ffb9 \
