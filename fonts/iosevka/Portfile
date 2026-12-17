@@ -3,7 +3,7 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup            be5invis Iosevka 34.9.1 v
+github.setup            be5invis Iosevka 34.9.2 v
 github.livecheck.regex  {([0-9.]+)}
 github.tarball_from     releases
 
@@ -21,9 +21,9 @@ homepage            https://typeof.net/Iosevka/
 
 distfiles           PkgTTC-SGr-Iosevka-${version}.zip
 
-checksums           rmd160  03550d6d88a1157a72ebc040270f1a9099d81057 \
-                    sha256  9f408da27df5044f96e1b900b15e0cccfb8cf4b7bb574622e278152a4720da64 \
-                    size    133292300
+checksums           rmd160  3cd45f663b921e5ba5b67111d4440a06a6d568f4 \
+                    sha256  44e213824617208c8fd11c2c3b6899d2a5751984efb1f46d362b035dcea6ce75 \
+                    size    134321713
 
 worksrcdir
 use_configure           no
@@ -43,7 +43,7 @@ destroot {
 
 subport ${name}-term {
     distfiles           PkgTTC-SGr-IosevkaTerm-${version}.zip
-    checksums           rmd160  2ec619c207e99fb2dfa71555d6fd1987844589d9 \
-                        sha256  bba0a947dabf4221769edacca357d80dac0f1e00903759fd45e19944d6e9d401 \
-                        size    133253863
+    checksums           rmd160  be7a836630996a9373463b26a5d62821a6aff7a3 \
+                        sha256  e0cbd078dc965e0d039db96c0c0e8c907f825484bbe08df6d05481d966446dc0 \
+                        size    134288693
 }
