@@ -3,7 +3,7 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/cooperspencer/gickup 0.10.47 v
+go.setup            github.com/cooperspencer/gickup 0.10.48 v
 categories          devel
 maintainers         {gmail.com:audvare @Tatsh} openmaintainer
 license             Apache-2
@@ -13,9 +13,9 @@ description         Back up and mirror git repositories from many hosting servic
 long_description    ${description}
 
 checksums           ${distname}${extract.suffix} \
-                        rmd160  9ef26eef992142a08a816096e77b896557f15968 \
-                        sha256  ad7ef9de7c55e6f3822326120cb7a823a69bb966489c105bfc4e2ece673a412c \
-                        size    131381
+                        rmd160  9c050fb708b481eb8f6d860e745e19fbe162ee16 \
+                        sha256  234348171f531ea750c6e40d6c86734cec32f7bdc7612905e1aa8a3de8ce928a \
+                        size    149043
 
 go.vendors          gopkg.in/warnings.v0 \
                         lock    v0.1.2 \
@@ -235,10 +235,10 @@ go.vendors          gopkg.in/warnings.v0 \
                         sha256  57d006de7f9d01dc300f4a44d5fb8093b0891441e3b5813e66f54097d12395fe \
                         size    803490 \
                     github.com/klauspost/compress \
-                        lock    v1.18.6 \
-                        rmd160  850593691beb2c86e7aa0f78488e1c9f9146af6a \
-                        sha256  73fefb0000c7fcc6eccffd809857d2a41975766a69a27b19a82e3abf2a29630a \
-                        size    39088211 \
+                        lock    v1.20.2 \
+                        rmd160  86485557b5089557fd8b29bde09ba7d105f30740 \
+                        sha256  e23d72dc1f970c5b5023cf153a1e9e3fedaf3353ddc481d2b4670a0f6e6ff232 \
+                        size    39492120 \
                     github.com/kevinburke/ssh_config \
                         lock    v1.6.0 \
                         rmd160  b1c62ec7ce6a5478cfdd59eb39e3faab74725cff \
