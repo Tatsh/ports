@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 
-github.setup        microsoft DirectXShaderCompiler 1.9.2609 v
+github.setup        microsoft DirectXShaderCompiler 1.10.2611 v
 github.tarball_from archive
 name                directx-shader-compiler
 categories          devel graphics
@@ -16,8 +16,8 @@ long_description    ${description} Compiles HLSL to DXIL and SPIR-V.
 
 # The DirectX-Headers, SPIRV-Headers and SPIRV-Tools git submodules.
 set dxh_commit      980971e835876dc0cde415e8f9bc646e64667bf7
-set spvh_commit     496543121ce6419f23d6fa5d7194ba66c36212d2
-set spvt_commit     ef96ed763b43b59b33b31b362f09a02b729fa1c9
+set spvh_commit     fb1379425b16e58dcbdda7be0f8604a7f5cdce78
+set spvt_commit     340b4c41f92610d914abbf3754ba2354856a580f
 master_sites-append https://github.com/microsoft/DirectX-Headers/archive/${dxh_commit}.tar.gz?dummy=:dxh \
                     https://github.com/KhronosGroup/SPIRV-Headers/archive/${spvh_commit}.tar.gz?dummy=:spvh \
                     https://github.com/KhronosGroup/SPIRV-Tools/archive/${spvt_commit}.tar.gz?dummy=:spvt
@@ -25,22 +25,22 @@ distfiles-append    DirectX-Headers-${dxh_commit}.tar.gz:dxh \
                     SPIRV-Headers-${spvh_commit}.tar.gz:spvh \
                     SPIRV-Tools-${spvt_commit}.tar.gz:spvt
 
-checksums           DirectXShaderCompiler-1.9.2609.tar.gz \
-                    rmd160  9030135e4693bc4475f27c005f4eac5268f7cac1 \
-                    sha256  05b8e9622f9b147156998e6aab38d71997ec8391038e7302c703e9ca2448dfed \
-                    size    25102605 \
+checksums           DirectXShaderCompiler-1.10.2611.tar.gz \
+                    rmd160  72de5f383bed255915260d4de04c7e306e39af48 \
+                    sha256  52fa48dad10bed4e995ff78d1336a6497501b5e8c219bf91e968207d65dbee99 \
+                    size    25253384 \
                     DirectX-Headers-980971e835876dc0cde415e8f9bc646e64667bf7.tar.gz \
                     rmd160  66096f3e3c4268052d8e6cd3858e6dc7c7a85eb3 \
                     sha256  b5a4b6d8806ff7f29f19879f83d015dbe8740676d4ca0b48647a789cc7773c4e \
                     size    326310 \
-                    SPIRV-Headers-496543121ce6419f23d6fa5d7194ba66c36212d2.tar.gz \
-                    rmd160  6c1ff552bcc8c25e57b64d18a1d34c3d774b789d \
-                    sha256  a9bb9c48713245eacf97cc539b6f1d45405a92d8813f8b82e635f0a085ee9898 \
-                    size    594379 \
-                    SPIRV-Tools-ef96ed763b43b59b33b31b362f09a02b729fa1c9.tar.gz \
-                    rmd160  f9ed476ef77b26988c4307f7ee908c72462e080f \
-                    sha256  82c62146083fd558735a3171cf97cfc47903ca7d368482e87f94bd44883c0f00 \
-                    size    3559528
+                    SPIRV-Headers-fb1379425b16e58dcbdda7be0f8604a7f5cdce78.tar.gz \
+                    rmd160  2070072f38f7b2c6832f554166f01ffde5bd990d \
+                    sha256  392a1bdee677e72186fa1bebca50231bc66a3c266ea3288a8aec5f2ff61e0074 \
+                    size    599615 \
+                    SPIRV-Tools-340b4c41f92610d914abbf3754ba2354856a580f.tar.gz \
+                    rmd160  44dac9bff6a17c997fa579374673e057cbf39b29 \
+                    sha256  ce7f4ac10730bd3efe0df201dcb0a2c7b058aef5342f1cbce9b704833cc78859 \
+                    size    3622479
 
 depends_build-append path:bin/python3:python313
 depends_lib-append  port:libffi \
@@ -59,7 +59,7 @@ configure.pre_args-replace -DCMAKE_INSTALL_PREFIX="${prefix}" -DCMAKE_INSTALL_PR
 configure.pre_args-replace -DCMAKE_INSTALL_NAME_DIR="${prefix}/lib" -DCMAKE_INSTALL_NAME_DIR="${dxc_prefix}/lib"
 configure.cxxflags-append -fno-strict-aliasing
 
-# Without git the generated version is 1.9.0.0; the release's version.inc reports the real one.
+# Without git the generated version is 1.10.0.0; the release's version.inc reports the real one.
 # Regenerated sources would differ from the checked-in copies, so use those.
 configure.args-append \
                     -C ${worksrcpath}/cmake/caches/PredefinedParams.cmake \
