@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                ghidriff
-version             1.0.0
+version             1.1.0
 platforms           darwin linux freebsd
 license             GPL-3
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            ghidriff-${version}
 
-checksums           rmd160  7eba07b31f04cfe27c4da98b350ed6e4610e5de6 \
-                    sha256  93622ae825031166efadf5ec3b6190bdf9bb57641df40b561cfc96e16443c562 \
-                    size    96833
+checksums           rmd160  98db329ed7ec05df89c1a8010e7c39456037cc80 \
+                    sha256  d1e89a6915a7b191f23c681c18962ab24fa4c879a8807573f6e3b129854c4517 \
+                    size    152119
 
 python.default_version  313
 python.pep517_backend   setuptools
