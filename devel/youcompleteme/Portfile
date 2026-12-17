@@ -3,10 +3,10 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup            ycm-core YouCompleteMe d4c9143
+github.setup            ycm-core YouCompleteMe bbbf631
 name                    youcompleteme
-version                 20260703
-revision                2
+version                 20261211
+revision                0
 platforms               darwin linux freebsd
 license                 GPL-3
 categories              devel textproc
@@ -14,9 +14,9 @@ maintainers             {gmail.com:audvare @Tatsh}
 description             A code-completion engine for Vim.
 long_description        {*}${description}
 
-checksums           rmd160  cab6b94d5c6cd5fc1fb9ea7a6cf7cb13c705e011 \
-                    sha256  b30dd31ebbc2ae2bdcb5aaf5fdaf294c0a42572a15134aeab809028a170f6e10 \
-                    size    336043
+checksums           rmd160  1c7b78e4a9a4ed8052658af5878121e93a5ff622 \
+                    sha256  070747d2552349cbcc3998ba2a644abcee3fcaec7f9cde3147e6c0d47385d401 \
+                    size    345721
 
 # Must match the Python that MacPorts vim (+python313) embeds, and ycmd (3.12+).
 set python_minor_version 13
