@@ -3,7 +3,7 @@
 PortSystem          1.0
 
 name                ps2-iop-binutils
-version             2.45.1
+version             2.47
 homepage            https://www.gnu.org/software/binutils/
 master_sites        gnu:binutils
 distname            binutils-${version}
@@ -16,9 +16,9 @@ maintainers         {gmail.com:audvare @Tatsh} openmaintainer
 description         GNU binutils for the PlayStation 2 I/O processor (mipsel-none-elf).
 long_description    ${description} Part of the ps2dev toolchain.
 
-checksums           rmd160  65f4fb2a4726a4bf598db81101fb565747386a18 \
-                    sha256  5fe101e6fe9d18fdec95962d81ed670fdee5f37e3f48f0bef87bddf862513aa5 \
-                    size    27962312
+checksums           rmd160  525e5d29ed49a1d6ca9c54b728171d5ccac72d97 \
+                    sha256  154ab23b60070e8f27013c22977f1129425d67d1e8acd6e13010e617811e4cff \
+                    size    29034716
 
 depends_build-append port:bison \
                     port:flex \
