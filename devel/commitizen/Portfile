@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                commitizen
-version             4.19.4
+version             4.20.1
 revision            0
 categories-prepend  devel
 license             MIT
@@ -27,9 +27,9 @@ long_description    Commitizen is a tool designed for teams. Its main purpose is
 
 homepage            https://${name}-tools.github.io/${name}/
 
-checksums           rmd160  c5a3677341ed668f9f8c93ddc4c21cab3a16754d \
-                    sha256  8fdab0943d708d64a7b827e773d6eb8829565be491adc8329c4476f5588dfbb5 \
-                    size    73789
+checksums           rmd160  3ed875529d96a9b0018a9c04051df0e33f7131dc \
+                    sha256  352833227ae3a34e5f892e94cc9499737b3d0f1ca985353340946fb470ced7bd \
+                    size    74248
 
 depends_run-append \
     port:py${python.version}-charset-normalizer \
