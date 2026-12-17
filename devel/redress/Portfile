@@ -1,0 +1,86 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/goretk/redress 1.2.108 v
+categories          devel
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             AGPL-3
+
+description         Analyse stripped Go binaries.
+
+long_description    redress recovers package, type, interface and source file information \
+                    from stripped Go binaries using the GoRE library, and can print it as Go \
+                    source-like listings or load it into radare2.
+
+checksums           ${distname}${extract.suffix} \
+                        rmd160  669c294bce6e7a1341586abc373508439227ac88 \
+                        sha256  132dc2b292c45e090c6182e0fba4ca086c74315733a694107b455122cecc590b \
+                        size    28253
+
+go.vendors          golang.org/x/arch \
+                        lock    v0.34.0 \
+                        rmd160  6a11ef5b273cf169ee3429b92e7667a6e09f116c \
+                        sha256  a003f8aafd2590dae65f072b74f548f7e73891c78cb943258361b36f8e2d2dc8 \
+                        size    1414390 \
+                    github.com/spf13/pflag \
+                        lock    v1.0.5 \
+                        rmd160  2ce81608a38c6f383a35bccd24d64361df5828c9 \
+                        sha256  7f41acdcba65b1fab5b9b633947a139f9915b60f94bdab486cdbe9d90c54f61e \
+                        size    50815 \
+                    github.com/spf13/cobra \
+                        lock    v1.8.1 \
+                        rmd160  a735ec73fa26b66076a971e066513fff3eb7e367 \
+                        sha256  49ca05093e0452e1b56be8a0765e23fd74be819228f0e1870c759b2e2e8178da \
+                        size    192387 \
+                    github.com/inconshreveable/mousetrap \
+                        lock    v1.1.0 \
+                        rmd160  88f9577df93ac0f8801d8960adc7f28e38867f3e \
+                        sha256  f69af10ff08c0e87f92dac3ee5172d8ed02463725b74edfc8943ef018a1a632d \
+                        size    5343 \
+                    github.com/goretk/gore \
+                        lock    v0.14.9 \
+                        rmd160  e0ddff6dca58c7916aa2c483c36ee2dbb268f63f \
+                        sha256  ebe1f7423cdfc4e5d1dec37d21742d44441dddf560a0e88884484a1ec2129820 \
+                        size    132377 \
+                    github.com/eliben/watgo \
+                        lock    v0.9.0 \
+                        rmd160  ec9fd38cfa8d4be7fdb2d32225d7ed8fe718588d \
+                        sha256  c41d2fb71d60f9193009ec7ec264bb80359905434294bfa43199bb2ad491cfb7 \
+                        size    1557793 \
+                    github.com/cheynewallace/tabby \
+                        lock    v1.1.1 \
+                        rmd160  f0a7ce352b11065900e446690e3f0100921973ed \
+                        sha256  b9a89a15351ea20af3ccabf2d718bf08c186bf75707f22a5f0fe1c999951371e \
+                        size    2952 \
+                    github.com/blacktop/go-macho \
+                        lock    v1.1.302 \
+                        rmd160  78d50bd9a2271f899ddd1423c0a9648d9ae79b40 \
+                        sha256  1f1622526471a9d8a46fb6356dd038e9ccfa0f104cfd9873bc3f902900108924 \
+                        size    357400 \
+                    github.com/blacktop/go-dwarf \
+                        lock    v1.1.0 \
+                        rmd160  81fe942f94fe711858e6d8fc4071e931f820b39b \
+                        sha256  6d44b7723449d99cbd42e0aeed9fb7d95537f7353da5771a5133760d991c4dcd \
+                        size    145736 \
+                    github.com/TcM1911/r2g2 \
+                        lock    v0.3.2 \
+                        rmd160  985e00d15b4df8f918450cab4ed9d25f880d5de6 \
+                        sha256  9cdc391b6b7c43c0e95fedb580d77402725a30779cac177e5ba85c47f7e1d639 \
+                        size    62029
+
+set gore_version    0.14.9
+
+# The versions are taken from git and go at build time upstream.
+pre-build {
+    set go_version [exec ${go.bin} env GOVERSION]
+    build.args      "-ldflags='-X main.redressVersion=v${version} -X main.goreVersion=v${gore_version}\
+                     -X main.compilerVersion=${go_version}'" -o ${name} .
+}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
