@@ -3,11 +3,7 @@
 PortSystem          1.0
 
 name                altserver
-version             1.8.4
-set version_info    [regexp -all -inline {\d+} $version]
-set major_version   [lindex $version_info 0]
-set minor_version   [lindex $version_info 1]
-set patch_version   [lindex $version_info 2]
+version             1.8.6
 
 categories          aqua
 license             AGPL-3
@@ -18,9 +14,9 @@ long_description    {*}${description}
 homepage            https://altstore.io/
 master_sites        https://cdn.altstore.io/file/altstore/${name}/
 
-checksums           rmd160  2a00fc6df73d23c866e47ffa6c3e08817fc85463 \
-                    sha256  1fa0f3ce7d77af70c4995455e713c922b799bcbb641ca9541953498920542c9c \
-                    size    12687525
+checksums           rmd160  fbe79b2a9e94bcf90b3489fd3e44595b2fdba964 \
+                    sha256  eafecbb73073a0178c5069b5a59e193a2891b311b08e50acbd3358792dd87927 \
+                    size    13912535
 
 livecheck.type      regex
 livecheck.url       https://altstore.io/altserver/sparkle-macos.xml
@@ -30,7 +26,7 @@ use_zip             yes
 extract.mkdir       no
 use_configure       no
 
-distfiles           "${major_version}_${minor_version}${extract.suffix}"
+distfiles           [string map {. _} ${version}]${extract.suffix}
 extract.only        [lindex ${distfiles} 0]
 worksrcdir          {}
 
@@ -41,9 +37,9 @@ extract {
     system "ditto -xk \"${zippath}\" \"${workpath}\""
 }
 
-if {${os.major} < 18 || (${os.major} == 17 && ${os.minor} < 4)} {
+if {${os.major} < 20} {
     pre-fetch {
-        ui_error "${name} @${version} requires macOS 10.14.4 or later."
+        ui_error "${name} @${version} requires macOS 11 or later."
         return -code error "incompatible macOS version"
     }
 }
