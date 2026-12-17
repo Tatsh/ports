@@ -13,16 +13,22 @@ maintainers         {gmail.com:audvare @Tatsh}
 description         Free source code editor.
 long_description    ${description}
 homepage            https://code.visualstudio.com/
-supported_archs     x86_64
+supported_archs     x86_64 arm64
 
 extract.suffix      .zip
-distfiles           VSCode-darwin${extract.suffix}
+distfiles           VSCode-darwin[expr {${configure.build_arch} eq "arm64" ? "-arm64" : ""}]${extract.suffix}
 set sha             b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97
 master_sites        https://vscode.download.prss.microsoft.com/dbazure/download/stable/${sha}/
 
-checksums           rmd160  c038b5b6ee3e19c6947523c03593af982d592f05 \
+if {${configure.build_arch} eq "arm64"} {
+    checksums       rmd160  0863cadf6fc3f9c5c662ae81d4c8d213b5e52279 \
+                    sha256  8c989517a3b48e8e76e27265c82bfe37b4817919aa67d6303aa5a0e7531a6624 \
+                    size    356368699
+} else {
+    checksums       rmd160  c038b5b6ee3e19c6947523c03593af982d592f05 \
                     sha256  26ef6851ce3059962830f876eb754a768a588c423e4c33ef89e20e842d25e027 \
                     size    352600774
+}
 
 livecheck.type      regex
 set update_sha      cc0baacfefc65f9caad1a498753154c1f456cbb3
@@ -40,9 +46,9 @@ destroot {
     copy "${worksrcpath}/Visual Studio Code.app" ${destroot}${applications_dir}
 }
 
-if {${os.major} < 14} {
+if {${os.major} < 21} {
     pre-fetch {
-        ui_error "${name} @${version} requires OS X 10.10 or later."
-        return -code error "incompatible OS X version"
+        ui_error "${name} @${version} requires macOS 12 or later."
+        return -code error "incompatible macOS version"
     }
 }
