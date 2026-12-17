@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                spimdisasm
-version             1.42.4
+version             1.43.0
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            spimdisasm-${version}
 
-checksums           rmd160  92d2fa15e5b0b54324eed1a827e1d8b8a67366ab \
-                    sha256  0a2c8db54615226288b7f6c86edcc844a654df96321572fa8b8e35667e1b903f \
-                    size    110790
+checksums           rmd160  0bb42e273306efb2653497d7479e606b0129fbdb \
+                    sha256  04ac6c741009e98e9d6c41ed366bb3d196d5bef596a93458c0365597080fe0f2 \
+                    size    111268
 
 python.default_version  313
 python.pep517_backend   setuptools
