@@ -3,7 +3,7 @@
 PortSystem          1.0
 
 name                vscode
-version             1.147.0
+version             1.151.0
 revision            0
 
 categories          devel aqua
@@ -17,12 +17,12 @@ supported_archs     x86_64
 
 extract.suffix      .zip
 distfiles           VSCode-darwin${extract.suffix}
-set sha             8a14f0cc1b08d531eb83255ea3764ae22aa932b5
+set sha             b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97
 master_sites        https://vscode.download.prss.microsoft.com/dbazure/download/stable/${sha}/
 
-checksums           rmd160  f946c13c1165687ec2575e73b9ff89e8a237a37b \
-                    sha256  a91677b96c1a73de366f54cb4a497c8095459e07e95457ffab985820f93fb298 \
-                    size    399023878
+checksums           rmd160  c038b5b6ee3e19c6947523c03593af982d592f05 \
+                    sha256  26ef6851ce3059962830f876eb754a768a588c423e4c33ef89e20e842d25e027 \
+                    size    352600774
 
 livecheck.type      regex
 set update_sha      cc0baacfefc65f9caad1a498753154c1f456cbb3
