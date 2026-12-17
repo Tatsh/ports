@@ -4,21 +4,21 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 
-github.setup        microsoft vcpkg-tool 2026-10-29
-revision            1
+github.setup        microsoft vcpkg-tool 2026-11-30
+revision            0
 github.tarball_from archive
 name                vcpkg-tool
 categories          devel
-version             2026.10.29
+version             2026.11.30
 license             MIT
 maintainers         {gmail.com:audvare @Tatsh} openmaintainer
 description         The vcpkg C and C++ library manager (the tool only).
 long_description    ${description} Point VCPKG_ROOT (or --vcpkg-root) at a clone of the vcpkg \
                     registry to use it.
 
-checksums           rmd160  583da1fffa308c0c4ea5ce79821b6be019e5f1b1 \
-                    sha256  7f73aff8f3b1bd8a5da7b229ee709aa9d58a4199bb26f2ad160d0a4678ff3dc7 \
-                    size    3031746
+checksums           rmd160  57b12e509ee7f0e1f0b63ef7b3f913ef0974bdff \
+                    sha256  dea8c63a8c1f98c7b5b7518349316cb72401f0364a12be574c930abb6a8afb5f \
+                    size    3036705
 
 # On macOS, cache in ~/Library/Caches/vcpkg, keep the user configuration in
 # ~/Library/Application Support/vcpkg instead of ~/.vcpkg, and the metrics device id in
@@ -47,15 +47,11 @@ configure.args-append \
                     -DCMakeRC_DIR=${prefix}/share/cmake/cmakerc \
                     -Dfmt_DIR=${prefix}/lib/libfmt12/cmake/fmt
 
-# An official build pins the vcpkg-artifacts bundle and the standalone bundle by hash.
-pre-configure {
-    set fd [open ${worksrcpath}/CMakePresets.json r]
-    set presets [read ${fd}]
-    close ${fd}
-    regexp {"VCPKG_STANDALONE_BUNDLE_SHA"\s*:\s*"([0-9a-f]+)"} ${presets} -> bundle
-    configure.args-append -DVCPKG_STANDALONE_BUNDLE_SHA=${bundle} \
-        -DVCPKG_ARTIFACTS_SHA=775c0b327487c04180e43f61813caf097da9a1f223030a486425e2ffbea255c48ba22e4add10401c8aa6e1e9bd53f182d694f363942ce99d7dd5dfafe9cc07fb
-}
+# An official build pins the release's vcpkg-artifacts.mjs and vcpkg-standalone-bundle.tar.gz by
+# SHA-512; both are downloaded from the release matching VCPKG_BASE_VERSION, so update with version.
+configure.args-append \
+                    -DVCPKG_STANDALONE_BUNDLE_SHA=81ca237fff97a0bc53339606f555dc0bcfb9f4ef683ed5f9d111310cc6104e35d3f1c21a832a36209dbac132bb6df932d648c6353fcbba9d74b0ea2144bbddd4 \
+                    -DVCPKG_ARTIFACTS_SHA=0c9a1f27456cc2d1831d246fa5f7b8de33b7ee83b93e78feaab315d78188274dcb0ace208d95113ecb35eb5d797b2550e1ed5f3cdebc739401526d7da86c3bda
 
 destroot {
     xinstall -m 0755 ${build.dir}/vcpkg ${destroot}${prefix}/bin/
