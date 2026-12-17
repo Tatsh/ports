@@ -4,8 +4,8 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                sqlfluff
-version             4.5.0
-revision            1
+version             4.6.1
+revision            0
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -18,9 +18,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            sqlfluff-${version}
 
-checksums           rmd160  82c931a31f7d2f6ba54fa8b6db3c6d1113288cd4 \
-                    sha256  0b0d5b2cca03e7d138b8d899249fed5fa54083e407bbd161449c0b30f901b7b8 \
-                    size    1184615
+checksums           rmd160  05a4395400797bfa81b44353b196fb6edfb1e6f4 \
+                    sha256  ef6a3021487ccb0827278bc97fb32afe953a2e275e3ad23ff42cdd0648aa798e \
+                    size    1288484
 
 # Only ~/Library/Application Support/sqlfluff on macOS, not ~/.config/sqlfluff.
 patchfiles          patch-macos-config-dir.diff
