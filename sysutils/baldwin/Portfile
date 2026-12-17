@@ -4,8 +4,8 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                baldwin
-version             0.1.0
-revision            1
+version             0.2.1
+revision            0
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -18,9 +18,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            baldwin-${version}
 
-checksums           rmd160  e8a23ced9f9264b95e46c5d31a3bb5b09ddfc770 \
-                    sha256  4cbef60e67696a4a5f61c58167aeb0f1f698ad8bcfc673153e175fb76157abdc \
-                    size    14917
+checksums           rmd160  fa11fe19555754f678fe8628b4a9ff730ab99749 \
+                    sha256  29148cd1ffc4322c62a6cc35c11bdb834edca2b017e102314ac398cd68b933a3 \
+                    size    18320
 
 # bw install-units writes a launchd agent on macOS instead of systemd units.
 patchfiles          patch-launchd-units.diff
