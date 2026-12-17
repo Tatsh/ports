@@ -4,8 +4,8 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                changedetection-io
-version             0.70.4
-revision            2
+version             0.71.4
+revision            0
 platforms           darwin linux freebsd
 license             Apache-2
 supported_archs     noarch
@@ -18,9 +18,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            changedetection_io-${version}
 
-checksums           rmd160  08ff723806252414c8fb254f9f84aca2f66926fd \
-                    sha256  ce010883f8476c04878e4bafedc76e11ce268655a20f3942b5020c18a23d9992 \
-                    size    4672340
+checksums           rmd160  5338fc00233b86c96d869360a3906e85309ba92e \
+                    sha256  44aa240fbd9e281d92677c584c605f74950984edb6295e5e443fd0e8d06cb605 \
+                    size    5649395
 
 python.default_version  313
 python.pep517_backend   setuptools
@@ -92,7 +92,18 @@ depends_run-append \
     port:py${python.version}-psutil \
     port:py${python.version}-blinker \
     port:py${python.version}-pytest-xdist \
-    port:py${python.version}-segno
+    port:py${python.version}-segno \
+    port:py${python.version}-defusedxml \
+    port:py${python.version}-yaml
+
+# meteorjson, upstream's fork of orjson with the same API, is not in MacPorts: use orjson. The
+# optional skin plugins (changedetection.io-skin-bookstyle and -catppuccin) are not packaged.
+post-patch {
+    foreach f {changedetectionio/model/frozen.py changedetectionio/store/__init__.py \
+               changedetectionio/store/updates.py changedetectionio/store/file_saving_datastore.py} {
+        reinplace "s/import meteorjson as orjson/import orjson/" ${worksrcpath}/${f}
+    }
+}
 
 add_users           _changedetection group=_changedetection realname=changedetection.io
 
