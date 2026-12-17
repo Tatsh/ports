@@ -4,8 +4,8 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                linecast
-version             2.13.0
-revision            1
+version             2.14.1
+revision            0
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -18,9 +18,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            linecast-${version}
 
-checksums           rmd160  209fa166313d4d068469ed14e65d8efefed1f78b \
-                    sha256  0be004b4e052f299086b2148b1f8a31b2fe90075a3fd54244f46fa5c8a92f365 \
-                    size    10047311
+checksums           rmd160  ff46c740ed65c6abc248e8c434911b9cd65dc417 \
+                    sha256  bd88bb3ed7f16de33bd1bfc80934f114ae88c00594c3248b4c90b2db03e24928 \
+                    size    11260178
 
 # Keep the settings in ~/Library/Application Support/linecast and the cache in ~/Library/Caches/linecast on macOS.
 patchfiles          patch-macos-paths.diff
