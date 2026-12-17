@@ -3,7 +3,7 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        nicklockwood SwiftFormat 0.64.7
+github.setup        nicklockwood SwiftFormat 0.64.8
 github.tarball_from tarball
 
 name                swiftformat
@@ -15,9 +15,9 @@ description         Formatter for Swift (CLI only).
 long_description    ${description}
 homepage            https://github.com/nicklockwood/SwiftFormat
 
-checksums           rmd160  6ad33e51c61d435b1a41a6ccc3f7ba3c5dde22dc \
-                    sha256  5cc0321695069dc0da994eab9bae6990019b26929b59cf729fa38e17eda72c2e \
-                    size    1948385
+checksums           rmd160  78c33cfb77f85a723e4987dd65d2102da5cf6f71 \
+                    sha256  316ed4b33876ef8b8315a3d3154fe309e87ec044ed51a43a0b5721e66431a6da \
+                    size    1969580
 
 use_configure       no
 # XCTest (for the test phase) ships with Xcode, not the Command Line Tools.
