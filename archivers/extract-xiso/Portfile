@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 
-set build_id        202505152050
+set build_id        202609111233
 github.setup        XboxDev extract-xiso ${build_id} build-
 github.tarball_from archive
 # 2.7.1 is the last numbered release; later builds are tagged with their date and time.
@@ -18,9 +18,9 @@ long_description    extract-xiso creates, lists, extracts and rewrites (optimise
                     Xbox 360 disc images in the XDVDFS format.
 homepage            https://github.com/XboxDev/extract-xiso
 
-checksums           rmd160  7c5d10bd24888ba05adc142d98a756e3800e1cb5 \
-                    sha256  cf697353d2d3231df8d04fcdda53f90737f22be51dee8f033345e0e5972b3c33 \
-                    size    26304
+checksums           rmd160  f8e62173bf5d4fdd02f99cfd3965dcf832794d96 \
+                    sha256  c8e7754673542bb2130c52adabd5aa8724bd285aafabdce16854b8a2c80ea0ec \
+                    size    26319
 
 post-destroot {
     xinstall -d ${destroot}${prefix}/share/doc/${name}
