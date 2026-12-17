@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           ghidra_extension 1.0
 
-github.setup        lab313ru ghidra_psx_ldr 2026.11.08
+github.setup        lab313ru ghidra_psx_ldr 2026.11.29
 github.tarball_from archive
 name                ghidra-psx-ldr
 license             Apache-2 MIT
@@ -12,8 +12,8 @@ maintainers         {gmail.com:audvare @Tatsh} openmaintainer
 description         Ghidra loader and analyzer for Sony PlayStation 1 executables.
 long_description    ${description}
 
-checksums           rmd160  299f513be4138bb23f4a06ef7f4c07fc75a09409 \
-                    sha256  4843bcd6818be30f075f65b05b10d0ad119350c616b5e4f9e351e8ec96ec771e \
-                    size    3127489
+checksums           rmd160  85ec3e35b9b1023c00366458357b5e09efe5704a \
+                    sha256  e8a678c69b80f515e2f83433bff55da9bb5a74277290ed46cf6fb5e752814882 \
+                    size    3127455
 
 ghidra_extension.name ghidra_psx_ldr
