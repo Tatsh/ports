@@ -3,7 +3,7 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        localsend localsend 1.18.2 v
+github.setup        localsend localsend 1.19.1 v
 github.tarball_from releases
 revision            0
 categories          net
@@ -28,21 +28,21 @@ extract.only        ${distname}${extract.suffix}
 extract.post_args   [string map {{-perm -+r } {}} [option extract.post_args]]
 
 checksums           ${distname}${extract.suffix} \
-                    rmd160  e40f599fd497f7ad2397d4f732ecd1497b44727f \
-                    sha256  126860d56f6f49b11845f601aac51de27a49b16d2b48102415da91e0e37e5155 \
-                    size    52700247
+                    rmd160  5b26ba437d5e01ede153315acbf2ce4834b4c876 \
+                    sha256  92e70bef9a521623de8e2575fe2f2092e72e72fa7c5482b8b4db3ce6a6649b8c \
+                    size    52946666
 if {${configure.build_arch} eq "arm64"} {
     checksums-append \
                     ${cli_tarball} \
-                    rmd160  7951ff2eff22c0bf0df2a82762d47e858eaed0df \
-                    sha256  c375664d632a3065c135e712175fb336ceff1613e5e54ee3e04911db82e1b0fc \
-                    size    4105018
+                    rmd160  14a5218657c0be9ca8748d649632db233717ac45 \
+                    sha256  d8f7c6d2c37d0be31b62778f134b90a79ce7390d58c773f44ba0e87dc9295178 \
+                    size    4149129
 } else {
     checksums-append \
                     ${cli_tarball} \
-                    rmd160  2741a5bc2adf0ccf9caf47b8ddb2912cba24a011 \
-                    sha256  bef783d8abce9e903a2e9bbb60471df206a22fc9840e831cc63e8221054488e6 \
-                    size    4397211
+                    rmd160  9436f21393b197b54ef5253725f49ec42220e94d \
+                    sha256  94cead8385fc5c9a059e738ce79929ecf304378b42d8eab7ebb3b90082f43acf \
+                    size    4436217
 }
 
 post-extract {
