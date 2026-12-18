@@ -37,6 +37,12 @@ The script clones to `~/tatsh-ports` by default; set `PORTS_TREE` to use a diffe
 
    Note the line is a `file://` URL and must be a complete path.
 
+   To do this from the clone's directory (a backup is saved as `sources.conf.bak`):
+
+   ```shell
+   sudo perl -i.bak -pe "print qq(file://$PWD\n) if /^[^#].*\[default\]/" /opt/local/etc/macports/sources.conf
+   ```
+
 1. Now installing a port from this source should work. Try running `port search battery-stat` and
    you should see a result.
 
