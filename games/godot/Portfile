@@ -20,13 +20,13 @@ long_description    Godot Engine is a cross-platform game engine for \
                     (Linux, macOS, Windows), as well as mobile \
                     (Android, iOS) and web-based (HTML5) platforms.
 
-github.setup        ${name}engine ${name} 4.7.1 "" -stable
+github.setup        ${name}engine ${name} 4.8 "" -stable
 github.tarball_from archive
 revision            0
 
-checksums           rmd160  7df9ccbff36c9e8b54c1d8767dc3c026777f0f2f \
-                    sha256  eb2378d76964b25d5ecb61e16c934b59ae4f605c42cdb1a2a49eb7bf6d33dcf0 \
-                    size    70319003
+checksums           rmd160  d03ff335bd6d79583576bc3cdbd1f3381526b25d \
+                    sha256  74132e9628bb6ca0875109f10db5ac919b7e458b35d532f09e26a3194146021d \
+                    size    85371670
 
 # Godot 4 requires macOS 10.13 (x86_64) or macOS 11.0 (arm64)
 if {${os.platform} eq "darwin" && ${os.major} < 17} {
