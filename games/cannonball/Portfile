@@ -1,0 +1,56 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           boost 1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        djyt cannonball 0.34 v
+github.tarball_from archive
+revision            0
+categories          games emulators
+# Upstream's own licence (docs/license.txt): redistribution only for non-commercial use.
+license             Restrictive
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Enhanced game engine for Sega's OutRun.
+long_description    Cannonball is an enhanced C++ engine for Sega's 1986 arcade game OutRun, \
+                    with widescreen and high-resolution modes, a time trial mode and continuous \
+                    mode. It needs the OutRun (revision B) arcade ROMs.
+
+checksums           rmd160  ae81b9f2ee5c2fcd1b1699014dc6207c2fc89a17 \
+                    sha256  e2cf8e21619b183a9fd835ae34ce65fb3d014c2fea37723fc8ba05681ed317ce \
+                    size    326020
+
+depends_lib-append  port:libsdl2
+
+cmake.source_dir    ${worksrcpath}/cmake
+
+# Link the system OpenGL framework, not the X11 libGL from mesa.
+configure.pre_args-replace -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_FIND_FRAMEWORK=FIRST
+
+# The code is C++11; the compiler's default is older.
+compiler.cxx_standard 2011
+
+# linux.cmake links the system OpenGL and finds SDL2 through its CMake package.
+configure.args-append \
+                    -DCMAKE_CXX_STANDARD=11 \
+                    -DTARGET=linux.cmake
+
+# Upstream has no install rules.
+destroot {
+    xinstall -d ${destroot}${prefix}/libexec/${name} ${destroot}${prefix}/share/${name}
+    xinstall -m 0755 ${build.dir}/cannonball ${destroot}${prefix}/libexec/${name}/
+    xinstall -m 0644 ${build.dir}/config.xml ${destroot}${prefix}/share/${name}/
+    copy ${build.dir}/res ${destroot}${prefix}/share/${name}/
+    xinstall -m 0755 ${filespath}/cannonball.sh ${destroot}${prefix}/bin/cannonball
+    reinplace "s|@PREFIX@|${prefix}|g" ${destroot}${prefix}/bin/cannonball
+    xinstall -m 0644 ${worksrcpath}/docs/cannonball.6 ${destroot}${prefix}/share/man/man6/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} README.md docs/license.txt \
+        ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+cannonball runs in ~/Library/Application Support/cannonball, where it keeps config.xml and\
+ high scores. Put the OutRun (revision B) ROM files in its roms directory.
+"
