@@ -1,0 +1,42 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        FIX94 triforce-iso-extract 699b169a9b41a977e8a9ab4d4d94f78c18adb7ab
+github.tarball_from archive
+version             20180201
+revision            0
+categories          games
+license             GPL-3+
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Create decrypted Triforce images from binaries and CHDs.
+long_description    TriIsoExtract decrypts Triforce arcade game binaries and CHD images into \
+                    plain GameCube-style disc images. CHD input is converted with chdman, which \
+                    must be in PATH.
+
+checksums           rmd160  a1117671c0de1c9968420d3aad1a6a565b6d381e \
+                    sha256  726306d8199cb526fe273a68d4aadc93271ba6683a3c04f7be2c56f86472d10e \
+                    size    35820
+
+# Replace the Windows API calls and paths with POSIX ones; call chdman from PATH.
+patchfiles          patch-posix.diff
+
+use_configure       no
+
+build {
+    system -W ${worksrcpath} "${configure.cc} ${configure.cflags} [get_canonical_archflags cc] \
+        ${configure.ldflags} -o TriIsoExtract main.c des.c"
+}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/TriIsoExtract ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+Install mame to extract CHD images; TriIsoExtract runs chdman from PATH.
+"
+
+livecheck.type      none
