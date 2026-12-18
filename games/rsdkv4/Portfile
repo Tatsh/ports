@@ -1,0 +1,60 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+
+name                rsdkv4
+version             1.3.3
+revision            0
+categories          games
+license             Restrictive
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Decompilation of the Retro Engine (RSDKv4) of Sonic 1 and Sonic 2 (2013).
+long_description    A decompilation of RSDKv4, the Retro Engine of the 2013 remasters of Sonic the \
+                    Hedgehog and Sonic the Hedgehog 2. It needs Data.rsdk from your own copy of \
+                    one of the games.
+homepage            https://github.com/RSDKModding/RSDKv4-Decompilation
+
+# The tag archive lacks the submodules (asio, stb_image and tinyxml2). This archive has them.
+master_sites        https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/
+distname            ${name}-${version}-full
+worksrcdir          ${name}-${version}
+use_xz              yes
+
+checksums           rmd160  533a7640bcaf2eb4a8a286896f5956137b07d530 \
+                    sha256  6dbd08b5abd8fdf10a1ea8bb48cc9cb66429d5979f7dc8eb139a33b5f4407804 \
+                    size    3791528
+
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:libogg \
+                    port:libsdl2 \
+                    port:libvorbis
+
+# Upstream builds for macOS only with Xcode; add a CMake platform file for it.
+patchfiles          patch-macos-cmake.diff
+
+compiler.cxx_standard 2017
+
+# The license requires builds that are given to others to have the Plus DLC off by default.
+configure.args-append \
+                    -DRETRO_DISABLE_PLUS=ON \
+                    -DRETRO_SDL_VERSION=2 \
+                    -DRETRO_USE_HW_RENDER=ON
+
+destroot {
+    xinstall -m 0755 ${cmake.build_dir}/RSDKv4 ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${worksrcpath}/FAQ.md ${worksrcpath}/LICENSE.md \
+        ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+Copy Data.rsdk from your copy of Sonic the Hedgehog or Sonic the Hedgehog 2 (2013) to\
+ ~/Library/Application Support/RSDKv4/ and run RSDKv4. Settings, saves and mods are kept in the\
+ same directory.
+"
+
+livecheck.type      regex
+livecheck.url       https://github.com/RSDKModding/RSDKv4-Decompilation/tags
+livecheck.regex     {archive/refs/tags/v?([0-9.]+)\.tar\.gz}

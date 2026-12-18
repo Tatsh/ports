@@ -1,0 +1,68 @@
+Build on macOS with CMake: add platforms/Darwin.cmake, use the lower-case vorbis header path of the
+libvorbis library and keep the Application Support path valid after the autorelease pool drains.
+--- RSDKv4/RetroEngine.hpp.orig
++++ RSDKv4/RetroEngine.hpp
+@@ -301,7 +301,7 @@
+ #include <vorbis/vorbisfile.h>
+ #elif RETRO_PLATFORM == RETRO_OSX
+ #include <SDL2/SDL.h>
+-#include <Vorbis/vorbisfile.h>
++#include <vorbis/vorbisfile.h>
+ 
+ #include "cocoaHelpers.hpp"
+ 
+--- dependencies/mac/cocoaHelpers.mm.orig
++++ dependencies/mac/cocoaHelpers.mm
+@@ -1,16 +1,20 @@
+ #ifdef __APPLE__
+ 
+ #import <Foundation/Foundation.h>
++#include <string.h>
+ #include "cocoaHelpers.hpp"
+ 
+ const char* getResourcesPath(void)
+ {
++    // The string of the autoreleased NSString is freed with the pool, so keep a copy.
++    static char path[1024];
+     @autoreleasepool
+     {
+         NSArray *paths = NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, YES);
+         NSString *applicationSupportDirectory = [paths firstObject];
+         
+-        return (char*)[applicationSupportDirectory UTF8String];
++        strlcpy(path, [applicationSupportDirectory UTF8String], sizeof(path));
+     }
++    return path;
+ }
+ #endif
+--- platforms/Darwin.cmake.orig
++++ platforms/Darwin.cmake
+@@ -0,0 +1,28 @@
++# macOS build without Xcode: the libraries come from pkg-config, OpenGL and Foundation from the SDK.
++
++find_package(PkgConfig REQUIRED)
++enable_language(OBJCXX)
++
++add_executable(RetroEngine ${RETRO_FILES} dependencies/mac/cocoaHelpers.mm)
++
++target_include_directories(RetroEngine PRIVATE dependencies/mac/)
++
++pkg_check_modules(OGG REQUIRED IMPORTED_TARGET ogg)
++pkg_check_modules(VORBIS REQUIRED IMPORTED_TARGET vorbis vorbisfile)
++
++if(RETRO_SDL_VERSION STREQUAL "2")
++    pkg_check_modules(SDL2 REQUIRED IMPORTED_TARGET sdl2)
++    target_link_libraries(RetroEngine PkgConfig::SDL2)
++else()
++    message(FATAL_ERROR "Only SDL2 is supported on macOS")
++endif()
++
++target_link_libraries(RetroEngine PkgConfig::VORBIS PkgConfig::OGG
++    "-framework Foundation" "-framework OpenGL")
++
++if(RETRO_MOD_LOADER)
++    set_target_properties(RetroEngine PROPERTIES
++        CXX_STANDARD 17
++        CXX_STANDARD_REQUIRED ON
++    )
++endif()
