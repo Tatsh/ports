@@ -4,10 +4,10 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           vapoursynth_plugin 1.0
 
-github.setup        sekrit-twc znedi3 34b2aa9f5d10c31775469b7a358f1ff52375ed1e
+github.setup        sekrit-twc znedi3 696db243f1f85dd860972736fce31d02ba03a486
 github.tarball_from archive
 name                vapoursynth-znedi3
-version             3.2
+version             3.3.20261201
 platforms           darwin linux freebsd
 license             GPL-2
 maintainers         {gmail.com:audvare @Tatsh} openmaintainer
@@ -16,25 +16,25 @@ long_description    ${description}
 dist_subdir         ${name}/${version}
 
 # The graphengine and vsxx git submodules.
-set graphengine_sha f06d7cb4d589ea4657f01b13613efb7437c8ecda
-set vsxx_sha        de38f0e128c85782494ae00565698a2b25e87869
+set graphengine_sha 7bb77a5c062c610e7f44df6a59155cc3ab3e452a
+set vsxx_sha        11eb026af5517d69e1d3d6258d1b2c2040c508e7
 master_sites-append https://github.com/sekrit-twc/graphengine/archive/${graphengine_sha}.tar.gz?dummy=:graphengine \
                     https://github.com/sekrit-twc/vsxx/archive/${vsxx_sha}.tar.gz?dummy=:vsxx
 distfiles-append    graphengine-${graphengine_sha}.tar.gz:graphengine \
                     vsxx-${vsxx_sha}.tar.gz:vsxx
 
-checksums           znedi3-34b2aa9f5d10c31775469b7a358f1ff52375ed1e.tar.gz \
-                    rmd160  15c24365639a0ff7e1b76fda0ca2504a8bb66bab \
-                    sha256  b76eaa556614dfaa1769f3259160b24a8a90067e7211a363a5d5dc5d3ac0c543 \
-                    size    12755035 \
-                    graphengine-f06d7cb4d589ea4657f01b13613efb7437c8ecda.tar.gz \
-                    rmd160  cd983ddfd80b6357967b912ed85173ba7f705fcc \
-                    sha256  be698c09c343ef346fe07e278dc7980a8ae0bbcabcbbd57a49ee13d5e474fb8c \
-                    size    59405 \
-                    vsxx-de38f0e128c85782494ae00565698a2b25e87869.tar.gz \
-                    rmd160  1fadb65b85e222a98751d798ba34ae512cf83ace \
-                    sha256  d47ecf0e25c04bb9ab147a5e78060bcde03a637dd481733c1dbab8c144f4d456 \
-                    size    53726
+checksums           znedi3-696db243f1f85dd860972736fce31d02ba03a486.tar.gz \
+                    rmd160  c4b3412e4b9f91ea7100c74a8eec965e4468fa2a \
+                    sha256  8f20f51027578fabd993a9d0e46431889003b45080e2f8d9d030e99ab559a304 \
+                    size    12763114 \
+                    graphengine-7bb77a5c062c610e7f44df6a59155cc3ab3e452a.tar.gz \
+                    rmd160  562f6c8a71b6e5db6d9c9e8d0f2704d4496a57ee \
+                    sha256  8a73a9ee1cbb2e62e182b0501365d71969165157e8ef6308cf76e2e053e44102 \
+                    size    59407 \
+                    vsxx-11eb026af5517d69e1d3d6258d1b2c2040c508e7.tar.gz \
+                    rmd160  41f2681abc9966f42f3253813544736fcd2cda16 \
+                    sha256  2f0a453543b62386ef6050d56d12a991507d733f15aae0b5e1930ac4bcb2f0e7 \
+                    size    53725
 
 depends_run-append  port:vapoursynth-nnedi3-weights
 
@@ -52,6 +52,8 @@ build.args          CXX="${configure.cxx} [get_canonical_archflags cxx]" \
                     LDFLAGS="${configure.ldflags}"
 if {${configure.build_arch} eq "x86_64"} {
     build.args-append X86=1
+} elseif {${configure.build_arch} eq "arm64"} {
+    build.args-append ARM=1
 }
 
 destroot {
