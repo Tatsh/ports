@@ -1,0 +1,20 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           libretro_core 1.0
+
+github.setup        libretro snes9x2010 7ed573616f6d2048634d9408d73b201fe51c0cb7
+github.tarball_from archive
+name                libretro-snes9x2010
+version             20261213
+revision            0
+
+# Snes9x licence: free for non-commercial use only.
+license             Restrictive/Distributable
+description         Super Nintendo Entertainment System emulator (Snes9x 2010) as a libretro core.
+long_description    {*}${description}
+
+checksums           rmd160  7d6b497bfc17cf7ec6d5c5e6e9cd3ef1140ff70e \
+                    sha256  fd0678dcb2de58881087fdeb2cc94cc132b8b0e276b265367f9115e987ff2ea7 \
+                    size    1353391
