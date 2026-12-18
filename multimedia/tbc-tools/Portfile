@@ -5,7 +5,7 @@ PortGroup           github 1.0
 PortGroup           cmake 1.1
 PortGroup           qt6 1.0
 
-github.setup        harrypm tbc-tools 3.3.1 v
+github.setup        harrypm tbc-tools 3.3.4 v
 github.tarball_from archive
 revision            0
 categories          multimedia
@@ -27,10 +27,10 @@ master_sites-append \
 distfiles-append    ezpwd-reed-solomon-${ezpwd_rev}.tar.gz:ezpwd \
                     cc_decoder-${ccdec_rev}.tar.gz:ccdec
 
-checksums           tbc-tools-3.3.1.tar.gz \
-                    rmd160  c3a9a3371cb03a9f2d90ac56882cc2f8f633299f \
-                    sha256  8d0103455b953786fee670c8700b975957ce33a1d5a393ed0837bf3eaecc04bc \
-                    size    214446961 \
+checksums           tbc-tools-3.3.4.tar.gz \
+                    rmd160  3fa33b9eb84d442b4cc042f5c005411613cd6f8a \
+                    sha256  977c52a195075f2eb35ea5c2560f39509beb7b84d1729d7d0becc74d1614619e \
+                    size    232250961 \
                     ezpwd-reed-solomon-62a490c13f6e057fbf2dc6777fde234c7a19098e.tar.gz \
                     rmd160  dd55229fd9604568820b2da5d9a1368497278801 \
                     sha256  33be7d7fab01c544a06dc4614e0a1da78a4a096160647cd6d30acc644841d19f \
@@ -66,11 +66,9 @@ post-extract {
 
 # From tatsh-overlay: no mime, desktop and icon cache updates from the install step (they
 # write to the live system), the vendored vhs-teletext under share/tbc-tools instead of bin (and
-# the vendored .NET audio aligner, which needs mono, not installed), and PAL-M VITC decoding as a
-# 30-frame system.
+# the vendored .NET audio aligner, which needs mono, not installed).
 patchfiles          patch-no-install-cache-update.diff \
-                    patch-vendor-datadir.diff \
-                    patch-vitc-pal-m-30-frame.diff
+                    patch-vendor-datadir.diff
 # Keep the neural network chroma decoder's ONNX Runtime session alive until exit; destroying it
 # from a static destructor aborts the program after the output has been written.
 patchfiles-append   patch-onnx-static-teardown.diff
