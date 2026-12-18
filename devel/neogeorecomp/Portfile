@@ -1,0 +1,69 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        sp00nznet neogeorecomp 0.2.0 v
+github.tarball_from archive
+revision            0
+categories          devel emulators
+license             MIT BSD
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Static recompilation toolkit for SNK Neo Geo games.
+long_description    neogeorecomp is a static recompilation runtime for SNK Neo Geo MVS and AES \
+                    games. This installs m68krecomp, its Motorola 68000 to C static recompiler \
+                    for flat program images.
+
+# The ext/musashi, ext/ymfm and ext/z80 git submodules.
+set musashi_rev     313ebf1bd9f4d0d93341eb5ce21fd8a119e9dbdd
+set ymfm_rev        81aec25ccbb98f4873a255f7551ac4dadac59b4a
+set z80_rev         d64fe10a2274e5e40019b1086bf7d8990cbc5f23
+master_sites-append https://github.com/kstenerud/Musashi/archive/${musashi_rev}.tar.gz?dummy=:musashi \
+                    https://github.com/aaronsgiles/ymfm/archive/${ymfm_rev}.tar.gz?dummy=:ymfm \
+                    https://github.com/superzazu/z80/archive/${z80_rev}.tar.gz?dummy=:z80
+distfiles-append    Musashi-${musashi_rev}.tar.gz:musashi \
+                    ymfm-${ymfm_rev}.tar.gz:ymfm \
+                    z80-${z80_rev}.tar.gz:z80
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  d1364131ce17493643b3879a473fa1c7ebe3e18a \
+                    sha256  7ccac74d868ef1bbea1a9d42fcb96e3e6ef5b07ebd54f3c9bd9e2b2e61c3a3f5 \
+                    size    139708 \
+                    Musashi-${musashi_rev}.tar.gz \
+                    rmd160  0e96698c668b3311027e2f2b128f4349bda0c690 \
+                    sha256  8bed9e28e7e5377256d41aff80a99c9e917a24e7392d9219e1c45c40ad4000e5 \
+                    size    186615 \
+                    ymfm-${ymfm_rev}.tar.gz \
+                    rmd160  50f10a83074b8d1a304a04bfdb90f51ed606aba1 \
+                    sha256  9bcf001b30f53754c49cf2fb864792a64702b8aeebb105baa908ad5dd33f443f \
+                    size    134878 \
+                    z80-${z80_rev}.tar.gz \
+                    rmd160  381280ffdd80a196106884ef1cacc3bcdab5d385 \
+                    sha256  cb1a28adfb4bbc1936904cd8b17b25e9d2ef2a0e1606dc8df8a2933f981e487f \
+                    size    49702
+
+post-extract {
+    foreach {sub dir} [list musashi Musashi-${musashi_rev} ymfm ymfm-${ymfm_rev} z80 z80-${z80_rev}] {
+        file delete ${worksrcpath}/ext/${sub}
+        move ${workpath}/${dir} ${worksrcpath}/ext/${sub}
+    }
+}
+
+# Only the headless recompiler is installed.
+configure.args-append \
+                    -DCMAKE_DISABLE_FIND_PACKAGE_SDL2=ON \
+                    -DNEOGEORECOMP_BUILD_TESTS=ON
+
+test.run            yes
+
+# The CMake project has no install rules.
+destroot {
+    xinstall -m 0755 ${build.dir}/m68krecomp ${destroot}${prefix}/bin/
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}/LICENSES
+    xinstall -m 0644 -W ${worksrcpath} CHANGELOG.md CONTRIBUTORS.md LICENSE NOTICE README.md \
+        ROADMAP.md ${docdir}/
+    xinstall -m 0644 {*}[glob ${worksrcpath}/LICENSES/*.txt] ${docdir}/LICENSES/
+    xinstall -m 0644 {*}[glob ${worksrcpath}/docs/*.md] ${docdir}/
+}
