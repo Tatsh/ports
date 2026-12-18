@@ -1,0 +1,48 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        z00m128 sjasmplus 1.24.1 v
+github.tarball_from archive
+revision            0
+categories          devel cross
+license             BSD
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Z80 cross-assembler with Lua scripting and ZX Spectrum support.
+long_description    sjasmplus is a command-line cross-assembler for the Z80 CPU with macros, \
+                    structures, modules, Lua scripting, and ZX Spectrum and ZX Next specific \
+                    output such as SNA, TAP and NEX files.
+
+# The LuaBridge git submodule, for the Lua scripting support (Lua 5.5 itself is bundled).
+set luabridge_rev   c19931b48bdd413dd54ec7852bc32c6468668f81
+master_sites-append https://github.com/vinniefalco/LuaBridge/archive/${luabridge_rev}.tar.gz?dummy=:luabridge
+distfiles-append    LuaBridge-${luabridge_rev}.tar.gz:luabridge
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  d3569fcc55b4a99e965e2a1a70424a8a8dd6ae9b \
+                    sha256  07531e50e8d5c2476d11c026440bdd9c62b152961b42b1e2a8d13e48a384cc13 \
+                    size    1806789 \
+                    LuaBridge-${luabridge_rev}.tar.gz \
+                    rmd160  b4eae94fa6226f329482180c69e63bfbf56e6296 \
+                    sha256  b936f0b79aefb13e901921fbefa4e26f2e1fd813c3bdb334f84e5d577b951071 \
+                    size    1197633
+
+post-extract {
+    file delete ${worksrcpath}/LuaBridge
+    move ${workpath}/LuaBridge-${luabridge_rev} ${worksrcpath}/LuaBridge
+}
+
+# The unit tests need the unittest-cpp git submodule.
+configure.args-append \
+                    -DENABLE_LUA=ON \
+                    -DSYSTEM_LUA=OFF \
+                    -DADD_UNIT_TESTS=OFF
+
+post-destroot {
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} CHANGELOG.md LICENSE.md README.md docs/documentation.html \
+        ${docdir}/
+}
