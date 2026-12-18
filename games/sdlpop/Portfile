@@ -1,0 +1,64 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           app 1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        NagyD SDLPoP 1.23 v
+github.tarball_from archive
+name                sdlpop
+revision            0
+categories          games
+license             GPL-3+
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Open-source port of Prince of Persia using SDL2.
+long_description    SDLPoP is an open-source port of the 1989 DOS game Prince of Persia, based on \
+                    the disassembly of the original. The game data is included.
+
+checksums           rmd160  c3a3cc66c660064da3651df281a69cf08c475a30 \
+                    sha256  41a9aa64b4e8d0a9d7a84ffced48f74f9528d81adbffc08593ecf84776c5d77a \
+                    size    657811
+
+depends_build-append \
+                    port:pkgconfig
+depends_lib-append  port:libsdl2 \
+                    port:libsdl2_image
+
+patchfiles          patch-std-gnu99.diff
+
+# CMake 4 no longer accepts cmake_minimum_required(VERSION 2.8).
+configure.args-append \
+                    -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
+cmake.source_dir    ${worksrcpath}/src
+
+destroot {
+    set share ${destroot}${prefix}/share/${name}
+    xinstall -d ${share}
+    # The game finds its data in the directory of the executable.
+    xinstall -m 0755 ${worksrcpath}/prince ${share}/
+    xinstall -m 0644 ${worksrcpath}/SDLPoP.ini ${share}/
+    copy ${worksrcpath}/data ${share}/
+    # Settings, saves, replays and screenshots are written to the working directory.
+    set fd [open ${destroot}${prefix}/bin/${name} w]
+    puts ${fd} "#!/bin/sh
+d=\"\${HOME}/Library/Application Support/SDLPoP\"
+mkdir -p \"\${d}\" || exit 1
+cd \"\${d}\" && exec ${prefix}/share/${name}/prince \"\$@\""
+    close ${fd}
+    file attributes ${destroot}${prefix}/bin/${name} -permissions 0755
+    set doc ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${doc}
+    xinstall -m 0644 ${worksrcpath}/README.md ${worksrcpath}/COPYING ${doc}/
+    xinstall -m 0644 {*}[glob ${worksrcpath}/doc/*.txt] ${doc}/
+}
+
+app.name            SDLPoP
+app.executable      ${prefix}/bin/${name}
+app.icon            ${worksrcpath}/src/icon.icns
+
+notes "
+Settings, saves, replays and screenshots are kept in ~/Library/Application Support/SDLPoP. Copy\
+ ${prefix}/share/${name}/SDLPoP.ini there to change the settings.
+"
