@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 
-github.setup        hrydgard ppsspp 1.20.4 v
+github.setup        hrydgard ppsspp 2.0.1 v
 # The release tarball has the submodules in it (but not the prebuilt FFmpeg libraries).
 github.tarball_from releases
 name                libretro-ppsspp
@@ -18,9 +18,9 @@ maintainers         {gmail.com:audvare @Tatsh} openmaintainer
 description         Sony PSP emulator (PPSSPP) as a libretro core.
 long_description    {*}${description}
 
-checksums           rmd160  9b7f471c7e5a5cc2874d46fecf2d54e6a3cc27bb \
-                    sha256  4de21db3105d9d81a465a8a7e78c68ee3c0e0bf6597d1c1d530f7555f3ad8b31 \
-                    size    60860348
+checksums           rmd160  09aaa128922d4ab87c77e95cb252f96f83b01cfb \
+                    sha256  a06ddc7820e0a411bfd55eef87a2a9d5508a1d01aec70b4825e361fc87b0e196 \
+                    size    158704672
 
 depends_lib-append  port:ffmpeg6 \
                     port:libpng \
