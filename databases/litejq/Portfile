@@ -1,0 +1,51 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        Florents-Tselai liteJQ 0.1.0 v
+github.tarball_from archive
+name                litejq
+revision            0
+license             MIT
+categories          databases
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         SQLite extension adding a jq() function for querying JSON with jq programs.
+long_description    liteJQ is a SQLite extension that brings jq support to SQLite. It adds a \
+                    jq(json, program) SQL function that runs a jq program over JSON data. Load \
+                    it with '.load ${prefix}/lib/sqlite3/litejq' in the sqlite3 shell or with \
+                    load_extension().
+
+checksums           rmd160  96b45dd74e5f84df57b2e0c857b146a34a2e97a5 \
+                    sha256  4e2fc545dfc8714a27725693da9b67ec62b1e89fcdaa822248b6c68c5e4e8d0a \
+                    size    187052
+
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:jq \
+                    port:sqlite3
+
+use_configure       no
+
+build {
+    set flags [exec ${prefix}/bin/pkg-config --cflags --libs sqlite3 libjq]
+    system -W ${worksrcpath} "${configure.cc} ${configure.cflags} [get_canonical_archflags cc] \
+        ${configure.ldflags} -fPIC -dynamiclib -install_name ${prefix}/lib/sqlite3/litejq.dylib \
+        -o litejq.dylib litejq.c ${flags}"
+}
+
+destroot {
+    xinstall -d ${destroot}${prefix}/lib/sqlite3 ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0755 ${worksrcpath}/litejq.dylib ${destroot}${prefix}/lib/sqlite3/
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+test.run            yes
+test {
+    foreach t {basic complex} {
+        system -W ${worksrcpath} "${prefix}/bin/sqlite3 :memory: < tests/${t}.sql > tests/output/${t}.sql"
+        system -W ${worksrcpath} "diff -u tests/expected/${t}.sql tests/output/${t}.sql"
+    }
+}
+
+notes "Load the extension with '.load ${prefix}/lib/sqlite3/litejq' in the sqlite3 shell."
