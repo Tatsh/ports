@@ -4,8 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-apple-symbols
-version             0.0.1
-revision            1
+version             0.0.6
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -18,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            apple_symbols-${version}
 
-checksums           rmd160  e9e8b55cd835784194a77ec1c97e2bab783ec682 \
-                    sha256  80f265fe80247e6c5e9fe37e3dd9ab56e6bdfce264381e51be8dc67bf4dca791 \
-                    size    17109
+checksums           rmd160  ea6ce18d911e3ab4bdb942d37589b551a9d50c0d \
+                    sha256  00b50edce09645535cec975b311567513797ecaaad992fdcbd3a239cb6b538c6 \
+                    size    41223
 
 # Keep the indexes in ~/Library/Caches/apple-symbols on macOS.
 patchfiles          patch-macos-cache-dir.diff
