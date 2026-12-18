@@ -4,17 +4,17 @@ PortSystem          1.0
 PortGroup           nodejs 1.0
 
 name                appium
-version             4.0.0
-revision            1
+version             4.0.2
+revision            0
 
 license             Apache-2 MIT BSD ISC LGPL-3+
 description         Cross-platform automation framework for mobile, web and desktop apps.
 long_description    {*}${description}
 homepage            https://appium.io
 
-checksums           rmd160  468f5c1aaab2d0244a56cbe207baf77432283474 \
-                    sha256  4af3275341590aa19cb3be67624e24a2bd4f529115cbbdc6812bf9304e0ea60b \
-                    size    3873612
+checksums           rmd160  9a121d4269bc33d444064362748a52cc0b4eaa94 \
+                    sha256  568e33be4c7a8366af4236bc045d752a35dc19144bdc9591164f8a3f9d6809aa \
+                    size    3683160
 
 nodejs.bins         {appium node_modules/appium/index.js}
 
