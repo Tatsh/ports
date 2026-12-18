@@ -3,6 +3,7 @@ aapt
 aarch
 abcabcabc
 absl
+absolutize
 accesskit
 acompress
 actool
@@ -131,6 +132,7 @@ avformat
 avutil
 awscli
 awslabs
+axiomhq
 axum
 azahar
 azblob
@@ -179,6 +181,7 @@ binrw
 binutils
 bioacoustic
 biojppm
+bisqwit
 bisyncd
 bitcode
 bitdefender
@@ -190,6 +193,8 @@ bitvec
 blacktop
 blas
 blastem
+blevesearch
+bluge
 boltdb
 bonjour
 bookstyle
@@ -200,6 +205,7 @@ botan
 botan's
 boto
 botocore
+bpaf
 bpmdetect
 bpylist
 bradleyfalzon
@@ -221,6 +227,7 @@ btzy
 buildfromsource
 buildmakejobs
 bumpalo
+bunyan
 burnrariso
 bytebufferpool
 bytecheck
@@ -301,6 +308,7 @@ cleanhttp
 clem
 clense
 clienthax
+clippy
 cloudpickle
 clownacy
 clownassembler
@@ -315,6 +323,7 @@ cmov
 cmrc
 codeberg
 codegen
+codepages
 codesign
 codespan
 cogentcore
@@ -333,7 +342,9 @@ commandlineparser
 commitgraph
 commitizen
 commoncrypto
+comper
 compileall
+compilerservices
 concurrentqueue
 condtype
 confdir
@@ -349,6 +360,7 @@ cooperspencer
 copypasta
 copytime
 corasick
+coreanalyzers
 coreaudio
 coreboot
 corecrypto
@@ -406,6 +418,7 @@ cyphar
 cython
 cznic
 daachorse
+dadd
 daedalusx
 daggerate
 dakrk
@@ -473,6 +486,7 @@ decli
 decomp
 decompollaborate
 decross
+dedot
 deen
 deepsize
 defmt
@@ -488,6 +502,7 @@ denoiser
 denoises
 denoising
 dependencymodel
+depfun
 depklite
 deprotect
 deque
@@ -508,6 +523,7 @@ dfmderainbow
 dfmt
 dforce
 dglslang
+dgryski
 dgst
 dhave
 dheadless
@@ -520,6 +536,7 @@ dify
 dinsights
 directx
 direnv
+disasm
 disasmtool
 disassemblies
 discid
@@ -567,6 +584,7 @@ dncil
 dncine
 dncnn
 dndebug
+dneogeorecomp
 dnfile
 dnjulek
 dnlib
@@ -609,6 +627,7 @@ dspirv
 dstatic
 dstaticdeps
 dstroot
+dsystem
 dtgr
 dtiff
 dtls
@@ -627,10 +646,12 @@ dvcpkg
 dvec
 dvideo
 dvita
+dwarnings
 dwarvesf
 dwebp
 dwith
 dxbox
+dxboxrecomp
 dxcompiler
 dxil
 dxxhash
@@ -683,6 +704,7 @@ epaint
 epezent
 epub
 errno
+errorprone
 esac
 esaxx
 esbuild
@@ -707,6 +729,7 @@ ezpwd
 faad
 facetime
 fakecrc
+famicheck
 famicom
 fastapi
 fastcgi
@@ -751,6 +774,7 @@ fixups
 fjxmlzn
 flacted
 flagset
+flamewing
 flashplayer
 flatbuffers
 flatc
@@ -855,6 +879,7 @@ getrandom
 getsentry
 gettime
 gevent
+gexf
 gflags
 gfxdis
 ggrs
@@ -887,6 +912,7 @@ gitlabclient
 gitlogue
 gitpython
 gitsweep
+gitversioning
 giwty
 gjson
 glanceapp
@@ -922,6 +948,7 @@ gogs
 gohugoio
 golangci
 gonetz
+gonum
 googlefonts
 gookit
 goosefs
@@ -946,6 +973,7 @@ gqlgen
 gradlew
 grandcat
 graphengine
+graphviz
 greenpy
 griffelib
 groupcache
@@ -977,6 +1005,7 @@ hashtable
 hasura
 havsfunc
 hcli
+hdrhistogram
 headerpad
 heapify
 heapless
@@ -1017,11 +1046,13 @@ httptest
 httpx
 huggingface
 humanify
+humansize
 humantime
 hustcc
 hwview
 hyperframe
 hyperium
+hyperloglog
 hyperloglogplus
 ibtool
 icloudpy
@@ -1069,6 +1100,7 @@ intellivision
 interner
 interp
 intervaltree
+intmap
 intv
 invis
 inyutin
@@ -1134,6 +1166,7 @@ jobserver
 jonasmr
 joserfc
 jpype
+jrpc
 jsoncpp
 jsonnet
 jsonpointer
@@ -1153,6 +1186,7 @@ kaitai
 kalmanfilt
 kamadak
 kamina
+kamstrup
 kanaria
 kasuari
 kconfig
@@ -1171,6 +1205,7 @@ kethsar
 kevinburke
 kevinpollet
 keycodemapdb
+keyfind
 keysources
 keyutils
 khronos
@@ -1185,9 +1220,11 @@ knightynite
 knownhosts
 kokke
 konst
+kosinski
 kotlinc
 koun
 kqueue
+krecomp
 krig
 kstring
 ktool
@@ -1257,6 +1294,7 @@ libfuse
 libfuzzer
 libgcc
 libgcc's
+libgcrypt
 libgfxd
 libgif
 libgit
@@ -1293,6 +1331,7 @@ libonnxruntime
 libopenmpt
 libopus
 libpcap
+libpg
 libpicofe
 libpietendo
 libpixman
@@ -1373,6 +1412,7 @@ lide
 lightningcss
 lightrec
 linalg
+lindenb
 lindera
 lindex
 linebender
@@ -1410,6 +1450,7 @@ lsprotocol
 lstsq
 lsusb
 luabridge
+luahelper
 luajit
 luapatch
 lufia
@@ -1422,6 +1463,7 @@ lunixbochs
 lvandeve
 lwip
 lxml
+lzee
 lzexe
 lzfse
 lzham
@@ -1479,6 +1521,7 @@ mbed
 mbedcrypto
 mbedtls
 mcuadros
+mdcomp
 mdns
 mdpdf
 mdstool
@@ -1524,6 +1567,7 @@ minitel
 miniupnpc
 miniz
 minizip
+minlz
 minsizerel
 mintplex
 mipsdisasm
@@ -1542,6 +1586,7 @@ mlas
 mlrt
 mltgui
 mmacosx
+mmap
 mmccextr
 mmcdole
 mnamer
@@ -1566,6 +1611,7 @@ mpbgui
 mpfr
 mpls
 mqtt
+mschoch
 msdf
 msdfgen
 msftp
@@ -1588,6 +1634,7 @@ multiversion
 munnerz
 mupdf
 mupen
+musashi
 musepack
 musicbrainzngs
 muvs
@@ -1621,6 +1668,7 @@ nativeaot
 nativefiledialog
 natord
 naurdw
+nbgv
 nccl
 ncine
 ncnn
@@ -1631,6 +1679,10 @@ ndebug
 nego
 neko
 neobrain
+neogeorecomp
+nerdbank
+nescom
+neslink
 netcore
 netcoreapp
 netfs
@@ -1643,6 +1695,7 @@ netstandard
 networkx
 neverpanic
 newlib
+newtype
 nextgeniuspro
 nfde
 nfsw
@@ -1694,6 +1747,7 @@ nskeyedarchiver
 nstool
 ntapi
 ntempest
+ntest
 ntlmssp
 nuanceur
 nucleo
@@ -1723,6 +1777,7 @@ occivink
 ocornut
 ocsp
 odzhan
+ofast
 offscreen
 olefile
 ollama
@@ -1747,6 +1802,7 @@ openvcl
 openxr
 optflags
 optim
+optiroc
 optout
 opusfile
 opusic
@@ -1803,6 +1859,7 @@ petscii
 pexpect
 pflag
 pfsshell
+pgls
 pgpassfile
 pgservicefile
 phasher
@@ -1818,6 +1875,7 @@ pixbuf
 pjbgf
 pkgd
 pkgdir
+pkgdocdir
 pkgname
 pkgs
 pklite
@@ -1846,6 +1904,7 @@ popd
 portarchivetype
 portaudio
 portdbpath
+porterstemmer
 portfile
 portfiles
 portgroup
@@ -1853,6 +1912,7 @@ porthier
 portindex
 portname
 portpath
+postgrestools
 powerfmt
 ppccfg
 ppcle
@@ -1880,10 +1940,14 @@ prost
 prosystem
 protoc
 protocolbuffers
+protox
 pseudorand
 psimd
 pspec
 psutil
+psvimg
+psvimgtools
+psvmd
 psvpfsparser
 psvpfstools
 pthread
@@ -2161,6 +2225,7 @@ sammycage
 samplerate
 sansio
 sasl
+saxman
 sbclaude
 scanlex
 scei
@@ -2245,6 +2310,7 @@ simplevk
 sindresorhus
 siphasher
 sirit
+sjasmplus
 skbuild
 skeema
 skia
@@ -2263,6 +2329,7 @@ slotmap
 smallstep
 smallvec
 smartstring
+smat
 smawk
 smithay
 smlab
@@ -2276,6 +2343,7 @@ sndhdr
 sndio
 snes
 snesrev
+snowballstem
 snowpark
 snowsql
 socketio
@@ -2363,6 +2431,8 @@ subosito
 subport
 subports
 sunau
+supabase
+superfamicheck
 superfx
 superg
 sveinbjornt
@@ -2402,6 +2472,7 @@ tblib
 tclfmt
 tclint
 tclsp
+tdigest
 tdir
 teakra
 teardown
@@ -2422,6 +2493,7 @@ testdata
 testfloat
 testrun
 texinfo
+textlint
 textproc
 textwrap
 themida
@@ -2484,6 +2556,7 @@ trollstore
 tronkko
 trustme
 truststore
+trybuild
 ttconv
 ttlcache
 ttml
@@ -2502,6 +2575,7 @@ tzlocal
 ucwords
 udalov
 udvare
+uelib
 uhubctl
 uips
 uiso
@@ -2512,6 +2586,7 @@ underscorize
 undmg
 unecm
 unhappychoice
+uniabis
 unic
 unicase
 unidecode
@@ -2550,6 +2625,7 @@ vardefunc
 vardë's
 varinteger
 vbam
+vcaesar
 vcrtool
 vdex
 vello
@@ -2690,6 +2766,7 @@ wxwidgets
 xanzy
 xapk
 xattr
+xboxrecomp
 xbyak
 xcap
 xcassets
@@ -2756,6 +2833,9 @@ ycmd
 yeslogic
 yetmorecode
 yhat
+yifanlu
+yinfei
+ymfm
 yookoala
 youcompleteme
 ytarchive
@@ -2769,6 +2849,7 @@ zarchivereader
 zbic
 zbus
 zcheapstr
+zedsearch
 zeebo
 zeldaret
 zenyd
