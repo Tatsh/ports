@@ -7,7 +7,7 @@ PortGroup           github 1.0
 github.setup        DescentDevelopers Descent3 1.5.0 v
 github.tarball_from archive
 name                descent3
-revision            0
+revision            1
 categories          games
 license             GPL-3 BSD ISC public-domain
 maintainers         {gmail.com:audvare @Tatsh} openmaintainer
@@ -40,6 +40,11 @@ post-destroot {
     xinstall -d ${destroot}${prefix}/share/doc/${name}
     foreach f {BUILD.md CHANGELOG.md LICENSE README.md THIRD_PARTY.md USAGE.md} {
         file rename ${destroot}${prefix}/libexec/${name}/${f} ${destroot}${prefix}/share/doc/${name}/${f}
+    }
+    # The hog, netgames and online files are also installed inside Descent3.app; drop the
+    # duplicate top-level copies (the wrapper links the ones in the bundle).
+    foreach f {d3-osx.hog netgames online} {
+        delete ${destroot}${prefix}/libexec/${name}/${f}
     }
 }
 
