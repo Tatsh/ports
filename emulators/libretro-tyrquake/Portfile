@@ -4,16 +4,16 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           libretro_core 1.0
 
-github.setup        libretro tyrquake 67db338ff4d27fdbcead61d4e54938d758ae62cb
+github.setup        libretro tyrquake 956701d7ddddeb57f3ace660482c053c78c07418
 github.tarball_from archive
 name                libretro-tyrquake
-version             20261012
+version             20261203
 revision            0
 
 license             GPL-2
 description         Quake engine (TyrQuake) as a libretro core.
 long_description    {*}${description}
 
-checksums           rmd160  f51801983ac286675426f96f951004404cb23c06 \
-                    sha256  57d42b71613c092303cf8be817ef3d84c867e3c7ec9d61f06bd890c26d4c15c2 \
-                    size    1391008
+checksums           rmd160  96553c0d98c280d7fd8adc6fd5b7e45859dc3366 \
+                    sha256  606537cb9ded4b38da95062cd5ed0c6fb228c34c170346b958733f5ec0da01d2 \
+                    size    1391114
