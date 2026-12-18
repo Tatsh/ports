@@ -1,0 +1,45 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        snesrev zelda3 0.3 v
+github.tarball_from archive
+revision            0
+categories          games emulators
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Reverse-engineered reimplementation of The Legend of Zelda: A Link to the Past.
+long_description    zelda3 is a reimplementation of The Legend of Zelda: A Link to the Past in C, \
+                    reverse-engineered from the SNES game. The game assets are extracted from a \
+                    user-supplied US ROM with the included Python tools.
+
+checksums           rmd160  8ab4d9ffb962c3a7c6109fa2ddd50b54a5b08b98 \
+                    sha256  49a039322fee544561fe14ba8e0f0db7d506f48d95daaac496f94e8c12ac1003 \
+                    size    3915205
+
+depends_lib-append  port:libsdl2
+
+use_configure       no
+
+# Only build the engine; the default target also extracts the assets from a ROM.
+build.target        zelda3
+build.args          CC=${configure.cc}
+build.env-append    "CFLAGS=${configure.cflags} [get_canonical_archflags cc]" \
+                    "LDFLAGS=${configure.ldflags} [get_canonical_archflags ld]"
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/zelda3 ${destroot}${prefix}/bin/
+    set sharedir ${destroot}${prefix}/share/${name}
+    xinstall -d ${sharedir}
+    xinstall -m 0644 ${worksrcpath}/zelda3.ini ${sharedir}/
+    copy ${worksrcpath}/assets ${sharedir}/
+    xinstall -m 0644 ${worksrcpath}/requirements.txt ${sharedir}/assets/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE.txt README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "zelda3 reads zelda3_assets.dat and zelda3.ini from the current directory. To create\
+zelda3_assets.dat, copy ${prefix}/share/${name}/assets into a writable directory and run\
+'python3 assets/restool.py --extract-from-rom --rom /path/to/zelda3.sfc' there with Pillow and\
+PyYAML installed (US ROM required). A sample zelda3.ini is in ${prefix}/share/${name}."
