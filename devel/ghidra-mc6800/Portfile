@@ -1,0 +1,25 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           ghidra_extension 1.0
+
+github.setup        sigurasg GhidraMC6800 2026_10_23
+github.tarball_from archive
+name                ghidra-mc6800
+version             [string map {_ .} ${github.version}]
+license             Apache-2
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Ghidra processor modules for the Motorola 6800, 6801/6803 and 68HC11.
+long_description    ${description} The Hitachi HD6301 is supported as well.
+
+checksums           rmd160  d6fe0ea3adf5562515a831c9e3d44b56f56e899c \
+                    sha256  644aac2d2b1c11fd29038e7aeb23ba5dacf04fa1fd8bee2d4b5e2d18ab84252c \
+                    size    140832
+
+ghidra_extension.name GhidraMC6800
+
+post-patch {
+    file delete -force ${worksrcpath}/eclipse ${worksrcpath}/.devcontainer ${worksrcpath}/.vscode \
+        ${worksrcpath}/screenshot.png
+}
