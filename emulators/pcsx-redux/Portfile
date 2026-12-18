@@ -1,0 +1,90 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+
+name                pcsx-redux
+version             20261207
+revision            0
+categories          emulators games
+# Bundled ImGui, ImPlot, zep, thorvg, ELFIO, Lua modules and Noto fonts.
+license             GPL-2+ Apache-2 BSD MIT OFL-1.1 zlib
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         PlayStation emulator and debugger with an ImGui interface.
+long_description    PCSX-Redux is a PlayStation emulator with an extensive set of debugging and \
+                    reverse engineering tools, Lua scripting and an open-source BIOS \
+                    replacement.
+homepage            https://pcsx-redux.consoledev.net/
+
+# Commit 879b5809cd112cd0166b6786a47056d209b0b669 with the submodules the build uses (SDL, curl and
+# capstone come from MacPorts).
+master_sites        https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/
+set distversion     0_p${version}
+distname            ${name}-${distversion}-full
+worksrcdir          ${name}-${distversion}
+use_xz              yes
+
+checksums           rmd160  96d78171c369da35369c7052ed624d9d6eb5e50e \
+                    sha256  cfebbb3b1e033ce50b27b238d8228831a022e1edf0a4b0dab9b61825ea1b6141 \
+                    size    51216204
+
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:capstone \
+                    port:curl \
+                    port:ffmpeg \
+                    port:freetype \
+                    port:libuv \
+                    port:llhttp \
+                    port:md4c \
+                    port:SDL3 \
+                    port:zlib
+
+# Lets BUNDLED_PACKAGES and BUNDLED_LIBRARIES force the copies in third_party.
+patchfiles          patch-bundled-override.diff
+
+# Respect the MacPorts flags.
+post-patch {
+    reinplace -E {s/^CPPFLAGS \+= -g$//} ${worksrcpath}/Makefile
+    reinplace -E {s/^LDFLAGS \+= -g$//} ${worksrcpath}/Makefile
+    reinplace -E {s/^CPPFLAGS_Release \+= -O3$//} ${worksrcpath}/Makefile
+}
+
+use_configure       no
+
+# System capstone, md4c and llhttp; bundled fmt, luv, uriparser, multipart and ucl.
+set bundled_pkgs    "fmt libluv liburiparser"
+set bundled_libs    "multipart ucl"
+
+build.target        pcsx-redux
+build.args          BUILD=Release \
+                    CC=${configure.cc} \
+                    CXX=${configure.cxx} \
+                    BUNDLED_PACKAGES="${bundled_pkgs}" \
+                    BUNDLED_LIBRARIES="${bundled_libs}"
+build.env-append    "CPPFLAGS=${configure.cppflags}" \
+                    "CFLAGS=${configure.cflags} [get_canonical_archflags cc]" \
+                    "CXXFLAGS=${configure.cxxflags} [get_canonical_archflags cxx]" \
+                    "LDFLAGS=${configure.ldflags} [get_canonical_archflags ld]"
+
+# Build LuaJIT first: the generated luajit.h is not a prerequisite of every object that needs it.
+pre-build {
+    system -W ${worksrcpath} "${build.cmd} [join ${build.args}]\
+        third_party/luajit/src/libluajit.a"
+}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/pcsx-redux ${destroot}${prefix}/bin/
+    set datadir ${destroot}${prefix}/share/${name}
+    xinstall -d ${datadir}/fonts ${datadir}/i18n ${datadir}/resources
+    foreach f [glob -directory ${worksrcpath}/third_party/noto *] {
+        xinstall -m 0644 ${f} ${datadir}/fonts/
+    }
+    foreach f [glob -directory ${worksrcpath}/i18n *.po] {
+        xinstall -m 0644 ${f} ${datadir}/i18n/
+    }
+    foreach f [glob -directory ${worksrcpath}/resources *.ico *.lua] {
+        xinstall -m 0644 ${f} ${datadir}/resources/
+    }
+}
+
+livecheck.type      none
