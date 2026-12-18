@@ -1,0 +1,47 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        misshexa66 OunceCake ef81b7f3ef4bb8db6d429b6dddd7a476e6b0ce02
+github.tarball_from archive
+name                ouncecake
+version             20261108
+revision            0
+categories          games sysutils
+license             GPL-2
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Dump unencrypted romFS and exeFS for Switch 2 games.
+long_description    OunceCake dumps the unencrypted romFS and exeFS of Switch 2 games, updates and \
+                    DLC over FTP from the user's own console, using an RPC connection from the \
+                    ns2jb exploit.
+
+checksums           rmd160  03804b6f1d98ef93f42ffdb78a8f5c1cc1276931 \
+                    sha256  acb8442d3a64c910a14b5b297013aa038390590373f751a663f8dbee3de486ed \
+                    size    61314
+
+supported_archs     noarch
+platforms           any
+
+depends_run         path:bin/node:nodejs22
+
+use_configure       no
+build {}
+
+destroot {
+    set sharedir ${destroot}${prefix}/share/${name}
+    xinstall -d ${sharedir}
+    xinstall -m 0644 ${worksrcpath}/ouncecake.cjs ${sharedir}/
+    copy ${worksrcpath}/engine ${sharedir}/
+    xinstall -m 0755 ${filespath}/ouncecake.sh ${destroot}${prefix}/bin/${name}
+    reinplace "s|@PREFIX@|${prefix}|g" ${destroot}${prefix}/bin/${name}
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+Run 'ouncecake <path-to-ns2jb-run>' with the run folder printed by ns2jb. It works only with\
+ your own console and games; it provides no keys.
+"
+
+livecheck.type      none
