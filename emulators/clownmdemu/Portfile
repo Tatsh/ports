@@ -1,0 +1,68 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           app 1.0
+PortGroup           cmake 1.1
+
+name                clownmdemu
+version             1.6.13.1
+revision            0
+categories          emulators games
+platforms           darwin linux freebsd
+license             AGPL-3+ BSD MIT OFL-1.1
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Sega Mega Drive, Mega CD and 32X emulator.
+long_description    clownmdemu is a Sega Mega Drive (Genesis), Mega CD (Sega CD) and 32X emulator \
+                    with a Dear ImGui frontend featuring debuggers for the CPUs, VDP and sound \
+                    chips.
+homepage            https://github.com/Clownacy/clownmdemu-frontend
+
+# The tag archive lacks the nested submodules (the emulator core, CD and CHD readers, Dear ImGui and
+# helpers). This archive has them, without the bundled SDL.
+master_sites        https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/
+distname            ${name}-${version}-full
+worksrcdir          ${name}-${version}
+use_xz              yes
+
+checksums           rmd160  a6babad2de212aded022f778556f4c43bdaf3911 \
+                    sha256  52b207fa174358634473df202e8e6cecc9f1d870b24712d4a5f37d2f4d609307 \
+                    size    14003472
+
+# fmt is header-only here and zstd is linked statically.
+depends_build-append \
+                    port:libfmt12 \
+                    port:zstd \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:minizip \
+                    port:SDL3 \
+                    port:zlib
+
+compiler.cxx_standard 2020
+# Parenthesised aggregate initialisation (C++20), which Apple clang 15 lacks.
+compiler.whitelist  macports-clang-20
+
+# Clang (unlike GCC) wants typename before a dependent type in a conversion operator. The file has
+# CRLF line endings, so it is edited here rather than with a patch.
+post-patch {
+    reinplace {s/operator PointerBase<Delete>::pointer()/operator typename PointerBase<Delete>::pointer()/} \
+        ${worksrcpath}/source/raii-wrapper.h
+}
+
+configure.args-append \
+                    -Dfmt_DIR=${prefix}/lib/libfmt12/cmake/fmt \
+                    -DCMAKE_DISABLE_FIND_PACKAGE_OpenMP=ON
+
+post-destroot {
+    # Linux desktop integration files.
+    delete ${destroot}${prefix}/share/applications ${destroot}${prefix}/share/icons \
+        ${destroot}${prefix}/share/metainfo
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENCE.txt README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+app.name            clownmdemu
+app.icon            assets/icon/icon-512.png
+
+livecheck.type      regex
+livecheck.url       https://github.com/Clownacy/clownmdemu-frontend/tags
+livecheck.regex     {/tag/v([0-9.]+)"}
