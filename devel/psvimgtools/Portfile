@@ -1,0 +1,36 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        yifanlu psvimgtools 0.1 v
+github.tarball_from archive
+revision            0
+categories          devel games
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Tools for extracting and creating PS Vita backup images.
+long_description    psvimgtools decrypts and extracts PlayStation Vita content manager (CMA) \
+                    backups (psvimg-extract, psvmd-decrypt), creates new backups from a \
+                    directory (psvimg-create), and finds the backup key from a partial dump \
+                    (psvimg-keyfind).
+
+checksums           rmd160  29338ad124d638438ef3feb119ea07751d1515b6 \
+                    sha256  d5cbe7d663684735b68da3cf791e043a5309f87346f08404dc59a98b269c3eb2 \
+                    size    29416
+
+depends_lib-append  port:libgcrypt \
+                    port:zlib
+
+# CMake 4 no longer accepts compatibility with versions older than 3.5.
+post-patch {
+    reinplace -E {s/cmake_minimum_required\(VERSION [0-9.]+\)/cmake_minimum_required(VERSION 3.10)/} \
+        ${worksrcpath}/CMakeLists.txt
+}
+
+post-destroot {
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${docdir}/
+}
