@@ -6,11 +6,11 @@ PortGroup           cmake 1.1
 PortGroup           github 1.0
 PortGroup           qt6 1.0
 
-github.setup        Eglantine-Community Eglantine 0.1.0-rc4 v
+github.setup        Eglantine-Community Eglantine 1.0.1 v
 github.tarball_from archive
 name                eglantine
-version             0.1.0-rc4
-revision            2
+version             1.0.1
+revision            0
 categories          emulators games
 license             GPL-3+ BSD MIT LGPL-3+ MPL-2 Apache-2
 maintainers         {gmail.com:audvare @Tatsh} openmaintainer
@@ -20,7 +20,7 @@ long_description    Eglantine is an experimental Nintendo Switch and Switch 2 em
 homepage            https://eglantine-emu.org
 dist_subdir         ${name}/${version}
 
-set git_commit      cf6cfe9caa6e160d3562742308a38eb3c9014789
+set git_commit      c4b3c7e3fda0dd16765374532106b8e7e9c9b545
 
 boost.version       1.88
 
@@ -46,10 +46,10 @@ set tzdb_ver        230326
 master_sites-append https://git.eden-emu.dev/eden-emu/tzdb_to_nx/releases/download/${tzdb_ver}/:tzdb
 distfiles-append    ${tzdb_ver}.tar.gz:tzdb
 
-checksums           Eglantine-0.1.0-rc4.tar.gz \
-                    rmd160  11c96c736cdb37bf32bbaf7aa0b5f2cc42725693 \
-                    sha256  b07307d17ff30f884aada1c77e8161318a4c4339c1924a46d719378f9b2694d5 \
-                    size    17937334 \
+checksums           Eglantine-1.0.1.tar.gz \
+                    rmd160  59de52f8e0c5f8593d6ca16883efa086aa2ead17 \
+                    sha256  bf3b234a0dcfe3ea456a29943f0e2cbed181b0edc754cb6e15e034dd8321f287 \
+                    size    22013275 \
                     xbyak-v7.40.1.tar.gz \
                     rmd160  5d308efc8fd4dea98e5af0e8b4263d31a2e3dd42 \
                     sha256  2af7aee286b0ce94422b7894de4308d26eba06ef63c1c80a3bd9719b5d798fe2 \
@@ -142,6 +142,10 @@ post-patch {
     foreach f [list ${worksrcpath}/CMakeModules/CPMUtil.cmake ${worksrcpath}/CMakeModules/CPM.cmake] {
         reinplace -q {s|file(DOWNLOAD|message(FATAL_ERROR "download attempted" |} ${f}
     }
+    # The NX archive converter links a prebuilt nxformat library that NxFormat.cmake downloads at
+    # configure time; build without it (loading .nx games does not need it).
+    reinplace {s|^    eglantine_find_nxformat()$|    # eglantine_find_nxformat()|} \
+        ${worksrcpath}/CMakeModules/NxFormat.cmake
     # Imported targets add -isystem ${prefix}/include, which has the headers of the default boost
     # port; put this Boost in front of it for every target.
     set fd [open ${workpath}/include-first.cmake w]
