@@ -1,0 +1,193 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        djkaty Il2CppInspector 2021.1
+github.tarball_from archive
+name                il2cppinspector
+revision            0
+categories          devel
+license             AGPL-3 MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Extract types, metadata and IDA/Ghidra scripts from Unity IL2CPP binaries.
+long_description    Il2CppInspector reads a Unity IL2CPP binary (or an APK, AAB, XAPK, IPA or zip \
+                    holding one) with its global-metadata.dat, and produces C# type stubs, .NET \
+                    assemblies with the original metadata, C++ scaffolding, JSON metadata and \
+                    scripts that apply the types and names to IDA and Ghidra databases. This \
+                    installs the command-line edition. The GUI is WPF and Windows-only.
+supported_archs     x86_64 arm64
+platforms           {darwin >= 21}
+dist_subdir         ${name}/${version}
+
+# The Bin2Object git submodule.
+set bin2object_commit \
+                    f24c4575bdd91977ea30e810fe03ab70672c912a
+master_sites-append https://github.com/djkaty/Bin2Object/archive/${bin2object_commit}/:bin2object
+distfiles-append    Bin2Object-${bin2object_commit}.tar.gz:bin2object
+
+# The program refuses to start without a plugins folder. These are upstream's prebuilt plugins
+# released alongside 2021.1; they are .NET assemblies and so not tied to an architecture.
+set plugins_version 2021.01.31
+master_sites-append https://github.com/djkaty/Il2CppInspectorPlugins/releases/download/${plugins_version}/:plugins
+distfiles-append    plugins.zip:plugins
+
+# The NuGet packages the build restores, as {id version}.
+set nugets          {commandlineparser 2.6.0 \
+                     cxxdemangler 0.2.4.11 \
+                     dnlib 3.3.2 \
+                     mcmaster.netcore.plugins 1.3.1 \
+                     microsoft.dotnet.platformabstractions 3.1.0 \
+                     microsoft.extensions.dependencymodel 3.1.0 \
+                     microsoft.netcore.platforms 1.0.1 \
+                     microsoft.netcore.targets 3.0.0 \
+                     netstandard.library 1.6.0 \
+                     system.reflection.typeextensions 4.7.0 \
+                     system.valuetuple 4.5.0}
+set i 0
+foreach {id ver} ${nugets} {
+    master_sites-append https://www.nuget.org/api/v2/package/${id}/${ver}?dummy=:n${i}
+    distfiles-append    ${id}.${ver}.nupkg:n${i}
+    incr i
+}
+extract.only        ${distname}${extract.suffix} \
+                    Bin2Object-${bin2object_commit}.tar.gz
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  19be9a1ee1664f82760f947af6cb6aec95d43c9d \
+                    sha256  c4b47374c8121b7a31ee0643bcf4598ec27dac3d122537ee908ea0cafbe98570 \
+                    size    104636224 \
+                    Bin2Object-${bin2object_commit}.tar.gz \
+                    rmd160  f2ce532b24ac3824ea992b80fdd2da67a177a000 \
+                    sha256  ef94ba220e0da653103f0b482aa915ac5380cc4497dcaccaeafb52fc5d5ff26b \
+                    size    12786 \
+                    commandlineparser.2.6.0.nupkg \
+                    rmd160  546372d0e21013b9a25329633388a740fa0de8ae \
+                    sha256  76bdbc991c9f416cc1e775b17ce5d76cd0f851dcafaf096cbc433698b77f4dd5 \
+                    size    408992 \
+                    cxxdemangler.0.2.4.11.nupkg \
+                    rmd160  e4974aa02ec1f126e8f4ee814ea6dd8925cc3994 \
+                    sha256  94a75a03d046da7bc9d811ad2c159bf8ceb08595f6f546f1745606cfe4ca0255 \
+                    size    203414 \
+                    dnlib.3.3.2.nupkg \
+                    rmd160  2c36b976696cbf7bd5ee633cc95cbb4b5b631f73 \
+                    sha256  aaa165fc025784b47c67f519529099d7d25502d767f5f0b826eb471af3392df1 \
+                    size    1730100 \
+                    mcmaster.netcore.plugins.1.3.1.nupkg \
+                    rmd160  bf7aa836ceb62fefa4570f03eaa7c2f0489c4621 \
+                    sha256  f63c3fb5bb8ff1f77c3080b8d65b9a6178195ee5d03d511693e76d0bb53e374b \
+                    size    49717 \
+                    microsoft.dotnet.platformabstractions.3.1.0.nupkg \
+                    rmd160  9c8295ddd80aa40ea125abe343827058d4afca8e \
+                    sha256  b8921c72c2e2e93a9151517f4548c4ee906d20a61439463f52b710f5dffbe1b9 \
+                    size    66457 \
+                    microsoft.extensions.dependencymodel.3.1.0.nupkg \
+                    rmd160  cb0acc3c65d79c79b02d22c406d8cd4955c9224f \
+                    sha256  b106cfd1a8911e3a029251e8bb9f983e023500e07aac877cfe85f284076fd98a \
+                    size    151960 \
+                    microsoft.netcore.platforms.1.0.1.nupkg \
+                    rmd160  a1a8c27cfb828ad7fc754be51fd39a9576364174 \
+                    sha256  999a2d94666ab6ba834a806b661b3115ee9fb8ebf9fc1228d30d99db1d335405 \
+                    size    17876 \
+                    microsoft.netcore.targets.3.0.0.nupkg \
+                    rmd160  db8edbe07f132a448a97cb20541338ba109a1887 \
+                    sha256  236a6806496e902dad90bdee90c2fbbec772d0743eb4b73f6f84152ec3f9644f \
+                    size    26790 \
+                    netstandard.library.1.6.0.nupkg \
+                    rmd160  b06fb806562db9efd42eef51ac5c8bcdea634182 \
+                    sha256  131588d442830918ac85c7c0787552fd1a09a61a92aa88662480bfc33dd9b55a \
+                    size    17404 \
+                    system.reflection.typeextensions.4.7.0.nupkg \
+                    rmd160  9e17d7e12409235178a894a444a976696d37c56d \
+                    sha256  184b42197c2d3a79187a3495f937e5f83ab21aae634d4695c8bf5e32ea4c1c13 \
+                    size    249287 \
+                    system.valuetuple.4.5.0.nupkg \
+                    rmd160  6e9f5e5cd23e52647a372b228799c28f9edc2aa5 \
+                    sha256  9e21fa9767d4e76bc0cee065c1d40cc34384a114bfec4d70e6c981168a926802 \
+                    size    204904 \
+                    plugins.zip \
+                    rmd160  7474c83f6b5d64d8da05cc9d229383d29abf36f3 \
+                    sha256  88f9f91fcb2fe891f2eb5afc7e4406f2566066ee74cb038b713a407d9adcf4bc \
+                    size    462171
+
+depends_build-append \
+                    port:dotnet-sdk-10
+depends_run-append  port:dotnet-cli \
+                    port:dotnet-runtime-10
+
+post-extract {
+    file delete ${worksrcpath}/Bin2Object
+    move ${workpath}/Bin2Object-${bin2object_commit} ${worksrcpath}/Bin2Object
+}
+
+post-patch {
+    # Upstream targets the long unsupported netcoreapp3.1 and netstandard2.1.
+    foreach proj {Il2CppInspector.CLI/Il2CppInspector.CLI.csproj \
+                  Il2CppInspector.Common/Il2CppInspector.csproj \
+                  Bin2Object/Bin2Object/Bin2Object.csproj} {
+        reinplace -E {s#<TargetFramework>(netcoreapp3\.1|netstandard2\.1)</TargetFramework>#<TargetFramework>net10.0</TargetFramework>#} \
+            ${worksrcpath}/${proj}
+    }
+    # The CLI project hardcodes a single-file win-x64 build, and references .NET Core 2.0 runtime
+    # packages as CLI tools, which nothing uses.
+    reinplace -E {/<RuntimeIdentifier>win-x64|<PublishSingleFile>|DotNetCliToolReference/d} \
+        ${worksrcpath}/Il2CppInspector.CLI/Il2CppInspector.CLI.csproj
+    # Look for plugins next to the program rather than next to the dotnet host.
+    reinplace {s|Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName)|AppContext.BaseDirectory|} \
+        ${worksrcpath}/Il2CppInspector.Common/Plugins/Internal/PluginManager.cs
+    # Restore from the bundled packages only, never from nuget.org.
+    file mkdir ${workpath}/nuget-feed
+    foreach {id ver} ${nugets} {
+        file copy ${distpath}/${id}.${ver}.nupkg ${workpath}/nuget-feed/
+    }
+    set fd [open ${worksrcpath}/NuGet.config w]
+    puts ${fd} "<?xml version=\"1.0\" encoding=\"utf-8\"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key=\"local\" value=\"${workpath}/nuget-feed\" />
+  </packageSources>
+</configuration>"
+    close ${fd}
+}
+
+use_configure       no
+
+set dotnet_env      [list DOTNET_CLI_HOME=${workpath}/dotnet-home \
+                         NUGET_PACKAGES=${workpath}/nuget-packages \
+                         DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+                         DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \
+                         DOTNET_NOLOGO=1]
+
+# Only the command-line tool: the GUI is WPF. No build servers: a compiler server left running
+# holds the build's output open.
+build {
+    system -W ${worksrcpath} "env [join ${dotnet_env}] ${prefix}/bin/dotnet publish\
+        Il2CppInspector.CLI/Il2CppInspector.CLI.csproj -c Release -f net10.0 --no-self-contained\
+        -p:UseAppHost=false -p:UseSharedCompilation=false --disable-build-servers\
+        -o ${workpath}/out"
+}
+
+destroot {
+    set dest ${prefix}/libexec/${name}
+    xinstall -d ${destroot}${dest}
+    foreach f [glob -directory ${workpath}/out *] {
+        if {[file extension ${f}] ne ".pdb"} {
+            copy ${f} ${destroot}${dest}/
+        }
+    }
+    system -W ${destroot}${dest} "/usr/bin/unzip -q [shellescape ${distpath}/plugins.zip]"
+    set fd [open ${destroot}${prefix}/bin/${name} w]
+    puts ${fd} "#!/bin/sh\nexec ${prefix}/bin/dotnet ${dest}/Il2CppInspector.dll \"\$@\""
+    close ${fd}
+    file attributes ${destroot}${prefix}/bin/${name} -permissions 0755
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${docdir}/
+}
+
+notes "
+Il2CppInspector loads its plugins from ${prefix}/libexec/${name}/plugins.
+"
+
+github.livecheck.regex  {([0-9]+\.[0-9]+)}
