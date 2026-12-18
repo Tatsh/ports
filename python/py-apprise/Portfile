@@ -4,8 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-apprise
-version             2.3.0
-revision            1
+version             2.4.0
 platforms           darwin linux freebsd
 license             BSD
 supported_archs     noarch
@@ -18,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            apprise-${version}
 
-checksums           rmd160  56dbec249b26f5fd6f87ccdf50a9258b9fbe6fe7 \
-                    sha256  359b37320cb7cd169a57a475346bfeaccdb5074b307c6abaa3af7b62790b1b52 \
-                    size    3746950
+checksums           rmd160  c16b7e58dc59623e7dff2022c83856cec2eceb08 \
+                    sha256  972116d8ca674512b2e5408ad2d39200d887db4dd5861c711f0ccca2ba24305b \
+                    size    4010427
 
 # Look for the configuration in ~/Library/Application Support and store state in ~/Library/Caches on macOS.
 patchfiles          patch-macos-paths.diff
