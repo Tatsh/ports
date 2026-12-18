@@ -4,10 +4,11 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           python 1.0
 
-github.setup        cea-sec miasm 4313bdc12219e19dbda79db271ecd19e72e487bb
+github.setup        cea-sec miasm df358f7dabf63c4b8739c5d610579deb5f6c907a
 github.tarball_from archive
 name                py-miasm
 version             0.1.5.20261103
+revision            1
 license             GPL-2
 maintainers         {gmail.com:audvare @Tatsh} openmaintainer
 description         Reverse engineering framework for machine code manipulation.
@@ -16,9 +17,9 @@ long_description    Miasm assembles, disassembles, lifts and emulates machine co
                     jitters.
 dist_subdir         ${name}/${version}
 
-checksums           rmd160  12225b5ab9f978bd69992c3ded83efaffe4e8c34 \
-                    sha256  6c873995bd5700fddc98124bb290e6d13fae80719dac2f39178ebe876f323198 \
-                    size    1353586
+checksums           rmd160  368df55f7adfc7595bcfe60013312d7a98823662 \
+                    sha256  c99428644d4366db579298e7603a5c2f659984d729af0ce87d6a8fe6593d02ed \
+                    size    1353904
 
 python.versions     312 313 314
 
