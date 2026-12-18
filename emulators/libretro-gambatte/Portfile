@@ -4,16 +4,16 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           libretro_core 1.0
 
-github.setup        libretro gambatte-libretro 77f2567d718b8973d02caa2daa8dce4953faf811
+github.setup        libretro gambatte-libretro b14881d382d251c75dcf465ccc9e0f1e1bb39ca9
 github.tarball_from archive
 name                libretro-gambatte
-version             20261030
+version             20261127
 revision            0
 
 license             GPL-2
 description         Game Boy and Game Boy Color emulator (Gambatte) as a libretro core.
 long_description    {*}${description}
 
-checksums           rmd160  fff17580afc65b0a91866f770c545bad1d759486 \
-                    sha256  45e63bc79390093b78de025172ea289ded139f4ecf1e8072242f34d7dd540338 \
-                    size    1067945
+checksums           rmd160  0667bc907fc66d663da885d32ecde4117318fddc \
+                    sha256  21abe48057798d39d22b5fc1a3da3472a461cd8d46b42b86d1ca36b3371c4a8a \
+                    size    1068155
