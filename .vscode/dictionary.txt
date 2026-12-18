@@ -441,6 +441,7 @@ cznic
 daachorse
 dadd
 daedalusx
+daemondo
 daggerate
 dakrk
 dalek
@@ -1980,6 +1981,7 @@ phhusson
 philhofer
 picodrive
 picofe
+pidfile
 pierrec
 pilrc
 pinmame
@@ -2282,6 +2284,7 @@ resampy
 resb
 reshade
 resolv
+respawned
 respx
 restapi
 restool
