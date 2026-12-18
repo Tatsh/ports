@@ -1783,6 +1783,7 @@ nonzero
 normpath
 nosystem
 noto
+notofonts
 notolicense
 novacom
 noverify
