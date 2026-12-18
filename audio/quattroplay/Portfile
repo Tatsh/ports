@@ -1,0 +1,49 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        superctr QuattroPlay 2.0 v
+github.tarball_from archive
+name                quattroplay
+revision            0
+categories          audio emulators
+license             GPL-2
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Namco System 2 and NA-1/2 sound chip emulator and music player.
+long_description    QuattroPlay implements the sound drivers used by Namco arcade games from the \
+                    mid 1980s to the late 1990s (System 1, 2, 21, 86, NA-1/2 and Quattro). It can \
+                    play music and sound effects from over 140 games with a tracker-style \
+                    pattern display and channel muting. It needs the games' MAME ROM sets, \
+                    unzipped, in ~/Library/Application Support/QuattroPlay/roms.
+
+checksums           rmd160  08bf37ab74e9f91410ad5d3f761106306411a388 \
+                    sha256  b3b703c847a85ce64640031d40b7f96e696234bf8644f72b54ae37f2e40e79aa \
+                    size    175437
+
+depends_lib-append  port:libsdl2
+
+use_configure       no
+
+build.target        build
+
+# Unprototyped () declarations need C17 rather than C23, and -fcommon allows the globals defined
+# in headers. The Makefile's -s link flag is dropped by overriding LDFLAGS.
+build.args-append   CC=${configure.cc} \
+                    LD=${configure.cc} \
+                    CFLAGS="${configure.cflags} [get_canonical_archflags cc] -std=gnu17 -fcommon -DRELEASE" \
+                    LDFLAGS="${configure.ldflags} [get_canonical_archflags ld]"
+
+set datadir         ${prefix}/share/${name}
+
+destroot {
+    xinstall -d ${destroot}${datadir}
+    xinstall -m 0755 ${worksrcpath}/bin/QuattroPlay ${destroot}${datadir}/
+    xinstall -m 0644 ${worksrcpath}/font.bmp ${destroot}${datadir}/
+    copy ${worksrcpath}/ini ${destroot}${datadir}/
+    xinstall -m 0755 ${filespath}/quattroplay.sh ${destroot}${prefix}/bin/${name}
+    reinplace "s|@DATADIR@|${datadir}|g" ${destroot}${prefix}/bin/${name}
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} COPYING readme.md ${docdir}
+}
