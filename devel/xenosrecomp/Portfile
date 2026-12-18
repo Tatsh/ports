@@ -1,0 +1,65 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        hedge-dev XenosRecomp 70a084c2392378818a4da4086e8e3420b4c3ea8d
+github.tarball_from archive
+name                xenosrecomp
+version             20261114
+revision            0
+categories          devel games
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Tool for converting Xbox 360 shaders to HLSL.
+long_description    XenosRecomp converts Xbox 360 shader binaries to HLSL and compiles them with \
+                    the DirectX Shader Compiler to SPIR-V (and DXIL on Windows), producing a \
+                    shader cache for static recompilation projects such as Unleashed Recompiled.
+
+# The smol-v git submodule. fmt, xxHash, zstd and DXC come from MacPorts.
+set smolv_rev       9dd54c379ac29fa148cb1b829bb939ba7381d8f4
+master_sites-append https://github.com/aras-p/smol-v/archive/${smolv_rev}.tar.gz?dummy=:smolv
+distfiles-append    smol-v-${smolv_rev}.tar.gz:smolv
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  37f65438294f22e3ff7654cd7d4013d42978b44c \
+                    sha256  39b4bdc81876abc57661df113adc734a2febc8ffc06695a0cd1dd77ddc6e6310 \
+                    size    26879 \
+                    smol-v-${smolv_rev}.tar.gz \
+                    rmd160  5b68a6d8563be00357d8dda7d1437f1fd04e11b3 \
+                    sha256  6a0e81cf028f90211fa29819a67ba3710397c652e039750b857d18130f3e05f4 \
+                    size    2672849
+
+set dxc_prefix      ${prefix}/libexec/directx-shader-compiler
+
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:directx-shader-compiler \
+                    port:libfmt12 \
+                    port:xxhash \
+                    port:zstd
+
+post-extract {
+    file delete -force ${worksrcpath}/thirdparty/smol-v
+    move ${workpath}/smol-v-${smolv_rev} ${worksrcpath}/thirdparty/smol-v
+}
+
+# Use the MacPorts libraries instead of the bundled ones and the prebuilt DXC, and recompile the
+# shaders on threads by hand where libc++ has no parallel algorithms. fmt 12 no longer has
+# fmt::format in fmt/core.h.
+patchfiles          patch-macports.diff
+
+compiler.cxx_standard 2020
+
+configure.args-append \
+                    -Dfmt_DIR=${prefix}/lib/libfmt12/cmake/fmt \
+                    -DDIRECTX_DXCOMPILER_LIBRARY=${dxc_prefix}/lib/libdxcompiler.dylib \
+                    -DDIRECTX_DXC_INCLUDE_DIR=${dxc_prefix}/include/dxc
+
+destroot {
+    xinstall -m 0755 ${build.dir}/XenosRecomp/XenosRecomp ${destroot}${prefix}/bin/
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE.md README.md ${docdir}
+}

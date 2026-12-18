@@ -1,0 +1,93 @@
+diff --git XenosRecomp/main.cpp XenosRecomp/main.cpp
+index d015145..15a6429 100644
+--- XenosRecomp/main.cpp
++++ XenosRecomp/main.cpp
+@@ -115,7 +115,9 @@ int main(int argc, char** argv)
+ 
+         std::atomic<uint32_t> progress = 0;
+ 
+-        std::for_each(std::execution::par_unseq, shaders.begin(), shaders.end(), [&](auto& hashShaderPair)
++        // libc++ only has the parallel algorithms with -fexperimental-library from LLVM 17, so on
++        // older ones the shaders are shared out between threads by hand.
++        auto recompileShader = [&](auto& hashShaderPair)
+             {
+                 auto& shader = hashShaderPair.second;
+ 
+@@ -144,7 +146,31 @@ int main(int argc, char** argv)
+                 size_t currentProgress = ++progress;
+                 if ((currentProgress % 10) == 0 || (currentProgress == shaders.size() - 1))
+                     fmt::println("Recompiling shaders... {}%", currentProgress / float(shaders.size()) * 100.0f);
+-            });
++            };
++
++#if defined(__cpp_lib_execution) && __cpp_lib_execution >= 201603L
++        std::for_each(std::execution::par_unseq, shaders.begin(), shaders.end(), recompileShader);
++#else
++        {
++            std::vector<decltype(&*shaders.begin())> pending;
++            pending.reserve(shaders.size());
++            for (auto& hashShaderPair : shaders)
++                pending.push_back(&hashShaderPair);
++
++            std::atomic<size_t> next = 0;
++            std::vector<std::thread> workers(std::max(1u, std::thread::hardware_concurrency()));
++            for (auto& worker : workers)
++            {
++                worker = std::thread([&]()
++                    {
++                        for (size_t i; (i = next++) < pending.size();)
++                            recompileShader(*pending[i]);
++                    });
++            }
++            for (auto& worker : workers)
++                worker.join();
++        }
++#endif
+ 
+         fmt::println("Creating shader cache...");
+ 
+diff --git XenosRecomp/pch.h XenosRecomp/pch.h
+index e59682c..26bc470 100644
+--- XenosRecomp/pch.h
++++ XenosRecomp/pch.h
+@@ -10,10 +10,12 @@
+ #include <cassert>
+ #include <cstdint>
+ #include <execution>
++#include <thread>
++#include <vector>
+ #include <filesystem>
+ #include <map>
+ #include <smolv.h>
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ #include <string>
+ #include <unordered_map>
+ #include <xxhash.h>
+diff --git thirdparty/CMakeLists.txt thirdparty/CMakeLists.txt
+index 420195d..5d686e4 100644
+--- thirdparty/CMakeLists.txt
++++ thirdparty/CMakeLists.txt
+@@ -1,3 +1,22 @@
++# Libraries from the system instead of the bundled submodules and prebuilt DXC binaries.
++set(CMAKE_FIND_PACKAGE_TARGETS_GLOBAL ON)
++find_package(PkgConfig REQUIRED)
++find_package(fmt REQUIRED)
++
++pkg_check_modules(XXHASH REQUIRED IMPORTED_TARGET GLOBAL libxxhash)
++add_library(xxHash::xxhash ALIAS PkgConfig::XXHASH)
++pkg_check_modules(ZSTD REQUIRED IMPORTED_TARGET GLOBAL libzstd)
++add_library(libzstd INTERFACE)
++target_link_libraries(libzstd INTERFACE PkgConfig::ZSTD)
++add_library(libzstd_static ALIAS libzstd)
++
++find_library(DIRECTX_DXCOMPILER_LIBRARY dxcompiler REQUIRED)
++find_path(DIRECTX_DXC_INCLUDE_DIR dxcapi.h PATH_SUFFIXES dxc REQUIRED)
++add_library(Microsoft::DirectXShaderCompiler UNKNOWN IMPORTED GLOBAL)
++set_target_properties(Microsoft::DirectXShaderCompiler PROPERTIES
++    IMPORTED_LOCATION "${DIRECTX_DXCOMPILER_LIBRARY}"
++    INTERFACE_INCLUDE_DIRECTORIES "${DIRECTX_DXC_INCLUDE_DIR}")
++
+ if (NOT TARGET fmt::fmt)
+     add_subdirectory("${XENOS_RECOMP_THIRDPARTY_ROOT}/fmt")
+ endif()
