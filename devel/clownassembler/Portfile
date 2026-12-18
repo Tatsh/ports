@@ -1,0 +1,45 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        Clownacy clownassembler 1.1.3 v
+github.tarball_from archive
+revision            0
+categories          devel cross
+license             AGPL-3 0BSD
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Motorola 68000 assembler, compatible with SN 68k (asm68k).
+long_description    clownassembler is an assembler for the Motorola 68000. Besides its own \
+                    front end it installs clownassembler_asm68k, a drop-in replacement for the \
+                    SN 68k (asm68k) assembler used by Sega Mega Drive disassemblies.
+
+# The clowncommon git submodule (one header).
+set clowncommon_rev 37d1efd90725a7c30dce5f38ea14f1bc3c29a52f
+master_sites-append https://github.com/Clownacy/clowncommon/archive/${clowncommon_rev}.tar.gz?dummy=:clowncommon
+distfiles-append    clowncommon-${clowncommon_rev}.tar.gz:clowncommon
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  c8f547bd9f174a7bb3ef9cf499db2f36bf8effe4 \
+                    sha256  236bca58af49695af9f160a2b616a829f477175d5c406f24c699dc59288fa7bc \
+                    size    254730 \
+                    clowncommon-${clowncommon_rev}.tar.gz \
+                    rmd160  c1d3af31e502aa699dc23b3af3189ada7fe668c8 \
+                    sha256  f5cb37e5932895fb015e189248e60c4aa01e66c03b9875a618ede1b862ea5f71 \
+                    size    2274
+
+post-extract {
+    file delete ${worksrcpath}/clowncommon
+    move ${workpath}/clowncommon-${clowncommon_rev} ${worksrcpath}/clowncommon
+}
+
+configure.args-append \
+                    -DBUILD_TESTING=OFF
+
+# The CMake project has no install rules.
+destroot {
+    xinstall -m 0755 -W ${build.dir} clownassembler clownassembler_asm68k ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENCE.txt README.md ${destroot}${prefix}/share/doc/${name}/
+}
