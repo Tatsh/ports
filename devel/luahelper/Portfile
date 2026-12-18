@@ -1,0 +1,57 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/Tencent/LuaHelper 15c9fac58a73c6f780257c81664a03b52d941f9d
+name                luahelper
+version             20241104
+revision            0
+categories          devel lua
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             BSD MIT
+
+description         Lua language server with diagnostics, completion and refactoring.
+
+long_description    LuaHelper is a Lua language server (LSP) with code completion, go to \
+                    definition, find references, rename, hover, diagnostics and formatting. Lua \
+                    standard library annotations are installed in ${prefix}/share/${name}/server, \
+                    so point the client's plugin path at ${prefix}/share/${name} to use them.
+
+checksums           ${distname}${extract.suffix} \
+                        rmd160  61a0d836c21892584d5ee8f383c685be6acf2341 \
+                        sha256  baa3c12715bf439a0883258a62faf0e7202a89cfadb056861cc6f170b3e087ea \
+                        size    48035370
+
+go.vendors          golang.org/x/text \
+                        lock    v0.3.5 \
+                        rmd160  2bc41a433ef7cbbf321afed39256a65d43ef3c8b \
+                        sha256  148ec80befd0392454a5d7756abcebeb74f863e6e4b1e1ff63bbe06c2b49e120 \
+                        size    8349629 \
+                    github.com/yinfei8/jrpc2 \
+                        lock    v0.13.1 \
+                        rmd160  6adacf075901878deaa10c5d31bc9c89d6426131 \
+                        sha256  701cb36e9fd1778b4a2fca1df602aa0f8e7d0067ea664f660e6855d992db0a58 \
+                        size    73977 \
+                    golang.org/x/sync \
+                        lock    09787c993a3a \
+                        rmd160  8fa56b73df8b79d38a9775973a7493782a58b30d \
+                        sha256  7f6aeffe9f1776a0f268ba2ec2330262b45835080c0d497d35b2330b215fe949 \
+                        size    18738
+
+# The Go module (named luahelper-lsp, not a URL) is in a subdirectory.
+post-extract {
+    ln -s ${worksrcpath}/luahelper-lsp ${gopath}/src/luahelper-lsp
+}
+
+build.dir           ${gopath}/src/luahelper-lsp
+build.args          -o ${name} .
+
+destroot {
+    xinstall -m 0755 ${build.dir}/${name} ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/${name}/server
+    copy ${worksrcpath}/luahelper-vscode/server/meta ${destroot}${prefix}/share/${name}/server/
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} CHANGELOG LICENSE README.md ${docdir}/
+}
