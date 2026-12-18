@@ -1,0 +1,53 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        perfect-dark-pc-port perfect_dark a4b58e6dd14d5842d588e9841efa8bceb8b86fc3
+github.tarball_from archive
+name                perfect-dark
+version             20261027
+revision            0
+categories          games
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Native port of the Nintendo 64 game Perfect Dark.
+long_description    This is a native port of Perfect Dark based on the decompilation of the \
+                    Nintendo 64 game. It needs a ROM of the original game.
+
+checksums           rmd160  c69a382251be76d687442ce2c18d48b2df7b12f8 \
+                    sha256  3bb038647afe0e56bceac2d19a73423c904fd94a383375c82aac40e576afa249 \
+                    size    30044113
+
+depends_build-append \
+                    port:python313
+depends_lib-append  port:libsdl2 \
+                    port:zlib
+
+# The asset header generators are Python scripts run through /usr/bin/env python3.
+post-patch {
+    foreach f [glob ${worksrcpath}/tools/assetmgr/mk*] {
+        reinplace "1s|^#!.*|#!${prefix}/bin/python3.13|" ${f}
+    }
+}
+
+# ROMID selects the region whose ROM the executable reads: ntsc-final is the US release.
+configure.args-append \
+                    -DROMID=ntsc-final
+
+# Upstream has no install rules; the executable is pd.<arch> (next to the pd.cbp project file).
+destroot {
+    set bin [lindex [glob -types {f x} ${build.dir}/pd.*] 0]
+    xinstall -m 0755 ${bin} ${destroot}${prefix}/bin/${name}
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+Put your Perfect Dark (US, final) ROM in\
+ ~/Library/Application Support/perfectdark/data/pd.ntsc-final.z64. Settings and saves are kept\
+ in ~/Library/Application Support/perfectdark.
+"
+
+livecheck.type      none
