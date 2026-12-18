@@ -4,16 +4,16 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           libretro_core 1.0
 
-github.setup        libretro mame2003-plus-libretro 2a60eda71ae0fea543a76a43b5d58086a5485256
+github.setup        libretro mame2003-plus-libretro f77abd2fb02109c9836aa723f2948b033e9fdbb0
 github.tarball_from archive
 name                libretro-mame2003-plus
-version             20261119
+version             20261208
 revision            0
 
 license             Restrictive/Distributable
 description         Arcade emulator (MAME 0.78 with extra features) as a libretro core.
 long_description    {*}${description}
 
-checksums           rmd160  056d745ea537cba1b43835b9262d353d7ee4720a \
-                    sha256  e305bc645bef269064412c32c46836dd015e247f14da70790e8afcee7936e501 \
-                    size    34155661
+checksums           rmd160  2271d79e55b3b9619f8575c3da7146140deb3399 \
+                    sha256  ee1e78f1e028e4b4c19141e6004696697210440aea2dd0f59cb5ed93fd40a50c \
+                    size    34226292
