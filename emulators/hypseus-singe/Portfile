@@ -1,0 +1,66 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        DirtBagXon hypseus-singe 3.0.2 v
+github.tarball_from archive
+revision            0
+categories          emulators games
+platforms           darwin linux freebsd
+license             GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Multiple arcade laserdisc game emulator (Daphne/Singe fork).
+long_description    Hypseus Singe is a fork of the Daphne arcade laserdisc emulator with SDL3, \
+                    Singe 1 and 2 support and many fixes. It plays games such as Dragon's Lair \
+                    and Space Ace from their laserdisc video.
+
+checksums           rmd160  6b27ec9959976b8eec33e7993bd9151186f2bd2a \
+                    sha256  75bed6db3563d5187718fbee6c41d4f6a6506ad24a23e4659573058448d09688 \
+                    size    14584349
+
+# The bundled libmpeg2 is bootstrapped with libtoolize and autoreconf. Vorbis is required by the
+# CMake files but nothing links to it.
+depends_build-append \
+                    port:autoconf \
+                    port:automake \
+                    port:libogg \
+                    port:libtool \
+                    port:libvorbis \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:libzip \
+                    port:SDL3 \
+                    port:SDL3_image \
+                    port:SDL3_mixer \
+                    port:SDL3_ttf \
+                    port:zlib
+
+cmake.source_dir    ${worksrcpath}/src
+
+# The bundled libmpeg2 archive is found relative to a build directory inside the source tree.
+post-patch {
+    reinplace {s|URL ../../../src/3rdparty/|URL ${CMAKE_SOURCE_DIR}/3rdparty/|} \
+        ${worksrcpath}/src/cmake/modules/BuildLibMPEG2.cmake
+}
+
+# The internal libraries depend on each other in a cycle, which CMake only allows for static
+# libraries.
+configure.args-append \
+                    -DBUILD_SHARED_LIBS=OFF
+
+destroot {
+    xinstall -m 0755 ${build.dir}/hypseus ${destroot}${prefix}/bin/
+    set data ${destroot}${prefix}/share/hypseus
+    xinstall -d ${data} ${destroot}${prefix}/share/doc/${name}
+    foreach d {fonts midi pics roms sound} {
+        copy ${worksrcpath}/${d} ${data}/
+    }
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+The data files are in ${prefix}/share/hypseus. Run games with\
+'hypseus <game> <ldp> -homedir ${prefix}/share/hypseus ...' or copy that directory to a\
+writable location and point -homedir there.
+"
