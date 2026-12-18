@@ -1,0 +1,46 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        elm compiler 0.19.4
+github.tarball_from releases
+name                elm
+revision            0
+categories          lang www
+license             BSD
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Compiler for Elm, a functional language for reliable web apps.
+long_description    Elm is a delightful language for reliable web applications: it compiles \
+                    to JavaScript with no runtime exceptions and friendly error messages. This \
+                    installs upstream's prebuilt compiler (building it needs GHC and cabal).
+homepage            https://elm-lang.org
+supported_archs     x86_64 arm64
+platforms           {darwin >= 20}
+installs_libs       no
+
+set elm_arch        [expr {${configure.build_arch} eq "arm64" ? "arm" : "x64"}]
+distname            elm-${version}-mac-${elm_arch}
+extract.suffix      .gz
+
+if {${elm_arch} eq "arm"} {
+    checksums       rmd160  dcf9809b5fc0813ae6c0ba731f61224ef9b32b3c \
+                    sha256  e89cee00774ca0d0c2c682f82174afffeff437ebccb2da27f27a31b166e397e5 \
+                    size    15267725
+} else {
+    checksums       rmd160  b0e48271baf02fed3c4c79117a495dceb08c00e7 \
+                    sha256  a50797e88dbbfe9454987c28c3d4190932004cb2c4d0fcb4dccff5c839dc8578 \
+                    size    4516716
+}
+
+extract.mkdir       yes
+extract {
+    system -W ${worksrcpath} "/usr/bin/gzip -dc [shellescape ${distpath}/${distfiles}] > elm"
+}
+
+use_configure       no
+build {}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/elm ${destroot}${prefix}/bin/
+}
