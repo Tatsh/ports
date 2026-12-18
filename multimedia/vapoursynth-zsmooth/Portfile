@@ -5,7 +5,7 @@ PortGroup           github 1.0
 PortGroup           vapoursynth_plugin 1.0
 PortGroup           zig_toolchain 1.0
 
-github.setup        adworacz zsmooth 0.20.0
+github.setup        adworacz zsmooth 0.20.1
 github.tarball_from archive
 name                vapoursynth-zsmooth
 license             MIT
@@ -30,10 +30,10 @@ set zig_system_dir  ${workpath}/zig-system
 master_sites-append https://github.com/dnjulek/vapoursynth-zig/archive/:vszig
 distfiles-append    ${vszig_commit}.tar.gz:vszig
 
-checksums           zsmooth-0.20.0.tar.gz \
-                    rmd160  718e816a06d518b3c4f840a346f9f16bbad2fee5 \
-                    sha256  218d141fe0b0e1cac2c6a16f2d653dd2fb4ea6f0b8d0792232dbbe2107469600 \
-                    size    201865 \
+checksums           zsmooth-0.20.1.tar.gz \
+                    rmd160  6300780e572766690dfc254fb02c35d3f6d9522b \
+                    sha256  7049b85bcce770713034879141fdf29c89832e8c1d90d844789b8c6659197684 \
+                    size    201878 \
                     344caabeae1f4168b69ea6975d6ef244583e7c63.tar.gz \
                     rmd160  8a13382a752dc414cdd5f553fe1462fa695c4d18 \
                     sha256  385dd211a8e98d0cfd78199d5e1cb93ff442558d4fec789aef247310ca974689 \
