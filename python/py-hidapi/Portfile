@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-hidapi
-version             0.15.0
+version             0.16.0
 revision            0
 license             {BSD GPL-3}
 categories          python devel
@@ -16,9 +16,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            ${python.rootname}-${version}
 
-checksums           rmd160  41dc21645d649379b1db097c7c5cb385e95a1e51 \
-                    sha256  ecbc265cbe8b7b88755f421e0ba25f084091ec550c2b90ff9e8ddd4fcd540311 \
-                    size    184995
+checksums           rmd160  d81011bc6adc2a18756a78b6e29158b3a389166f \
+                    sha256  b5c05863d2beacd47a859b2ea161852e5b7e08ef18430fe8f305ec5283132cdc \
+                    size    210846
 
 python.versions     310 311 312 313 314 315
 
