@@ -1,0 +1,48 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+# Upstream has never tagged a release, so this is a snapshot of the default branch.
+github.setup        xerub img4lib 69772c72f3c08f021ec9fa4c386f2b3df60a38b7
+github.tarball_from archive
+version             1.0.20211128
+revision            0
+categories          devel
+# Upstream publishes no licence for its own code; libDER and corecrypto are Apple's.
+license             Restrictive APSL-2
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Tool for Apple IMG4 firmware containers.
+long_description    img4 extracts, decrypts, decompresses and repacks the payloads of Apple IMG4, IM4P \
+                    and IM4M firmware containers, and can validate them against their manifest.
+dist_subdir         ${name}/${version}
+
+checksums           rmd160  d1c1136bf7231a23df39273df7c989586c47b3c5 \
+                    sha256  ce224c5089ff58579950188c12138844ed4a062d046cbe4c29800358e56ba2ab \
+                    size    52362
+
+depends_lib-append  port:lzfse
+
+use_configure       no
+
+# Use CommonCrypto rather than OpenSSL, and MacPorts lzfse rather than libcompression, which the
+# Makefile looks for as /usr/lib/libcompression.dylib and so never finds on macOS 11 or later.
+post-patch {
+    reinplace -E {s/^CFLAGS = /CFLAGS += /; s/ -O2 -I\. -g / -I. /; s/^LDFLAGS = -g$/LDFLAGS +=/} \
+        ${worksrcpath}/Makefile
+}
+
+build.args-append   COMMONCRYPTO=1 \
+                    CC=${configure.cc} \
+                    LD=${configure.cc}
+# The Makefile appends its own flags to these.
+build.env-append    "CFLAGS=${configure.cflags} [get_canonical_archflags cc] -I${prefix}/include" \
+                    "LDFLAGS=${configure.ldflags} [get_canonical_archflags ld]"
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/img4 ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README ${destroot}${prefix}/share/doc/${name}/
+}
+
+livecheck.type      none
