@@ -25,8 +25,8 @@ checksums           rmd160  8eb8f936d4352b93d95aa03eeaa1a2fb435e02e5 \
                     size    29162959
 
 livecheck.type      regex
-livecheck.url       ${homepage}
-livecheck.regex     "<a .*href=\"/googlefonts/roboto-3-classic/releases/tag/v(\\d+\\.\\d+)\">"
+livecheck.url       ${homepage}/releases/latest
+livecheck.regex     {releases/tag/v([0-9]+\.[0-9]+)\"}
 
 worksrcdir
 use_configure           no
