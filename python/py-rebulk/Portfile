@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-rebulk
-version             6.0.2
+version             6.0.4
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            rebulk-${version}
 
-checksums           rmd160  1c9bf1c1534f8f3e19e8742eba57cc9a63cef292 \
-                    sha256  91d792483690aeb249bb56b3357598dd658f0f533066680db8c3e1b6f7dc8929 \
-                    size    59886
+checksums           rmd160  fa97606084994e1792f0f8a7d409602f55977700 \
+                    sha256  9ea1ac67179c3950f15ce66f5958b024433b83909ca8a57f41635df38940c525 \
+                    size    63505
 
 python.versions         313 314 315
 python.pep517_backend   uv
