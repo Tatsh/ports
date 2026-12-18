@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-python-socketio
-version             5.18.1
+version             5.20.0
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            python_socketio-${version}
 
-checksums           rmd160  2873f9d2c90cb1c1620be420f11981bfb27d91ca \
-                    sha256  07ab0e7c94a52833a67af1dc05958ad6fb0de69adc87de9198a61b22588c40d4 \
-                    size    132106
+checksums           rmd160  ad55a9f4af9ba2dbb52f4876801eb62f57fb327c \
+                    sha256  095733dc7d6812ca26befdcaba3972c54c882675fd2bfc428cc6e66bbbe38194 \
+                    size    134993
 
 python.versions         313 314
 python.pep517_backend   setuptools
