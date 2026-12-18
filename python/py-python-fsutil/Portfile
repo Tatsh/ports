@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-python-fsutil
-version             0.18.0
+version             0.19.0
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            python_fsutil-${version}
 
-checksums           rmd160  6a4676ca528a4acc1444067dfdb2278d45f258e7 \
-                    sha256  37d4bcff4f731fbc94566a1cc3f43817c0260d7c687d44f2ff535bb5c10c7985 \
-                    size    33278
+checksums           rmd160  889ea60364a540b09c11728765efbc3b75f2ef26 \
+                    sha256  6c36f2d97d71b0c6cd3c58ccea622b2c78f97e708a76e37d85fd3d4d246b0e7c \
+                    size    36874
 
 python.versions         313 314 315
 python.pep517_backend   setuptools
