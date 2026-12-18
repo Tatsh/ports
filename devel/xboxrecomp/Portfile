@@ -1,0 +1,69 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        sp00nznet xboxrecomp 0.19.0 v
+github.tarball_from archive
+revision            0
+categories          devel emulators
+license             MIT LGPL-2.1+
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Static recompilation toolkit for original Xbox games.
+long_description    xboxrecomp statically recompiles the x86 code of original Xbox executables \
+                    (XBE) to C. This installs its Python tools (XBE parsing, disassembly, \
+                    function identification, lifting to C and more), run as xboxrecomp <tool>, \
+                    and the sources of its runtime (kernel, D3D8, audio, NV2A, APU, USB and \
+                    input layers) that recompiled games build against, in \
+                    ${prefix}/share/${name}.
+
+checksums           rmd160  4e486d5580ff24581a205a4b36c2d6e794693baf \
+                    sha256  24aa0409a5357b6903a6332ccf603058736f15dd93dae48fff1e2d74b3ced257 \
+                    size    2108845
+
+set python_branch   3.14
+set python_version  [string map {. {}} ${python_branch}]
+
+# Games build the runtime from the installed tree, so its libraries are runtime dependencies too.
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:libepoxy \
+                    port:libsdl2 \
+                    path:lib/libssl.dylib:openssl
+depends_run-append  port:python${python_version} \
+                    port:py${python_version}-capstone
+
+# The runtime is only built here as a check; games build their own copy from the installed sources.
+configure.args-append \
+                    -DXBOXRECOMP_BUILD_TESTS=ON
+
+test.run            yes
+
+destroot {
+    set share ${destroot}${prefix}/share/${name}
+    xinstall -d ${share}
+    copy ${worksrcpath}/CMakeLists.txt ${worksrcpath}/include ${worksrcpath}/src \
+        ${worksrcpath}/templates ${worksrcpath}/tools ${share}/
+    # The tools are a package named "tools", run as python -m tools.<name>; keep it out of
+    # site-packages.
+    set fd [open ${destroot}${prefix}/bin/${name} w]
+    puts ${fd} "#!/bin/sh
+\[ -n \"\$1\" \] || { echo \"usage: ${name} <tool> \[args...\]\" >&2; exit 2; }
+tool=\$1
+shift
+PYTHONPATH=\"${prefix}/share/${name}\$\{PYTHONPATH:+:\$\{PYTHONPATH\}\}\" exec ${prefix}/bin/python${python_branch} -m \"tools.\$\{tool\}\" \"\$@\""
+    close ${fd}
+    file attributes ${destroot}${prefix}/bin/${name} -permissions 0755
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} CONTRIBUTING.md CONTRIBUTORS.md LICENSE NOTICE README.md \
+        LICENSES/LGPL-2.1.txt ${docdir}/
+    copy ${worksrcpath}/docs ${docdir}/
+}
+
+notes "
+The tools are run as ${name} <tool> \[args...\], for example ${name} xbe_parser default.xbe.\
+ Some tools have optional dependencies: py${python_version}-unicorn for x86 emulation in the diff\
+ runner, and py${python_version}-numpy and py${python_version}-pefile for the fusion tool.
+"
