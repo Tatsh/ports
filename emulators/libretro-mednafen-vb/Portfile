@@ -4,16 +4,16 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           libretro_core 1.0
 
-github.setup        libretro beetle-vb-libretro d5ae54c8e23b573a3b34e888b2d48a588027e92c
+github.setup        libretro beetle-vb-libretro 3d8052cfee21bf3987545edc684c37f150155d4f
 github.tarball_from archive
 name                libretro-mednafen-vb
-version             20261012
+version             20261203
 revision            0
 
 license             GPL-2
 description         Virtual Boy emulator (Beetle VB) as a libretro core.
 long_description    {*}${description}
 
-checksums           rmd160  2b842ee976bb7f819a31585cb83b5f5f38101c83 \
-                    sha256  ccbed557d3f316c9123f81d1ca5357c5f12100bad6aea3326caefca2a1c08189 \
-                    size    287526
+checksums           rmd160  3811f671e39d967062c20df16d68f1ed695198d8 \
+                    sha256  8e6aeab637ed74b395e3dbd02b66031dd6f0c00cdacd2cc975b06b50111977d1 \
+                    size    301080
