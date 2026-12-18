@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-pykdebugparser
-version             1.10.0
+version             1.10.2
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            pykdebugparser-${version}
 
-checksums           rmd160  6a8d3830d460312572dc0bec9269aba5f954f4ff \
-                    sha256  d21c95d25e36e53b0a0542233bedfec68adf9e8f170bdf3da992e3837664263e \
-                    size    5190162
+checksums           rmd160  cecf23915840a03fc2dae152b17cd53454084387 \
+                    sha256  cac410953a8b56c9fe04703f1cc9c64da75291102d14be03112b21930e7ec516 \
+                    size    5192187
 
 python.versions         313 314 315
 python.pep517_backend   setuptools
