@@ -4,19 +4,19 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           libretro_core 1.0
 
-github.setup        libretro libretro-prboom 4849268e7342494193f2bbf2d0128a751cf58da7
+github.setup        libretro libretro-prboom ab781e69a8bdb1e8b086df960b09a786f69850f1
 github.tarball_from archive
 name                libretro-prboom
-version             20261117
+version             20261122
 revision            0
 
 license             GPL-2
 description         Doom engine (PrBoom) as a libretro core.
 long_description    {*}${description}
 
-checksums           rmd160  a6f88eb86c940bb8d54611777c99015c645a5382 \
-                    sha256  36a069cf09053388d719e2694a509cb8d2d152137b66adbef8fccba8373f8879 \
-                    size    3735700
+checksums           rmd160  50becf44f8f32770f94c4f3cd1f9b7c3b100f072 \
+                    sha256  e22ff0daac2a70989b762a6b7e34f8cccaf6ee3c38e3605fddf5ddb786b1f66c \
+                    size    3872103
 
 post-destroot {
     # The core looks for its data WAD next to the content or in the RetroArch system directory.
