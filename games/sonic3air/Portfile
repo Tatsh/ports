@@ -1,0 +1,93 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           app 1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        Eukaryot sonic3air 26.03.28.0-stable v
+github.tarball_from archive
+version             26.03.28.0
+revision            0
+categories          games
+license             GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Sonic 3 & Knuckles remaster powered by the Oxygen engine.
+long_description    Sonic 3 A.I.R. (Angel Island Revisited) is a fan-made remaster of Sonic 3 & \
+                    Knuckles with widescreen support, extra characters and modding. It needs \
+                    your own copy of the Sonic 3 & Knuckles ROM, which it asks for on the first \
+                    start.
+
+checksums           rmd160  77d4476e175e21710a8d763eabb5cc800676ff41 \
+                    sha256  79970fa9e0c9514294eb560bea0bd74e325d28ab9492b3525894984534e39902 \
+                    size    178388265
+
+# SDL2, zlib, Ogg Vorbis, minizip and Dear ImGui are built from the bundled sources.
+depends_lib-append  port:curl
+
+compiler.cxx_standard 2017
+
+cmake.source_dir    ${worksrcpath}/Oxygen/sonic3air/build/_cmake
+# The CMake files put the executable at ../../../../sonic3air relative to the build directory, which
+# is then Oxygen/sonic3air, next to the game data.
+cmake.build_dir     ${cmake.source_dir}/build
+
+post-patch {
+    # libc++ has std::filesystem in the C++ library; there is no libstdc++fs.
+    reinplace {/target_link_libraries(rmxbase stdc++fs)/d} ${cmake.source_dir}/CMakeLists.txt
+}
+
+# Link Apple's OpenGL framework rather than Mesa's libGL (a GLX implementation for X11).
+configure.pre_args-replace -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_FIND_FRAMEWORK=FIRST
+
+# USE_DISCORD links the Discord Game SDK binary that upstream ships; on macOS the code also checks
+# NO_DISCORD.
+configure.cppflags-append \
+                    -DNO_DISCORD
+# SDL_CCACHE: the bundled SDL otherwise compiles with ccache when it is installed.
+configure.args-append \
+                    -DBUILD_OXYGEN_ENGINEAPP=OFF \
+                    -DSDL_CCACHE=OFF \
+                    -DUSE_DISCORD=OFF
+
+destroot {
+    set src ${worksrcpath}/Oxygen/sonic3air
+    set share ${destroot}${prefix}/share/${name}
+    xinstall -d ${share} ${destroot}${prefix}/libexec/${name}
+    xinstall -m 0755 ${src}/Sonic3AIR ${destroot}${prefix}/libexec/${name}/
+    copy ${src}/data ${src}/scripts ${share}/
+    xinstall -m 0644 ${src}/oxygenproject.json ${share}/
+    # The end user settings rather than the developer ones.
+    xinstall -m 0644 ${src}/_master_image_template/config.json ${share}/
+    # The game reads its data and scripts from the working directory and writes savedata/ and
+    # saves/ there, so run it from a directory of the user's own with links to the data.
+    set fd [open ${destroot}${prefix}/bin/${name} w]
+    puts ${fd} "#!/bin/sh
+d=\"\${HOME}/Library/Application Support/Sonic3AIR\"
+mkdir -p \"\${d}\" || exit 1
+for f in data scripts oxygenproject.json; do
+    \[ -e \"\${d}/\${f}\" \] || ln -s ${prefix}/share/${name}/\${f} \"\${d}/\" || exit 1
+done
+\[ -f \"\${d}/config.json\" \] || cp ${prefix}/share/${name}/config.json \"\${d}/\" || exit 1
+cd \"\${d}\" && exec ${prefix}/libexec/${name}/Sonic3AIR \"\$@\""
+    close ${fd}
+    file attributes ${destroot}${prefix}/bin/${name} -permissions 0755
+    set doc ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${doc}
+    xinstall -m 0644 ${worksrcpath}/README.md ${worksrcpath}/LICENSE ${src}/_master_image_template/Manual.pdf ${doc}/
+}
+
+app.name            Sonic 3 A.I.R.
+app.executable      ${prefix}/bin/${name}
+app.icon            ${worksrcpath}/Oxygen/sonic3air/___internal/icon/app-no-border.png
+
+notes "
+On the first start, Sonic 3 A.I.R. asks for the Sonic 3 & Knuckles ROM\
+ (Sonic_Knuckles_wSonic3.bin). Settings, saves and mods are kept in\
+ ~/Library/Application Support/Sonic3AIR.
+"
+
+livecheck.type      regex
+livecheck.version   ${version}
+livecheck.url       https://github.com/Eukaryot/sonic3air/tags
+livecheck.regex     {archive/refs/tags/v([0-9.]+)-stable\.tar\.gz}
