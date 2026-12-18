@@ -1392,6 +1392,8 @@ liblancedb
 liblego
 liblinkernsbypass
 libloading
+libluajit
+libluv
 liblz
 libm
 libmad
@@ -1467,6 +1469,7 @@ libudev
 libultraship
 libultraship's
 libunicorn
+liburiparser
 libusb
 libuv
 libvaqua
@@ -1515,6 +1518,7 @@ litrs
 livecheck
 liveupdate
 llength
+llhttp
 lmap
 lminizip
 loaderwv
@@ -2255,6 +2259,7 @@ redigo
 redorav
 redream
 redumper
+redux
 reent
 refcell
 refspec
@@ -2653,6 +2658,7 @@ thirdparty
 thiserror
 thome
 thompsonate
+thorvg
 threadpool
 threecreepio
 tiano
@@ -2757,6 +2763,7 @@ upscalers
 urandom
 ureq
 uring
+uriparser
 uritemplate
 urldecode
 urlencoding
