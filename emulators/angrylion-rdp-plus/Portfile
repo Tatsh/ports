@@ -1,0 +1,58 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        ata4 angrylion-rdp-plus 1.6 v
+github.tarball_from archive
+revision            0
+categories          emulators games graphics
+# Derived from angrylion's MAME-licensed RDP code: no commercial redistribution.
+license             Restrictive
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Accurate low-level N64 RDP graphics plugin (angrylion RDP Plus) for Mupen64Plus.
+long_description    A conservative fork of angrylion's pixel-accurate RDP plugin with \
+                    multi-threaded rendering and an OpenGL 3.3 core output. This port installs \
+                    the Mupen64Plus video plugin.
+
+checksums           rmd160  41bf4b433045d8579bc0d5a7376a5f3a5885cd5d \
+                    sha256  f4f65535da77e994b7da3502bf062f89ed45608be903882378030d3a301dea67 \
+                    size    120974
+
+# A plugin loaded by the Mupen64Plus core; it bundles the plugin API headers.
+depends_run-append  port:mupen64plus
+
+# make_version.py reads Git metadata, which the archive lacks; write version.h here so CMake does
+# not need Python.
+post-patch {
+    set f ${worksrcpath}/src/core/version.h
+    copy ${f}.in ${f}
+    reinplace -E "s/@GIT_BRANCH@/master/; s/@GIT_TAG@/v${version}/; s/@GIT_COMMIT_HASH@//; s/@GIT_COMMIT_DATE@//" ${f}
+    reinplace -E {s/^find_package\(PythonInterp 3\.2 REQUIRED\)$//; s/^    find_package\(PythonLibs\)$//} \
+        ${worksrcpath}/CMakeLists.txt
+    reinplace {s|COMMAND$|COMMAND true|} ${worksrcpath}/CMakeLists.txt
+}
+
+# parallel.cpp uses std::runtime_error without including <stdexcept>.
+configure.cxxflags-append \
+                    -include stdexcept
+
+# macOS's OpenGL, not Mesa's libGL from ${prefix}/lib, which needs X11.
+configure.args-append \
+                    -DOPENGL_gl_LIBRARY=${configure.sdkroot}/System/Library/Frameworks/OpenGL.framework \
+                    -DOPENGL_INCLUDE_DIR=${configure.sdkroot}/System/Library/Frameworks/OpenGL.framework
+
+destroot {
+    xinstall -d ${destroot}${prefix}/lib/mupen64plus
+    set lib ${destroot}${prefix}/lib/mupen64plus/mupen64plus-video-angrylion-plus.dylib
+    xinstall -m 0755 ${build.dir}/mupen64plus-video-angrylion-plus.dylib ${lib}
+    system "install_name_tool -id ${prefix}/lib/mupen64plus/[file tail ${lib}] ${lib}"
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} CREDITS.txt {MAME License.txt} README.md \
+        ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+Select the plugin with: mupen64plus --gfx mupen64plus-video-angrylion-plus <ROM>
+"
