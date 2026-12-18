@@ -1,0 +1,38 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        TamaribaEmu OpenPS2BIOS 0.8 v
+github.tarball_from releases
+name                openps2bios
+revision            0
+categories          emulators
+license             MIT
+platforms           any
+supported_archs     noarch
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Open-source replacement PlayStation 2 BIOS for emulators.
+long_description    OpenPS2BIOS is an open-source replacement for the PlayStation 2 BIOS, \
+                    usable with PlayStation 2 emulators such as PCSX2 and Play!.
+
+# The distfile is a raw 4 MiB BIOS image, not an archive.
+distname            OpenPS2BIOS-${version}
+extract.suffix      .bin
+extract.only
+
+checksums           rmd160  80e9494dfdb5d8df5d785ecd84254a626ef16cb0 \
+                    sha256  6d3237c86daf6572d020c26e61d9e4802283b051efee181ba74889b1d83436e4 \
+                    size    4194304
+
+use_configure       no
+
+build {}
+
+destroot {
+    xinstall -d ${destroot}${prefix}/share/${name}
+    xinstall -m 0644 ${distpath}/${distfiles} ${destroot}${prefix}/share/${name}/OpenPS2BIOS.bin
+}
+
+notes "The BIOS image is installed at ${prefix}/share/${name}/OpenPS2BIOS.bin. Point your PS2\
+emulator (for example pcsx2) at it."
