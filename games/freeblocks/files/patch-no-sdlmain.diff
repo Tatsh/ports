@@ -1,0 +1,15 @@
+--- CMakeLists.txt
++++ CMakeLists.txt
+@@ -117,11 +117,7 @@ Set (FREEBLOCKS_HEADERS
+     ./src/sys.h
+ )
+ 
+-if(APPLE)
+-	set(FREEBLOCKS_EXTRA ./pkg/osx/SDLMain.m ./pkg/osx/SDLMain.h)
+-	set_source_files_properties(./pkg/osx/SDLMain.m PROPERTIES LANGUAGE C)
+-	set(EXTRA_LIBRARIES "-framework Carbon -framework IOKit")
+-endif()
++# SDLMain.m is SDL 1.2's Cocoa main(); SDL2 needs none on macOS.
+ 
+ Add_Executable (freeblocks ${FREEBLOCKS_SOURCES} ${FREEBLOCKS_HEADERS} ${FREEBLOCKS_EXTRA})
+ 

@@ -1,0 +1,39 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        dorkster freeblocks ec356b404a0b983a2108a278b24271cab1801805
+github.tarball_from archive
+version             0.5.20261001
+revision            0
+categories          games
+# Code GPL-3+; graphics and music CC-BY-3/CC0; Alegreya font OFL-1.1.
+license             GPL-3+ CC-BY-3 public-domain OFL-1.1
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Puzzle game similar to Tetris Attack.
+long_description    FreeBlocks is a puzzle game similar to Tetris Attack (Panel de Pon): swap \
+                    blocks to line up three or more of the same colour before the stack reaches \
+                    the top.
+
+checksums           rmd160  592791420c0dc0e0819a034fba7eea0a65e7731a \
+                    sha256  e811855ec8d58b0e3fc49bdd591f7dc989356b9a9e37ea8fd6fc211a9c5e7403 \
+                    size    19868038
+
+depends_lib-append  port:libsdl2 \
+                    port:libsdl2_image \
+                    port:libsdl2_mixer \
+                    port:libsdl2_ttf
+
+patchfiles          patch-no-sdlmain.diff
+
+configure.args-append \
+                    -DDATADIR=share/${name}
+
+post-destroot {
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} COPYING README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+github.livecheck.branch master
