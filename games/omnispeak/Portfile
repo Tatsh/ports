@@ -1,0 +1,38 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        sulix omnispeak 1.1 v
+github.tarball_from archive
+revision            0
+categories          games
+license             GPL-2+
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Reimplementation of Commander Keen in Keen Dreams and Keen 4-6.
+long_description    Omnispeak is an open source reimplementation of Commander Keen in Keen \
+                    Dreams and Commander Keen 4, 5 and 6. It needs the data files of the \
+                    original games (the Keen 4 shareware episode is freely available).
+
+checksums           rmd160  6e93b42b12ac4a4b4c465cff2eb4d6a3c2254025 \
+                    sha256  1db9e3d740ee816e0ba784cd5147c29ad3b1ebf1a694cdf6324df7cb439ba028 \
+                    size    3402722
+
+depends_lib-append  port:libsdl2
+
+# The default sdl2gl renderer links -lGL, which does not exist on macOS.
+configure.args-append \
+                    -DRENDERER=sdl2
+
+# Upstream CMake defines no install rule.
+destroot {
+    xinstall -m 0755 ${build.dir}/omnispeak ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} AUTHORS LICENSE README ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+omnispeak needs the data files of the original game in the current directory (or the directory\
+ given with /GAMEPATH). The Keen 4 shareware episode is freely available.
+"
