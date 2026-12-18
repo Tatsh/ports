@@ -4,8 +4,8 @@ PortSystem          1.0
 PortGroup           nodejs 1.0
 
 name                actual-server
-version             26.11.0
-revision            1
+version             26.12.0
+revision            0
 categories          www finance
 license             MIT Apache-2 BSD ISC
 description         Sync server and web client for Actual, a local-first personal finance app.
@@ -13,10 +13,10 @@ long_description    {*}${description} The launchd service listens on 127.0.0.1:5
                     its data in ${prefix}/var/db/actual.
 homepage            https://actualbudget.org
 
-checksums           actual-server-26.11.0-node_modules.tar.xz \
-                    rmd160  b50af7ab08b51f8ce2382ab050c2f129612e89fe \
-                    sha256  b5884d815302d89dfbe7f0f97ec5a72ebbcc12c3dff084373b341ac509dc1f8c \
-                    size    21695612 \
+checksums           actual-server-26.12.0-node_modules.tar.xz \
+                    rmd160  e8a66b61e13c7329897f9a08ab480f6a2a5616ce \
+                    sha256  c134912a68e6e3ae40fa0a79cc76c6ef3ff3a013f5b703795073b284ecbc37d4 \
+                    size    20890504 \
                     node-v22.23.4-headers.tar.gz \
                     rmd160  ccca04ffa26af32e30709dd3ce057de52ea225af \
                     sha256  dc4028dc105e27e5295119dd9da076fca71d5216113e097813f0fb30f59241a5 \
