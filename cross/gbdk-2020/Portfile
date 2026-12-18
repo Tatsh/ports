@@ -1,0 +1,64 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        gbdk-2020 gbdk-2020 4.6.0
+github.tarball_from releases
+revision            0
+categories          cross devel
+# See licenses/ for which license covers which component.
+license             GPL-2+ GPL-3+ MIT Permissive ZLIB
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Game Boy, Sega Master System/Game Gear and NES development kit.
+long_description    GBDK-2020 is a C compiler, assembler, linker and set of libraries for the \
+                    Nintendo Game Boy, Analogue Pocket, Sega Master System, Game Gear, NES and \
+                    MSX, based on SDCC. This installs upstream's prebuilt kit, as GBDK needs its \
+                    own patched SDCC snapshot.
+homepage            https://gbdk.org
+supported_archs     x86_64 arm64
+platforms           {darwin >= 20}
+installs_libs       no
+
+set gbdk_suffix     [expr {${configure.build_arch} eq "arm64" ? "-arm64" : ""}]
+distname            gbdk-macos${gbdk_suffix}
+dist_subdir         ${name}/${version}
+worksrcdir          gbdk
+
+if {${configure.build_arch} eq "arm64"} {
+    checksums       rmd160  f5e000fe58a2f336de30cd3b4ef70538428347fd \
+                    sha256  36bf2b005d5a87c7c343e0ddafb42f53578bf22e52a78f17c4aa74b80e71bc8a \
+                    size    7960127
+} else {
+    checksums       rmd160  8ce9578b29f44ec1a6137b1d03bc41d1fbe8c55e \
+                    sha256  490748e5f100ae2421aef38196ac93c76c2af86efc81edf817bc4d0af725ad44 \
+                    size    7368438
+}
+
+use_configure       no
+build {}
+
+set gbdk_home       ${prefix}/libexec/${name}
+
+destroot {
+    xinstall -d ${destroot}${gbdk_home}
+    foreach dir {bin include lib libexec} {
+        copy ${worksrcpath}/${dir} ${destroot}${gbdk_home}/
+    }
+    # lcc and the sd* tools stay in GBDK_HOME; they would clash with the lcc and sdcc ports, as
+    # would makebin.
+    foreach tool {bankpack gbcompress ihxcheck makecom makenes png2asset png2hicolorgb \
+                  romusage} {
+        ln -s ${gbdk_home}/bin/${tool} ${destroot}${prefix}/bin/${tool}
+    }
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 {*}[glob -directory ${worksrcpath} ChangeLog README asmlnk_manual.txt \
+                             gbdk_manual.pdf sdccman.pdf] ${docdir}
+    copy ${worksrcpath}/licenses ${worksrcpath}/examples ${docdir}/
+}
+
+notes "
+GBDK is installed in ${gbdk_home}. Run its compiler driver as ${gbdk_home}/bin/lcc, or add\
+${gbdk_home}/bin to PATH; if your build needs it, set GBDK_HOME=${gbdk_home}/.
+"
