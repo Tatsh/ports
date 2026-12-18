@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-jetpytools
-version             3.2.0
+version             3.3.2
 license             MIT
 supported_archs     noarch
 platforms           {darwin any}
@@ -13,9 +13,9 @@ description         Collection of general-purpose Python utilities from Jaded En
 long_description    ${description} It is the non-VapourSynth base of vs-jetpack.
 homepage            https://github.com/Jaded-Encoding-Thaumaturgy/jetpytools
 
-checksums           rmd160  104d235bfe80d0f326d331b0f78a8436672e199b \
-                    sha256  d40b52b97e0e891bd827b1d8452f6da1da78f90b1ea814bc21c2117c864a6a79 \
-                    size    28585
+checksums           rmd160  d6aa2c04da541a4f0a0b149f8b421957067ba97a \
+                    sha256  d15134ceb3fd5a6472d62f7afcd7425699ccdcff8cb63e6026ad95d9f98e67b5 \
+                    size    29328
 
 python.versions     313 314
 python.pep517_backend hatch
