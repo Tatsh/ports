@@ -3,7 +3,7 @@
 PortSystem          1.0
 
 name                makemkv
-version             1.18.3
+version             2.1.0
 
 categories          multimedia aqua
 license             Restrictive
@@ -22,19 +22,19 @@ long_description    MakeMKV is your one-click solution to convert video that \
                     nearly on all platforms, and there are tools to convert \
                     MKV files to many formats, including DVD and Blu-ray discs.
 homepage            https://makemkv.com
-supported_archs     x86_64
+supported_archs     arm64 x86_64
 
 set special_dmg     ${name}_v${version}_osx.dmg
 distfiles           ${special_dmg}
-master_sites        https://makemkv.com/download/
+master_sites        https://download.makemkv.com/download/
 
 livecheck.type      regex
 livecheck.url       https://makemkv.com/download/
-livecheck.regex     "MakeMKV (\\d+\\.\\d+\\.\\d+) for Mac OS X"
+livecheck.regex     "MakeMKV (\\d+\\.\\d+\\.\\d+) for macOS"
 
-checksums           rmd160  bd297da5b14a17e93c725e96081842f32199a5a9 \
-                    sha256  2ba5d9a9e281016f58f54de201c2a11da0e1f5b12d1bc854537473568b7ded5b \
-                    size    43703164
+checksums           rmd160  5d8676f33152fcc71d83b3450c7dddde2c762d26 \
+                    sha256  0757119283b4b3f788e0042e82c9919000cab3624fcb1e5f92db1beddd6f0cbb \
+                    size    43857469
 
 depends_extract     bin:expect:expect
 

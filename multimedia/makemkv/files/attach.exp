@@ -1,5 +1,8 @@
 #!/usr/bin/env expect --
 
+# Attaching the disk image can take longer than the default 10 second timeout.
+set timeout 300
+
 spawn hdiutil attach "[lindex $argv 0]" -mountpoint "[lindex $argv 1]" -private -nobrowse -noautoopen -noautofsck -noverify -readonly
 
 expect {
