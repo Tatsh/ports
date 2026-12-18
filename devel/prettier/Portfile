@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           nodejs 1.0
 
 name                prettier
-version             3.10.1
+version             3.10.2
 revision            0
 
 license             MIT Apache-2
@@ -12,8 +12,8 @@ description         Opinionated code formatter.
 long_description    {*}${description}
 homepage            https://prettier.io
 
-checksums           rmd160  fb8b9cec15a6d8e3bf50998f552a1552acd618d0 \
-                    sha256  83b5bb24ade0105e5f8e0b618e15133077b48fae90032f5b9a31164011825b76 \
-                    size    7235100
+checksums           rmd160  033f8507b7056ca0103720454b94d9d54302d122 \
+                    sha256  45f42866b12b5a050128d254909107d012360eaf025eb502e7afa46966bafa7c \
+                    size    7172932
 
 nodejs.bins         {prettier node_modules/prettier/bin/prettier.cjs}
