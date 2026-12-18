@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           cargo_fetch 1.0
 PortGroup           github 1.0
 
-github.setup        xemu-project xemu 0.8.139 v
+github.setup        xemu-project xemu 0.8.141 v
 github.tarball_from archive
 categories          emulators games
 license             GPL-2 MIT
@@ -21,7 +21,7 @@ set keycodemapdb_rev    f5772a62ec52591ff6870b7e8ef32482371f22c6
 set nv2a_vsh_cpu_rev    89315e8eff62605d2a96fe14429ebeac1dacaa8c
 set imgui_rev           b911105fca3ca1b025706dd168e5798070f143a1
 set implot_rev          8553562dbb2025fd520f4bed57b094767b96c670
-set tomlplusplus_rev    30172438cee64926dc41fdd9c11fb3ba5b2ba9de
+set tomlplusplus_rev    efd80e03356af65c7d4e61c56ffb326b34f8d0f4
 set genconfig_rev       42f85f9a2457e61d7e32542c07723565a284fcd6
 set softfloat_rev       b64af41c3276f97f0e181920400ee056b9c88037
 set testfloat_rev       e7af9751d9f9fd3b47911f51a5cfd08af256a9ab
@@ -36,7 +36,7 @@ master_sites-append https://gitlab.com/qemu-project/keycodemapdb/-/archive/${key
                     https://github.com/mborgerson/genconfig/archive/${genconfig_rev}.tar.gz?dummy=:genconfig \
                     https://gitlab.com/qemu-project/berkeley-softfloat-3/-/archive/${softfloat_rev}/:softfloat \
                     https://gitlab.com/qemu-project/berkeley-testfloat-3/-/archive/${testfloat_rev}/:testfloat \
-                    https://github.com/mborgerson/dsp56300/archive/refs/tags/v${dsp_version}.tar.gz?dummy=:dsp
+                    https://github.com/xemu-project/dsp56300/archive/refs/tags/v${dsp_version}.tar.gz?dummy=:dsp
 distfiles-append    keycodemapdb-${keycodemapdb_rev}.tar.bz2:keycodemapdb \
                     nv2a_vsh_cpu-${nv2a_vsh_cpu_rev}.tar.gz:nv2a \
                     imgui-${imgui_rev}.tar.gz:imgui \
@@ -47,10 +47,10 @@ distfiles-append    keycodemapdb-${keycodemapdb_rev}.tar.bz2:keycodemapdb \
                     berkeley-testfloat-3-${testfloat_rev}.tar.bz2:testfloat \
                     dsp56300-${dsp_version}.tar.gz:dsp
 
-checksums           xemu-0.8.139.tar.gz \
-                    rmd160  f84f847c4646117a2699301f76b6bb876db6c5da \
-                    sha256  bb4b3288b08cb5ffe96c4b7ac55c0e757cee1cad1685ec83059c8ce7a5e57b8d \
-                    size    42688809 \
+checksums           xemu-0.8.141.tar.gz \
+                    rmd160  e97e235483062159bfa2cfc47c135676c3767ead \
+                    sha256  1be6918d19aa0af995f72f3b4b29a9b2565fcee6e46557dd670305fec1dfe16e \
+                    size    42693894 \
                     keycodemapdb-f5772a62ec52591ff6870b7e8ef32482371f22c6.tar.bz2 \
                     rmd160  a23ba2503c85861880efce231b233542ec01e0bb \
                     sha256  691da1b79d10dc8c1432a621db3115ec794f990e7f70827c1ca10718a64b8577 \
@@ -67,10 +67,10 @@ checksums           xemu-0.8.139.tar.gz \
                     rmd160  f450c09b83c606b1d3a31621ffedda88b519b32e \
                     sha256  6a0a8551d43bbf28834cad23978c07e5071804e730855b612619c2314a53737a \
                     size    138487 \
-                    tomlplusplus-30172438cee64926dc41fdd9c11fb3ba5b2ba9de.tar.gz \
-                    rmd160  22205d0aab6ee865a25fe9e7204fca03e37173b1 \
-                    sha256  291254ffe7f2433f90deef878d0d9335534a350a958ea23ecf511b7b2277bf7f \
-                    size    1295179 \
+                    tomlplusplus-efd80e03356af65c7d4e61c56ffb326b34f8d0f4.tar.gz \
+                    rmd160  7524a49f21f3c6e3a452bff59da053b2e4768a24 \
+                    sha256  036275301932ec0991885c59d38e8850a119a219b9dc543101432bbcc1f21207 \
+                    size    1550144 \
                     genconfig-42f85f9a2457e61d7e32542c07723565a284fcd6.tar.gz \
                     rmd160  34705a43bded442e2e3c487a1127b8a3dbec629e \
                     sha256  645a7148dfd7293d870191448f1690638f2b93633725e8f60c32c3e812362052 \
