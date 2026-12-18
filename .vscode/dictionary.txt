@@ -39,6 +39,7 @@ aloader
 alsa
 alti
 altserver
+aluedeke
 amiri
 analyzer
 analyzers
@@ -164,6 +165,7 @@ binaryornot
 bincomp
 bincookie
 bindgen
+bindir
 binpath
 binrw
 binutils
@@ -243,12 +245,14 @@ cdrtools
 cdvd
 cdvdcontrol
 cemu
+cenkalti
 certifi
 cespare
 cesu
 cexpr
 cffi
 cffixed
+cfgv
 cflags
 cfloat
 cglue
@@ -309,8 +313,10 @@ colorlog
 colors
 colorstring
 comkey
+commandlineparser
 commitgraph
 commitizen
+commoncrypto
 compileall
 concurrentqueue
 condtype
@@ -328,6 +334,7 @@ copypasta
 copytime
 corasick
 coreaudio
+corecrypto
 coreml
 coremltools
 coreutils
@@ -338,6 +345,7 @@ cpath
 cpio
 cppdumper
 cppflags
+cppinspector
 cpubits
 cpufeatures
 cpuid
@@ -353,6 +361,7 @@ crossplatformbuild
 crossterm
 cryoglyph
 cryptopp
+cspec
 csscolorparser
 cssq
 cstdint
@@ -368,18 +377,22 @@ cunet
 cupaloy
 cuyler
 cvbs
+cxxdemangler
 cxxfilt
 cxxflags
 cxxlib
 cyclopts
+cygstart
 cyphar
 cython
 cznic
 daachorse
 daedalusx
+daggerate
 dakrk
 dalek
 dallow
+danielpaulus
 dannav
 danwakefield
 dargparse
@@ -451,6 +464,7 @@ denable
 denoiser
 denoises
 denoising
+dependencymodel
 depklite
 deprotect
 deque
@@ -494,6 +508,7 @@ distr
 distutils
 djava
 djbig
+djkaty
 djpeg
 dlazy
 dlclark
@@ -526,9 +541,11 @@ dncnn
 dndebug
 dnfile
 dnjulek
+dnlib
 dnon
 docdir
 dockutil
+docopt
 docstrfmt
 docstrings
 donnx
@@ -612,6 +629,7 @@ eglantineroom
 egui
 ehthumbs
 eigen
+elazarl
 elementpath
 eleonore
 elfio
@@ -681,6 +699,8 @@ fenc
 fetchcontent
 fexperimental
 fftw
+fidb
+fidbf
 fiddlesoft
 filedescriptor
 filelock
@@ -730,6 +750,7 @@ fordpass
 fourcc
 fpath
 fpermissive
+frankban
 freeband
 freeglut
 freeintv
@@ -778,6 +799,7 @@ gcdb
 gcfg
 gdbserver
 gdiextract
+gdshader
 gdtbuilder
 gdwarf
 gearboy
@@ -801,8 +823,10 @@ getrandom
 getsentry
 gevent
 gflags
+gfxdis
 ggrs
 ghash
+ghid
 ghidra
 ghidra's
 ghidraapple
@@ -812,7 +836,9 @@ ghidraorbis
 ghidrascripts
 ghidratrace
 ghidriff
+ghidrust
 ghinstallation
+ghwd
 gickup
 gidgethub
 gidgetlab
@@ -825,7 +851,9 @@ gitcl
 gitea
 githubv
 gitlabclient
+gitlogue
 gitpython
+gitsweep
 giwty
 gjson
 glanceapp
@@ -863,6 +891,7 @@ gonetz
 googlefonts
 gookit
 goosefs
+gopacket
 gopath
 goph
 gopkg
@@ -881,6 +910,7 @@ gpgconf
 gprofng
 gqlgen
 gradlew
+grandcat
 graphengine
 greenpy
 griffelib
@@ -895,6 +925,7 @@ guidocella
 guillotiere
 guinpin
 gulrak
+gvisor
 hackerb
 hactool
 halfbrown
@@ -930,6 +961,7 @@ hlslpp
 hmac
 honor
 hotdir
+howett
 hpke
 hqdn
 hrydgard
@@ -974,6 +1006,7 @@ iinclude
 iiqqqq
 imageio
 imdario
+imerge
 imgbb
 imgref
 imgui
@@ -1033,6 +1066,7 @@ itunesnp
 ixdtf
 jackc
 jakcron
+jansson
 jaraco
 jasonliu
 javac
@@ -1135,6 +1169,7 @@ lassign
 launchable
 lbotan
 ldconfig
+ldefs
 ldflags
 ldlibs
 ldmakit
@@ -1185,6 +1220,7 @@ libgcc
 libgcc's
 libgfxd
 libgif
+libgit
 libgomp
 libguicommon
 libiberty
@@ -1333,12 +1369,14 @@ lstsq
 lsusb
 luabridge
 luajit
+luapatch
 lufia
 lugaresi
 luma
 lunasvg
 lunchy
 lunicorn
+lunixbochs
 lvandeve
 lwip
 lxml
@@ -1371,6 +1409,7 @@ manatools
 mandiant
 mandir
 mangerlahn
+manualindexfile
 mapfile
 maplit
 mapstructure
@@ -1379,6 +1418,7 @@ markdownify
 markitdown
 marlliton
 marmelroy
+maroo
 martinus
 marzer
 masp
@@ -1425,6 +1465,7 @@ michaeldfallen
 micromdm
 microprofile
 mido
+miekg
 miette
 mikke
 mileusna
@@ -1470,6 +1511,7 @@ moka
 moltenvk
 monostate
 mooncat
+moschip
 mosen
 motionmask
 mountpoint
@@ -1544,10 +1586,15 @@ ndebug
 nego
 neko
 neobrain
+netcore
+netcoreapp
 netfs
+netlink
 netnode
+netns
 netp
 netrc
+netstandard
 networkx
 neverpanic
 newlib
@@ -1566,6 +1613,7 @@ nlohmann
 nlzy
 nmicmpd
 nnedi
+nneonneo
 nntplib
 noarch
 noautofsck
@@ -1604,6 +1652,7 @@ ntempest
 ntlmssp
 nuanceur
 nucleo
+nugets
 nullptr
 numba
 numcpus
@@ -1714,6 +1763,7 @@ phasher
 phhusson
 philhofer
 picofe
+pierrec
 pilrc
 pipcl
 pipx
@@ -1724,6 +1774,7 @@ pkgdir
 pkgname
 pkgs
 pklite
+platformabstractions
 platformdirs
 plistlib
 pluggy
@@ -1769,6 +1820,7 @@ primefield
 primeorder
 priv
 proc
+processorspec
 procexp
 procmacros
 prodash
@@ -1783,6 +1835,7 @@ protoc
 protocolbuffers
 pseudorand
 psimd
+pspec
 psutil
 psvpfsparser
 psvpfstools
@@ -1912,6 +1965,7 @@ quazip
 quic
 quickcheck
 quickpvr
+quicktest
 rabbitizer
 radare
 ranav's
@@ -1991,6 +2045,7 @@ resb
 reshade
 resolv
 respx
+restapi
 restringer
 resvg
 retargetable
@@ -2012,6 +2067,7 @@ ripcd
 rkyv
 rmcp
 rmull
+rner
 robfig
 roboto
 robotstxt
@@ -2059,6 +2115,7 @@ samplerate
 sansio
 sasl
 sbclaude
+scanlex
 scei
 scenechange
 schamschula
@@ -2146,6 +2203,7 @@ skiplist
 skrifa
 skrooge
 skypjack
+slafile
 slaspec
 slib
 slint
@@ -2176,6 +2234,7 @@ soffes
 softbuffer
 softfloat
 softmmu
+songgao
 sortedcontainers
 sottile
 sounddevice
@@ -2213,6 +2272,7 @@ srmdnv
 srtp
 ssim
 ssimulacra
+sslmate
 ssooidc
 sstream
 stachenov
@@ -2235,6 +2295,7 @@ stfs
 stfu
 stormlib
 strck
+strcpy
 stretchr
 strfmt
 strftime
@@ -2243,6 +2304,7 @@ stringutils
 strsed
 strsim
 strtab
+struc
 stylesheet
 subclassing
 subosito
@@ -2277,6 +2339,7 @@ sysinfo
 syst
 sysutils
 sysv
+tadglines
 taglib
 tagptr
 takedown
@@ -2340,6 +2403,7 @@ tmpbuild
 tmpdest
 tmpl
 tnfoview
+tocref
 tolower
 tomcrypt
 tomli
@@ -2371,6 +2435,7 @@ ttml
 tukaani
 tungstenite
 twox
+typeextensions
 typenum
 typer
 typeutils
@@ -2391,6 +2456,7 @@ uncc
 underscorize
 undmg
 unecm
+unhappychoice
 unic
 unicase
 unidecode
@@ -2412,12 +2478,14 @@ urlencoding
 urllib
 usbkill
 usbmodem
+usbmuxd
 useragent
 usvg
 uthash
 util's
 utls
 uvicorn
+valuetuple
 valyala
 vanced
 vanced's
@@ -2442,6 +2510,7 @@ vimrc
 vinniefalco
 virtualjaguar
 virtualwebauthn
+vishvananda
 vitasdk
 vitc
 vite
@@ -2512,6 +2581,7 @@ wezterm
 wfuse
 wgpu
 whats
+whitestar
 widestring
 wiimm
 wiimms
@@ -2558,6 +2628,7 @@ wwylele
 wxconfig
 wxwidgets
 xanzy
+xapk
 xattr
 xbyak
 xcassets
@@ -2578,6 +2649,7 @@ xebyte
 xemu
 xenos
 xenova
+xerub
 xexloaderwv
 xexp
 xfennec
