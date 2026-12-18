@@ -4,18 +4,18 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           libretro_core 1.0
 
-github.setup        drhelius Gearsystem 49ab4f545d9c57c3b785a8bb633f4ca672698d05
+github.setup        drhelius Gearsystem 6228ee003f6c158ba3170d8e8004a84e3305beac
 github.tarball_from archive
 name                libretro-gearsystem
-version             20261118
+version             20261208
 revision            0
 
 license             GPL-3+
 description         Sega Master System, Game Gear and SG-1000 emulator (Gearsystem) as a libretro core.
 long_description    {*}${description}
 
-checksums           rmd160  85de33004ac4c12530bda552dde1bcc1cf17f52b \
-                    sha256  8c94109cb1f8d2de39f773af7c13a4a304d9098f9115e8196efed2f90b808bff \
-                    size    8653814
+checksums           rmd160  37fada1e798a7adba8b56b54c7b108692f354a5c \
+                    sha256  a3d4e695fbb1d496a5deb8db6751e6c086701754ce56d48e1cefa245c72486d8 \
+                    size    8700463
 
 libretro.build_dir  ${worksrcpath}/platforms/libretro
