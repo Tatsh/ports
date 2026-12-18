@@ -3,9 +3,11 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        googlefonts noto-fonts ffebf8c
+# googlefonts/noto-fonts is archived; the fonts are now released monthly from notofonts.
+github.setup        notofonts notofonts.github.io 2026.12.01 noto-monthly-release-
+github.tarball_from archive
 name                noto
-version             20211102
+version             [string map {. {}} ${github.version}]
 revision            0
 
 categories          graphics
@@ -15,13 +17,11 @@ maintainers         {gmail.com:audvare @Tatsh}
 description         Google's font family that aims to support all the world's \
                     languages.
 long_description    ${description}
-homepage            https://github.com/googlefonts/noto-fonts
+homepage            https://fonts.google.com/noto
 
-checksums           rmd160  8913c471f3025808769d7f1bed02ff6a92ed9218 \
-                    sha256  e1106ebaa366eafbe7cf20296396b63c0d648336c6ba5f2eba0e253edee7136f \
-                    size    1014256312
-
-github.livecheck.branch main
+checksums           rmd160  4abdf3e125d3174bd2a2faa5b2947995f678b445 \
+                    sha256  d3b489b0caf5d94c3321946c927ad116275a64a018a82809491f23a2b4c5c43f \
+                    size    1098908694
 
 use_configure           no
 destroot.violate_mtree  yes
@@ -72,9 +72,8 @@ build {}
 
 destroot {
     xinstall -d -m 755 ${destroot}/Library/Fonts
-    foreach dir [glob -nocomplain -directory ${worksrcpath}/hinted/ttf Noto*] {
-        set dir_basename [lrange [split ${dir} /] end end]
-        foreach file [glob -nocomplain -directory ${worksrcpath}/hinted/ttf/${dir_basename} *.ttf] {
+    foreach dir [glob -nocomplain -directory ${worksrcpath}/fonts Noto*] {
+        foreach file [glob -nocomplain -directory ${dir}/hinted/ttf *.ttf] {
             set basename [lrange [split ${file} /] end end]
             if {![file exists ${destroot}/Library/Fonts/${basename}]} {
                 copy ${file} ${destroot}/Library/Fonts/${basename}
