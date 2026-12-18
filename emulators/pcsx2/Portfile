@@ -5,9 +5,9 @@ PortGroup           cmake 1.1
 PortGroup           github 1.0
 PortGroup           qt6 1.0
 
-github.setup        PCSX2 pcsx2 2.8.1 v
+github.setup        PCSX2 pcsx2 2.8.2 v
 github.tarball_from archive
-revision            1
+revision            0
 categories          emulators games
 # Upstream's own GPL-3+ plus the licences of what is built from 3rdparty/ (CC0 as public-domain).
 license             GPL-3+ Apache-2 BSD Boost-1 GPL-2+ ISC LGPL-2.1+ LGPL-3+ MIT OFL-1.1 \
@@ -20,9 +20,9 @@ homepage            https://pcsx2.net/
 supported_archs     x86_64
 platforms           {darwin >= 22}
 
-checksums           rmd160  51386fcc3d9d1662aa6a970e94adf5c65b079f86 \
-                    sha256  57ddcb291785a008351e98e20cb2df9118c9db4f2c4ce03e4b78554fd94bbc83 \
-                    size    23259958
+checksums           rmd160  77ab9e13480cd649fa1c1bc45bead0945ef2b3ea \
+                    sha256  8d1762d568c92198e61a284064d0e5c0d2c6ab1c5bac60ef1330dd0fe44d10a7 \
+                    size    23260938
 
 depends_build-append \
                     port:pkgconfig
