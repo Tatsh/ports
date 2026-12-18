@@ -1,0 +1,50 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+
+name                dethrace
+version             0.11.0
+revision            0
+categories          games
+license             GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Reverse-engineered reimplementation of Carmageddon.
+long_description    Dethrace is a reverse-engineered reimplementation of the 1997 game \
+                    Carmageddon. It needs the data of the original game, its Splat Pack \
+                    expansion or one of the freeware demos.
+homepage            https://github.com/dethrace-labs/dethrace
+
+# Upstream's tag with its git submodules (BRender, inih, libsmacker, miniaudio, stb), from
+# tatsh-overlay.
+master_sites        https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/
+distname            ${name}-${version}-full
+use_xz              yes
+worksrcdir          ${name}-${version}
+
+checksums           rmd160  368075f71b324689a5741b255cad5bc33aacd0fd \
+                    sha256  0b69c66f9f0f491a062670eaf7b89aea6c99c9a3d93c10c43a86dca9141231d2 \
+                    size    3204880
+
+depends_lib-append  port:libsdl2
+
+configure.args-append \
+                    -DDETHRACE_PLATFORM_SDL2=ON \
+                    -DDETHRACE_WERROR=OFF
+
+destroot {
+    xinstall -m 0755 ${build.dir}/dethrace ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md docs/CONFIGURATION.md \
+        ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+dethrace looks for the Carmageddon data in the directory set in\
+ ~/Library/Application Support/dethrace/dethrace.ini, then in \$DETHRACE_ROOT_DIR, then in the\
+ current directory and then in ~/Library/Application Support/dethrace.
+"
+
+livecheck.type      regex
+livecheck.url       https://github.com/dethrace-labs/dethrace/releases
+livecheck.regex     {/releases/tag/v([0-9.]+)"}
