@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-librosa
-version             1.0.1
+version             1.1.0
 revision            0
 
 categories-append   audio
@@ -16,13 +16,21 @@ maintainers         nomaintainer
 description         A python package for music and audio analysis.
 long_description    {*}${description}
 
-checksums           rmd160  115499aaedb5a34c247030a4d0eb4f93be8abc9c \
-                    sha256  e3ab6451078d76bf8057a8262bc44c23fe3f95105cfed8acb415c3427b72b949 \
-                    size    388585
+checksums           rmd160  86893394f45fa4bd5c31114513f5bbbe8935b837 \
+                    sha256  2a5139cabd5b33bff3dcc992a6a34a73cfdb0ff46c3ea95856c9734d6a191897 \
+                    size    526290
 
 homepage            https://github.com/librosa/librosa
 
 python.versions     310 311 312 313 314
+
+# librosa 1.1 requires Python 3.13 or later.
+if {${subport} eq "py312-librosa"} {
+    version         1.0.1
+    checksums       rmd160  115499aaedb5a34c247030a4d0eb4f93be8abc9c \
+                    sha256  e3ab6451078d76bf8057a8262bc44c23fe3f95105cfed8acb415c3427b72b949 \
+                    size    388585
+}
 
 # librosa 1.0 requires Python 3.12 or later.
 if {${subport} in {py310-librosa py311-librosa}} {
