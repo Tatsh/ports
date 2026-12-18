@@ -4,19 +4,19 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           libretro_core 1.0
 
-github.setup        libretro libretro-atari800 4e7fbc73765c1a9670c7506616046ad1d4ccda51
+github.setup        libretro libretro-atari800 87ed799f7c7f4366f4253169a1cddc7efb9ab80d
 github.tarball_from archive
 name                libretro-atari800
-version             20260901
+version             20261128
 revision            0
 
 license             GPL-2
 description         Atari 8-bit computer and 5200 emulator (Atari800) as a libretro core.
 long_description    {*}${description}
 
-checksums           rmd160  ae6d62131cbe3598f61a46b7e38ec78f3ecf1e6c \
-                    sha256  475f072f17059a23f402ee2744c00476aba5b7c819b1af3b38c933e45bdf2947 \
-                    size    1990979
+checksums           rmd160  5e6b58b7f2767a2950685c43efb08064158ba816 \
+                    sha256  9a26c60cd47f24584240194f1b528417c91ffa4adb7e747cc9e03742d9e02c51 \
+                    size    1991008
 
 depends_lib-append  port:zlib
 build.args-append   SYSTEM_ZLIB=1
