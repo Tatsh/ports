@@ -4,18 +4,19 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           libretro_core 1.0
 
-github.setup        libretro Gearboy a83b0c5d42b881e9490734c1fd7942f841b91895
+# 3.8.23 tag; the libretro/Gearboy fork is stale, upstream builds the core itself.
+github.setup        drhelius Gearboy dcebf0d8d33f921daaf9b52f63c2e884e1397253
 github.tarball_from archive
 name                libretro-gearboy
-version             20260904
+version             20261129
 revision            0
 
 license             GPL-3+
 description         Game Boy and Game Boy Color emulator (Gearboy) as a libretro core.
 long_description    {*}${description}
 
-checksums           rmd160  fb9f01d607553837221d49a1c425f53b6888f2d2 \
-                    sha256  d5a645e56bca0d947957b0996becae0e96d48b011bd64d5346fb7db07cc633a1 \
-                    size    15274072
+checksums           rmd160  5f16c49ca53ae49c1a485ea6ed6516eb677a7ad7 \
+                    sha256  1c60b150fc915ba5cba70de2e2efe8dfac091ec3bd6ec94c9cf4859cb9657f6f \
+                    size    8906683
 
 libretro.build_dir  ${worksrcpath}/platforms/libretro
