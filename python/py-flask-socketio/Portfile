@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-flask-socketio
-version             5.7.2
+version             5.7.3
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            flask_socketio-${version}
 
-checksums           rmd160  1fa08c2eb76198f0b6b8a030e3781065761a42ec \
-                    sha256  6b2f967f24f693f2316d108b2d2125642db856b2681c12e60ded9bff1b8035e0 \
-                    size    38636
+checksums           rmd160  4fe84932a0fa8fd4a617707a4e6efa0da73fb279 \
+                    sha256  0cc9da2eb48363acd9084a7a87343db7e7093e51a79d57c6b6d9ad99b55a22a7 \
+                    size    38824
 
 python.versions         313 314
 python.pep517_backend   setuptools
