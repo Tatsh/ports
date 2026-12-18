@@ -1,0 +1,49 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        frida frida 17.32.1
+github.tarball_from releases
+name                frida-core
+revision            0
+categories          devel security
+license             wxwidgets-3.1
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Dynamic instrumentation toolkit for reverse-engineers and security researchers.
+long_description    Frida injects JavaScript or native code into running processes to trace and \
+                    modify them. This installs frida-core's devkit as upstream builds it for \
+                    macOS: the static libfrida-core library (with its dependencies built in) and \
+                    the frida-core.h header. Building it from source needs Frida's own \
+                    toolchain and SDK.
+homepage            https://frida.re
+supported_archs     x86_64 arm64
+platforms           {darwin >= 20}
+
+distname            ${name}-devkit-${version}-macos-${configure.build_arch}
+use_xz              yes
+extract.mkdir       yes
+
+if {${configure.build_arch} eq "arm64"} {
+    checksums       rmd160  2d5ff47e06e47d39a6bda29e0ad1b629b1f30e30 \
+                    sha256  9d85cedf71ef567e20f6d16fa50b80f3606359d502fe0107ee1197fc1fe864a8 \
+                    size    69225736
+} else {
+    checksums       rmd160  29ec55cbf9ed82708b5e6e695684bee4f6f46d68 \
+                    sha256  5f3c30341926ebbd0df80a1928eaa6bde22ef6e3a4b64f60f3c85e6137b3815f \
+                    size    61750276
+}
+
+use_configure       no
+build {}
+
+destroot {
+    xinstall -m 0644 ${worksrcpath}/frida-core.h ${destroot}${prefix}/include/
+    xinstall -m 0644 ${worksrcpath}/libfrida-core.a ${destroot}${prefix}/lib/
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    # Its header comment shows the flags to link libfrida-core with.
+    xinstall -m 0644 ${worksrcpath}/frida-core-example.c ${docdir}/
+}
+
+github.livecheck.regex  {([0-9.]+)}
