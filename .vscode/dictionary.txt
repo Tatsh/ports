@@ -41,9 +41,11 @@ alti
 altserver
 aluedeke
 amiri
+amosshi
 analyzer
 analyzers
 analyzes
+andreasfertig
 andybalholm
 anes
 angelscript
@@ -80,6 +82,7 @@ argparse
 arieleg
 arith
 armmac
+arraydeque
 arrayref
 arrayvec
 artifex
@@ -142,8 +145,12 @@ bascom
 baserom
 bbolt
 bcder
+bddisasm
 bdir
 bdist
+bdshemu
+bearcommander
+bearparser
 beartype
 beautifulsoup
 beautysh
@@ -161,6 +168,7 @@ bidict
 bigdecimal
 bigfft
 binarycookies
+binaryinternals
 binaryornot
 bincomp
 bincookie
@@ -172,6 +180,8 @@ binutils
 bioacoustic
 biojppm
 bisyncd
+bitcode
+bitdefender
 bitfield
 bitflags
 bitpacking
@@ -228,6 +238,7 @@ capa
 capa's
 capi
 catppuccin
+cbfs
 cbindgen
 cbor
 ccdec
@@ -261,6 +272,7 @@ changedetection
 changedetectionio
 changeme
 chaoticgd
+chapar
 charconv
 chardet
 chardetng
@@ -290,6 +302,9 @@ clem
 clense
 clienthax
 cloudpickle
+clownacy
+clownassembler
+clowncommon
 clru
 cmac
 cmakerc
@@ -302,6 +317,7 @@ codeberg
 codegen
 codesign
 codespan
+cogentcore
 colima
 color
 colorable
@@ -334,6 +350,7 @@ copypasta
 copytime
 corasick
 coreaudio
+coreboot
 corecrypto
 coreml
 coremltools
@@ -345,11 +362,13 @@ cpath
 cpio
 cppdumper
 cppflags
+cppinsights
 cppinspector
 cpubits
 cpufeatures
 cpuid
 cpython
+craftlibs
 cranelift
 createdb
 createsuperuser
@@ -409,6 +428,7 @@ datetimes
 dateutil
 davecgh
 davidmz
+dbdd
 dbeaver
 dboost
 dbuild
@@ -424,10 +444,13 @@ dclang
 dcleblanc
 dclib
 dcmake
+dcmd
 dcoastline
+dconfig
 dcpmutil
 dcpu
 dcrc
+dcrecomp
 ddaedalus
 ddecoder
 ddirectx
@@ -471,6 +494,7 @@ deque
 derainbow
 derkoun
 descope
+desed
 destdir
 destroot
 destrooted
@@ -492,8 +516,12 @@ dialog
 dialogs
 difflib
 diffy
+dify
+dinsights
 directx
 direnv
+disasmtool
+disassemblies
 discid
 discordrpc
 diskv
@@ -624,6 +652,7 @@ ebitengine
 eclass
 ecolor
 eedi
+efidecompress
 eframe
 eglantineroom
 egui
@@ -648,6 +677,7 @@ endswith
 enet
 engineio
 enumflags
+enumn
 envrc
 epaint
 epezent
@@ -699,6 +729,7 @@ fenc
 fetchcontent
 fexperimental
 fftw
+fiber
 fidb
 fidbf
 fiddlesoft
@@ -806,6 +837,7 @@ gearboy
 gearhash
 gearsystem
 gekkio
+gekko
 gemdir
 genconfig
 gendisc
@@ -821,6 +853,7 @@ gethostname
 getopts
 getrandom
 getsentry
+gettime
 gevent
 gflags
 gfxdis
@@ -874,6 +907,7 @@ gmap
 gmock
 gnubin
 gnullvm
+goarch
 goautoneg
 gobject
 gocache
@@ -936,6 +970,7 @@ harrypm
 hartator's
 hashbase
 hashbrown
+hasherezade
 hashlink
 hashstructure
 hashtable
@@ -1047,6 +1082,7 @@ ipswd's
 ipython
 irix
 irssi
+isagenerator
 isatty
 isdirectory
 isfile
@@ -1063,6 +1099,7 @@ itoa
 itoap
 itree
 itunesnp
+iwyu
 ixdtf
 jackc
 jakcron
@@ -1141,6 +1178,7 @@ killall
 kimg
 kinnay
 kirito
+kittest
 kiyamou
 klauspost
 knightynite
@@ -1206,6 +1244,7 @@ libdragon
 libdragon's
 libdsp
 libdxcompiler
+libefidecompress
 libepoxy
 libexec
 libexp
@@ -1287,6 +1326,7 @@ libshared
 libslirp
 libsmacker
 libsndfile
+libspa
 libsqlite
 libsrmdnv
 libssh
@@ -1314,8 +1354,10 @@ libvs
 libvsw
 libvszip
 libvulkan
+libwayshot
 libweaver
 libwebsockets
+libwgpu
 libyaml
 libyaz
 libz
@@ -1421,6 +1463,7 @@ marmelroy
 maroo
 martinus
 marzer
+maschell
 masp
 matchit
 math
@@ -1445,6 +1488,7 @@ mediatek
 mednafen
 melbahja
 memchr
+memfd
 memmap
 memmem
 memoffset
@@ -1564,6 +1608,7 @@ nanoarrow
 nanolib
 nanomdm
 nanorand
+nanosleep
 napi
 nargs
 narmjep
@@ -1664,6 +1709,7 @@ nvmrc
 nvscaler
 nxformat
 nygard
+nznet
 obfstr
 obfuscator
 objc
@@ -1766,6 +1812,7 @@ picofe
 pierrec
 pilrc
 pipcl
+pipewire
 pipx
 pixbuf
 pjbgf
@@ -2167,6 +2214,7 @@ shaderc
 shadpkg
 shadps
 sharedir
+shellcode
 shellescape
 shellexpand
 shellingham
@@ -2183,6 +2231,7 @@ sideload
 sideloading
 sideloadly
 siedit
+sigurasg
 simba
 simde
 simdutf
@@ -2235,6 +2284,7 @@ softbuffer
 softfloat
 softmmu
 songgao
+soptik
 sortedcontainers
 sottile
 sounddevice
@@ -2257,6 +2307,7 @@ spir
 spirv
 spki
 splitlines
+spotbugs
 spvh
 spvr
 spvt
@@ -2294,6 +2345,7 @@ stepmania
 stfs
 stfu
 stormlib
+storytold
 strck
 strcpy
 stretchr
@@ -2381,6 +2433,8 @@ thiserror
 thome
 thompsonate
 threadpool
+threecreepio
+tiano
 tidwall
 tikv
 timeago
@@ -2398,6 +2452,7 @@ tinystr
 tinytemplate
 tinyvec
 tinyxml
+tjugotre
 tklauser
 tmpbuild
 tmpdest
@@ -2467,6 +2522,7 @@ unminify
 unmutate
 unshield
 unty
+unwinder
 upconv
 upscalers
 urandom
@@ -2502,6 +2558,7 @@ venv
 vercmp
 vergen
 verifyer
+verifysign
 versioningit
 vgmtrans
 vhsdecode
@@ -2557,9 +2614,11 @@ wasi
 wasip
 wasite
 wasmparser
+wasmprinter
 wasmtime
 wasmtimer
 watchfiles
+watchpoints
 watgo
 waylybaye
 wbfs
@@ -2569,6 +2628,7 @@ wdio
 webauthn
 webbrowser
 webdav
+webgpu
 webosbrew
 webp
 webpki
@@ -2631,6 +2691,7 @@ xanzy
 xapk
 xattr
 xbyak
+xcap
 xcassets
 xcconfig
 xcframework
@@ -2674,6 +2735,7 @@ xplo
 xpreprocessor
 xpsnr
 xsltproc
+xtjames
 xtlid
 xxhash
 xxhashlib
