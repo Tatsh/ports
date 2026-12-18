@@ -1,0 +1,93 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        OpenLoco OpenLoco 26.12 v
+github.tarball_from archive
+name                openloco
+revision            0
+categories          games
+license             MIT CC-BY-NC-SA-4 zlib
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Open source reimplementation of Chris Sawyer's Locomotion.
+long_description    OpenLoco is an open source reimplementation of Chris Sawyer's Locomotion, a \
+                    transport business simulation game. It needs the data of an original \
+                    Locomotion installation.
+homepage            https://openloco.io/
+
+set objects_version 0.1.13
+set sfl_version     2.2.0
+
+master_sites        ${github.master_sites}:main \
+                    https://github.com/OpenLoco/OpenGraphics/releases/download/v${objects_version}/:objects \
+                    https://github.com/slavenf/sfl-library/archive/refs/tags/:sfl
+distfiles           ${distname}${extract.suffix}:main \
+                    objects.zip:objects \
+                    ${sfl_version}.tar.gz:sfl
+dist_subdir         ${name}/${version}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  ea2524243afc115039a668be767a57a6de57c106 \
+                    sha256  4dd74ca7f43d6b3843655727cd719feda83c504c2c0a7b90aceec0d5f561fc5b \
+                    size    5023611 \
+                    objects.zip \
+                    rmd160  efc27ed0715eeaeb51f68056efae56e62f96c2f9 \
+                    sha256  5af3dbf660ed0e20b9f425a46fbbd618a52a48fe96fa3a4dfea1fdf138950b0a \
+                    size    16059354 \
+                    ${sfl_version}.tar.gz \
+                    rmd160  2ad6abdb0eb40d54218e568dae22c11e6b35684d \
+                    sha256  9d7d10c8fd9062db092ca487516f9deaf7e60201345a8a1deae4b29b4529c284 \
+                    size    613556
+
+depends_lib-append  port:libfmt11 \
+                    port:libpng \
+                    port:openal-soft \
+                    port:SDL3 \
+                    port:yaml-cpp \
+                    port:zlib
+
+# The OpenGraphics objects are a zip without a top directory.
+extract.only        ${distname}${extract.suffix} \
+                    ${sfl_version}.tar.gz
+post-extract {
+    file mkdir ${workpath}/objects
+    system -W ${workpath}/objects "/usr/bin/unzip -q ${distpath}/objects.zip"
+}
+
+compiler.cxx_standard 2020
+# The libc++ of Xcode 15 cannot build a std::span from an sfl::static_vector, and its
+# std::execution::par (with -fexperimental-library, which upstream adds) needs a newer libc++ than
+# the macOS 13 SDK's. MacPorts' clang has its own libc++ headers, with a header-only parallel
+# backend.
+compiler.whitelist  macports-clang-20
+if {${os.platform} eq "darwin" && ${os.major} == 22} {
+    configure.sdk_version 14
+    macosx_deployment_target 13.3
+}
+
+# FetchContent would download the objects and sfl at configure time.
+configure.args-append \
+                    -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
+                    -DFETCHCONTENT_SOURCE_DIR_OPENLOCO_OBJECTS=${workpath}/objects \
+                    -DFETCHCONTENT_SOURCE_DIR_SFL=${workpath}/sfl-library-${sfl_version} \
+                    -DOPENLOCO_BUILD_TESTS=OFF \
+                    -DOPENLOCO_USE_CCACHE=OFF \
+                    -DOPENLOCO_USE_VCPKG=OFF \
+                    -DSTRICT=OFF \
+                    -Dfmt_DIR=${prefix}/lib/libfmt11/cmake/fmt
+
+# The install rule puts OpenLoco.app directly in the prefix.
+post-destroot {
+    xinstall -d ${destroot}${applications_dir}
+    move ${destroot}${prefix}/OpenLoco.app ${destroot}${applications_dir}/OpenLoco.app
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} CHANGELOG.md CONTRIBUTORS.md LICENSE README.md \
+        ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+OpenLoco needs the data of an original Chris Sawyer's Locomotion installation; it asks for its\
+ location on first start.
+"
