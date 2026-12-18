@@ -5,10 +5,10 @@ PortGroup           cmake 1.1
 PortGroup           github 1.0
 PortGroup           qt6 1.0
 
-github.setup        isledecomp isle-portable 6711f1a17b1cc9c6e904b6ce610f89445b972a80
+github.setup        isledecomp isle-portable a50928315a563c9e0907f0e7bb2ce059d6c8152d
 github.tarball_from archive
-version             20261116
-revision            1
+version             20261217
+revision            0
 categories          games
 platforms           darwin
 license             LGPL-3
@@ -20,8 +20,8 @@ dist_subdir         ${name}/${version}
 
 # The libsmacker, miniaudio and SIEdit (libweaver) dependencies.
 set libsmacker_commit b3d4e97e0c95d5259d858495a5addd2d93bce5f4
-set miniaudio_commit 9634bedb5b5a2ca38c1ee7108a9358a4e233f14d
-set siedit_commit   abb6d47139d7a03c5c1bad9b89e2267849e27904
+set miniaudio_commit 877ea4a7c2601c7b0f2a44e83dfac42e6470fea6
+set siedit_commit   e4b6565374cdfda4dfe6285b621f9a8ce4f73a4b
 master_sites-append https://github.com/foxtacles/libsmacker/archive/${libsmacker_commit}.tar.gz?dummy=:libsmacker \
                     https://github.com/mackron/miniaudio/archive/${miniaudio_commit}.tar.gz?dummy=:miniaudio \
                     https://github.com/isledecomp/SIEdit/archive/${siedit_commit}.tar.gz?dummy=:siedit
@@ -29,22 +29,22 @@ distfiles-append    libsmacker-${libsmacker_commit}.tar.gz:libsmacker \
                     miniaudio-${miniaudio_commit}.tar.gz:miniaudio \
                     SIEdit-${siedit_commit}.tar.gz:siedit
 
-checksums           isle-portable-6711f1a17b1cc9c6e904b6ce610f89445b972a80.tar.gz \
-                    rmd160  73342be268cb92d0ada85a168da830a40385f7c4 \
-                    sha256  d81dfbf71aa193793c98da0f3fa8b2ce3cbd0d48f61577020ca3ecad107615b9 \
-                    size    25573697 \
+checksums           isle-portable-a50928315a563c9e0907f0e7bb2ce059d6c8152d.tar.gz \
+                    rmd160  09c8568a8047da9ce0cf5a1e841bc3fea88d1036 \
+                    sha256  bcc58174284e384ed7a4b91ed543244e358f070c446770f7759c13ba31dc37e3 \
+                    size    25583920 \
                     libsmacker-b3d4e97e0c95d5259d858495a5addd2d93bce5f4.tar.gz \
                     rmd160  4be75f5b2c4e405cba4a32c8112ca4bc283f3eb8 \
                     sha256  03864482a4a13ebec4ccae84b9eb72828ebbeaf66fb0fe7d0d1dbbcf107f7e01 \
                     size    28081 \
-                    miniaudio-9634bedb5b5a2ca38c1ee7108a9358a4e233f14d.tar.gz \
-                    rmd160  baa15b4cf1f56aa941694851049443da7b86c2be \
-                    sha256  1a3a79b80fc6f0b0cc155e28b954a598e0ddfa2db64e2afa8466be88c476fa55 \
-                    size    4553616 \
-                    SIEdit-abb6d47139d7a03c5c1bad9b89e2267849e27904.tar.gz \
-                    rmd160  3e8a409971a705fe502c56d58ccdb380c1bc3ac4 \
-                    sha256  ca3085fd0ec5b274b4080d2a0b7bab1553148f854f412defa95f41e6c1511a47 \
-                    size    784735
+                    miniaudio-877ea4a7c2601c7b0f2a44e83dfac42e6470fea6.tar.gz \
+                    rmd160  a1e888e33864865ca82e84b3ca22d076bdfbb900 \
+                    sha256  b142cefa199ec27cfe77c5da7514d4a82fdc208444dd0abef947efeada14b60d \
+                    size    4572588 \
+                    SIEdit-e4b6565374cdfda4dfe6285b621f9a8ce4f73a4b.tar.gz \
+                    rmd160  e6cdb1c838f832d9e79e6fb3bde88ef76e876952 \
+                    sha256  191c8885f44fba464cb3db9d5c2a9ac0c8ce99df17e71d5afb609c15a804d694 \
+                    size    784785
 
 depends_build-append path:bin/python3:python313
 depends_lib-append  port:iniparser \
