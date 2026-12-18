@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           python 1.0
 
-github.setup        bethington ghidra-mcp 7.0.0 v
+github.setup        bethington ghidra-mcp 7.2.0 v
 github.tarball_from archive
 name                ghidra-mcp-bridge
 revision            0
@@ -18,66 +18,23 @@ long_description    bridge-mcp-ghidra is a thin MCP-to-HTTP multiplexer: it conn
                     (AI assistants) to the HTTP server of the GhidraMCP extension in the \
                     ghidra-mcp port, and registers that server's analysis tools as its own.
 
-set mcp_ver         1.28.1
-
-# The bridge needs mcp 1.x (it uses mcp.server.fastmcp and its internals, which mcp 2 removed),
-# while MacPorts has mcp 2. It gets its own copy of mcp 1.x, a pure Python wheel.
-master_sites-append https://files.pythonhosted.org/packages/py3/m/mcp/:mcp
-distfiles-append    mcp-${mcp_ver}-py3-none-any.whl:mcp
-extract.only        ${distname}${extract.suffix}
-
-checksums           ghidra-mcp-7.0.0.tar.gz \
-                    rmd160  79b8548b2ff9646999acf462cbc868c64e81ba98 \
-                    sha256  7d5446d8b89e83f85ee6f3767288eef3d5bf098e0920da15df6fe1dc2b5eeaa0 \
-                    size    2395245 \
-                    mcp-1.28.1-py3-none-any.whl \
-                    rmd160  ea701f89e0ed3f85abfbce13487e70a0d03d8683 \
-                    sha256  2726bca5e7193f61c5dde8b12500a6de2d9acf6d1a1c0be9e8c2e706437991df \
-                    size    222620
+checksums           rmd160  4afe9f2eb712077d4a3a537889c0203eaac09514 \
+                    sha256  b41547bc5505f741f79973c8b4d1895cbf3b090b1e2f4bd553cc998cb050e8d6 \
+                    size    2795120
 
 python.versions         313
 python.default_version  313
 python.pep517_backend   hatch
 
 depends_run-append  port:ghidra-mcp \
-                    port:py${python.version}-anyio \
-                    port:py${python.version}-httpx \
-                    port:py${python.version}-httpx-sse \
-                    port:py${python.version}-jsonschema \
-                    port:py${python.version}-jwt \
-                    port:py${python.version}-cryptography \
-                    port:py${python.version}-pydantic \
-                    port:py${python.version}-pydantic_settings \
-                    port:py${python.version}-python-multipart \
-                    port:py${python.version}-sse-starlette \
-                    port:py${python.version}-starlette \
-                    port:py${python.version}-typing_extensions \
-                    port:py${python.version}-typing-inspection \
-                    port:py${python.version}-uvicorn
-
-set mcp_dir         ${prefix}/libexec/${name}
-
-post-patch {
-    # Put the private mcp ahead of the system one before anything imports it.
-    set f ${worksrcpath}/python/bridge_mcp_ghidra/__init__.py
-    set fd [open ${f} r]
-    set text [read ${fd}]
-    close ${fd}
-    set fd [open ${f} w]
-    puts -nonewline ${fd} "import sys as _sys\n_sys.path.insert(0, '${mcp_dir}')\ndel _sys\n\n${text}"
-    close ${fd}
-}
-
-post-destroot {
-    xinstall -d ${destroot}${mcp_dir}
-    system -W ${destroot}${mcp_dir} "/usr/bin/unzip -q ${distpath}/mcp-${mcp_ver}-py3-none-any.whl"
-    system "${python.bin} -m compileall -q -d ${mcp_dir} ${destroot}${mcp_dir}"
-}
+                    port:py${python.version}-mcp \
+                    port:py${python.version}-mcp-types \
+                    port:py${python.version}-pydantic
 
 test.run            yes
 test {
-    system -W ${workpath} "env PYTHONPATH=${destroot}${python.pkgd}:${destroot}${mcp_dir} ${python.bin} -c \
-        'import bridge_mcp_ghidra, mcp; print(mcp.__file__)'"
+    system -W ${workpath} "env PYTHONPATH=${destroot}${python.pkgd} ${python.bin} -c \
+        'import bridge_mcp_ghidra.cli'"
 }
 
 livecheck.type      none
