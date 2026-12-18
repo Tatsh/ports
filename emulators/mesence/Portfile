@@ -1,0 +1,345 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        nesdev-org MesenCE 2.2.1
+github.tarball_from archive
+name                mesence
+revision            0
+categories          emulators games
+license             GPL-3+
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Multi-system emulator and debugger (NES, SNES, Game Boy, GBA, PC Engine, SMS, WS).
+long_description    MesenCE is the community edition of Mesen, a multi-system emulator with \
+                    extensive debugging tools for the NES, SNES, Game Boy, Game Boy Advance, PC \
+                    Engine, Master System, Game Gear and WonderSwan.
+supported_archs     x86_64
+platforms           {darwin >= 21}
+
+# The NuGet packages the UI restores for osx-x64. The runtime packs match the runtime of
+# dotnet-sdk-10.
+set nugets \
+                    {avalonia 11.3.14 \
+                     avalonia.angle.windows.natives 2.1.25547.20250602 \
+                     avalonia.avaloniaedit 11.4.1 \
+                     avalonia.buildservices 11.3.2 \
+                     avalonia.controls.colorpicker 11.3.14 \
+                     avalonia.desktop 11.3.14 \
+                     avalonia.freedesktop 11.3.14 \
+                     avalonia.native 11.3.14 \
+                     avalonia.reactiveui 11.3.8 \
+                     avalonia.remote.protocol 11.3.14 \
+                     avalonia.skia 11.3.14 \
+                     avalonia.themes.fluent 11.3.14 \
+                     avalonia.win32 11.3.14 \
+                     avalonia.x11 11.3.14 \
+                     communitytoolkit.mvvm 8.4.0 \
+                     dock.avalonia 11.3.0.2 \
+                     dock.controls.proportionalstackpanel 11.3.0.2 \
+                     dock.controls.recycling 11.3.0.2 \
+                     dock.controls.recycling.model 11.3.0.2 \
+                     dock.markupextension 11.3.0.2 \
+                     dock.model 11.3.0.2 \
+                     dock.model.mvvm 11.3.0.2 \
+                     dock.settings 11.3.0.2 \
+                     dotnet.bundle 0.9.13 \
+                     dynamicdata 8.4.1 \
+                     elfsharp 2.17.3 \
+                     fody 6.8.0 \
+                     harfbuzzsharp 8.3.1.1 \
+                     harfbuzzsharp.nativeassets.linux 8.3.1.1 \
+                     harfbuzzsharp.nativeassets.macos 8.3.1.1 \
+                     harfbuzzsharp.nativeassets.webassembly 8.3.1.1 \
+                     harfbuzzsharp.nativeassets.win32 8.3.1.1 \
+                     microcom.runtime 0.11.0 \
+                     microsoft.aspnetcore.app.runtime.osx-x64 10.0.15 \
+                     microsoft.net.illink.tasks 10.0.15 \
+                     microsoft.netcore.app.runtime.osx-x64 10.0.15 \
+                     reactiveui 19.5.41 \
+                     reactiveui 20.1.1 \
+                     reactiveui.fody 19.5.41 \
+                     skiasharp 2.88.9 \
+                     skiasharp.nativeassets.linux 2.88.9 \
+                     skiasharp.nativeassets.macos 2.88.9 \
+                     skiasharp.nativeassets.webassembly 2.88.9 \
+                     skiasharp.nativeassets.win32 2.88.9 \
+                     splat 15.1.1 \
+                     system.componentmodel.annotations 5.0.0 \
+                     system.reactive 6.0.0 \
+                     system.reactive 6.0.1 \
+                     tmds.dbus.protocol 0.21.3}
+
+master_sites        ${github.master_sites}:source
+distfiles           ${distname}${extract.suffix}:source
+set n 0
+foreach {pkg ver} ${nugets} {
+    master_sites-append https://api.nuget.org/v3-flatcontainer/${pkg}/${ver}/:nuget${n}
+    distfiles-append    ${pkg}.${ver}.nupkg:nuget${n}
+    incr n
+}
+extract.only        ${distname}${extract.suffix}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  285078c1be88b4a8081951ba91b3268de18ec5db \
+                    sha256  2afa2d722708dcbb01b1763aca877225948402261f1daa97cbcb0c89fb101659 \
+                    size    3159327 \
+                    avalonia.11.3.14.nupkg \
+                    rmd160  e0234f66e6fdf49149e2c8376ccb7f10f0bf178e \
+                    sha256  1ce0bd27f4b320c42755259ea47d82ae855997e98d2e696ec0a885e4b6f673c7 \
+                    size    12970597 \
+                    avalonia.angle.windows.natives.2.1.25547.20250602.nupkg \
+                    rmd160  c964410d94ce5900f2f76133f85ad8bf4f4a255f \
+                    sha256  2c4fe510d007a6d9b3eaddd3fc0a09c2786975afb1b3b3eaae2346cdd71f83c3 \
+                    size    6132962 \
+                    avalonia.avaloniaedit.11.4.1.nupkg \
+                    rmd160  bfc205e9e1205113f071711957c0cfd9d79733a5 \
+                    sha256  38ea33a62ff96eaddd6d9957bc5a1712dc539dd25eaf402305858fc202d1d719 \
+                    size    504076 \
+                    avalonia.buildservices.11.3.2.nupkg \
+                    rmd160  91eacfc22ab5ec72901bfbd87e588a7af0d19a33 \
+                    sha256  eb0c74ead8d229640e957d9ccdda7a5a1d27bb055aa71e6a7ffb3c423e707b8d \
+                    size    68329 \
+                    avalonia.controls.colorpicker.11.3.14.nupkg \
+                    rmd160  79b36b2e6f38a331de0caf66cf21afdeeb602710 \
+                    sha256  9dd93effec02f559ab8e5a805ce796002bbf1bf18ea92e83f2619368a2956deb \
+                    size    344152 \
+                    avalonia.desktop.11.3.14.nupkg \
+                    rmd160  8eacc358336ba1acae36ae874f83ec5e34c5cbff \
+                    sha256  63d7f5eff08c847af9b7ddea416f8d6c15d2b79538cbc36e528ffb1e15abff75 \
+                    size    43186 \
+                    avalonia.freedesktop.11.3.14.nupkg \
+                    rmd160  8cc2c63d7160dca710aa2be5d94b511d7e4d894e \
+                    sha256  542cd06f51a33213365a5a9876544c959718df85d05a01f0a5cabc0695208652 \
+                    size    257751 \
+                    avalonia.native.11.3.14.nupkg \
+                    rmd160  a3e9bd25cbb90785254f38524f9d33683b676673 \
+                    sha256  0d507febc56792f863d93bc557aa0f719efebebbd7e790b1ae7141c6ebc42e88 \
+                    size    775378 \
+                    avalonia.reactiveui.11.3.8.nupkg \
+                    rmd160  ed7c8f8f3ff26b1375a6a1e30f5b55910b136575 \
+                    sha256  43020fadfa31370feefdd7967390b7a6cd1e4030453a870c1fbe279556a142e3 \
+                    size    78772 \
+                    avalonia.remote.protocol.11.3.14.nupkg \
+                    rmd160  a49156669dea09332d3e29a48947947f5df3b950 \
+                    sha256  89a404d65095a531857b7dd484fa5b38d1b0b56049ddb0b3af8e8ca91241ac8f \
+                    size    142542 \
+                    avalonia.skia.11.3.14.nupkg \
+                    rmd160  4adfb9d4becf7bddb50abef1c427eda5e4c014ce \
+                    sha256  2fda313b1f2cc7261e1201f07c7a6044c0582014ac14d48c7be1a8e8becd528c \
+                    size    233246 \
+                    avalonia.themes.fluent.11.3.14.nupkg \
+                    rmd160  aa478de954e3b757816134545750d52f0f8874b9 \
+                    sha256  4f0519952e9d2a8e8c566db96be5f66177469f2e8ca0f4090d2c4006b2e5e362 \
+                    size    326429 \
+                    avalonia.win32.11.3.14.nupkg \
+                    rmd160  804b60ab4c4554c7789208515c38ea72cda87c51 \
+                    sha256  d04f896b1ffe54d20763414b8b2757764911890886c569f3cb566944cbcf5368 \
+                    size    1069308 \
+                    avalonia.x11.11.3.14.nupkg \
+                    rmd160  5ffc6e11bc6793f5753cf8826ed9fdf2aa1dfb6f \
+                    sha256  64336a6dcd91ab549fecfbd33ccfa90e883b2efe2f733db4d7710e7b9ef0e450 \
+                    size    489392 \
+                    communitytoolkit.mvvm.8.4.0.nupkg \
+                    rmd160  940100a134e4b9311753523f30e62060aca6a349 \
+                    sha256  6b40f9e74abe7dfade53d67e9103ddcc960f35a8f55238323e87cbcd4834d992 \
+                    size    1108366 \
+                    dock.avalonia.11.3.0.2.nupkg \
+                    rmd160  6481adcbdd73f238d8654c3e5161c40d6e01c8c7 \
+                    sha256  788be37933333d3a50fac07aaa64c75671030287fa66aadb9da9a19b527cddee \
+                    size    270442 \
+                    dock.controls.proportionalstackpanel.11.3.0.2.nupkg \
+                    rmd160  66e82dca1127c68f3f7eba8c46fa82f9931fe14f \
+                    sha256  6f939d4f51c4c93943524c2d1b97586b359bb12dbee0f0c180ea56c568457002 \
+                    size    82297 \
+                    dock.controls.recycling.11.3.0.2.nupkg \
+                    rmd160  9e1833e376d8d9023d30a279e6f251f42c91eb5b \
+                    sha256  ba89fddc21b3dee26d10b6660ea8f75d620347f1c81fba5e5e88df7078d1c496 \
+                    size    53369 \
+                    dock.controls.recycling.model.11.3.0.2.nupkg \
+                    rmd160  6169d5ae397c0f478de954ae68e68f0d3073a530 \
+                    sha256  aebfe4de63121107750bbb8bf5b30d61cf4e69a28868a1a71bec6a738887bce4 \
+                    size    44854 \
+                    dock.markupextension.11.3.0.2.nupkg \
+                    rmd160  9703ee3eef264cc705f6f186c6c691df627d4ce7 \
+                    sha256  bfe7d443fea9ed009194219fe0f6ee0e429ab93212b77b8839a746b1f52952a1 \
+                    size    49169 \
+                    dock.model.11.3.0.2.nupkg \
+                    rmd160  db0f0f6e84a67593fb21e0e66194e6af7a85c584 \
+                    sha256  cd3e06c956268f1131cbcd5c6a539a12ea4ca15aa248cd41f7e8cfcfd712c7d0 \
+                    size    169203 \
+                    dock.model.mvvm.11.3.0.2.nupkg \
+                    rmd160  17d7aff6ef315ac979faaf8739c1c450c5d7f1ec \
+                    sha256  a62594b8765190440edf5566a9f2f504cb7f6707c5971a254a8f71618286e04d \
+                    size    76004 \
+                    dock.settings.11.3.0.2.nupkg \
+                    rmd160  b655482906a50d2e7dd60853c23da85d5d715304 \
+                    sha256  cf5323d7f1cb3d261a8febfdfd2279da391a7a8dd22b9ea7e384c04050c65592 \
+                    size    49577 \
+                    dotnet.bundle.0.9.13.nupkg \
+                    rmd160  91ffc955f3930677bb51cc8174b3d85b408beccb \
+                    sha256  540ef014f0b657826e750f9e764ea51649250cf207658556aa5f3f28ccdc9f2b \
+                    size    16844 \
+                    dynamicdata.8.4.1.nupkg \
+                    rmd160  0228bf2249a87ef34a3307eeded5fec124766ab3 \
+                    sha256  afe85a1f95659991494c427751e76c6326f0fa875d9ff092bdf9bac7b3ebad0e \
+                    size    2329139 \
+                    elfsharp.2.17.3.nupkg \
+                    rmd160  4f9793b6c764877c80139432bacff1e4de219f6a \
+                    sha256  f0e68090bc696b9ac88716e60d29ca2de634ea34bb9d5eba2e30635f11e739bd \
+                    size    62006 \
+                    fody.6.8.0.nupkg \
+                    rmd160  481442a351984802a2792b453cbe23f459932024 \
+                    sha256  da5698b1ccf48b42da9464c0ba9eddb21e979584594a88d8a69f173b064925f8 \
+                    size    843254 \
+                    harfbuzzsharp.8.3.1.1.nupkg \
+                    rmd160  28cb8c5b892c2fe2fa549503f2d4de8c100ef5a3 \
+                    sha256  eb5e32bfa6caf729e17549ef5b8c08920a417b6b2a4e1dbc53d7036737613dcd \
+                    size    1029897 \
+                    harfbuzzsharp.nativeassets.linux.8.3.1.1.nupkg \
+                    rmd160  d6932c8774bb8489d09b7ecc9f9eea8fffa6db9b \
+                    sha256  b016decfa7dcf5ac5572c05b2076e9421fcc33934794c2604aee85cae6735725 \
+                    size    10890070 \
+                    harfbuzzsharp.nativeassets.macos.8.3.1.1.nupkg \
+                    rmd160  de1db33970f65d7b93cebcec0c05a4b4047c2b4f \
+                    sha256  84adb429b5f63a97b020ee6a1b9816c39221e86a0b7080e014ea822488d747f4 \
+                    size    1358176 \
+                    harfbuzzsharp.nativeassets.webassembly.8.3.1.1.nupkg \
+                    rmd160  9f95acb46cc4e472807713357b1427b7c97a89e3 \
+                    sha256  98b2a82ea238ed91d7a9330bc0fd540a6edf683a6d51f42e90dbddabac3fc71c \
+                    size    13701263 \
+                    harfbuzzsharp.nativeassets.win32.8.3.1.1.nupkg \
+                    rmd160  9725d98e202041c39104f50a251f6536676cf892 \
+                    sha256  526e22c0b773f57b5a0d202cb6135975ebfa74c8b2ece0681ceae8accacc632a \
+                    size    2502549 \
+                    microcom.runtime.0.11.0.nupkg \
+                    rmd160  4fc05a27189c55fff0539c1888dabc29dfbf727a \
+                    sha256  55dc293f97ec725bcda89ba9a5a3afc04c2fda87e7008e594b3d95f9411d2c5d \
+                    size    28122 \
+                    microsoft.aspnetcore.app.runtime.osx-x64.10.0.15.nupkg \
+                    rmd160  08d4b4753e9a719a14f330fc33518cd357a7780e \
+                    sha256  b0b2e5240a5a31a3d1847b8774cde5eeb19b2ecf99f84b1fddaab7162c45da32 \
+                    size    12966134 \
+                    microsoft.net.illink.tasks.10.0.15.nupkg \
+                    rmd160  227fc67307884fa6d9800e9cc31527c29cced510 \
+                    sha256  214a4264933e9143fc1c39ba31e37640d03b6b71b4ec834c21d2bc07987f2ed9 \
+                    size    1533411 \
+                    microsoft.netcore.app.runtime.osx-x64.10.0.15.nupkg \
+                    rmd160  fa88f130783d8ebb7f79ac632c8708941438db5b \
+                    sha256  3194b7123d9193d06a675b5cac5abe91031614c9b7912742b9a3547f295c2640 \
+                    size    39052688 \
+                    reactiveui.19.5.41.nupkg \
+                    rmd160  bd8fa330e9de641ee85579d890340ace2dc58b0f \
+                    sha256  16c743d65059c9e82a395cc98591c0cf5a3008b87b19b55461788e45ba397ae9 \
+                    size    5748753 \
+                    reactiveui.20.1.1.nupkg \
+                    rmd160  5398664afb41bcba05d17a8a98ea2ddfcd0864a3 \
+                    sha256  a7d97618ccc145c84a6f8816f694370c82a1b363bd7d7dedfd5ee30c3ced06a1 \
+                    size    3012074 \
+                    reactiveui.fody.19.5.41.nupkg \
+                    rmd160  6d7b1a29e89eb3a4eddd0327bd721396f6efe349 \
+                    sha256  2df2842f101f02940b2f47c377b5090ac64c2f90b830537e19ce4409a0579943 \
+                    size    279586 \
+                    skiasharp.2.88.9.nupkg \
+                    rmd160  1eb034aad9396a95da0984c44d4abe2f9e4e3eef \
+                    sha256  8d9ff89d55d826daf3f5205feac61cfecd05c52ed178860ce24324ae1652fb6e \
+                    size    7150003 \
+                    skiasharp.nativeassets.linux.2.88.9.nupkg \
+                    rmd160  a7295c9412555373b2408efb3d74a6d8d606f477 \
+                    sha256  990fe805aa9147bd567d2eba9890af71cdee296ec23441e83cdd898a50dbc3f0 \
+                    size    15619648 \
+                    skiasharp.nativeassets.macos.2.88.9.nupkg \
+                    rmd160  e6855f957647fb6360fcea548a9ac144b827030a \
+                    sha256  aaf1ae0268d71a318a33338f06f3fd55645538809219beda3557a353494b7bf8 \
+                    size    6830677 \
+                    skiasharp.nativeassets.webassembly.2.88.9.nupkg \
+                    rmd160  3a5906e027ee6747c35a6251c149ca4c32446c0d \
+                    sha256  be014be0f772dced51281a7e4fd3775b89e41fdcaead9d2cba8f2ede03e69a16 \
+                    size    71804127 \
+                    skiasharp.nativeassets.win32.2.88.9.nupkg \
+                    rmd160  889efc0520a949f6382c87acd779d40827496ab2 \
+                    sha256  90fe573391a0c0719f3497dee13db23b934866d885ef50dda74a5dd6f1b957fe \
+                    size    10918525 \
+                    splat.15.1.1.nupkg \
+                    rmd160  be0f207d530032cc2fc9c706b8027aade8067f47 \
+                    sha256  5a2a4055a531d87ad8350f4b7189b8f7a2e77664a955bbb3271ccff4503a3a18 \
+                    size    266810 \
+                    system.componentmodel.annotations.5.0.0.nupkg \
+                    rmd160  66d2d8872f331c475258e2769e9003c605080802 \
+                    sha256  d29493d541e0a5e13ac49ad87f947e53b0302251f7ad50b74a982e8a523f3008 \
+                    size    771145 \
+                    system.reactive.6.0.0.nupkg \
+                    rmd160  0de314957beb860e5fb7d20aa969b693113fa00b \
+                    sha256  857075f0eb22507482991177ba701f75411c6d755b1bafe7671732cf5de87bd6 \
+                    size    2716934 \
+                    system.reactive.6.0.1.nupkg \
+                    rmd160  a551c4e6e2a0af4a6153464b7c9fd0ac790bccb7 \
+                    sha256  2e8e5432aa7c0ec6d5494c5ad94a42951d46a18cea410712c647f216a07f7784 \
+                    size    2721369 \
+                    tmds.dbus.protocol.0.21.3.nupkg \
+                    rmd160  76a1259a9c24f4feeb13c866966c396bd8e7873b \
+                    sha256  1d51081d27927b6f5eae01f1b0dbd662ede8ec08bc5592a8d3dc859fe9a24e72 \
+                    size    387788
+
+depends_build-append \
+                    port:dotnet-sdk-10
+depends_lib-append  port:libsdl2
+depends_run-append  port:dotnet-cli \
+                    port:dotnet-runtime-10
+
+post-patch {
+    # net8.0 is end of life; build for the runtime this installs. The project defaults to win-x64.
+    reinplace {s|<TargetFramework>net8.0<|<TargetFramework>net10.0<|} ${worksrcpath}/UI/UI.csproj
+    reinplace {s|<RuntimeIdentifier>win-x64<|<RuntimeIdentifier>osx-x64<|} ${worksrcpath}/UI/UI.csproj
+    delete ${worksrcpath}/UI/global.json
+    # Restore from the bundled packages only, never from nuget.org.
+    file mkdir ${workpath}/nuget-feed
+    foreach {pkg ver} ${nugets} {
+        file copy ${distpath}/${pkg}.${ver}.nupkg ${workpath}/nuget-feed/
+    }
+}
+
+use_configure       no
+
+set dotnet_env      [list HOME=${workpath}/dotnet-home \
+                         DOTNET_CLI_HOME=${workpath}/dotnet-home \
+                         AVALONIA_TELEMETRY_OPTOUT=1 \
+                         NUGET_PACKAGES=${workpath}/nuget-packages \
+                         DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+                         DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \
+                         DOTNET_NOLOGO=1]
+
+set publish_args    [list -c Release -p:OptimizeUi=true -r osx-x64 -p:SelfContained=false \
+                         -p:PublishSingleFile=false -p:PublishReadyToRun=false \
+                         -p:TreatWarningsAsErrors=false -p:UseSharedCompilation=false \
+                         -p:RestoreSources=${workpath}/nuget-feed --disable-build-servers]
+
+# Build the core without the forced -O3 and with the port's compiler. The UI embeds the native
+# libraries (MesenCore, SkiaSharp, HarfBuzzSharp) as Dependencies.zip and extracts them into the
+# user's Mesen folder on start: the first publish collects them, the second embeds the archive.
+build {
+    set mesenflags "-m64 ${configure.cxxflags} [get_canonical_archflags cxx]"
+    system -W ${worksrcpath} "${build.cmd} -j${build.jobs} CC=${configure.cc}\
+        CXX=${configure.cxx} MESENFLAGS=\"${mesenflags}\" LTO=false STATICLINK=false core"
+    file mkdir ${worksrcpath}/bin/osx-x64/Release
+    file copy -force ${worksrcpath}/InteropDLL/obj.osx-x64/MesenCore.dylib \
+        ${worksrcpath}/bin/osx-x64/Release/
+    foreach i {1 2} {
+        system -W ${worksrcpath}/UI "env [join ${dotnet_env}] ${prefix}/bin/dotnet publish\
+            [join ${publish_args}]"
+    }
+}
+
+destroot {
+    set dest ${prefix}/libexec/${name}
+    xinstall -d ${destroot}${dest}
+    foreach f [glob -directory ${worksrcpath}/bin/osx-x64/Release/osx-x64/publish *] {
+        copy ${f} ${destroot}${dest}/
+    }
+    set fd [open ${destroot}${prefix}/bin/mesen w]
+    puts ${fd} "#!/bin/sh\nexec ${prefix}/bin/dotnet ${dest}/Mesen.dll \"\$@\""
+    close ${fd}
+    file attributes ${destroot}${prefix}/bin/mesen -permissions 0755
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}/
+}
