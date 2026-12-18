@@ -4,8 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-urllib3-future
-version             2.24.906
-revision            2
+version             2.25.911
 categories-append   net devel
 homepage            https://urllib3future.readthedocs.io/en/latest/
 supported_archs     noarch
@@ -17,9 +16,9 @@ description         a powerful HTTP 1.1, 2, and 3 client with both sync and asyn
 long_description    ${name} is ${description}. It brings many critical features that are missing \
                     from both the Python standard libraries and urllib3
 
-checksums           rmd160  46c30b71bce93b45db2844f4195cb550744774cb \
-                    sha256  8e43527e8ae08d72ebc212f9181a9f7eea763a87e5fa343ff2ed55b2835756af \
-                    size    1387460
+checksums           rmd160  f703b2c90bbd07c2aa13a16b70c44cde14f9179d \
+                    sha256  d50302ee6561791f11a256699296d7e3d1718b635d2583a051da9d83ee3217f0 \
+                    size    1753803
 
 distname            urllib3_future-${version}
 python.versions     313 314
