@@ -1,0 +1,41 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           qmake6 1.0
+
+github.setup        horsicq XELFViewer 0.05
+github.tarball_from releases
+name                xelfviewer
+revision            0
+categories          devel aqua
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         ELF file viewer and editor.
+long_description    XELFViewer is a viewer and editor for ELF executables, shared libraries and \
+                    object files, with hex, disassembly, entropy, hash and string views.
+
+distname            ${name}_sourcecode_${version}
+
+checksums           rmd160  15b584e5c04966876892cc653b48d6abd1902934 \
+                    sha256  e790b09e8a852760323f41e73942c9b26a08fe4eb14766feec9cf677f75f4457 \
+                    size    29286302
+
+qt6.depends_lib     qtsvg \
+                    sqlite-plugin
+
+configure.args-append \
+                    ${worksrcpath}/${name}_source.pro \
+                    -config release
+
+set app_name        XELFViewer.app
+
+destroot {
+    copy ${worksrcpath}/build/release/${app_name} ${destroot}${applications_dir}/
+    # The application reads its data from Contents/Resources.
+    set resources ${destroot}${applications_dir}/${app_name}/Contents/Resources
+    copy ${worksrcpath}/XStyles/qss ${resources}/
+    xinstall -d ${resources}/signatures
+    xinstall -m 0644 ${worksrcpath}/signatures/crypto.db ${resources}/signatures/
+    ln -s ${applications_dir}/${app_name}/Contents/MacOS/XELFViewer ${destroot}${prefix}/bin/${name}
+}
