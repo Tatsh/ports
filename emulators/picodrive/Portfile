@@ -1,0 +1,59 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+
+name                picodrive
+version             2.04.20261122
+revision            0
+categories          emulators games
+# Non-commercial redistribution only.
+license             Restrictive
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Fast Mega Drive, Genesis, Sega CD and 32X emulator.
+long_description    PicoDrive is a Sega Master System, Game Gear, Mega Drive (Genesis), Sega CD \
+                    (Mega CD), 32X and Pico emulator. This port builds the generic SDL frontend.
+homepage            https://github.com/notaz/picodrive
+
+# The tag archive lacks the submodules (libpicofe, cyclone, dr_libs, libchdr and others). This
+# archive has them.
+master_sites        https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/
+set distversion     2.04_p20261122
+distname            ${name}-${distversion}-full
+worksrcdir          ${name}-${distversion}
+use_xz              yes
+
+checksums           rmd160  f7612a0fbf7423d08fb5f621fe53b39b5ae730e1 \
+                    sha256  355e749b892e6e7d19bebbedd74fa44714a74c31c175d20eeec8dae8e42c573b \
+                    size    5695372
+
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:libpng \
+                    port:libsdl \
+                    port:zlib
+
+# configure is not autoconf; the generic desktop target's libpicofe uses SDL 1.2 APIs.
+configure.pre_args
+configure.universal_args
+configure.args      --platform=generic
+configure.env-append \
+                    SDL_CONFIG=${prefix}/bin/sdl-config
+
+# The bundled zstd references x86-64 assembler decode symbols whose source the build never
+# assembles; use the C implementation.
+post-configure {
+    set fd [open ${worksrcpath}/config.mak a]
+    puts ${fd} "CFLAGS += -DZSTD_DISABLE_ASM=1"
+    close ${fd}
+}
+
+build.args          CC=${configure.cc}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/picodrive ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} AUTHORS COPYING ChangeLog README.md \
+        ${destroot}${prefix}/share/doc/${name}/
+}
+
+livecheck.type      none
