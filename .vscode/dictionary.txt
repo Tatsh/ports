@@ -64,6 +64,7 @@ apidir
 apksigner
 appdir
 appdirs
+appengine
 appicon
 appiconset
 appium
@@ -143,6 +144,7 @@ babelfish
 backgroundremover
 backon
 bankpack
+barebones
 bascom
 baserom
 bbolt
@@ -154,6 +156,7 @@ bdshemu
 bearcommander
 bearparser
 beartype
+beatmania
 beautifulsoup
 beautysh
 bech
@@ -183,6 +186,7 @@ bioacoustic
 biojppm
 bisqwit
 bisyncd
+bitbubsy
 bitcode
 bitdefender
 bitfield
@@ -224,6 +228,7 @@ bsnes
 bsnes's
 bstr
 btzy
+buger
 buildfromsource
 buildmakejobs
 bumpalo
@@ -238,7 +243,9 @@ byteshuf
 bytesize
 bytestruct
 byteswap
+byuu's
 cacheprovider
+caitsith
 calloop
 cambi
 capa
@@ -274,6 +281,7 @@ cfgv
 cflags
 cfloat
 cglue
+cgzirim
 chacha
 changedetection
 changedetectionio
@@ -464,6 +472,7 @@ dcpmutil
 dcpu
 dcrc
 dcrecomp
+dcrypto
 ddaedalus
 ddecoder
 ddirectx
@@ -515,6 +524,8 @@ destroot
 destrooted
 destroots
 deunicode
+devinacker
+dexclude
 dexdump
 dfetchcontent
 dfilter
@@ -555,6 +566,7 @@ djava
 djbig
 djkaty
 djpeg
+dlanguage
 dlazy
 dlclark
 dldchroma
@@ -579,6 +591,7 @@ dlvfx
 dlzma
 dmio
 dmlc
+dmsc
 dmupenplusapi
 dncil
 dncine
@@ -616,9 +629,11 @@ dragonbox
 dreamcast
 dredumper
 drelcs
+drelease
 drevc
 drhelius
 driftyz
+dripwn
 drwx
 dryml
 dsafeint
@@ -640,6 +655,7 @@ dummyserver
 dunamai
 dunix
 dunleashed
+dusb
 dusing
 dvapoursynth
 dvcpkg
@@ -742,11 +758,13 @@ fatih
 fatx
 favorite
 fceux
+fcommon
 fconfigure
 fcopy
 fdeflate
 feedgen
 feedparser
+felixge
 femtovg
 fenc
 fetchcontent
@@ -866,6 +884,7 @@ gemdir
 genconfig
 gendisc
 genout
+genproto
 genv
 geoarrow
 geodatafusion
@@ -941,15 +960,20 @@ goccy
 godebug
 godot
 godot's
+godotenv
 gofeed
 goflags
+gofrs
 gogextract
 gogs
 gohugoio
+goja
 golangci
+gomodule
 gonetz
 gonum
 googlefonts
+googollee
 gookit
 goosefs
 gopacket
@@ -1006,6 +1030,7 @@ hasura
 havsfunc
 hcli
 hdrhistogram
+hdutil
 headerpad
 heapify
 heapless
@@ -1014,6 +1039,7 @@ herbygillot
 herumi
 hetelek
 hexf
+hfsplus
 hicolorgb
 hidpi
 hifijson
@@ -1024,6 +1050,7 @@ hlsl
 hlslpp
 hmac
 honor
+horsicq
 hotdir
 howett
 hpke
@@ -1042,6 +1069,7 @@ httplib
 httprate
 httpserver
 httpsig
+httpsnoop
 httptest
 httpx
 huggingface
@@ -1068,9 +1096,12 @@ ifndef
 ifneeded
 ifunc
 ihxcheck
+iidx
+iidxonear
 iinclude
 iiqqqq
 imageio
+imagetool
 imdario
 imerge
 imgbb
@@ -1163,12 +1194,14 @@ jlhonora
 jlip
 joblib
 jobserver
+joho
 jonasmr
 joserfc
 jpype
 jrpc
 jsoncpp
 jsonnet
+jsonparser
 jsonpointer
 jsonptr
 jsonref
@@ -1206,6 +1239,7 @@ kevinburke
 kevinpollet
 keycodemapdb
 keyfind
+keysounds
 keysources
 keyutils
 khronos
@@ -1215,6 +1249,7 @@ kinnay
 kirito
 kittest
 kiyamou
+kkdai
 klauspost
 knightynite
 knownhosts
@@ -1260,6 +1295,7 @@ libadwaita
 libakarin
 libappindicator
 libatomic
+libav
 libavcodec
 libb
 libbotan
@@ -1273,6 +1309,7 @@ libclang
 libcmark
 libcompression
 libcpp
+libcrypto
 libcryptopp
 libcst
 libcxx
@@ -1436,9 +1473,11 @@ lobjc
 locafero
 localsend
 lodepng
+logr
 logrusorgru
 loguru
 lora
+loveemu
 lpthread
 lrange
 lsalzman
@@ -1478,6 +1517,7 @@ macholib
 mackron
 macports
 macprefs
+madelynnblue
 madler
 magiconair
 magika
@@ -1503,6 +1543,7 @@ markitdown
 marlliton
 marmelroy
 maroo
+martchus
 martinus
 marzer
 maschell
@@ -1523,6 +1564,7 @@ mbedtls
 mcuadros
 mdcomp
 mdns
+mdobak
 mdpdf
 mdstool
 mdutils
@@ -1577,6 +1619,7 @@ mistune
 mitchellh
 mixtrics
 mizo
+mjibson
 mkisofs
 mklvers
 mksprite
@@ -1596,9 +1639,11 @@ modeldir
 modeline
 modernc
 moggsplit
+mojo
 moka
 moltenvk
 monostate
+montanaflynn
 mooncat
 moschip
 mosen
@@ -1762,6 +1807,7 @@ nvme
 nvmrc
 nvscaler
 nxformat
+nyanm
 nygard
 nznet
 obfstr
@@ -1792,6 +1838,7 @@ onnxruntime
 oorandom
 opack
 openal
+opencensus
 opencore
 opendal
 openlara
@@ -1813,6 +1860,7 @@ osascript
 osbgui
 oscrypt
 osxfuse
+otelhttp
 otool
 outref
 oxffaa
@@ -1879,6 +1927,7 @@ pkgdocdir
 pkgname
 pkgs
 pklite
+planetbeing
 platformabstractions
 platformdirs
 plistlib
@@ -1941,6 +1990,7 @@ prosystem
 protoc
 protocolbuffers
 protox
+protracker
 pseudorand
 psimd
 pspec
@@ -1965,6 +2015,7 @@ puremagic
 pushd
 pvrt
 pvrtc
+pwnage
 pxfm
 pxfw
 pyaes
@@ -2072,6 +2123,8 @@ qtwebsockets
 qtwidgets
 quassel
 quasselc
+quattro
+quattroplay
 quazip
 quic
 quickcheck
@@ -2125,6 +2178,7 @@ recompilers
 recoverjumptable
 rectpack
 redb
+redigo
 redorav
 redumper
 reent
@@ -2224,6 +2278,7 @@ samber
 sammycage
 samplerate
 sansio
+saptapper
 sasl
 saxman
 sbclaude
@@ -2260,6 +2315,7 @@ securecookie
 securejoin
 seedbox
 seekable
+seektune
 segmenter
 segno
 sekrit
@@ -2279,6 +2335,7 @@ shaderc
 shadpkg
 shadps
 sharedir
+shazam
 shellcode
 shellescape
 shellexpand
@@ -2304,6 +2361,7 @@ simoninns
 simonlindholm
 simplecss
 simpleini
+simplejson
 simplelog
 simpleomp
 simplevk
@@ -2335,6 +2393,7 @@ smithay
 smlab
 smol
 smoltcp
+smolv
 snailquote
 snaipe
 snakeyaml
@@ -2407,6 +2466,7 @@ statsig
 stdc
 stdcxx
 stdlib
+stdr
 stdump
 stemmers
 stepmania
@@ -2432,6 +2492,7 @@ subport
 subports
 sunau
 supabase
+superctr
 superfamicheck
 superfx
 superg
@@ -2463,6 +2524,7 @@ sysutils
 sysv
 tadglines
 taglib
+tagparser
 tagptr
 takedown
 targetdeps
@@ -2574,6 +2636,7 @@ tzdb
 tzlocal
 ucwords
 udalov
+udif
 udvare
 uelib
 uhubctl
@@ -2595,6 +2658,7 @@ unleashedrecomp
 unlzexe
 unminify
 unmutate
+unprototyped
 unshield
 unty
 unwinder
@@ -2784,9 +2848,13 @@ xcworkspace
 xdist
 xdvdfs
 xebyte
+xelf
+xelfviewer
 xemu
 xenos
+xenosrecomp
 xenova
+xerrors
 xerub
 xexloaderwv
 xexp
@@ -2797,6 +2865,7 @@ xinstall
 xiph
 xirvik
 xiso
+xkas
 xkbcommon
 xkeysym
 xlib
@@ -2806,11 +2875,15 @@ xmlparser
 xmltodict
 xmlwriter
 xnvk
+xoptions
 xorshift
 xoshiro
+xpeviewer
 xplo
 xpreprocessor
 xpsnr
+xpwn
+xpwntool
 xsltproc
 xtjames
 xtlid
@@ -2830,6 +2903,7 @@ yawk
 yaxpeax
 yazi
 ycmd
+yepoleb
 yeslogic
 yetmorecode
 yhat
@@ -2838,6 +2912,7 @@ yinfei
 ymfm
 yookoala
 youcompleteme
+youmark
 ytarchive
 yusufpapurcu
 yuzu
