@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-reactivex
-version             6.1.1
+version             6.1.2
 platforms           {darwin any}
 license             MIT
 supported_archs     noarch
@@ -15,9 +15,9 @@ long_description    Reactive Extensions for Python, a library for composing asyn
                     event-based programs using observable collections and query operators.
 homepage            https://github.com/ReactiveX/RxPY
 
-checksums           rmd160  7fb0f0c5f9cfb690ae8dfe00feb093096d56e720 \
-                    sha256  565105732fd6c6bb2eb0ce12f8252da76c3c8529bc65637e8cf5f7c0f12bc07f \
-                    size    140259
+checksums           rmd160  02aa7e382804a3f150e8485a06496442b6cca4c7 \
+                    sha256  cf5abc2a69d12f941c0027bb27b58f47e9e3747277f0e3b18600e54e5a810ee3 \
+                    size    145380
 
 python.versions         313 314 315
 python.pep517_backend   hatch
