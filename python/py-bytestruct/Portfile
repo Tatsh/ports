@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-bytestruct
-version             0.2.0
+version             0.3.0
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            bytestruct-${version}
 
-checksums           rmd160  d3e27affed361194d72997f9bae34b1b41cc488e \
-                    sha256  ef0767fe48c0be9b2e4585565d8b28959fa04c93256ddeb7efbbd1b8f5998011 \
-                    size    436428
+checksums           rmd160  1472bfaae0a34fe9a51973c1809a19550fe065e3 \
+                    sha256  fddfa9b12d5f71c322fe6814bab3648de4cc2eddf630e0e75692332311f3f0ce \
+                    size    439856
 
 python.versions         313 314 315
 python.pep517_backend   setuptools
