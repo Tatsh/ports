@@ -1,0 +1,32 @@
+--- src/cmarkgfm/build_cmark.py.orig
++++ src/cmarkgfm/build_cmark.py
+@@ -72,13 +72,22 @@
+ 
+ ffibuilder = cffi.FFI()
+ ffibuilder.cdef(CMARK_DEF_H)
+-ffibuilder.set_source(
+-    'cmarkgfm._cmark',
+-    CMARK_MODULE_H,
+-    sources=SOURCES,
+-    include_dirs=[SRC_DIR, EXTENSIONS_SRC_DIR, GENERATED_SRC_DIR],
+-    extra_compile_args=EXTRA_COMPILE_ARGS
+-)
++if os.environ.get('CMARKGFM_USE_SYSTEM_LIBCMARK'):
++    # Link an installed cmark-gfm instead of compiling the bundled copy.
++    ffibuilder.set_source(
++        'cmarkgfm._cmark',
++        CMARK_MODULE_H,
++        libraries=['cmark-gfm', 'cmark-gfm-extensions'],
++        extra_compile_args=EXTRA_COMPILE_ARGS
++    )
++else:
++    ffibuilder.set_source(
++        'cmarkgfm._cmark',
++        CMARK_MODULE_H,
++        sources=SOURCES,
++        include_dirs=[SRC_DIR, EXTENSIONS_SRC_DIR, GENERATED_SRC_DIR],
++        extra_compile_args=EXTRA_COMPILE_ARGS
++    )
+ 
+ 
+ if __name__ == "__main__":
