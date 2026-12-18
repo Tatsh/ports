@@ -1,0 +1,66 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cargo 1.0
+PortGroup           github 1.0
+
+github.setup        simonlindholm asm-processor 1.0.1
+github.tarball_from archive
+revision            0
+categories          devel cross
+platforms           darwin linux freebsd
+license             Unlicense
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Embed MIPS assembly into IDO-compiled C for decompilation projects.
+long_description    asm-processor pre-processes C files and post-processes the object files \
+                    compiled from them by IDO, so that GLOBAL_ASM blocks of MIPS assembly can be \
+                    embedded in C, as used by N64 decompilation projects. The Python helpers \
+                    (asm_processor.py, build.py and prelude.inc) are installed in \
+                    ${prefix}/share/${name}.
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  533aa96ede6f68019f08e08b7a65fdb22aa6f697 \
+                    sha256  f90e1839593ce8d67b2180a5fd36730503a16f1e6e76e7e259dfeb0532951082 \
+                    size    66118
+
+build.dir           ${worksrcpath}/rust
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/rust/target/[cargo.rust_platform]/release/${name} \
+        ${destroot}${prefix}/bin/
+    set sharedir ${destroot}${prefix}/share/${name}
+    xinstall -d ${sharedir}
+    xinstall -m 0644 ${worksrcpath}/prelude.inc ${worksrcpath}/asm_processor.py \
+        ${worksrcpath}/build.py ${sharedir}
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+cargo.crates \
+    anyhow                                 1.0.94                          c1fd03a028ef38ba2276dce7e33fcd6369c158a1bca17946c4b1b701891c1ff7 \
+    argp                                   0.4.0                           7409aa6f1dd8464eac2e56cf538e1e5f7f79678caa32f198d214a3db8d5075c1 \
+    argp_derive                            0.4.0                           7d9b949411282939e3f7d8923127e3f18aa474b46da4e8bb0ddf2cb8c81f963a \
+    array-init                             2.1.0                           3d62b7694a562cdf5a74227903507c56ab2cc8bdd1f781ed5cb4cf9c9f810bfc \
+    binrw                                  0.14.1                          7d4bca59c20d6f40c2cc0802afbe1e788b89096f61bdf7aeea6bf00f10c2909b \
+    binrw_derive                           0.14.1                          d8ba42866ce5bced2645bfa15e97eef2c62d2bdb530510538de8dd3d04efff3c \
+    bitflags                               2.6.0                           b048fb63fd8b5923fc5aa7b340d8e156aec7ec02f0c78fa8a6ddc2613f6f71de \
+    bytemuck                               1.20.0                          8b37c88a63ffd85d15b406896cc343916d7cf57838a847b3a6f2ca5d39a5695a \
+    cfg-if                                 1.0.0                           baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd \
+    either                                 1.13.0                          60b1af1c220855b6ceac025d3f6ecdd2b7c4894bfe9cd9bda4fbb4bc7c0d4cf0 \
+    encoding_rs                            0.8.35                          75030f3c4f45dafd7586dd6780965a8c7e8e285a5ecb86713e63a79c5b2766f3 \
+    enum-map                               2.7.3                           6866f3bfdf8207509a033af1a75a7b08abda06bbaaeae6669323fd5a097df2e9 \
+    enum-map-derive                        0.17.0                          f282cfdfe92516eb26c2af8589c274c7c17681f5ecc03c18255fe741c6aa64eb \
+    getopts                                0.2.21                          14dbbfd5c71d70241ecf9e6f13737f7b5ce823821063188d7e46c41d371eebd5 \
+    memchr                                 2.7.4                           78ca9ab1a0babb1e7d5695e3530886289c18cf2f87ec19a575a0abdce112e3a3 \
+    owo-colors                             3.5.0                           c1b04fb49957986fdce4d6ee7a65027d55d4b6d2265e5848bbb507b58ccfdb6f \
+    proc-macro2                            1.0.92                          37d3544b3f2748c54e147655edb5025752e2303145b5aefb3c3ea2c78b973bb0 \
+    pulldown-cmark                         0.9.6                           57206b407293d2bcd3af849ce869d52068623f19e1b5ff8e8778e3309439682b \
+    quote                                  1.0.37                          b5b9d34b8991d19d98081b46eacdd8eb58c6f2b201139f7c5f643cc155a633af \
+    regex-lite                             0.1.6                           53a49587ad06b26609c52e423de037e7f57f20d53535d66e08c695f347df952a \
+    shlex                                  1.3.0                           0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64 \
+    syn                                    1.0.109                         72b64191b275b66ffe2469e8af2c1cfe3bafa67b529ead792a6d0160888b4237 \
+    syn                                    2.0.90                          919d3b74a5dd0ccd15aeb8f93e7006bd9e14c295087c9896a110f490752bcf31 \
+    temp-dir                               0.1.14                          bc1ee6eef34f12f765cb94725905c6312b6610ab2b0940889cfe58dae7bc3c72 \
+    unicase                                2.8.0                           7e51b68083f157f853b6379db119d1c1be0e6e4dec98101079dec41f6f5cf6df \
+    unicode-ident                          1.0.14                          adb9e6ca4f869e1180728b7950e35922a7fc6397f7b641499e8f3ef06e50dc83 \
+    unicode-width                          0.1.14                          7dd6e30e90baa6f72411720665d41d89b9a3d039dc45b8faea1ddd07f617f6af
