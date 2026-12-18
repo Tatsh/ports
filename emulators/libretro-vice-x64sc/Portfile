@@ -4,18 +4,18 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           libretro_core 1.0
 
-github.setup        libretro vice-libretro 5ebe7d333ab15be57a9dde5f46c29a5bbd5f44f8
+github.setup        libretro vice-libretro 9dba3735d988a857a596cabcc0281ad20bcc90e4
 github.tarball_from archive
 name                libretro-vice-x64sc
-version             20261108
+version             20261128
 revision            0
 
 license             GPL-2
 description         Commodore 64 emulator (VICE x64sc, cycle-exact) as a libretro core.
 long_description    {*}${description}
 
-checksums           rmd160  ad1e56afa36d50f12e07b7d28bfd265e46786fbb \
-                    sha256  45ed7b653473e0a819fdca3679e3797c4606edb8d115afa5fd26265044431225 \
-                    size    17890526
+checksums           rmd160  def51fdabf10201d57d4236823cde143ac7005bf \
+                    sha256  eb7109c41e944b1ec3b6726d611a5081330ee3594d3c899370db177352e79978 \
+                    size    17890255
 libretro.cores      vice_x64sc
 build.args-append   EMUTYPE=x64sc
