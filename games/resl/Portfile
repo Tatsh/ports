@@ -1,0 +1,65 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           app 1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        konovalov-aleks reSL 1.1.3 release-
+github.tarball_from archive
+name                resl
+revision            0
+categories          games
+license             GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Reverse-engineered reimplementation of the DOS game ShortLine.
+long_description    reSL is a reverse-engineered, cross-platform reimplementation of ShortLine \
+                    v1.1 (DOKA, 1992), a railway puzzle game for DOS. The resource files of the \
+                    original game are included.
+
+checksums           rmd160  5b364c74e68f3a1af88a48674c34ef7d59c07c7f \
+                    sha256  06f2daa3b04c336759f62439d439af5bfaf5bd4c40f3439317739602d34d555f \
+                    size    556381
+
+depends_lib-append  port:libsdl2 \
+                    port:libsdl2_image
+
+compiler.cxx_standard 2020
+
+# Without this the build fetches SDL2 and SDL2_image with FetchContent.
+configure.args-append \
+                    -DUSE_SYSTEM_SDL2=ON
+
+destroot {
+    set share ${destroot}${prefix}/share/${name}
+    xinstall -d ${share} ${destroot}${prefix}/libexec/${name}
+    xinstall -m 0755 ${cmake.build_dir}/resl ${destroot}${prefix}/libexec/${name}/
+    foreach f [glob -types f ${worksrcpath}/resources/*] {
+        if {[file tail ${f}] ne "README.md"} {
+            xinstall -m 0644 ${f} ${share}/
+        }
+    }
+    xinstall -m 0644 {*}[glob ${worksrcpath}/resources/reSL/*.png] ${share}/
+    # The game reads its resources from the working directory and writes the saves and records
+    # there, so run it from a directory of the user's own with links to the resources.
+    set fd [open ${destroot}${prefix}/bin/${name} w]
+    puts ${fd} "#!/bin/sh
+d=\"\${HOME}/Library/Application Support/reSL\"
+mkdir -p \"\${d}\" || exit 1
+for f in ${prefix}/share/${name}/*; do
+    \[ -e \"\${d}/\${f##*/}\" \] || ln -s \"\${f}\" \"\${d}/\" || exit 1
+done
+cd \"\${d}\" && exec ${prefix}/libexec/${name}/resl \"\$@\""
+    close ${fd}
+    file attributes ${destroot}${prefix}/bin/${name} -permissions 0755
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${worksrcpath}/LICENSE ${destroot}${prefix}/share/doc/${name}/
+}
+
+app.name            reSL
+app.executable      ${prefix}/bin/${name}
+
+notes "
+Saves and records are kept in ~/Library/Application Support/reSL. Pass --windowed to run in a\
+ window.
+"
