@@ -22,6 +22,10 @@ checksums           rmd160  ab51022f5ea157b1332ccd63cd9efbe4eb3c5bc0 \
                     sha256  c25549bc17d59d2eb94fa5f86e60e9b77a02772ca88f7050f8f1276f923a9958 \
                     size    53831721
 
+livecheck.type      regex
+livecheck.url       ${homepage}/releases/latest
+livecheck.regex     {releases/tag/v([0-9.]+)\"}
+
 java.version        11+
 java.fallback       openjdk21
 
