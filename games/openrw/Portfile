@@ -1,0 +1,85 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           boost 1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        rwengine openrw 5c5f266b71aa55aeec8cb4d823f19e7c4348f3bd
+github.tarball_from archive
+version             20250618
+revision            0
+categories          games
+license             GPL-3 MIT Unlicense
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Open source reimplementation of Grand Theft Auto III.
+long_description    OpenRW is an open source reimplementation of Rockstar Games' Grand Theft \
+                    Auto III. It needs the data of a Grand Theft Auto III PC installation.
+homepage            https://openrw.org/
+
+set imgui_commit    801645d35092c8da0eeabe71d7c1997c47aa3648
+set mp_commit       bca802bae1e252fde133dff54c47ba8d3a950c1d
+
+master_sites        ${github.master_sites}:main \
+                    https://github.com/ocornut/imgui/archive/:imgui \
+                    https://github.com/jonasmr/microprofile/archive/:microprofile
+distfiles           ${distname}${extract.suffix}:main \
+                    ${imgui_commit}.tar.gz:imgui \
+                    ${mp_commit}.tar.gz:microprofile
+dist_subdir         ${name}/${version}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  addcdfca553fcc02c1c6c482df12bff4b1e0c82d \
+                    sha256  b76ea9ad77d9e862081faa748fa67d3007d28489cf50a25b60315c89618e3992 \
+                    size    442921 \
+                    ${imgui_commit}.tar.gz \
+                    rmd160  5907dd86123f6fd275504d0e122d7beb34ba1e82 \
+                    sha256  464c5334161e050d67ad0208fbf174435eb438a3570e550fa8a0ee7ce8c8f5bf \
+                    size    1090928 \
+                    ${mp_commit}.tar.gz \
+                    rmd160  ab37afa71ffd25cc13b13fd73accdee5af0c0226 \
+                    sha256  18daae529ca9d0bb539c33b3f15dc2f4b1ac2bd2a5d6292bae35268e52d9d7b1 \
+                    size    25271319
+
+# Static libraries of bullet only; it builds for x86_64 only.
+depends_lib-append  port:bullet \
+                    path:lib/libavcodec.dylib:ffmpeg \
+                    port:glm \
+                    port:libsdl2 \
+                    port:openal-soft
+
+# The release archive has empty git submodule directories.
+extract.only        ${distname}${extract.suffix}
+post-extract {
+    foreach {f dir} [list ${imgui_commit}.tar.gz imgui/imgui ${mp_commit}.tar.gz microprofile/microprofile] {
+        file delete ${worksrcpath}/external/${dir}
+        system -W ${workpath} "/usr/bin/tar -xzf ${distpath}/${f}"
+        move [glob -directory ${workpath} [file tail ${dir}]-*] ${worksrcpath}/external/${dir}
+    }
+}
+
+# rwcore, rwengine and the imgui wrappers are internal libraries.
+configure.args-append \
+                    -DBUILD_SHARED_LIBS=OFF \
+                    -DBUILD_TESTS=OFF \
+                    -DBUILD_TOOLS=OFF \
+                    -DBUILD_VIEWER=OFF
+
+# Use the OpenGL framework, not Mesa's libGL.
+configure.args-append \
+                    -DOPENGL_gl_LIBRARY=${configure.sdkroot}/System/Library/Frameworks/OpenGL.framework \
+                    -DOPENGL_INCLUDE_DIR=${configure.sdkroot}/System/Library/Frameworks/OpenGL.framework
+
+destroot {
+    xinstall -m 0755 ${build.dir}/rwgame/rwgame ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} COPYING README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+OpenRW needs the data of a Grand Theft Auto III PC installation. Point rwgame at it with\
+ --gamedata PATH, or create ~/.config/OpenRW/openrw.ini with a \[game\] section containing\
+ path=/path/to/gta3.
+"
+
+livecheck.type      none
