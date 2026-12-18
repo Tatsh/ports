@@ -1,0 +1,52 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-frida
+version             17.32.1
+platforms           {darwin >= 17}
+license             wxwidgets-3.1
+categories          python devel security
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Dynamic instrumentation toolkit for reverse engineers and security researchers.
+long_description    Python bindings for Frida, which injects JavaScript into native apps on \
+                    macOS, iOS, Android, Windows and Linux to explore and instrument them. This \
+                    port installs the prebuilt abi3 wheel from PyPI, which contains frida-core.
+homepage            https://frida.re
+supported_archs     x86_64 arm64
+universal_variant   no
+
+# The wheels are per architecture; the extension links only to system libraries.
+if {${configure.build_arch} eq "arm64"} {
+    set wheel_platform  macosx_11_0_arm64
+} else {
+    set wheel_platform  macosx_10_13_x86_64
+}
+master_sites        https://files.pythonhosted.org/packages/cp37/f/frida/
+distname            frida-${version}-cp37-abi3-${wheel_platform}
+extract.suffix      .whl
+extract.only
+
+checksums           frida-${version}-cp37-abi3-macosx_10_13_x86_64.whl \
+                    rmd160  ea17b75cbc26a969a862137f9cc91caccbb9b994 \
+                    sha256  9f3bcec2b24c9e1b9b34f67bc5dc488d28688080b905fdf02d2ce8db2e3f023f \
+                    size    35542392 \
+                    frida-${version}-cp37-abi3-macosx_11_0_arm64.whl \
+                    rmd160  4871ef2667c76440147e61a1edfd130c03fe5985 \
+                    sha256  2cb3ca61ad5d0a213e942e9641071de5bbc1619bcc04ae50859933b180b5e0f5 \
+                    size    49092544
+
+python.versions     313 314 315
+
+build {}
+
+destroot.target     ${distpath}/${distfiles}
+
+if {$subport ne $name} {
+    livecheck.type      none
+} else {
+    livecheck.type      regex
+    livecheck.url       https://pypi.org/pypi/frida/json
+    livecheck.regex     {"version": *"([0-9.]+)"}
+}
