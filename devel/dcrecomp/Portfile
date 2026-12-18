@@ -1,0 +1,62 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        sp00nznet dcrecomp 3c60e6f03cbbaaabeaa1f3165247ed3120f23c3e
+github.tarball_from archive
+version             20261020
+revision            0
+categories          devel emulators
+license             GPL-2
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Dreamcast/Naomi SH-4 static recompilation framework.
+long_description    dcrecomp statically recompiles Sega Dreamcast and Naomi SH-4 code to C. This \
+                    installs its Python tools (GD-ROM and Naomi ROM extraction, M4 decryption, \
+                    SH-4 disassembly, stub generation and the static recompiler) as dcrecomp-* \
+                    commands, and the runtime sources (hardware abstraction layer, SH-4 and ARM7 \
+                    cores) that recompiled games build against, in ${prefix}/share/${name}.
+
+checksums           rmd160  c81ff8ee4da14ddeaf5b6e8df38822f7849dd367 \
+                    sha256  04ccfeb052354c4bfb5c0296f33503403af967d88eca4edeeb30cb3ea03f424c \
+                    size    109099
+
+depends_run-append  port:python314
+
+# clock_gettime() and nanosleep() without <time.h> (from tatsh-overlay).
+patchfiles          patch-posix-time.diff
+
+post-patch {
+    reinplace {s/ -O2 / /} ${worksrcpath}/CMakeLists.txt
+    fs-traverse f [list ${worksrcpath}/tools] {
+        if {[file extension ${f}] eq ".py"} {
+            reinplace "1s|^#!.*|#!${prefix}/bin/python3.14|" ${f}
+        }
+    }
+}
+
+# The core is only built here as a check; games build their own copy from the installed sources.
+configure.args-append \
+                    -DCMAKE_DISABLE_FIND_PACKAGE_GLEW=ON \
+                    -DCMAKE_DISABLE_FIND_PACKAGE_OpenGL=ON \
+                    -DCMAKE_DISABLE_FIND_PACKAGE_SDL2=ON
+
+test.run            yes
+
+destroot {
+    set share ${destroot}${prefix}/share/${name}
+    xinstall -d ${share}/tools
+    xinstall -m 0644 ${worksrcpath}/CMakeLists.txt ${share}/
+    copy ${worksrcpath}/include ${worksrcpath}/src ${share}/
+    foreach f [glob -directory ${worksrcpath}/tools *.py] {
+        set tool [file tail ${f}]
+        xinstall -m 0755 ${f} ${share}/tools/
+        ln -s ../share/${name}/tools/${tool} \
+            ${destroot}${prefix}/bin/${name}-[file rootname ${tool}]
+    }
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} CHANGELOG.md CONTRIBUTORS.md LICENSE NOTICE README.md \
+        ROADMAP.md docs/entries.md ${docdir}/
+}
