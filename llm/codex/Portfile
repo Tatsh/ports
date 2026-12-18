@@ -7,7 +7,7 @@ PortGroup           github 1.0
 # Everything is built from source except V8, which only the code-mode host needs. That host is in
 # the code_mode variant, which takes OpenAI's prebuilt V8 like the MacPorts port does, exists only
 # on arm64 and is on by default there. Code mode itself is experimental and off in Codex by default.
-github.setup        openai codex 0.173.0 rust-v
+github.setup        openai codex 0.178.0 rust-v
 github.tarball_from archive
 extract.rename      no
 revision            0
@@ -22,9 +22,9 @@ long_description    Codex CLI is OpenAI’s coding agent that you can run locall
                     It can read, change, and run code on your machine in the selected directory.
 
 checksums           ${distname}${extract.suffix} \
-                    rmd160  5c0d0a7f9d8b0fb7975a07a92969f92e495836fe \
-                    sha256  752ec1791e3303173fcd7d144a6fe22d7a6a63e1905bbed0f8d6a65749ad849e \
-                    size    21108395
+                    rmd160  76968f17b279e31f3b32399b24c8379671a2c513 \
+                    sha256  44a68c4466567396139c47c29b8e7f254f19eaf442e989246f3d06396720410a \
+                    size    25639347
 
 worksrcdir          ${github.project}-rust-v${version}/${name}-rs
 
@@ -35,9 +35,9 @@ github.livecheck.regex \
 # repository} {crates} {rmd160 sha256 size of the archive}. Cargo reads the manifest of every
 # locked crate, so v8 is here although nothing built uses it.
 set git_sources {
-    {https://github.com/openai-oss-forks/crossterm 37ca4a27a9424ec5dbe6451f48c339d7b45f8d63}
+    {https://github.com/openai-oss-forks/crossterm dba8a0c326f197ff20ad2653cbecd736eb8374d0}
         openai-oss-forks/crossterm {crossterm}
-        {0e7455bc4041587b0e4da12e0b5077fd748de5b2 7d5de0724fb0d85020afe58ddb99a39a36178b3e0561d3227eb1572031dcd5dc 162868}
+        {cac69b4c49044ec5e246b1f063fa036e20b8a8bb 665834c7314a3bb3034b56c9b65deb33e930e37131683180c0177798e60c11cc 195612}
     {https://github.com/hyperium/h3 e07e69412876f7e26f026bd75a48b2704d8c8283}
         hyperium/h3 {h3 h3-quinn}
         {ea0bf171dc0170a2a7bb6f7652f39188fa60b963 3b9d8a9d10841fe27fb86c97a06bece1411fcb0acfadc0ca857b6365d4e5d29a 244832}
@@ -47,9 +47,9 @@ set git_sources {
     {https://github.com/helix-editor/nucleo.git 4253de9faabb4e5c6d81d946a5e35a90f87347ee}
         helix-editor/nucleo {nucleo nucleo-matcher}
         {8a67ec8e5fa3356d159f232f58e59c4b90fb0459 d1676ac33a82c5903ffede68ce73c9d924666aa8a102bb649a8fb926a7a61ce1 86782}
-    {https://github.com/modelcontextprotocol/rust-sdk b11a40d889e022087d7f2b8cd23aa28e19ceaf5b}
+    {https://github.com/modelcontextprotocol/rust-sdk f68d901718a0df0d05ac8d205bc883d93f09aa3e}
         modelcontextprotocol/rust-sdk {rmcp rmcp-macros}
-        {d59877839c4d1ccafa512b3db3a9f052d491e28b 5e7c70ad1a26d575c39ea53d9dcb34be5e850068ee8193aaa8d4cc7232218c5e 775232}
+        {c95f6ac99213956ee6d93849b049637824d466d6 69d8082e56560f62532d3f20edb3f6fff4171acea5714ad25676dfd700ca195e 913667}
     {https://github.com/dzbarsky/rules_rust b56cbaa8465e74127f1ea216f813cd377295ad81}
         dzbarsky/rules_rust {runfiles}
         {1f73e108d21f71fd5f8a2766b65f67353b4b0ac7 ddbdf40db8df685df67c3260dfe59cf7ffa4b193a9324e10b359bbe8981db9e0 3951333}
@@ -233,6 +233,7 @@ cargo.crates \
     allocator-api2                    0.2.21  683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923 \
     alsa                              0.11.0  812947049edcd670a82cd5c73c3661d2e58468577ba8489de58e1a73c04cbd5d \
     alsa-sys                           0.4.0  ad7569085a265dd3f607ebecce7458eaab2132a84393534c95b18dcbc3f31e04 \
+    ambient-authority                  0.0.2  e9d4ee0d472d1cd2e28c97dfa124b3d8d992e10eb0a035f33f5d12e3a177ba3b \
     android_system_properties          0.1.5  819e7219dbd41043ac279b19830f2efc897156490d7fd6ea916720117ee66311 \
     annotate-snippets                  0.9.2  ccaf7e9dfbb6ab22c82e473cd1a8a7bd313c19a5b7e40970f3d89ef5a5c9e81e \
     ansi-to-tui                        8.0.1  e42366bb9d958f042bf58f0a85e1b2d091997c1257ca49bddd7e4827aadc65fd \
@@ -243,7 +244,7 @@ cargo.crates \
     anstyle-wincon                    3.0.11  291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d \
     anyhow                           1.0.103  2a4385e2e34eb35d6b3efe798b9eb88096925d87726c0798709bf56d9ed84af3 \
     approx                             0.5.1  cab112f0a86d568ea0e627cc1d6be74a1e9cd55214684db5561995f6dad897c6 \
-    arboard                            3.6.1  0348a1c054491f4bfe6ab86a7b6ab1e44e45d899005de92f58b3df180b36ddaf \
+    arboard                            3.7.0  aeb9553e62312c8756a5979254fc6d7da8bbeb5986a1e17037fab932f7037917 \
     arc-swap                           1.9.0  a07d1f37ff60921c83bdfc7407723bdefe89b44b98a9b772f225c8f9d67141a6 \
     arrayref                           0.3.9  76a2e8124351fda1ef8aaaa3bbd7ebbcb486bbcd4225aca0aa0d84bb2db8fecb \
     arrayvec                           0.7.6  7c02d123df017efcdfbd739ef81735b36c5ba83ec3c59c80a9d7ecc718f92e50 \
@@ -282,26 +283,27 @@ cargo.crates \
     audioadapter-buffers               5.2.0  46289a81a3bfa26d0f8b2415f8ca9decde9a66308a150568af5c102381b3c8ce \
     audioadapter-sample                5.2.0  5258faecf4edbe35ec483bda9b1f7438e6b391891819269c6b5461aeaa0e8d7d \
     autocfg                            1.5.1  f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53 \
-    aws-config                        1.8.12  96571e6996817bf3d58f6b569e4b9fd2e9d2fcf9f7424eed07b2ce9bb87535e5 \
+    aws-config                        1.8.13  c456581cb3c77fafcc8c67204a70680d40b61112d6da78c77bd31d945b65f1b5 \
     aws-credential-types              1.2.11  3cd362783681b15d136480ad555a099e82ecd8e2d10a841e14dfd0078d67fee3 \
     aws-lc-rs                         1.18.1  b281d307588d634de920874890732659e2e7672f72b5e10e81badc1a8a83621e \
     aws-lc-sys                        0.45.0  9bff6c3b54fad79a2e60b8102caf565819711497c1f5f092f49508e2f5c31b27 \
-    aws-runtime                       1.5.17  d81b5b2898f6798ad58f484856768bca817e3cd9de0974c24ae0f1113fe88f1b \
-    aws-sdk-signin                     1.2.0  c084bd63941916e1348cb8d9e05ac2e49bdd40a380e9167702683184c6c6be53 \
-    aws-sdk-sso                       1.91.0  8ee6402a36f27b52fe67661c6732d684b2635152b676aa2babbfb5204f99115d \
-    aws-sdk-ssooidc                   1.93.0  a45a7f750bbd170ee3677671ad782d90b894548f4e4ae168302c57ec9de5cb3e \
-    aws-sdk-sts                       1.95.0  55542378e419558e6b1f398ca70adb0b2088077e79ad9f14eb09441f2f7b2164 \
-    aws-sigv4                          1.3.7  69e523e1c4e8e7e8ff219d732988e22bfeae8a1cafdbe6d9eca1546fa080be7c \
+    aws-runtime                        1.6.0  c635c2dc792cb4a11ce1a4f392a925340d1bdf499289b5ec1ec6810954eb43f5 \
+    aws-sdk-signin                     1.4.0  c9b967a27bdd38b1e462f52b24fa91aaf61cd8823e78b8825895a720fbe26087 \
+    aws-sdk-sso                       1.93.0  9dcb38bb33fc0a11f1ffc3e3e85669e0a11a37690b86f77e75306d8f369146a0 \
+    aws-sdk-ssooidc                   1.95.0  2ada8ffbea7bd1be1f53df1dadb0f8fdb04badb13185b3321b929d1ee3caad09 \
+    aws-sdk-sts                       1.97.0  e6443ccadc777095d5ed13e21f5c364878c9f5bad4e35187a6cdbd863b0afcad \
+    aws-sigv4                          1.3.8  efa49f3c607b92daae0c078d48a4571f599f966dce3caee5f1ea55c4d9073f99 \
     aws-smithy-async                  1.2.14  2ffcaf626bdda484571968400c326a244598634dc75fd451325a54ad1a59acfc \
-    aws-smithy-http                   0.62.6  826141069295752372f8203c17f28e30c464d22899a43a0c9fd9c458d469c88b \
+    aws-smithy-http                   0.63.6  ba1ab2dc1c2c3749ead27180d333c42f11be8b0e934058fb4b2258ee8dbe5231 \
     aws-smithy-http-client            1.1.12  6a2f165a7feee6f263028b899d0a181987f4fa7179a6411a32a439fba7c5f769 \
-    aws-smithy-json                   0.61.9  49fa1213db31ac95288d981476f78d05d9cbb0353d22cdf3472cc05bb02f6551 \
-    aws-smithy-observability           0.1.5  17f616c3f2260612fe44cede278bafa18e73e6479c4e393e2c4518cf2a9a228a \
-    aws-smithy-query                  0.60.9  ae5d689cf437eae90460e944a58b5668530d433b4ff85789e69d2f2a556e057d \
-    aws-smithy-runtime                 1.9.5  a392db6c583ea4a912538afb86b7be7c5d8887d91604f50eb55c262ee1b4a5f5 \
-    aws-smithy-runtime-api            1.12.0  b71a13df6ada0aafbf21a73bdfcdf9324cfa9df77d96b8446045be3cde61b42e \
+    aws-smithy-json                   0.62.7  701a947f4797e52a911e114a898667c746c39feea467bbd1abd7b3721f702ffa \
+    aws-smithy-observability           0.2.6  a06c2315d173edbf1920da8ba3a7189695827002e4c0fc961973ab1c54abca9c \
+    aws-smithy-query                 0.60.15  1a56d79744fb3edb5d722ef79d86081e121d3b9422cb209eb03aea6aa4f21ebd \
+    aws-smithy-runtime                1.11.3  b8e6f5caf6fea86f8c2206541ab5857cfcda9013426cdbe8fa0098b9e2d32182 \
+    aws-smithy-runtime-api            1.12.3  9db177daa6ba8afb9ee1aefcf548c907abcf52065e394ee11a92780057fe0e8c \
     aws-smithy-runtime-api-macros      1.0.0  8d7396fd9500589e62e460e987ecb671bad374934e55ec3b5f498cc7a8a8a7b7 \
-    aws-smithy-types                   1.4.7  9d73dbfbaa8e4bc57b9045137680b958d274823509a360abfd8e1d514d40c95c \
+    aws-smithy-schema                  0.1.0  7442cb268338f0eb8278140a107c046756aa01093d8ef5e99628d34ae09c94f5 \
+    aws-smithy-types                   1.9.0  55752025c39c0e094962fd73f1c57014b191f678612e517f219468e575af9822 \
     aws-smithy-xml                   0.60.13  11b2f670422ff42bf7065031e72b45bc52a3508bd089f743ea90731ca2b6ea57 \
     aws-types                         1.3.11  1d980627d2dd7bfc32a3c025685a033eeab8d365cc840c631ef59d1b8f428164 \
     axum                               0.8.8  8b52af3cb4058c895d37317bb27508dccc8e5f2d39454016b297bf4a400597b8 \
@@ -350,6 +352,9 @@ cargo.crates \
     cached_proc_macro                 0.25.0  9225bdcf4e4a9a4c08bf16607908eb2fbf746828d5e0b5e019726dbf6571f201 \
     cached_proc_macro_types            0.1.1  ade8366b8bd5ba243f0a58f036cc0ca8a2f069cff1a2351ef1cac6b083e16fc0 \
     calendrical_calculations           0.2.4  5abbd6eeda6885048d357edc66748eea6e0268e3dd11f326fff5bd248d779c26 \
+    cap-fs-ext                         3.4.6  476f0d0003a760918ed4b1e039a59e11769030416f79c8222551d22785f7f70d \
+    cap-primitives                     3.4.6  8e0bf07d379916947be6c4a07f43684153d710a2896c31f9e97781362895596c \
+    cap-std                            3.4.6  a59e59fa26472d29680ece6a9f8ee8b0551a719a33df2f5240bde065ecbddfd7 \
     caseless                           0.2.2  8b6fd507454086c8edfd769ca6ada439193cdb209c7681712ef6275cccbfe5d8 \
     castaway                           0.2.4  dec551ab6e7578819132c713a93c022a05d60159dc86e7a7050223577484c55a \
     cbc                                0.1.2  26b52a9543ae338f279b96b0b9fed9c8093744685043739079ce85cd58f289a6 \
@@ -359,7 +364,7 @@ cargo.crates \
     cfg-expr                          0.20.9  fe4ece8474b5f766c63426647e7b4b316b67431ade1036a8313cee24a03ae917 \
     cfg-if                             1.0.4  9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801 \
     cfg_aliases                        0.1.1  fd16c4719339c4530435d38e511904438d07cce7950afa3718a84ac36c10e89e \
-    cfg_aliases                        0.2.1  613afe47fcd5fac7ccf1db93babcb082c5994d996f20b8b159f2ad1658eb5724 \
+    cfg_aliases                        0.2.2  f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527 \
     chacha20                          0.10.2  65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06 \
     chacha20                           0.9.1  c3613f74bd2eac03dad61bd53dbe620703d4371614fe0bc3b9f04dd36fe4e818 \
     chacha20poly1305                  0.10.1  10cd79432192d1c0f4e1a0fef9527696cc039165d729fb41b3f4f4f354c2dc35 \
@@ -376,7 +381,7 @@ cargo.crates \
     clap_derive                       4.5.55  a92793da1a46a5f2a02a6f4c46c6496b28c43638adea8306fcb0caa1634f24e5 \
     clap_lex                           1.0.0  3a822ea5bc7590f9d40f1ba12c0dc3c2760f3482c6984db1573ad11031420831 \
     clatter                            2.2.0  6fed49fa357a85c377c0f920e86100f5326111b09ad69f6de684e324e3ad8097 \
-    clipboard-win                      5.4.1  bde03770d3df201d4fb868f2c9c59e66a3e4e2bd06692a0fe701e7103c7e84d4 \
+    clipboard-win                      5.4.3  052af7878466feccda12ba7a6a67d019d712f296809559b47c12c8cc196d3a9a \
     clru                               0.6.3  197fd99cb113a8d5d9b6376f3aa817f32c1078f2343b714fff7d2ca44fdf67d5 \
     cmake                             0.1.57  75443c44cd6b379beb8c5b45d85d0773baf31cce901fe7bb252f4eff3008ef7d \
     cmov                               0.5.3  3f88a43d011fc4a6876cb7344703e297c71dda42494fee094d5f7c76bf13f746 \
@@ -402,7 +407,7 @@ cargo.crates \
     constant_time_eq                   0.6.1  9eb6feb175df65d0a3ccd3e73484e940d0ac664e8034f0519fd49a93db3071d9 \
     convert_case                      0.10.0  633458d4ef8c78b72454de2d54fd6ab2e60f9e02be22f3c6104cdc8a4e0fceb9 \
     convert_case                       0.6.0  ec182b0ca2f35d8fc196cf3404988fd8b8c739a4d270ff118a398feb0cbec1ca \
-    cookie                            0.18.1  4ddef33a339a91ea89fb53151bd0a4689cfce27055c291dfa69945475d22c747 \
+    cookie                            0.18.3  d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a \
     cookie-factory                     0.3.3  9885fa71e26b8ab7855e2ec7cae6e9b380edff76cd052e07c683a0319d51b3a2 \
     cookie_store                      0.22.1  15b2c103cf610ec6cae3da84a766285b42fd16aad564758459e6ecf128c75206 \
     core-foundation                   0.10.1  b2a6cd9ae233e7f62ba4e9353e81a88df7fc8a5987b8d445b4d90c879bd156f6 \
@@ -516,6 +521,7 @@ cargo.crates \
     elliptic-curve                    0.13.8  b5e6043086bf7973472e0c7dff2142ea0b680d30e18d9cc40f267efbf222bd47 \
     embedded-io                        0.4.0  ef1a6892d9eef45c8fa6b9e0086428a2cca8491aca8f787c534a3d6d0bcb3ced \
     embedded-io                        0.6.1  edd0f118536f44f5ccd48bcb8b111bdc3de888b58c74639dfb034a357d0f206d \
+    emojis                             0.9.1  589871e639330783bc20ad89d32ac1b049e02c273d96c907ca27478c8bc674a2 \
     encode_unicode                     1.0.0  34aa73646ffb006b8f5147f3dc182bd4bcb190227ce861fc4a4844bf8e3cb2c0 \
     encoding_rs                       0.8.35  75030f3c4f45dafd7586dd6780965a8c7e8e285a5ecb86713e63a79c5b2766f3 \
     endi                               1.1.1  66b7e2430c6dff6a955451e2cfc438f09cea1965a9d6f87f7e3b90decc014099 \
@@ -533,7 +539,7 @@ cargo.crates \
     errno                             0.3.14  39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb \
     error-code                         3.3.2  dea2df4cf52843e0452895c455a1a2cfbb842a1e7329671acf418fdc53ed4c59 \
     etcetera                          0.11.0  de48cc4d1c1d97a20fd819def54b890cadde72ed3ad0c614822a0a433361be96 \
-    etherparse                        0.21.0  17304d06addb3283cdc4bd528e42dd95e73c8ee2d6492ffce415e93660885449 \
+    etherparse                        0.21.1  c78ea1640fbca18d7d2c7459be6db63705ca8cce8a18be4045f4ad7a1e7c4311 \
     euclid                           0.22.14  f1a05365e3b1c6d1650318537c7460c6923f1abdd272ad6842baa2b509957a06 \
     event-listener                     5.4.1  e13b66accf52311f30a0db42147dadea9850cb48cd070028831ae5f5d4b856ab \
     event-listener-strategy            0.5.4  8be9f3dfaaffdae2972880079a491a1a8bb7cbed0b8dd7a347f668b4150a3b93 \
@@ -544,6 +550,7 @@ cargo.crates \
     fancy-regex                       0.16.2  998b056554fbe42e03ae0e152895cd1a7e1002aec800fdc6635d20270260c46f \
     fast-srgb8                         1.0.0  dd2e7510819d6fbf51a5545c8f922716ecfb14df168a3242f7d33e0239efe6a1 \
     faster-hex                        0.10.1  04839bdf9d8c10f66806fad16b852fc72aab80873aebc3cb69d85b4fa41543ed \
+    faster-hex                         2.1.0  52094542d09210d54b87d1a7a13996182c8170cd84e7baa56b332b7ca0d7a7de \
     fastrand                           2.5.0  da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223 \
     fax                                0.2.6  f05de7d48f37cd6730705cbca900770cab77a89f413d23e100ad7fad7795a0ab \
     fax_derive                         0.2.0  a0aca10fb742cb43f9e7bb8467c91aa9bcb8e3ffbc6a6f7389bb93ffc920577d \
@@ -574,7 +581,8 @@ cargo.crates \
     foldhash                           0.2.0  77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb \
     foreign-types                      0.3.2  f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1 \
     foreign-types-shared               0.1.1  00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b \
-    form_urlencoded                    1.2.2  cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf \
+    form_urlencoded                    1.2.3  afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e \
+    fs-set-times                      0.20.3  94e7099f6313ecacbe1256e8ff9d617b75d1bcb16a6fddef94866d225a01a14a \
     fs_extra                           1.3.0  42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c \
     fsevent-sys                        4.1.0  76ee7a02da4d231650c7cea31349b889be2f45ddb3ef3032d2ec8185f6313fd2 \
     fslock                             0.2.1  04412b8935272e3a9bae6f48c7bfff74c2911f60525404edfdd28e49884c3bfb \
@@ -600,49 +608,49 @@ cargo.crates \
     gif                               0.14.1  f5df2ba84018d80c213569363bdcd0c64e6933c67fe4c1d60ecf822971a3c35e \
     gimli                             0.32.3  e629b9b98ef3dd8afe6ca2bd0f89306cec16d43d907889945bc5d6687f2f13c7 \
     gio-sys                           0.22.8  353fdc7da7cd16da916104b1e0e4e7de380ec9c8aaa20d4d742d66310ab4b0d5 \
-    gix                               0.89.0  2156d2e07fc3afa7632a82bf3cb0db91f995645a2852f642105c9ac9b52e1cb2 \
-    gix-actor                         0.44.0  2127da41042965ed205568a52443465806944f71c8acd73f48ec94b8cd8e798e \
-    gix-attributes                    0.37.0  0feca0b8919aba9f123b75de54062dd61eb37d2a2130f34be520da6ed8b8ef72 \
-    gix-chunk                         0.10.0  626335faf30ed235744642c2309aa370683b8bb2757f1c22a807e274dff60074 \
-    gix-command                       0.12.0  ac560c05e19455016a4a94b33a77debe59aaed8783da32a73d31c9975947152e \
-    gix-commitgraph                   0.41.0  dfede9936d4b789867c09722576aea4ceb0e3aacf962eef035ebab0686b41a80 \
-    gix-config                        0.62.0  65a9c000fa9a9154f22ffc8f8d74426e9300d759c2029e8701e2ba39d5d464ea \
-    gix-config-value                  0.21.0  ab206c2fccfd35e0de7fb1b424997cfd42912062c66dae024e08a06e22d46674 \
-    gix-date                          0.18.0  0f7eeeecc599082f32b5ea6a8c4c734e38be9730e2c09e3fe2851bb4692393e9 \
-    gix-diff                          0.69.0  aa640963fdcbc6b4718e48593c3917f5ae764b59fb5a96313cb5a757246d041d \
-    gix-discover                      0.57.0  a7d0f8fd2c7e4b458eb3081362d49b54bd0131d23ecd49be802085a11f0d3cee \
-    gix-error                          0.5.0  aef6406003c4117d640329fe2c35386f4e137a628bb28d3f50209db159b48bc4 \
-    gix-filter                        0.36.0  9d8d932ee4043f7d77d15ee58d2be2bc95accea5dd1d77fd145de1b7c504551b \
-    gix-fs                            0.24.0  44a05d043e670c055cd8b53d078562dc0bc1e322bff6b0376b407d37cf72dcc5 \
-    gix-glob                          0.29.0  7b0d03ab50fa841621031960679caf7fe94940968d9a0736d12a580f2c03e525 \
-    gix-hash                          0.28.0  40ca156064e378d8c657084365846cedb8dc498c6ea4500965a64d74f12af2be \
+    gix                               0.90.0  b92b20c1560511a9014b16e29db2f3c6f0580d4fe289b70f41131277b065a3b0 \
+    gix-actor                         0.44.1  78243d3371019288a40a75ba1a58de2815c32591fc87b9f7cb01918bce364ca8 \
+    gix-attributes                    0.37.1  6b9947d93a94d41ddde66ac655674269121cbebaf6cdee30d8d0e7dbe85edb4c \
+    gix-chunk                         0.10.2  60cd5f0e47ffae98bad241ccbc031693765004fb4c2a419f7fda2963232af1e3 \
+    gix-command                       0.12.2  2986e78ebad43510ccd7dd18bd9f22e9afd52f2de791e2979b9c715bacb6f0a8 \
+    gix-commitgraph                   0.42.0  60b53b700d2a506cf98075099df1fcc0558265cbb47fd86bc6d03c231e4bd72a \
+    gix-config                        0.62.2  3e11ccf82e9630c4e7befbae07cbe90e79de61dc73a34448c2dec70a13da9ebf \
+    gix-config-value                  0.21.2  d7666081ef0ecc5e1dc54bc6ce16dac9d7b9490780f6c130393ef9e50c909d4a \
+    gix-date                          0.18.1  4c538190012dbb536df54734ec38cc1109270c73f2f76585c011dd5b0c9f087c \
+    gix-diff                          0.70.0  2c794988335792f85c3ca79c385c950b3a921a71ba3df361cb1f9e5b6bd4a6e4 \
+    gix-discover                      0.57.1  4a0875f4e5408713fcf92265973cc38bf9dc5a93384ce218beba0572b7785a03 \
+    gix-error                          0.5.3  50ad6c42fa50280f382026ff838a8afa7ab2ad83e92349cab4392972baae69cd \
+    gix-filter                        0.36.1  f8df8d50fda4684c6ec366f75e4082ab6fc3d437d3deec30ff88462710b68d17 \
+    gix-fs                            0.24.1  808f23d897ddfe847d9b7206bda947901885be623bdf96b226a2dccf87f018c7 \
+    gix-glob                          0.29.1  7a12789fa68a150293ad8834d267b31044240532b5ccf2734d228fe985cba2be \
+    gix-hash                          0.28.1  b4802ffb87e051795822bfdaa8ab9075b23e316684f7054e6ce4a246b2b76f4e \
     gix-hashtable                     0.18.0  916cb6b2ec42ffaca624e7867bb382a4673015cb4ffcd7330b48085d02e4c615 \
     gix-lock                          26.0.0  4b2f7f5bd6b9fcd0b0dc58b0e6a708f3a47c3313876571dfe800c926c069aa5c \
     gix-macros                         0.2.0  f11f5429ca73cc3758c9f53af56a9fba100a8701c5b4bc30e29b8b0b15288991 \
-    gix-note                           0.3.0  bd364f8bdceaed9e7f3ae40f324b16e39f20e9c7e6a6a058f7c6ec66c3e6205c \
-    gix-object                        0.66.0  f0e38f50177e211642af154f9a7f710b7a3a637e635f9b6adb9d51973b0f9209 \
-    gix-odb                           0.86.0  ca444f33f2140876ed6b5313c2b550b4af699008193c96f3bff5023afa9ef4ea \
-    gix-pack                          0.76.0  bc5024cc503cd29461a705ae90b9eae772fa8f0e6fafc1c48513877dc374de05 \
-    gix-packetline                    0.24.0  830e51b227f6a925fe9308858ac91170dd00fa2880f5480fc81e8a4594fe2c35 \
-    gix-parallel                      0.50.0  e994cf1eec247ba4be7f9e7c0d58cc73f83eecb5fcb9feb595df5ba3d2078546 \
-    gix-path                          0.14.0  a6d563d4d0c975ed0df4e853f9ec962a2ba46633b1d324e1a5582541fcae0c6b \
-    gix-protocol                      0.67.0  832b5dc46a3c0a6f6fa8f8e571c11074add4b545c6789799ae6d6c36ae1a294e \
-    gix-quote                         0.10.0  c7f92bc1b13c09e88388578e8aa1e987ec35f28fca158c13b1baa7ab1a85b124 \
-    gix-ref                           0.69.0  073bc0928e1f747823b1eaed94918119dacef4c616532bc3d17e5b7457863471 \
-    gix-refspec                       0.47.0  ccc7010dae0df2900aa77cc67f8aca042cd80e35938ccc179010d863b1d42a0c \
-    gix-revision                      0.51.0  63210c1943b67fa700806c3c3486fc16a92b3ea871f5cf092340b8eec10a0ca1 \
-    gix-revwalk                       0.37.0  800479fbbf1e7f94f663e07943a91add5499343e7aac611a81e6a0460fd44af6 \
-    gix-sec                           0.16.0  5640f642a1b471616d48230b1def7ca743cb30903441ff84800cafbab3c0fddf \
-    gix-shallow                       0.15.0  94bc0720a3d6b10f18e3ac382a7780bcfc4c6bee94a8b5857b8e4ec94c50d754 \
+    gix-note                           0.3.1  8473688f2262f4364f521b39ce2a5dbe94494f327fc19c945318d7aff580952e \
+    gix-object                        0.66.1  beaf9086dd00b9d2a177ca3ae83210ce926cee7c0faa112e053851221cd8f94d \
+    gix-odb                           0.87.0  941b5b99fed282a5b05b54ea486c36c76b558afe151e6804c3acdd5c8f3c3459 \
+    gix-pack                          0.77.0  e2ef461798b1e6cb652192c69dfc9658dfc1bab457ef812dd1ab85d75104cbef \
+    gix-packetline                    0.24.2  6e198121152a397ad1007e3334931b04b393fa17f6af34f17b33e376b15bf5ea \
+    gix-parallel                      0.50.1  58e7e10f8343e05f6ad8651f97dffa1caca1531bb274bfc8e3050e80e3ed5946 \
+    gix-path                          0.14.2  615e3ff75800c67022ec8065b67e0846420a88c5f484e6c4fd81c78472e4c77a \
+    gix-protocol                      0.68.0  83677ebae6a1a09dc07f2435b5ebe68470dc51afb74052135e98fd7c11f85ba9 \
+    gix-quote                         0.10.2  5069a7ec021bb47abe9f12dcc075d292e8cf4a9dff5fffd38595b39c6b419aaa \
+    gix-ref                           0.69.1  68686e4697b9cd15d1b152ef51df870513210ed22938eacc13b3672b76035f13 \
+    gix-refspec                       0.47.1  2569309da6fdc230973cf5b846508154c0e813fda60f2b2da768cc5655ed312c \
+    gix-revision                      0.52.0  241465fc73530f41d0a1c18320c5e291365b7c2c2a3dfd07afe2a5d6265085c8 \
+    gix-revwalk                       0.38.0  8b46edeacd25d9d3131941ae6bc91002bf7ba10e130393b7e9bc23d528625447 \
+    gix-sec                           0.16.1  9598d1f35baec7038c2d278bfcc18f1d8951f41dcc3f51ab6175661dfe5a6137 \
+    gix-shallow                       0.15.1  1d805949578724b5164c90ec6d19567832ccaa5ba8a3fe26f7befc52007e2407 \
     gix-tempfile                      26.0.0  e9275c8ae0646d840ae0156d3f90d39b7beea6e31a398afb9ee72feb293a269c \
-    gix-trace                          0.3.0  133f2de116104d637541831b6acb157898556d5eeec363ab2eb1c583adc6bb56 \
-    gix-transport                     0.61.0  2e43d6b0097ea9f2f266d5d6c43b8f615ed3da7c686ec8771cd17c1cb33cb0de \
-    gix-traverse                      0.63.0  a668a6e7f7688e5a43eaf161f1471ffc559de1a5fd8471e861c64d59d1699e1e \
-    gix-url                           0.40.0  04317dea7a5dd5253bbcab060c230f3de6a57d17cc9600c6cd7030bf4795b414 \
-    gix-utils                          0.5.0  830639b49e83df93de7803ff0031a6c82d2a395dec7c4a068e37e97b0ce61bca \
-    gix-validate                      0.13.0  cbcd59cc52742468bc5c8a0e7123390d154f45e6cbd37461b0dcecdc681f2179 \
-    gix-worktree-stream               0.38.0  28d2789610e8179d4e0e8e51170a52a66483c103a8ad3c7db4d075b571856cb6 \
-    gix-zlib                           0.3.0  8c2edb206bf06f3c801f4f6789c696396171558ab9b4c7f1fe3ba4d39b00b0f4 \
+    gix-trace                          0.3.2  1c96f84d731a96780e6a7ad5ee70b4ecc398499946b62617945fbaeb6ab878f8 \
+    gix-transport                     0.62.0  cdcd9cdfd8745aa38f926a4a380c13d76b200d7338de57fc492982cd5a6652ba \
+    gix-traverse                      0.64.0  00171e00e91508300d0361072c4eb110ec0f1322d8b95ed36887231702a38ebc \
+    gix-url                           0.40.1  def12e1016b872f1094442882f627905c59bd73480435291a4958cf373a8f28d \
+    gix-utils                          0.5.3  b5e6d46894c7a4fd9c5e26d233a0fa836002ba0af9a11aef58923d317c486e10 \
+    gix-validate                      0.13.2  5d6f293fd8abd9bd9bc1e0a23541f73607e932b5a2bde2246320da38edde5726 \
+    gix-worktree-stream               0.39.0  3fe5d65793848ffb596f6c5596fd120b132038736525628227e2388ca454f64d \
+    gix-zlib                           0.4.1  81a49a8b263d2a140f1c178ff93375b8d4cc7b1d3252cd87ce1ca88bce62b9b9 \
     glib                              0.22.8  ddbcf514bd1881fc1b960e4e52b4e82873f4da3bceddbd58d42827b508888100 \
     glib-macros                       0.22.6  506d23499707c7142898429757e8d9a3871d965239a2cb66dfa05052be6d6f19 \
     glib-sys                          0.22.8  030967459f9f676851872c6304adea7825c6d462ec9b72554c733cf0c5952233 \
@@ -744,6 +752,8 @@ cargo.crates \
     intl-memoizer                      0.5.3  310da2e345f5eb861e7a07ee182262e94975051db9e4223e909ba90f392f163f \
     intl_pluralrules                   7.0.2  078ea7b7c29a2b4df841a7f6ac8775ff6074020c6776d48491ce2268e068f972 \
     inventory                         0.3.24  a4f0c30c76f2f4ccee3fe55a2435f691ca00c0e4bd87abe4f4a851b1d4dac39b \
+    io-extras                         0.18.4  2285ddfe3054097ef4b2fe909ef8c3bcd1ea52a8f0d274416caebeef39f04a65 \
+    io-lifetimes                       2.0.4  06432fb54d3be7964ecd3649233cddf80db2832f47fec34c01f65b3d9d774983 \
     io_tee                             0.1.1  4b3f7cef34251886990511df1c61443aa928499d598a9473929ab5a90a527304 \
     ipconfig                           0.3.2  b58db92f96b720de98181bbbe63c831e87005ab460c1bf306eb2622b4707997f \
     ipnet                             2.11.0  469fb0b9cefa57e3ef31275ee7cacb78f2fdca44e4765491884a2b119d4eb130 \
@@ -757,8 +767,11 @@ cargo.crates \
     itoa                              1.0.17  92ecc6618181def0457392ccd0ee51198e065e016d1d527a7ac1b6dc7c1f09d2 \
     ixdtf                              0.6.4  84de9d95a6d2547d9b77ee3f25fa0ee32e3c3a6484d47a55adebc0439c077992 \
     jiff                              0.2.38  b2b005715dcbeb0089a3c0dab99f2ff1cc3b2525323552703d648585d342a383 \
+    jiff                               1.0.3  107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f \
     jiff-core                          0.1.1  5e52fe76043ccecc9005d2305ebaadf7d7fc0cc89ca6baa10a94d6bc68c7128c \
+    jiff-core                          1.0.2  d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f \
     jiff-static                       0.2.38  2cc9817253cf7c7ee4684451bd327e88d6f3658014e54a29198625590650695c \
+    jiff-static                        1.0.3  4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8 \
     jiff-tzdb                          0.1.6  c900ef84826f1338a557697dc8fc601df9ca9af4ac137c7fb61d4c6f2dfd3076 \
     jiff-tzdb-platform                 0.1.3  875a5a69ac2bab1a891711cf5eccbec1ce0341ea805560dcd90b7a2e925132e8 \
     jni                               0.22.4  5efd9a482cf3a427f00d6b35f14332adc7902ce91efb778580e180ff90fa3498 \
@@ -808,7 +821,7 @@ cargo.crates \
     lru                               0.18.2  5d2f2f9b4ba7e6b24d95e7e899329d35be83bcded72c8540cdd5368932d1d90a \
     lru-slab                           0.1.2  112b39cec0b298b6c1999fee3e31427f74f676e4cb9879ed1a121b43661a4154 \
     lsp-types                         0.97.0  53353550a17c04ac46c585feb189c2db82154fc84b79c7a66c96c2c644f66071 \
-    lzma-rust2                        0.22.0  7277c9742229dc25243236d578b6471a798c554512c6f6a04365ec2e87c2a3bb \
+    lzma-rust2                        0.25.0  ef1d73c59a56771343712b22ea5615092c612c16ba291c0979e3105dfeec4890 \
     mac_address                        1.1.8  c0aeb26bf5e836cc1c341c8106051b573f1766dfa05aa87f0b98be5e51b02303 \
     mach2                              0.6.0  dae608c151f68243f2b000364e1f7b186d9c29845f7d2d85bd31b9ad77ad552b \
     managed                            0.8.0  0ca88d725a0a943b096803bd34e73a4437208b6077654cc4ecb2947a5f91618d \
@@ -816,6 +829,7 @@ cargo.crates \
     matchers                           0.2.0  d1525a2a28c7f4fa0fc98bb91ae755d1e2d1505079e05539e35bc876b5d65ae9 \
     matchit                            0.8.4  47e1ffaa40ddd1f3ed91f717a33c8c0ee23fff369e3aa8772b9605cc1d22f4c3 \
     matchit                            0.9.1  b3eede3bdf92f3b4f9dc04072a9ce5ab557d5ec9038773bf9ffcd5588b3cc05b \
+    maybe-owned                        0.3.4  4facc753ae494aeb6e3c22f839b158aebd4f9270f55cd3c79906c45476c47ab4 \
     md-5                              0.10.6  d89e7ee0cfbedfc4da3340218492196241d89eefb6dab27de5df917a6d2e78cf \
     md-5                              0.11.0  69b6441f590336821bb897fb28fc622898ccceb1d6cea3fde5ea86b090c4de98 \
     md5                                0.8.0  ae960838283323069879657ca3de837e9f7bbb4c7bf6ea7f1b290d5e9476d2e0 \
@@ -839,11 +853,13 @@ cargo.crates \
     ndk                                0.9.0  c3f42e7bbe13d351b6bead8286a43aac9534b82bd3cc43e47037f012ebfd62d4 \
     ndk-context                        0.1.1  27b02d87554356db9e9a873add8782d4ea6e3e58ea071a9adb9a2e8ddb884a8b \
     ndk-sys                         0.6.0+11769913  ee6cda3051665f1fb8d9e08fc35c96d5a244fb1be711a03b71118828afc9a873 \
+    new_debug_unreachable              1.0.6  650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086 \
     nibble_vec                         0.1.0  77a5d83df9f36fe23f0c3648c6bbb8b0298bb5f1939c8f2704431371f4b84d43 \
     nix                               0.28.0  ab2156c4fce2f8df6c499cc1c763e4394b7482525bf2a9701c9d79d215f519e4 \
     nix                               0.29.0  71e2746dc3a24dd78b3cfcb7be93368c6de9963d30f43a6a73998a9cf4b17b46 \
     nix                               0.30.1  74523f3a35e05aba87a1d978330aef40f67b0304ac79c1c00b294c9830543db6 \
     nix                               0.31.3  cf20d2fde8ff38632c426f1165ed7436270b44f199fc55284c38276f9db47c3d \
+    nix                               0.32.0  77730ed34f01f4990cb2ea67fec715ecebc6fab9a6396cf83c5529b13f581bdc \
     nom                                7.1.3  d273983c5a657a70a3e8f2a01329822f3b8c8172b73826411a55751e404a0a4a \
     nom                                8.0.0  df9761775871bdef83bee530e60050f7e54b1105350d6884eb0fb4f46c2f9405 \
     nonempty                          0.12.0  9737e026353e5cd0736f98eddae28665118eb6f6600902a7f50db585621fecb6 \
@@ -865,6 +881,7 @@ cargo.crates \
     num_enum_derive                    0.7.6  680998035259dcfcafe653688bf2aa6d3e2dc05e98be6ab46afb089dc84f1df8 \
     num_threads                        0.1.7  5c7398b9c8b70908f6371f47ed36737907c87c52af34c268fed0bf0ceb92ead9 \
     numtoa                             0.2.4  6aa2c4e539b869820a2b82e1aef6ff40aa85e65decdd5185e83fb4b1249cd00f \
+    oai-statsig-rust-client            0.1.1  bfd7aa16fc69922f38a8b0050ca8c6855079aa68a29e3df6caf78bcce5cb5dc9 \
     oauth2                             5.0.0  51e219e79014df21a225b1860a479e2dcd7cbd9130f4defd4bd0e191ea31d67d \
     objc2                              0.6.3  b7c2599ce0ec54857b29ce62166b0ed9b4f6f1a70ccc9a71165b6154caca8c05 \
     objc2-app-kit                      0.3.2  d49e936b501e5c5bf01fda3a9452ff86dc3ea98ad5f283e1455153142d97518c \
@@ -942,10 +959,13 @@ cargo.crates \
     pest_meta                          2.8.7  f9744bc48116fee06334924bb5f2bad41eed5e89bd26e29b0b799f9a3f82c210 \
     petgraph                           0.8.3  8701b58ea97060d5e5b155d383a69952a60943f0e6dfe30b04c287beb0b27455 \
     phf                               0.11.3  1fd6780a80ae0c52cc120a26a1a42c1ae51b247a253e4e06113d23d2c2edd078 \
+    phf                               0.13.1  c1562dc717473dbaa4c1f85a36410e03c047b2e7df7f45ee938fbef64ae7fadf \
     phf_codegen                       0.11.3  aef8048c789fa5e851558d709946d6d79a8ff88c0440c587967f8e94bfb1216a \
     phf_generator                     0.11.3  3c80231409c20246a13fddb31776fb942c38553c51e871f8cbd687a4cfb5843d \
     phf_macros                        0.11.3  f84ac04429c13a7ff43785d75ad27569f2951ce0ffd30a3321230db2fc727216 \
     phf_shared                        0.11.3  67eabc2ef2a60eb7faa00097bd1ffdb5bd28e62bf39990626a582201b7a754e5 \
+    phf_shared                        0.13.1  e57fef6bc5981e38c2ce2d63bfa546861309f875b8a75f092d1d54ae2d64f266 \
+    phf_shared                        0.14.0  c6fd9027e2d9319be6349febd1db4e8d02aa544921200c9b777720ac34a3aa89 \
     pin-project                       1.1.10  677f1add503faace112b9f1373e43e9e054bfdd22ff1a63c1bc485eaec6a6a8a \
     pin-project-internal              1.1.10  6e918e4ff8c4549eb882f14b3a4bc8c8bc93de829416eacf579f1207a8fbf861 \
     pin-project-lite                  0.2.16  3b3cff922bd51709b605d9ead9aa71031d81447142d828eb4a6eba76fe619f9b \
@@ -965,6 +985,7 @@ cargo.crates \
     potential_utf                      0.1.4  b73949432f5e2a09657003c25bca5e19a0e9c84f8058ca374f49e0ebe605af77 \
     powerfmt                           0.2.0  439ee305def115ba05938db6eb1644ff94165c5ab5e9420d1c1bcedbba909391 \
     ppv-lite86                        0.2.21  85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9 \
+    precomputed-hash                   0.1.1  925383efa346730478fb4838dbe9137d2a47675ad789c546d150a6e1dd4ab31c \
     predicates                         3.1.3  a5d19ee57562043d37e82899fade9a22ebab7be9cef5026b07fda9cdd4293573 \
     predicates-core                    1.0.9  727e462b119fe9c93fd0eb1429a5f7647394014cf3c04ab2c0350eeb09095ffa \
     predicates-tree                   1.0.12  72dd2d6d381dfb73a193c7fca536518d7caee39fc8503f74e7dc0be0531b425c \
@@ -975,7 +996,7 @@ cargo.crates \
     proc-macro-error-attr3             3.1.1  9e564d14133360e1ae169ffde5da25881b5fa47261665b8e5713c212c27799da \
     proc-macro-error3                  3.1.1  8f0d4471b3436c22106b21913b1dda531558918ae9b7ec55d58aa84b43552233 \
     proc-macro2                      1.0.106  8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934 \
-    process-wrap                      10.0.0  0e3f4237d0e4741eb50bc5584db701f1299c85fa31ff0274dd6445e79dc42d12 \
+    process-wrap                      11.0.0  e3655b18489c90df24f2c401ac65f908b17210e59cf676127f79890f67f3e30e \
     prodash                           31.0.1  cf52d87428247c5aa3760ac8e7d8b13ec7b3579b955a8c3f311668b6860acba5 \
     proptest                           1.9.0  bee689443a2bd0a16ab0348b52ee43e3b2d1b1f931c8aa5c9f8de4c86fbe8c40 \
     prost                             0.14.3  d2ea70524a2f82d518bce41317d0fae74151505651af45faf1ffbd6fd33f0568 \
@@ -1069,22 +1090,22 @@ cargo.crates \
     ring                             0.17.14  a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7 \
     rkyv                              0.8.18  d9776093b7ca170454ab1406954f7b7d97a57c51dc6c0642957fb2ef25c2d399 \
     rkyv_derive                       0.8.18  1c25ef604ac7dd839d44d64648952ea23c97866f124ff671b0ed2cf3ad9bb06e \
-    rtc                               0.20.3  e55da8e478486106f04db1ccba177ae3260fb12899982cd5cddf2ac0e1cdcfe9 \
-    rtc-datachannel                   0.20.3  7bef39b017b5cf0a3511eab456505556b320e0aa04d4547b015ecba9f844fe43 \
-    rtc-dtls                          0.20.3  03a1be8a58a72a257c233ad9a2f92130c15994e02f7a1981379fdebbe0d8761a \
-    rtc-ice                           0.20.3  640c7ecb9a09d21c0d4ba27b3ff22adb07cce90d23a7bce7c82bcbe424844e31 \
-    rtc-interceptor                   0.20.3  9436633af4a6beff6fee08c99464012017fcd1e0a4c0559b1f0d733e8812217a \
-    rtc-interceptor-derive            0.20.3  3563dafffb11e99264cbfa87c45d806c349c701a96ea3cf3c4778ae3c5da63b4 \
-    rtc-mdns                          0.20.3  e4db343dbcd1445783ac9f832e350775e4e655b2c890bead7d13dca1219e0ac5 \
-    rtc-media                         0.20.3  709a571ed5d88854f3f8c0b92e4a445d77ee54fd33dd45f9297a3d91e3e96d67 \
-    rtc-rtcp                          0.20.3  8817201df4a87008528804073d2dddfefd08eecb44afe6f6d61f7fb1beed72d0 \
-    rtc-rtp                           0.20.3  b2aa84012c4a3d855586878e9f891af5062bd5690278b2c54bfcfb0a0ddd9098 \
-    rtc-sctp                          0.20.3  78317cf685b6cde3dbd1cd8e7c9f373e74f00dce00000a25c14c6ddb3378da86 \
-    rtc-sdp                           0.20.3  54ab04410496c8ea47350490298fb135f5432f8fa1aa88edf5dadc81c855a324 \
-    rtc-shared                        0.20.3  dae32667b8c9f15223172ce27471e02791e2b401de559b3ea02a6ec93ff280e0 \
-    rtc-srtp                          0.20.3  413d48daef797c98c12ff91988abac36d44c81974f0a4b0658549174230819cd \
-    rtc-stun                          0.20.3  e4b4540b2b8ff7155ef9e95a3b492a7830e974e2fa9ce4b76ec315c4a6b4953d \
-    rtc-turn                          0.20.3  449365ff0b87488d5f9532409813e76e1f0f5965ef31ce6fcde9aa786c852c6c \
+    rtc                               0.21.2  d0296e7f06d2f7152153448b0c1834ad80cf2fb107ffd81bdc74c45c5634c047 \
+    rtc-crypto                        0.21.2  d4568a9ae8e5330d200ae056caa55236818f973b6f3f7f934da8d7cc5cf35c56 \
+    rtc-datachannel                   0.21.2  3787db9bd65d4c2e2c2ace0a1ca8310ee5f276f17f64a1923ac85fcab92406fe \
+    rtc-dtls                          0.21.2  cf83ad238534fbf45ad4c8d8fe4e62ed3fbbb2302b85ca72634c9ebf333474e7 \
+    rtc-ice                           0.21.2  ddb7e040c80c07d87af7dd153b9aedcef7bf3fade7c85f3ba3651cc6617faaa0 \
+    rtc-interceptor                   0.21.2  955b39e87ed13e806dd209d09d95795d8530959341cb32bb95f63f30f0723a6e \
+    rtc-mdns                          0.21.2  7e33cf7d5b3978f54a6d87f7101156072b65c9eb26e6b638cf057de9ca54c0e1 \
+    rtc-media                         0.21.2  6048f197734de15dd1a9dfa84b27a6f36a933b40eb7817da04f32b9cd72e3eb0 \
+    rtc-rtcp                          0.21.2  ec9a2b9564157df2ee0d85aeb6f575d8fb9284f5884240390d4b64986fa81145 \
+    rtc-rtp                           0.21.2  4be23f8d587b66dc2ede71b8def412f7a44d513a5c317ae089dbdfc7ae54e73a \
+    rtc-sctp                          0.21.2  352a1b2c60d17d5f51a25533850278eca71277b67e4cd6b03ef256dc4649e761 \
+    rtc-sdp                           0.21.2  3968538ee87148e5e21b239e106b8bc031a8a518b9182a2eed825944565fe003 \
+    rtc-shared                        0.21.2  c0d253d3803288bcf11c7f650c13fa168b194c9eb8d6b3b400424cf18ab8f64d \
+    rtc-srtp                          0.21.2  8c6fd01c05f08d42ff411d7aa8bdaeb25992b704e44012de2f0ae88a7790fa76 \
+    rtc-stun                          0.21.2  c62d5631daecba710fe614916c660786fa2f3d8b82925fa004c064efe0916418 \
+    rtc-turn                          0.21.2  40837a136cd6307aca6b962c232d895d36ac0141896799cef09549ee851454eb \
     rubato                             5.0.0  a7cb1ffaf8738df50aab642a7f6465df81c6ba9e2818268053487165298114be \
     rust-embed                        8.11.0  04113cb9355a377d83f06ef1f0a45b8ab8cd7d8b1288160717d66df5c7988d27 \
     rust-embed-impl                   8.11.0  da0902e4c7c8e997159ab384e6d0fc91c221375f6894346ae107f47dd0f3ccaa \
@@ -1096,6 +1117,7 @@ cargo.crates \
     rusticata-macros                   4.1.0  faf0c4a6ece9950b9abdb62b1cfcf2a68b3b67a10ba445b3bb85be2a293d0632 \
     rustix                           0.38.44  fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154 \
     rustix                             1.1.4  b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190 \
+    rustix-linux-procfs                0.1.1  2fc84bf7e9aa16c4f2c758f27412dc9841341e16aa682d9c7ac308fe3ee12056 \
     rustls                           0.23.46  48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf \
     rustls-native-certs                0.8.3  612460d5f7bea540c490b2b6395d8e34a953e52b491accd6c86c8164c5932a63 \
     rustls-pki-types                  1.14.0  be040f8b0a225e40375822a563fa9524378b9d63112f53e19ffff34df5d33fdd \
@@ -1141,7 +1163,7 @@ cargo.crates \
     serde_derive_internals            0.29.1  18d26a20a969b9e3fdf2fc2d9f21eda6c40e2de84c9408bb5d3b05d499aae711 \
     serde_html_form                    0.3.2  2acf96b1d9364968fce46ebb548f1c0e1d7eceae27bdff73865d42e6c7369d94 \
     serde_ignored                     0.1.14  115dffd5f3853e06e746965a20dcbae6ee747ae30b543d91b0e089668bb07798 \
-    serde_json                       1.0.149  83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86 \
+    serde_json                       1.0.157  debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc \
     serde_path_to_error               0.1.20  10a9ff822e371bb5403e391ecd83e182e0e77ba7f6fe0160b795797109d1b457 \
     serde_repr                        0.1.20  175ee3e80ae9982737ca543e96133087cbd9a485eecc3bc4de9c1a37b47ea59c \
     serde_spanned                      1.0.4  f8bbf91e5a4d6315eee45e704372590b30e260ee83af6639d64557f51b067776 \
@@ -1208,6 +1230,7 @@ cargo.crates \
     stop-words                         0.9.0  645a3d441ccf4bf47f2e4b7681461986681a6eeea9937d4c3bc9febd61d17c71 \
     strck                              1.0.0  42316e70da376f3d113a68d138a60d8a9883c604fe97942721ec2068dab13a9f \
     streaming-iterator                 0.1.9  2b2231b7c3057d5e4ad0156fb3dc807d900806020c5ffa3ee6ff2c8c76fb8520 \
+    string_cache                      0.11.0  ffa8a5dbe8b3f0bbe29d4c3225daafaeead63afdc1b65fc4c01a1384166038e6 \
     stringprep                         0.1.5  7b4df3d392d81bd458a8a621b8bffbd2302a12ffe288a9d931670948749463b1 \
     strong_hash                        0.1.0  0831334aea34390b6b6ec7af0a27f9ee6324ad3a69463e6b240d83d6b7bce9c9 \
     strong_hash_derive                 0.1.0  ace6b48b7c4383a39bd3b966cca41bc999003aab9f690a2f355525c924296928 \
@@ -1329,7 +1352,7 @@ cargo.crates \
     ts-rs-macros                      11.1.0  ee6ff59666c9cbaec3533964505d39154dc4e0a56151fdea30a09ed0301f62e2 \
     two-face                           0.5.1  b285c51f8a6ade109ed4566d33ac4fb289fb5d6cf87ed70908a5eaf65e948e34 \
     type-map                           0.5.1  cb30dbbd9036155e74adad6812e9898d03ec374946234fbcebd5dfc7b9187b90 \
-    typed-path                        0.12.3  8e28f89b80c87b8fb0cf04ab448d5dd0dd0ade2f8891bae878de66a75a28600e \
+    typed-path                        0.13.0  9ce898823d8cd0f028662d2f349694b1af0a5cc9be83f1d213a00d3147445e1e \
     typeid                             1.0.3  bc7d623258602320d5c55d1bc22793b57daff0ec7efc270ea7d55ce1d5f5471c \
     typenum                           1.20.0  40ce102ab67701b8526c123c1bab5cbe42d7040ccfd0f64af1a385808d2f43de \
     ucd-trie                           0.1.7  2896d95c02a80c6d6a5d6e953d479f5ddf2dfdb6a244441010e373ac0fb88971 \
@@ -1356,7 +1379,7 @@ cargo.crates \
     untrusted                          0.9.0  8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1 \
     ureq                               3.3.0  dea7109cdcd5864d4eeb1b58a1648dc9bf520360d7af16ec26d0a9354bafcfc0 \
     ureq-proto                         0.6.0  e994ba84b0bd1b1b0cf92878b7ef898a5c1760108fe7b6010327e274917a808c \
-    url                                2.5.8  ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed \
+    url                                2.5.9  f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a \
     urlencoding                        2.1.3  daf8dba3b7eb870caf1ddeed7bc9d2a049f3cfdfae7cb521b087cc33ae4c49da \
     utf-8                              0.7.6  09cc8ee72d2a9becf2f2febe0205bbed8fc6615b7cb429ad062dc7b7ddd036a9 \
     utf8-zero                          0.8.1  b8c0a043c9540bae7c578c88f91dda8bd82e59ae27c21baca69c8b191aaf5a6e \
@@ -1400,7 +1423,7 @@ cargo.crates \
     webbrowser                         1.2.4  62c35be770821a214dbc362fc26908c853e776c0004294d0b10b8a6bad582f94 \
     webpki-root-certs                 1.0.10  58ec80e73fd8baf57bf0d9615554c75348bda990d6d5bbeab964dd068319fecb \
     webpki-roots                      1.0.10  1c1c8e20c8a38fc7d65abfe74eb7280e4aa667e8eec8bc84996d2874810748d9 \
-    webrtc                            0.20.3  7330857e1e10fcbfa5f358f152cc01f22a05bb523875c0547677db0f24538dcd \
+    webrtc                            0.21.2  bfaa0dbffad326ea458bf767f4e9c33381c669b2e8ebeda5b03fd1e9e7eb22b1 \
     weezl                             0.1.12  a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88 \
     wezterm-bidi                       0.2.3  0c0a6e355560527dd2d1cf7890652f4f09bb3433b6aadade4c9b5ed76de5f3ec \
     wezterm-blob-leases                0.1.1  692daff6d93d94e29e4114544ef6d5c942a7ed998b37abdc19b17136ea428eb7 \
@@ -1474,9 +1497,11 @@ cargo.crates \
     winreg                            0.10.1  80d0f4e272c85def139476380b12f9ac60926689dd2e01d4923222f40580869d \
     winreg                            0.50.0  524e57b2c537c0f9b1e69f1965311ec12182b4122e45035b1508cd24d2adadb1 \
     winreg                            0.55.0  cb5a765337c50e9ec252c2069be9bf91c7df47afb103b642ba3a53bf8101be97 \
+    winreg                            0.56.0  7d6f32a0ff4a9f6f01231eb2059cc85479330739333e0e58cadf03b6af2cca10 \
     winresource                       0.1.34  a2bc6d36480b829272a5bdabf08e6dca8004761c1da7e35efef800540c66221b \
     winsafe                           0.0.19  d135d17ab770252ad95e9a872d365cf3090e3be864a34ab46f48555993efc904 \
     winsplit                           0.1.0  3ab703352da6a72f35c39a533526393725640575bb211f61987a2748323ad956 \
+    winx                              0.36.4  3f3fd376f71958b862e7afb20cfe5a22830e1963462f3a17f49d82a6c1d1f42d \
     wiremock                           0.6.5  08db1edfb05d9b3c1542e521aea074442088292f00b5f28e435c714a98f85031 \
     wit-bindgen                       0.51.0  d7249219f66ced02969388cf2bb044a09756a083d0fab1e566056b04d9fbcaa5 \
     wit-bindgen-core                  0.51.0  ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc \
@@ -1504,22 +1529,22 @@ cargo.crates \
     zerocopy-derive                   0.8.37  1328722bbf2115db7e19d69ebcc15e795719e2d66b60827c6a69a117365e37a0 \
     zerofrom                           0.1.6  50cc42e0333e05660c3587f3bf9d0478688e15d870fab3346451ce7f8c9fbea5 \
     zerofrom-derive                    0.1.6  d71e5d6e06ab090c67b5e44993ec16b72dcbaabc526db883a360057678b48502 \
-    zeroize                            1.8.2  b97154e67e32c85465826e8bcc1c59429aaaf107c1e4a9e53c8d8ccd5eff88d0 \
-    zeroize_derive                     1.4.3  85a5b4158499876c763cb03bc4e49185d3cccbabb15b33c627f7884f43db852e \
+    zeroize                            1.9.2  85ccff8a4805aba1eaa4cd4afcd49f7557dd2cf5fd79ffc37f8959466effc5aa \
+    zeroize_derive                     1.5.0  3c50655cbb0fe3fc43170059e702f1ce5e19b84cec58dc87b037a09935c2f328 \
     zerotrie                           0.2.4  0f9152d31db0792fa83f70fb2f83148effb5c1f5b8c7686c3459e361d9bc20bf \
     zerovec                           0.11.6  90f911cbc359ab6af17377d242225f4d75119aec87ea711a880987b18cd7b239 \
     zerovec-derive                    0.11.3  625dc425cab0dca6dc3c3319506e6593dcb08a9f387ea3b284dbd52a92c40555 \
-    zip                                9.0.5  6e04976da629d3b04204ba8105b396a193af8ad2583b2c79bfb3ab8af580a11e \
+    zip                                9.9.0  07db37dec4a7c468df4723fba4cadb4822d1d0f10dbea367100b6a6881b2a9c9 \
     zlib-rs                            0.5.5  40990edd51aae2c2b6907af74ffb635029d5788228222c4bb811e9351c0caad3 \
     zlib-rs                            0.6.3  3be3d40e40a133f9c916ee3f9f4fa2d9d63435b5fbe1bfc6d9dae0aa0ada1513 \
     zmij                              1.0.19  3ff05f8caa9038894637571ae6b9e29466c1f4f829d26c9b28f869a29cbe3445 \
     zoneinfo64                         0.3.0  ed6eb2607e906160c457fd573e9297e65029669906b9ac8fb1b5cd5e055f0705 \
     zopfli                             0.8.3  f05cd8797d63865425ff89b5c4a48804f35ba0ce8d125800027ad6017d2b5249 \
     zstd                              0.13.3  e91ee311a569c327171651566e07972200e76fcfe2242a4fa446149a3881c08a \
-    zstd                              0.14.3  db3ae9bf90af6e40197bef767eeefc46ad6397420fe873830bd85e5fbbfb3c70 \
+    zstd                              0.14.5  465cb081cac3a28a84ef547702dba1fe0f4a9f22e4e57a0b675ceee028c2af80 \
     zstd-safe                          7.2.4  8f49c4d5f0abb602a93fb8736af2a4f4dd9512e36f7f570d66e65ff867ed3b9d \
-    zstd-safe                          8.2.0  ded520f16b29e1a9b771c722221b2b0a0398c2316d9bb3c42b458a5414d7434b \
-    zstd-sys                        2.1.2+zstd.1.5.7  481ada9c543b2323cbb7bbdbb5249177fbf0188ed959ed2c15e4b22421c84ed3 \
+    zstd-safe                          8.4.0  9b09bddd92c53b91833f4df03e0ea07e02d8367cfcd15a3b9acda94fc273f793 \
+    zstd-sys                        2.2.0+zstd.1.6.0  c3f4089cda6dda4dc43c43dd9f8964140064fd2f752f3da46c3a483c3c175160 \
     zune-core                         0.4.12  3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a \
     zune-core                          0.5.1  cb8a0807f7c01457d0379ba880ba6322660448ddebc890ce29bb64da71fb40f9 \
     zune-jpeg                         0.4.21  29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713 \
