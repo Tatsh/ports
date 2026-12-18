@@ -3,7 +3,7 @@
 PortSystem          1.0
 
 name                clone-hero
-version             1.1.0.6161
+version             1.1.0.6169
 revision            0
 categories          games
 license             Restrictive
@@ -20,9 +20,9 @@ distname            CloneHero.v${version}-final
 use_dmg             yes
 dist_subdir         ${name}/${version}
 
-checksums           rmd160  0914f936781e845c0f16720678832309513b1e60 \
-                    sha256  e1bbaf69514ef9a986014cc82dfce62dbe9c4d4f8120555e27ab48ec3ea5c1b6 \
-                    size    1021374820
+checksums           rmd160  f997011fd8d376b3951cb81bf48cdd9523d285ab \
+                    sha256  59f3328eb926d5ae8b700b7d9d892f9a7cd9ea0f8942c96bdb409eb9c6712574 \
+                    size    983995458
 
 use_configure       no
 build {}
