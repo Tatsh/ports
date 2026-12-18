@@ -3,10 +3,10 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        libretro libretro-super 1b988c491e31f1cc768572f3d68f45e69d194e5b
+github.setup        libretro libretro-super c260cd54bcfbc10bd831088f0a349b613737d80f
 github.tarball_from archive
 name                libretro-info
-version             20261116
+version             20261208
 revision            0
 
 license             GPL-3
@@ -18,9 +18,9 @@ description         Core information files for RetroArch.
 long_description    The .info files that describe each libretro core (name, supported \
                     extensions, firmware), which RetroArch needs to load a core.
 
-checksums           rmd160  61da34cae936353c264104696dbafe0273e06bee \
-                    sha256  3ef09d52e56e6926f27fb59b896e23106acfce5d07bab1642a097802c664f939 \
-                    size    681191
+checksums           rmd160  ad86d4726d17708dfef1a0711da5a39336052d43 \
+                    sha256  0e53f0e4aee0dc6cc5fa170fe0b8c2fc2930c6a0ff3af13fecc1861a3063874b \
+                    size    690444
 
 use_configure       no
 build {}
