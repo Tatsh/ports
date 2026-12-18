@@ -1,0 +1,42 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        FIX94 triforce-header-patcher 8f1999661c1b50d56ce53176e2b1b318eb8f4c94
+github.tarball_from archive
+version             20170812
+revision            0
+categories          games
+license             GPL-3+
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Verify Triforce arcade images and patch in matching headers.
+long_description    TriHdrPatcher checks the SHA-1 of a Triforce arcade game image, fixes some \
+                    known dump errors and writes a header with a game ID and title so the image \
+                    can be loaded by Nintendont and similar loaders.
+
+checksums           rmd160  0de02209526b5dffea11b815205e5e59a2451f84 \
+                    sha256  e4873b17848d4060c35594f18381ccdbfa83b41e5d87bbc1a49133ac83b1cc77 \
+                    size    69883
+
+# Replace the Windows-only _chsize with ftruncate.
+patchfiles          patch-posix.diff
+
+use_configure       no
+
+build {
+    system -W ${worksrcpath} "${configure.cc} ${configure.cflags} [get_canonical_archflags cc] \
+        ${configure.ldflags} -o TriHdrPatcher main.c sha1.c"
+}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/TriHdrPatcher ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+TriHdrPatcher waits for Enter before it exits.
+"
+
+livecheck.type      none
