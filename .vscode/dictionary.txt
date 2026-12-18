@@ -4,6 +4,7 @@ aarch
 abcabcabc
 absl
 absolutize
+accesscontrol
 accesskit
 acompress
 actool
@@ -227,6 +228,7 @@ botan
 botan's
 boto
 botocore
+bouncycastle
 bpaf
 bpmdetect
 bpylist
@@ -273,6 +275,7 @@ capa
 capa's
 capi
 carmageddon
+catimg
 catppuccin
 cbfs
 cbindgen
@@ -315,6 +318,7 @@ chardet
 chardetng
 chatnet
 chatnets
+chdman
 checkm
 checkra
 cheevos
@@ -348,6 +352,7 @@ clownassembler
 clowncommon
 clownmdemu
 clru
+clut
 cmac
 cmakerc
 cmark
@@ -483,6 +488,7 @@ dataclasses
 datafusion
 datagen
 datagrid
+datasetextensions
 datasketches
 datetimes
 dateutil
@@ -601,6 +607,7 @@ disasmtool
 disassemblies
 discid
 discordrpc
+discutils
 diskv
 disle
 displaydoc
@@ -631,6 +638,7 @@ dlichii
 dlinux
 dlisr
 dlith
+dlive
 dllvm
 dlmalloc
 dlog
@@ -659,6 +667,7 @@ dnfile
 dnjulek
 dnlib
 dnon
+dnspython
 docdir
 dockutil
 docopt
@@ -728,6 +737,7 @@ dummyserver
 dunamai
 dunix
 dunleashed
+durangokeyextractor
 dusb
 dusing
 dvapoursynth
@@ -736,6 +746,7 @@ dvec
 dversion
 dvideo
 dvita
+dvulkan
 dwarnings
 dwarvesf
 dwebp
@@ -784,6 +795,7 @@ eloader
 emath
 emcrisostomo
 emirpasic
+emoose
 emotionengine
 emplaces
 emplacing
@@ -799,6 +811,7 @@ entityx
 enumflags
 enumn
 envrc
+eout
 epaint
 epezent
 epub
@@ -835,6 +848,7 @@ facetime
 fakecrc
 famicheck
 famicom
+famiconv
 fastapi
 fastcgi
 fastdmg
@@ -964,6 +978,7 @@ gabomdq
 gambatte
 gamecontrollerdb
 gamecube
+gamedat
 gamedata
 gamedb
 gamemode
@@ -1100,6 +1115,7 @@ gowebdav
 goxpp
 gpgconf
 gprofng
+gpuinfo
 gqlgen
 gradlew
 grandcat
@@ -1122,6 +1138,7 @@ gvisor
 hackerb
 hactool
 halfbrown
+handoff
 hardfp
 harens
 harf
@@ -1250,6 +1267,7 @@ installdir
 instanceconnectcli
 intellivision
 interner
+interopservices
 interp
 interprocedural
 intervaltree
@@ -1292,6 +1310,7 @@ jackc
 jakcron
 jansson
 jaraco
+jardir
 jasonliu
 javac
 javahelp
@@ -1370,6 +1389,7 @@ keysources
 keyutils
 khronos
 killall
+kilrathi
 kimg
 kinnay
 kirito
@@ -1397,6 +1417,7 @@ kylelemons
 kyty
 kytyps
 ladislav
+lameguy
 lancedb
 landlock
 langid
@@ -1416,6 +1437,7 @@ leethomason
 lexlib
 lfind
 lflags
+lfreeimage
 lftdi
 lgskit
 libada
@@ -1654,6 +1676,7 @@ lunixbochs
 lusb
 lvandeve
 lwip
+lwjgl
 lxml
 lzee
 lzexe
@@ -1894,6 +1917,7 @@ ncnn's
 ncruces
 ndarray
 ndebug
+ndesk
 nego
 neko
 neobrain
@@ -2080,6 +2104,7 @@ parrado
 parti
 partiql
 passthrough
+pastebin
 pastey
 patchfile
 patchfiles
@@ -2118,6 +2143,7 @@ pgservicefile
 phasher
 phhusson
 philhofer
+phoboslab
 picodrive
 picofe
 pidfile
@@ -2172,6 +2198,7 @@ portindex
 portname
 portpath
 postgrestools
+posva
 powerfmt
 ppccfg
 ppcle
@@ -2334,6 +2361,7 @@ qtvirtualkeyboard
 qtwebchannel
 qtwebsockets
 qtwidgets
+quantette
 quassel
 quasselc
 quattro
@@ -2376,6 +2404,7 @@ rdparty
 rdst
 reactiveui
 reactivex
+readerwriter
 readlines
 readlink
 realcugan
@@ -2406,6 +2435,7 @@ refspec
 regalloc
 regdump
 regsub
+regularexpressions
 reinplace
 rela
 relcs
@@ -2432,6 +2462,7 @@ resb
 reshade
 resl
 resolv
+resourcemanager
 respawned
 respx
 restapi
@@ -2518,6 +2549,7 @@ sammycage
 samplerate
 sansio
 saptapper
+sascha
 sasl
 saxman
 sbclaude
@@ -2661,9 +2693,11 @@ snowsql
 socketio
 soffes
 softbuffer
+softcane
 softfloat
 softmmu
 songgao
+sopel
 soptik
 sortedcontainers
 sottile
@@ -2755,6 +2789,7 @@ sunau
 supabase
 superctr
 superfamicheck
+superfamiconv
 superfx
 superg
 sveinbjornt
@@ -2804,6 +2839,7 @@ teardown
 teletextintegration
 teletextviewerdialog
 temoto
+temurin
 termcolor
 termi
 termina
@@ -2836,6 +2872,7 @@ threecreepio
 tiano
 tidwall
 tikv
+tilemap
 timeago
 timew
 timewarrior
@@ -3015,6 +3052,7 @@ vsznedi
 vtable
 vtparse
 vtune
+vulkancapsviewer
 vusec
 wadgen
 waifu
@@ -3067,6 +3105,7 @@ widestring
 wiimm
 wiimms
 wildmatch
+willems
 williballenthin
 wimgt
 winapi
@@ -3085,6 +3124,7 @@ winsafe
 winsdl
 winsplit
 winx
+wipeout
 wiswa
 wkclt
 wkmpt
@@ -3112,6 +3152,8 @@ wxwidgets
 xanzy
 xapk
 xattr
+xbfs
+xbfstool
 xboxrecomp
 xboxtoolkit
 xbyak
@@ -3154,6 +3196,7 @@ xkeysym
 xlib
 xlinker
 xlrd
+xmldocument
 xmlparser
 xmltodict
 xmlwriter
@@ -3171,6 +3214,8 @@ xpwntool
 xsltproc
 xtjames
 xtlid
+xunit
+xvdtool
 xxhash
 xxhashlib
 yabause
