@@ -1,0 +1,54 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           qmake6 1.0
+
+github.setup        horsicq XPEViewer 0.06
+name                xpeviewer
+revision            0
+categories          devel aqua
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         PE file viewer and editor.
+long_description    XPEViewer is a viewer and editor for Windows Portable Executable (PE) files, \
+                    with hex, disassembly, entropy, hash, string, signature and resource views \
+                    and Detect It Easy scanning.
+
+# Upstream publishes no source archive for 0.06 and the git archive lacks the submodules, so use
+# tatsh-overlay's archive of the tag with its submodules.
+master_sites        https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/
+distname            ${name}-${version}-full
+use_xz              yes
+worksrcdir          ${name}-${version}
+
+checksums           rmd160  352629eff3b3e4c6b3c2eaff88985fcc4d678ce0 \
+                    sha256  342084896a415167e5245cac39511293e68515715586eb1a1262eff554f0fb76 \
+                    size    17556904
+
+qt6.depends_lib     qt5compat \
+                    qtdeclarative \
+                    qtsvg \
+                    sqlite-plugin
+
+post-patch {
+    # XOptions uses an undeclared variable in its macOS branch.
+    reinplace {s|sResult = sApplicationDirPath + "/../Resources";|sResult = qApp->applicationDirPath() + "/../Resources";|} \
+        ${worksrcpath}/XOptions/xoptions.cpp
+}
+
+configure.args-append \
+                    ${worksrcpath}/${name}_source.pro \
+                    -config release
+
+set app_name        XPEViewer.app
+
+destroot {
+    copy ${worksrcpath}/build/release/${app_name} ${destroot}${applications_dir}/
+    # The application reads its data from Contents/Resources.
+    set resources ${destroot}${applications_dir}/${app_name}/Contents/Resources
+    copy ${worksrcpath}/XStyles/qss ${worksrcpath}/XInfoDB/info ${worksrcpath}/images ${resources}/
+    xinstall -d ${resources}/signatures
+    xinstall -m 0644 ${worksrcpath}/signatures/crypto.db ${resources}/signatures/
+    ln -s ${applications_dir}/${app_name}/Contents/MacOS/XPEViewer ${destroot}${prefix}/bin/${name}
+}
