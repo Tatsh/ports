@@ -20,6 +20,11 @@ checksums           rmd160  b16e24d6caab2f7be54edc500b99ef08d436d300 \
                     sha256  438fd996826b0c82485a29da03a72d71d6e3541a83ec702df4271f6fe025d24e \
                     size    101056276
 
+# Track the GCC release the ps2dev IOP toolchain builds.
+livecheck.type      regex
+livecheck.url       https://raw.githubusercontent.com/ps2dev/ps2toolchain-iop/master/config/ps2toolchain-iop-config.sh
+livecheck.regex     {releases/gcc-([0-9.]+)\"}
+
 depends_build-append port:flex \
                     port:texinfo
 depends_lib-append  port:gmp \
