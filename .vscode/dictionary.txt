@@ -31,6 +31,7 @@ ajstarks
 akarin
 akarin's
 alecthomas
+alegreya
 alessio
 alexedwards
 aliftype
@@ -41,6 +42,7 @@ aloader
 alsa
 alti
 altserver
+alucryd
 aluedeke
 amiri
 amosshi
@@ -90,6 +92,7 @@ armmac
 arraydeque
 arrayref
 arrayvec
+arrowvortex
 artifex
 asar
 asaskevich
@@ -103,6 +106,7 @@ asgiwebdav
 ashpd
 asio
 asmlnk
+aspnetcore
 assetcatalog
 astc
 astd
@@ -119,6 +123,7 @@ atrac
 atrap
 atspi
 atty
+aubio
 audioadapter
 audioconv
 audioread
@@ -132,6 +137,8 @@ autoreconf
 autotools
 autovenv
 avahi
+avalonia
+avaloniaedit
 avcodec
 avformat
 avutil
@@ -238,6 +245,7 @@ btzy
 buger
 buildfromsource
 buildmakejobs
+buildservices
 bumpalo
 bunyan
 burnrariso
@@ -258,6 +266,7 @@ cambi
 capa
 capa's
 capi
+carmageddon
 catppuccin
 cbfs
 cbindgen
@@ -355,6 +364,7 @@ colorchoice
 colored
 coloredlogs
 colorlog
+colorpicker
 colors
 colorstring
 comkey
@@ -362,9 +372,11 @@ commandlineparser
 commitgraph
 commitizen
 commoncrypto
+communitytoolkit
 comper
 compileall
 compilerservices
+componentmodel
 concurrentqueue
 condtype
 confdir
@@ -489,7 +501,9 @@ dcrc
 dcrecomp
 dcrypto
 ddaedalus
+ddatadir
 ddecoder
+ddethrace
 ddirectx
 ddisable
 ddownload
@@ -539,6 +553,7 @@ destdir
 destroot
 destrooted
 destroots
+dethrace
 deunicode
 devinacker
 dexclude
@@ -549,11 +564,13 @@ dflac
 dfmderainbow
 dfmt
 dforce
+dfoster
 dglslang
 dgryski
 dgst
 dhave
 dheadless
+dhewm
 dhlsl
 dialog
 dialogs
@@ -583,6 +600,7 @@ djava
 djbig
 djkaty
 djpeg
+djyt
 dlanguage
 dlazy
 dlclark
@@ -594,6 +612,7 @@ dlibdeflate
 dlibretro
 dlibrw
 dlichii
+dlinux
 dlisr
 dlith
 dllvm
@@ -630,8 +649,11 @@ docstrfmt
 docstrings
 donnx
 donnxruntime
+doomsnd
+dopenal
 dopengl
 doptimize
+dorkster
 dort
 dosx
 dotenv
@@ -653,10 +675,12 @@ dreamcast
 dredumper
 drelcs
 drelease
+dreproducible
 drevc
 drhelius
 driftyz
 dripwn
+dromid
 drwx
 dryml
 dsafeint
@@ -668,6 +692,7 @@ dstaticdeps
 dstroot
 dsupermodel
 dsystem
+dtarget
 dtgr
 dtiff
 dtls
@@ -685,6 +710,7 @@ dusing
 dvapoursynth
 dvcpkg
 dvec
+dversion
 dvideo
 dvita
 dwarnings
@@ -698,7 +724,9 @@ dxil
 dxxhash
 dyld
 dylibs
+dyml
 dynaconf
+dynamicdata
 dynamiclib
 dynarmic
 dynarmic's
@@ -725,6 +753,7 @@ elazarl
 elementpath
 eleonore
 elfio
+elfsharp
 eliben
 elif
 eloader
@@ -733,6 +762,7 @@ emcrisostomo
 emirpasic
 emotionengine
 emplaces
+emplacing
 emscripten
 emutype
 emux
@@ -764,6 +794,8 @@ eventstream
 exceptiongroup
 exelban
 exmc
+exoddus
+exok
 expanduser
 extensionmanager
 extern
@@ -823,6 +855,7 @@ fjxmlzn
 flacted
 flagset
 flamewing
+flashcarts
 flashplayer
 flatbuffers
 flatc
@@ -830,10 +863,12 @@ flate
 flavored
 florents
 flto
+fluidsynth
 fluxsmooth
 flycast
 flycut
 flyinghead
+fmod
 fmodules
 fmpeg
 fmsx
@@ -844,6 +879,7 @@ fmts
 fnmatch
 fobgui
 fobjc
+fody
 foldhash
 fomit
 fontconfig
@@ -852,11 +888,13 @@ fontique
 fopenmp
 fordpass
 forkinfo
+fosterframework
 fourcc
 fpath
 fpermissive
 frankban
 freeband
+freeblocks
 freeglut
 freeintv
 freem
@@ -981,6 +1019,7 @@ glog
 gloo
 glsl
 glslang
+gltf
 glutin
 gmap
 gmock
@@ -1051,6 +1090,8 @@ hactool
 halfbrown
 hardfp
 harens
+harf
+harfbuzzsharp
 harfrust
 harrypm
 hartator's
@@ -1138,6 +1179,8 @@ iidx
 iidxonear
 iinclude
 iiqqqq
+iliazeus
+illink
 imageio
 imagetool
 imdario
@@ -1229,6 +1272,7 @@ jhdev
 jieba
 jinja
 jinzhu
+jkdansereau
 jktcp
 jlhonora
 jlip
@@ -1330,6 +1374,7 @@ leethomason
 lexlib
 lfind
 lflags
+lftdi
 lgskit
 libada
 libadrenotools
@@ -1368,9 +1413,11 @@ libexecdir
 libexp
 libfat
 libfl
+libflate
 libfmt
 libfreemkv
 libfrida
+libftdi
 libfuse
 libfuzzer
 libgcc
@@ -1413,6 +1460,7 @@ libogg
 libomp
 libonig
 libonnxruntime
+libopenal
 libopenmpt
 libopus
 libpcap
@@ -1521,12 +1569,15 @@ llength
 llhttp
 lmap
 lminizip
+lncursesw
 loaderwv
 loadspec
 lobjc
 locafero
 localsend
+locid
 lodepng
+logiqx
 logr
 logrusorgru
 loguru
@@ -1556,6 +1607,7 @@ lunasvg
 lunchy
 lunicorn
 lunixbochs
+lusb
 lvandeve
 lwip
 lxml
@@ -1600,6 +1652,7 @@ mapstructure
 maratyszcza
 markdownify
 markitdown
+markupextension
 marlliton
 marmelroy
 maroo
@@ -1641,6 +1694,8 @@ memoizer
 memononen
 mergo
 mesen
+mesence
+mesenflags
 meshoptimizer
 metaflac
 metainfo
@@ -1652,6 +1707,7 @@ mfusepy
 mgree
 miasm
 michaeldfallen
+microcom
 micromdm
 microprofile
 mido
@@ -1708,6 +1764,7 @@ montanaflynn
 mooncat
 moschip
 mosen
+mothcdc
 motionmask
 mountpoint
 mountroot
@@ -1733,6 +1790,7 @@ muennich
 muety
 muffet
 muldiv
+multer
 multierr
 multilib
 multimap
@@ -1748,6 +1806,7 @@ muvsfunc
 mvid
 mvsfunc
 mvtools
+mvvm
 mwclient
 mydep
 mypy
@@ -1771,6 +1830,7 @@ nasm
 nastaliq
 natefinch
 nativeaot
+nativeassets
 nativefiledialog
 natord
 naurdw
@@ -1790,10 +1850,12 @@ nerdbank
 nescardb
 nescartdb
 nescom
+nesdev
 neslink
 netcore
 netcoreapp
 netfs
+netgames
 netlink
 netnode
 netns
@@ -1848,6 +1910,7 @@ nonzero
 noods
 normpath
 nosystem
+noteskins
 noto
 notofonts
 notolicense
@@ -1869,6 +1932,7 @@ numba
 numcpus
 numpy
 numtoa
+nupkgs
 nurio
 nvme
 nvmrc
@@ -1890,6 +1954,8 @@ objx
 occivink
 ocornut
 ocsp
+oddworld
+oddysee
 odzhan
 ofast
 offscreen
@@ -1935,6 +2001,7 @@ otool
 outref
 oxffaa
 oxps
+oxyromon
 oyvindln
 packagefiles
 packetline
@@ -2058,6 +2125,7 @@ profglue
 proglog
 progname
 progressbar
+proportionalstackpanel
 proptest
 prost
 prosystem
@@ -2236,6 +2304,7 @@ rdfa
 rdflib
 rdparty
 rdst
+reactiveui
 reactivex
 readlines
 readlink
@@ -2258,6 +2327,7 @@ redblack
 redigo
 redorav
 redream
+redump
 redumper
 redux
 reent
@@ -2323,6 +2393,7 @@ robpike
 rocm
 rodio
 rollup
+romid
 rompath
 romusage
 rootcerts
@@ -2392,6 +2463,7 @@ sdir
 sdist
 sdkroot
 sdldir
+sdlmain
 sebastianbiallas
 seccompiler
 secretbox
@@ -2414,6 +2486,7 @@ serdect
 seregonwar
 sergi
 serialport
+setdir
 setproctitle
 setuptools
 sevenz
@@ -2421,6 +2494,7 @@ shaderc
 shadpkg
 shadps
 sharedir
+sharpgltf
 shazam
 shellcode
 shellescape
@@ -2428,6 +2502,7 @@ shellexpand
 shellingham
 shentsize
 shifta
+shiratsu
 shirou
 shlex
 shnum
@@ -2444,6 +2519,8 @@ sigurasg
 simba
 simde
 simdutf
+simfile
+simfiles
 simoninns
 simonlindholm
 simplecss
@@ -2460,6 +2537,7 @@ sjasmplus
 skbuild
 skeema
 skia
+skiasharp
 skiplist
 skrifa
 skrooge
@@ -2550,10 +2628,12 @@ startswith
 startupitem
 startupitems
 stashapp
+staticlink
 statrs
 statsig
 stdc
 stdcxx
+stddef
 stdexcept
 stdlib
 stdr
@@ -2589,6 +2669,7 @@ superfx
 superg
 sveinbjornt
 svgtypes
+svkaiser
 swaggo
 swanstation
 swda
@@ -2646,6 +2727,7 @@ testbin
 testdata
 testfloat
 testrun
+tetris
 texinfo
 textlint
 textproc
@@ -2681,6 +2763,7 @@ tinyvec
 tinyxml
 tjugotre
 tklauser
+tmds
 tmpbuild
 tmpdest
 tmpl
@@ -2743,6 +2826,7 @@ uncc
 underscorize
 undmg
 unecm
+unfloader
 unhappychoice
 uniabis
 unic
@@ -2776,6 +2860,7 @@ usvg
 uthash
 util's
 utls
+uvcat
 uvicorn
 valuetuple
 valyala
@@ -2836,6 +2921,7 @@ vtable
 vtparse
 vtune
 vusec
+wadgen
 waifu
 waitgroup
 wakapi
@@ -2863,6 +2949,7 @@ wbfs
 wbmgt
 wctct
 wdio
+webassembly
 webauthn
 webbrowser
 webdav
@@ -2975,6 +3062,7 @@ xmlparser
 xmltodict
 xmlwriter
 xnvk
+xopen
 xoptions
 xorshift
 xoshiro
@@ -3021,12 +3109,14 @@ yylex
 zarchive
 zarchivecommon
 zarchivereader
+zarust
 zbic
 zbus
 zcheapstr
 zedsearch
 zeebo
 zeldaret
+zenity
 zenyd
 zeroconf
 zerocopy
