@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-snowflake-snowpark-python
-version             1.58.0
+version             1.60.0
 platforms           darwin linux freebsd
 license             Apache-2
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            snowflake_snowpark_python-${version}
 
-checksums           rmd160  894be04ba93bac0e08b59554fffce804ecc80f13 \
-                    sha256  8ab9cef7c51140deee98518c7c290cd7aa16e16983dc2f31d465e62d38a8c201 \
-                    size    1879202
+checksums           rmd160  f2505c1363afbf3b8cac1641dc593fa3f7e36b67 \
+                    sha256  5289335dd701430ea98867c88e154d9ca429ead470a1297df805c98b515e23cc \
+                    size    1944049
 
 # Upstream pins its build backend versions.
 post-patch {
