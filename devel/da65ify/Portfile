@@ -1,0 +1,29 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           makefile 1.0
+
+github.setup        threecreepio da65ify 0.0.3
+github.tarball_from archive
+revision            0
+categories          devel games
+# The repository has no licence.
+license             Restrictive
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Generate da65 project files from an NES ROM and an FCEUX CDL file.
+long_description    da65ify reads an NES ROM and a code/data log (CDL) recorded with FCEUX and \
+                    writes info files for the cc65 disassembler da65, so that code and data \
+                    are separated in the disassembly.
+
+checksums           rmd160  8fab3c3036197ac39df6235ce257fe91d7f4c255 \
+                    sha256  8c8f0e466ccea213bdaabb01847970c347dc2088bdb7fba1eb9767c3aa97813c \
+                    size    3834
+
+build.target        ${name}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/da65ify ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
