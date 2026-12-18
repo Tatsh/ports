@@ -1,0 +1,31 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        israpps romman 7856e5771b0ffdcb3e4cbd6f5622fc0d76acb363
+github.tarball_from archive
+version             20251122
+revision            0
+categories          games sysutils
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         PlayStation 2 ROM and IOPRP image manager.
+long_description    romman lists, extracts, creates and adds to PlayStation 2 ROM and IOPRP \
+                    images. Extraction writes a configuration file with the metadata of each \
+                    module, from which an image can be built again.
+
+checksums           rmd160  4ac8f5d5ca732349be8600d741d4199fda0f4017 \
+                    sha256  c5b16ce1c76b0e8ebf4f29957d066ac81f1e51a09c6c8607ef787c361465dfb6 \
+                    size    25214
+
+compiler.cxx_standard 2011
+
+destroot {
+    xinstall -m 0755 ${cmake.build_dir}/romman ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${worksrcpath}/LICENSE ${destroot}${prefix}/share/doc/${name}/
+}
+
+livecheck.type      none
