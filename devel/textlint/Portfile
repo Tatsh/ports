@@ -1,0 +1,93 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        textlint textlint 16.1.4 v
+github.tarball_from archive
+revision            0
+categories          devel textproc
+platforms           {darwin any}
+supported_archs     noarch
+license             MIT Apache-2 BlueOak-1 BSD ISC PSF
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Pluggable natural language linter for text and Markdown.
+long_description    textlint is a pluggable linting tool for plain text and Markdown. Its rules \
+                    are Node.js modules, so it can check spelling, style, terminology and more, \
+                    and fix many problems automatically.
+homepage            https://textlint.org/
+
+# Prebuilt pnpm trees from tatsh-overlay (no network at build time): the build tree has the
+# TypeScript toolchain used to compile the workspace packages, the runtime tree has only their
+# production dependencies, which are what is installed.
+set nm_site         https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/
+set nm_build        ${name}-${version}-node_modules.tar.xz
+set nm_runtime      ${name}-runtime-${version}-node_modules.tar.xz
+master_sites-append ${nm_site}:nm
+distfiles-append    ${nm_build}:nm \
+                    ${nm_runtime}:nm
+extract.only        ${distname}${extract.suffix}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  96b6b1292ed736b50f6eb885748ad6b0c909e2f8 \
+                    sha256  18c18b7de82c892197188887196e7088068a227054e323d0576ec83bd2250d2c \
+                    size    3708672 \
+                    ${nm_build} \
+                    rmd160  af55824e781123afc1271f221d6074787248265c \
+                    sha256  f4baeff69669e850ede70d9b4b5035d4300cc2fba24cfac0db9a0a0f1112b36b \
+                    size    28718660 \
+                    ${nm_runtime} \
+                    rmd160  0b530c9360e2db742c42aba287d77d7fe7b9d1cd \
+                    sha256  c5d19d9912dfc3272d450f0242b166b4dc7eea73f4f969f07e5b4ec8223c4428 \
+                    size    1849796
+
+depends_extract-append \
+                    port:xz
+depends_lib-append  path:bin/node:nodejs22
+
+post-extract {
+    foreach f [list ${nm_build} ${nm_runtime}] {
+        system -W ${workpath} "${prefix}/bin/xz -dc [shellescape ${distpath}/${f}] | /usr/bin/tar -xf -"
+    }
+}
+
+use_configure       no
+
+# Builds the CLI and, through project references, its workspace packages.
+build {
+    system -W ${worksrcpath} "${prefix}/bin/node node_modules/typescript/bin/tsc -b packages/textlint"
+}
+
+destroot {
+    set app ${prefix}/lib/${name}
+    set rt ${workpath}/${name}-${version}-runtime
+    xinstall -d ${destroot}${app}
+    copy ${rt}/node_modules ${destroot}${app}/
+    # The workspace packages compiled by tsc are exactly the ones the CLI uses.
+    foreach d [concat [list packages/textlint] \
+                   [lsort [glob -directory ${worksrcpath} -tails -type d packages/@textlint/*]]] {
+        if {![file isdirectory ${worksrcpath}/${d}/lib]} {
+            continue
+        }
+        xinstall -d ${destroot}${app}/${d}
+        copy ${worksrcpath}/${d}/package.json ${worksrcpath}/${d}/lib ${destroot}${app}/${d}/
+        if {[file isdirectory ${worksrcpath}/${d}/bin]} {
+            copy ${worksrcpath}/${d}/bin ${destroot}${app}/${d}/
+        }
+        if {[file isdirectory ${rt}/${d}/node_modules]} {
+            copy ${rt}/${d}/node_modules ${destroot}${app}/${d}/
+        }
+    }
+    fs-traverse f ${destroot}${app} {
+        if {[file extension ${f}] eq ".tsbuildinfo"} {
+            delete ${f}
+        }
+    }
+    set bin ${destroot}${app}/packages/textlint/bin/textlint.js
+    file attributes ${bin} -permissions 0755
+    reinplace -q "1s|^#!.*node.*\$|#!${prefix}/bin/node|" ${bin}
+    ln -s ${app}/packages/textlint/bin/textlint.js ${destroot}${prefix}/bin/textlint
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${docdir}/
+}
