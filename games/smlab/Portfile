@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                smlab
-version             0.1.1
+version             0.2.0
 categories          games audio python
 license             MIT
 supported_archs     noarch
@@ -20,15 +20,15 @@ distfiles-append    ${name}-${version}-chart.pt:weights \
                     ${name}-${version}-offset.pt:weights
 extract.only        ${distname}${extract.suffix}
 
-checksums           smlab-0.1.1.tar.gz \
-                    rmd160  7c72fce9553bc04258f9a3677f4673d4733d340f \
-                    sha256  3db4116cb67424bf3189c57cdb800d228c42b5d054998d1898bbfe746c5e1d6b \
-                    size    1559338 \
-                    smlab-0.1.1-chart.pt \
+checksums           smlab-0.2.0.tar.gz \
+                    rmd160  f1fc9fdc5d1794a99846cff0233f673e61e717b8 \
+                    sha256  775ff6e6ff65e9832ecdf3c44800b056d7c1a65b5cf245813edecca6b99efaa9 \
+                    size    1561917 \
+                    smlab-0.2.0-chart.pt \
                     rmd160  8d327e22f7193a5ab3242ee1711b9955b1746177 \
                     sha256  728762bf856784c77082893d66666c075f8d2ff3242f3e0625e756b5cca9a478 \
                     size    152240279 \
-                    smlab-0.1.1-offset.pt \
+                    smlab-0.2.0-offset.pt \
                     rmd160  a15f1a2e66adacee1232315d44b76f7da361c899 \
                     sha256  f9aeae79ae16532d28209752424dcac90352245bbcd89ef9f7a68a490542e21e \
                     size    338541
