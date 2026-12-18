@@ -1,0 +1,50 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           java 1.0
+
+name                drc-sim-client
+version             2.0
+revision            0
+categories          java games emulators
+license             GPL-2+
+platforms           any
+supported_archs     noarch
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Desktop client for the DRC Sim Wii U gamepad simulator.
+long_description    drc-sim-client shows the video and plays the audio that a Wii U sends to \
+                    its gamepad, and sends input back, through a DRC Sim server. The server \
+                    (drc-sim) needs Linux and a supported wireless card, so it must run on \
+                    another machine. This installs upstream's release jar.
+homepage            https://github.com/opencma/drc-sim-client
+master_sites        https://github.com/opencma/drc-sim-client/releases/download/v${version}/
+distfiles           ${name}-${version}.jar
+extract.only
+
+checksums           rmd160  d943d09cbe341a9aadb4adeca57c93f107640cc7 \
+                    sha256  dd518d97b44f8563582a6578e1b5579c0847563f64c2f1edd97479921937c972 \
+                    size    12441547
+
+# The bundled LWJGL 2 needs Java 8.
+java.version        1.8
+java.fallback       openjdk8-temurin
+
+use_configure       no
+build {}
+
+destroot {
+    set jardir ${prefix}/share/java/${name}
+    xinstall -d ${destroot}${jardir}
+    xinstall -m 0644 ${distpath}/${name}-${version}.jar ${destroot}${jardir}/${name}.jar
+    set fd [open ${destroot}${prefix}/bin/${name} w]
+    puts ${fd} "#!/bin/sh\nexec \"\$(/usr/libexec/java_home -v 1.8)/bin/java\" -jar ${jardir}/${name}.jar \"\$@\""
+    close ${fd}
+    file attributes ${destroot}${prefix}/bin/${name} -permissions 0755
+}
+
+notes "
+The bundled LWJGL 2 natives are Intel only: on Apple silicon, ${name} needs an Intel Java 8\
+ running under Rosetta 2.
+"
+
+livecheck.type      none
