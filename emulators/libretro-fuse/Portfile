@@ -4,16 +4,16 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           libretro_core 1.0
 
-github.setup        libretro fuse-libretro 7d9826bdc1e4faf658293fa94a16cea81fd26bba
+github.setup        libretro fuse-libretro 17dc5532aa29448a764a922a1b99f57d5e308dde
 github.tarball_from archive
 name                libretro-fuse
-version             20260926
+version             20261202
 revision            0
 
 license             GPL-3
 description         ZX Spectrum emulator (Fuse) as a libretro core.
 long_description    {*}${description}
 
-checksums           rmd160  52d77d06d8eed12d1b81beb74984cc4f01987dff \
-                    sha256  5806a6ccb54220c9c9ed991ce60753c8176c799d2fee4237f61f85a11274f2c0 \
-                    size    4080085
+checksums           rmd160  ca59ff3864457c0f52f8e43480c7533efb4502f2 \
+                    sha256  c6216c9f31d40001d132b031ccfebab509c89a53293fcfcd4c2fb26da05d03d3 \
+                    size    4080337
