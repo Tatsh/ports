@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-uncalled-for
-version             0.6.2
+version             0.7.0
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            uncalled_for-${version}
 
-checksums           rmd160  07d609ea590239d68535c86fe1694cae1756e50c \
-                    sha256  58835db667a85408c7b6d6ad8dfdd74d7713d3be669b46396ba3d2c6a889242d \
-                    size    73820
+checksums           rmd160  2b92de3cac48c5f7e0744cb0a9f6396c31beaa09 \
+                    sha256  4ab3b32a9467a947597ca1435636b1238e658b6c7a61639e1a2c11f9b3130070 \
+                    size    61618
 
 python.versions         313 314 315
 python.pep517_backend   hatch
