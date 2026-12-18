@@ -1,0 +1,40 @@
+--- CMakeLists.txt.orig
++++ CMakeLists.txt
+@@ -151,25 +151,9 @@
+ list(APPEND IMGUI_LIBS imgui-static)
+ 
+ # sdl2
+-set(SDL_ATOMIC OFF CACHE BOOL "")
+-set(SDL_CPUINFO ON CACHE BOOL "")
+-set(SDL_FILESYSTEM OFF CACHE BOOL "")
+-set(SDL_POWER OFF CACHE BOOL "")
+-set(SDL_RENDER OFF CACHE BOOL "")
+-set(SDL_SHARED OFF CACHE BOOL "")
+-set(SDL_STATIC ON CACHE BOOL "")
+-
+-if(PLATFORM_DARWIN)
+-  set(SDL_FRAMEWORK_CARBON 1)
+-endif()
+-
+-add_subdirectory(deps/sdl2 EXCLUDE_FROM_ALL)
+-list(APPEND RELIB_INCLUDES deps/sdl2/include)
+-
+-if(MINGW)
+-  list(APPEND SDL_LIBS mingw32)
+-endif()
+-list(APPEND SDL_LIBS SDL2main SDL2-static)
++find_package(SDL2 REQUIRED)
++list(APPEND RELIB_INCLUDES ${SDL2_INCLUDE_DIRS})
++list(APPEND SDL_LIBS ${SDL2_LIBRARIES})
+ 
+ #--------------------------------------------------
+ # format
+@@ -321,7 +305,7 @@
+     # used for unnamed structure fields
+     -fms-extensions
+     # enable most errors
+-    -Wall -Wextra -Werror
++    -Wall -Wextra
+     # lax some of these common development warnings
+     -Wno-unused-function -Wno-unused-parameter -Wno-unused-variable -Wno-strict-aliasing
+     -D_GNU_SOURCE)
