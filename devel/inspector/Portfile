@@ -1,0 +1,44 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+# Upstream has never tagged a release, so this is a snapshot of the default branch.
+github.setup        inspector-repl inspector 5258113ac2c3f97fab5541f3f31cd0d902cde24a
+github.tarball_from archive
+version             0.1.0.20261025
+revision            0
+categories          devel lang
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Interactive C++ REPL and runtime object inspector built on clang.
+long_description    Inspector injects a C++ REPL into running, compiled programs. Dropping \
+                    #include INSPECTOR into a function stops the program there and hands it to \
+                    inspector repl, where clang-repl evaluates C++ against the program's live \
+                    variables, with code completion and syntax highlighting.
+dist_subdir         ${name}/${version}
+
+checksums           rmd160  a988972f565e8f569d28059a5c8f4473181b72ce \
+                    sha256  48566f7001eb81515e533da51dc164ffec5d5ab48d1bd3b62ce18b4ccb2a2297 \
+                    size    137951
+
+# clang-repl APIs changed after LLVM 22; the code does not yet build against 23.
+set llvm_version    22
+set llvm_dir        ${prefix}/libexec/llvm-${llvm_version}
+
+depends_lib-append  port:clang-${llvm_version} \
+                    port:llvm-${llvm_version}
+
+compiler.cxx_standard 2020
+
+# The libc++ of Xcode 15 and older lacks std::jthread, which is only used for its joining destructor.
+patchfiles          patch-no-jthread.diff
+
+# The test harness compiles and runs a REPL probe at build time; it is not part of the tool.
+configure.args-append \
+                    -DLLVM_DIR=${llvm_dir}/lib/cmake/llvm \
+                    -DClang_DIR=${llvm_dir}/lib/cmake/clang \
+                    -DBUILD_TESTING=OFF
+
+livecheck.type      none

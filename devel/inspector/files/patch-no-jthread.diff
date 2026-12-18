@@ -1,0 +1,27 @@
+--- lib/repl.cpp
++++ lib/repl.cpp
+@@ -523,8 +523,8 @@
+   unsigned line;
+   const clang::CompilerInvocation *invocation;
+   std::unique_ptr<Completer> completer;
+-  // Declared after `completer`, so it is joined before that is destroyed.
+-  std::jthread preparing;
++  // Declared after `completer`; the destructor joins it before that is destroyed.
++  std::thread preparing;
+ 
+   void make() {
+     if (!completer) {
+@@ -537,10 +537,12 @@
+                 const clang::CompilerInvocation &invocation)
+       : path(std::move(path)), line(line), invocation(&invocation) {}
+ 
++  ~LazyCompleter() { finish(); }
++
+   void prepare() {
+     if (!completer) {
+       make();
+-      preparing = std::jthread([this]() -> void { completer->prepare(); });
++      preparing = std::thread([this]() -> void { completer->prepare(); });
+     }
+   }
+ 
