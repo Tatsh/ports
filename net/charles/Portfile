@@ -23,7 +23,7 @@ checksums           rmd160  084568108aed542eb62cbb63bf5236fd67e62719 \
                     size    83212317
 
 livecheck.type      regex
-livecheck.url       https://www.charlesproxy.com/latest-release/download.do
+livecheck.url       https://www.charlesproxy.com/download/latest-release/
 livecheck.regex     "The latest version of Charles is (\\d+\\.\\d+(?:\\.\\d+)?)\\."
 
 depends_extract     bin:expect:expect
