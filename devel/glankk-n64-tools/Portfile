@@ -1,0 +1,69 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+# Upstream has never tagged a release, so this is a snapshot of the default branch.
+github.setup        glankk n64 5d35e3aa505080250b4f3eec0edafb0d24365da8
+github.tarball_from archive
+name                glankk-n64-tools
+version             0.20260616
+revision            0
+categories          devel emulators
+# Upstream has no licence: https://github.com/glankk/n64/issues/28
+license             Restrictive
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Nintendo 64 tools: display list disassembler, resource compiler, ROM tools.
+long_description    Host tools from glankk's Nintendo 64 development kit: gfxdis (F3D/F3DEX display \
+                    list disassemblers), grc (resource compiler for linkable texture objects), gru \
+                    (Lua environment for manipulating ROMs, Zelda 64 file systems, UPS patches and \
+                    GameShark codes), gs (GameShark upload tool for a Moschip USB parallel cable), \
+                    ed64rdb (EverDrive-64 v3 remote debugging bridge for gdb) and luapatch.
+dist_subdir         ${name}/${version}
+
+checksums           rmd160  630c347faf7faa0d446a91a578542330bcc4c3e5 \
+                    sha256  b8cddad815217336ba739c8dd085b674fa78791f2a1faa189fa86a0647f5c0fb \
+                    size    221986
+
+depends_lib-append  port:jansson \
+                    port:libusb \
+                    port:lua54 \
+                    port:zlib
+
+# gs_init passes the global error description buffer to a strcpy whose source is the same buffer.
+patchfiles          patch-gs-copy-error-overlap.diff
+
+# The headers place some extern declarations in ELF sections, which Mach-O rejects. They only
+# matter to N64 code, not to the host programs that include the headers for their types.
+post-patch {
+    reinplace -E {/^__attribute__\(\(section\("\.(bss|data)"\)\)\)$/d} \
+        ${worksrcpath}/include/n64/message.h \
+        ${worksrcpath}/include/n64/task.h \
+        ${worksrcpath}/include/n64/thread.h
+}
+
+# Only the host programs are built; the mips64 toolchain targets are never invoked. The programs
+# go to libexec because gs and grc would clash with ghostscript and grc.
+configure.args-append \
+                    --without-toolchain \
+                    --bindir=${prefix}/libexec/${name}
+
+post-destroot {
+    set libexec ${prefix}/libexec/${name}
+    foreach f [glob -tails -directory ${destroot}${libexec} *] {
+        switch -- ${f} {
+            gs - grc {set link n64-${f}}
+            default  {set link ${f}}
+        }
+        ln -s ${libexec}/${f} ${destroot}${prefix}/bin/${link}
+    }
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+gs and grc are installed as n64-gs and n64-grc, to avoid clashing with ghostscript and grc. All of\
+ the programs are also in ${prefix}/libexec/${name} under their upstream names.
+"
+
+livecheck.type      none
