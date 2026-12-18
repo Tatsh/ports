@@ -32,6 +32,7 @@ akarin
 akarin's
 alecthomas
 alegreya
+aleks
 alessio
 alexedwards
 aliftype
@@ -325,6 +326,7 @@ chlayout
 chlumsky
 choco
 chrono
+chsize
 chumsky
 cindex
 circl
@@ -334,6 +336,7 @@ cksum
 clahe
 claration
 cleanhttp
+clearscreen
 clem
 clense
 clienthax
@@ -394,7 +397,9 @@ constexpr
 contrib
 conv
 cooldown
+coopdx
 cooperspencer
+coopnet
 copypasta
 copytime
 corasick
@@ -477,6 +482,7 @@ dataclass
 dataclasses
 datafusion
 datagen
+datagrid
 datasketches
 datetimes
 dateutil
@@ -548,6 +554,7 @@ dendy
 denoiser
 denoises
 denoising
+dependencyinjection
 dependencymodel
 depfun
 depklite
@@ -581,6 +588,7 @@ dheadless
 dhewm
 dhlsl
 dialog
+dialoghost
 dialogs
 difflib
 diffy
@@ -688,6 +696,7 @@ drelcs
 drelease
 drenderer
 dreproducible
+dretro
 drevc
 drhelius
 driftyz
@@ -784,7 +793,9 @@ emux
 endi
 endswith
 enet
+engineapp
 engineio
+entityx
 enumflags
 enumn
 envrc
@@ -804,6 +815,7 @@ etherparse
 ethnum
 etld
 etree
+eukaryot
 eventsource
 eventstream
 exceptiongroup
@@ -846,6 +858,8 @@ femtovg
 fenc
 fetchcontent
 fexperimental
+fftsharp
+fftsignalprovider
 fftw
 fiber
 fidb
@@ -877,6 +891,7 @@ flatbuffers
 flatc
 flate
 flavored
+flexi
 florents
 flto
 fluidsynth
@@ -933,6 +948,7 @@ fsutil
 fsutils
 ftdetect
 ftplugin
+ftruncate
 fullwidth
 funcs
 functools
@@ -1203,9 +1219,11 @@ iiqqqq
 iliazeus
 illink
 imageio
+imagesharp
 imagetool
 imdario
 imerge
+imfilebrowser
 imgbb
 imgref
 imgui
@@ -1240,6 +1258,7 @@ intv
 invis
 inyutin
 ioinp
+ioprp
 ioregistry
 iosevka
 ipadiff
@@ -1258,6 +1277,7 @@ isodate
 isolang
 isomp
 isort
+israpps
 isset
 isysroot
 isystem
@@ -1360,6 +1380,7 @@ klauspost
 knightynite
 knownhosts
 kokke
+konovalov
 konst
 kosinski
 kotlinc
@@ -1406,6 +1427,7 @@ libatomic
 libav
 libavcodec
 libb
+libbass
 libbotan
 libbz
 libc
@@ -1422,6 +1444,7 @@ libcryptopp
 libcst
 libcxx
 libdbus
+libdeflate
 libdragon
 libdragon's
 libdsp
@@ -1662,6 +1685,7 @@ makeps
 malcommac
 malloc
 mame
+managedbass
 manatools
 mandiant
 mandir
@@ -1719,6 +1743,7 @@ mesen
 mesence
 mesenflags
 meshoptimizer
+messagebox
 metaflac
 metainfo
 metalbindings
@@ -1726,6 +1751,7 @@ metalcpp
 metaprogramming
 metavar
 meteorjson
+metroid
 mfusepy
 mgree
 miasm
@@ -1902,6 +1928,7 @@ nihongo
 nihstro
 nihui
 nihui's
+nintendont
 niquests
 njpgdsp
 nlibvszip
@@ -1955,6 +1982,7 @@ ntlmssp
 nuanceur
 nucleo
 nugets
+nukem
 nullptr
 numba
 numcpus
@@ -2037,6 +2065,7 @@ ouncecake
 outref
 oxffaa
 oxps
+oxygenproject
 oxyromon
 oyvindln
 packagefiles
@@ -2390,6 +2419,8 @@ remyoudompheng
 renderbag
 renderdoc
 reneeotten
+repacker
+repackinator
 repr
 reqs
 reqsign
@@ -2399,6 +2430,7 @@ rerunfailures
 resampy
 resb
 reshade
+resl
 resolv
 respawned
 respx
@@ -2422,10 +2454,12 @@ rgbds
 rgvs
 richgel
 ridl
+rigelengine
 ripcd
 rkyv
 rmcp
 rmull
+rmxbase
 rner
 robfig
 roboto
@@ -2436,6 +2470,7 @@ rocm
 rodio
 rollup
 romid
+romman
 rompath
 romusage
 rootcerts
@@ -2444,6 +2479,8 @@ roxmltree
 rpaths
 rpkg
 rrdtool
+rsdk
+rsdkv
 rsnv
 rspolib
 rstar
@@ -2510,6 +2547,7 @@ sdist
 sdkroot
 sdldir
 sdlmain
+sdlpop
 sebastianbiallas
 seccompiler
 secretbox
@@ -2540,6 +2578,7 @@ shaderc
 shadpkg
 shadps
 sharedir
+sharpcompress
 sharpgen
 sharpgltf
 shazam
@@ -2580,6 +2619,7 @@ sinden
 sindresorhus
 siphasher
 sirit
+sixlabors
 sjasmplus
 skbuild
 skeema
@@ -2837,6 +2877,7 @@ torchvision
 toupper
 tqdm
 tracelogging
+triforce
 trimleft
 trimpath
 triomphe
@@ -3072,6 +3113,7 @@ xanzy
 xapk
 xattr
 xboxrecomp
+xboxtoolkit
 xbyak
 xcap
 xcassets
@@ -3206,6 +3248,7 @@ zsmooth's
 zstandard
 zstd
 zstd's
+zstdsharp
 zune
 zvariant
 zwave
