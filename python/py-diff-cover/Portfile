@@ -5,8 +5,7 @@ PortGroup           python 1.0
 PortGroup           select 1.0
 
 name                py-diff-cover
-version             11.0.4
-revision            1
+version             12.0.0
 platforms           darwin linux freebsd
 license             Apache-2
 supported_archs     noarch
@@ -19,9 +18,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            diff_cover-${version}
 
-checksums           rmd160  1b9c03d73ac42c76f5bcda72004e39b0c90f956e \
-                    sha256  595b03ab755c49bce82c0dd9572e3d3466dd25e32bf19856e8d101991a536921 \
-                    size    110848
+checksums           rmd160  fe1dc90b38f2a69625e736e5542d78cd3771e654 \
+                    sha256  2781d647f53f05745fda6e429de4de8d4c21acac423daa9914c94b564f5d4b83 \
+                    size    113122
 
 python.versions         313 314 315
 python.pep517_backend   hatch
