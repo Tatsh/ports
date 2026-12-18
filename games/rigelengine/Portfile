@@ -1,0 +1,56 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+
+name                rigelengine
+version             0.9.1
+revision            0
+categories          games
+license             GPL-2+
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Modern reimplementation of the Duke Nukem II game engine.
+long_description    RigelEngine is a modern reimplementation of the engine of Duke Nukem II, with \
+                    optional enhancements such as widescreen mode, smooth scrolling and motion and \
+                    high-resolution mods. It needs the data files of the original game, either \
+                    the free shareware episode or the registered version.
+homepage            https://github.com/lethal-guitar/RigelEngine
+
+# The tag archive lacks the submodules (entityx, imgui, lyra and others). This archive has them.
+master_sites        https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/
+distname            ${name}-${version}-full
+worksrcdir          ${name}-${version}
+use_xz              yes
+
+checksums           rmd160  0ad6f08ba3085c8f4e3570b19a902cca60c9bde9 \
+                    sha256  addce2b4c96390b77ac122f02991573e51890a1926d6d9702abad95b66fbf79a \
+                    size    5524444
+
+depends_lib-append  port:libsdl2 \
+                    port:libsdl2_mixer
+
+patchfiles          patch-imfilebrowser.diff
+
+compiler.cxx_standard 2017
+
+configure.args-append \
+                    -DBUILD_BENCHMARKS=OFF \
+                    -DBUILD_TESTS=OFF \
+                    -DWARNINGS_AS_ERRORS=OFF
+
+# Upstream's install step runs fixup_bundle, which copies the MacPorts libraries into the bundle.
+destroot {
+    copy ${cmake.build_dir}/src/RigelEngine.app ${destroot}${applications_dir}
+    ln -s ${applications_dir}/RigelEngine.app/Contents/MacOS/RigelEngine ${destroot}${prefix}/bin/${name}
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${worksrcpath}/LICENSE.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+RigelEngine needs the data files of Duke Nukem II. The shareware episode is free. On the first\
+ start, choose the directory that contains NUKEM2.CMP.
+"
+
+livecheck.type      regex
+livecheck.url       https://github.com/lethal-guitar/RigelEngine/tags
+livecheck.regex     {archive/refs/tags/v([0-9.]+)\.tar\.gz}

@@ -1,0 +1,31 @@
+Include <algorithm> for std::sort, which newer C++ libraries no longer pull in transitively, and
+iterate over the path components by const reference, as newer libc++ path iterators return copies.
+--- 3rd_party/imgui-filebrowser/imfilebrowser.cpp.orig
++++ 3rd_party/imgui-filebrowser/imfilebrowser.cpp
+@@ -25,6 +25,8 @@
+ 
+ #include <imgui.h>
+ 
++#include <algorithm>
++
+ ImGui::FileBrowser::FileBrowser(ImGuiFileBrowserFlags flags)
+     : width_(700), height_(450), flags_(flags),
+       openFlag_(false), closeFlag_(false), isOpened_(false), ok_(false),
+@@ -171,7 +173,7 @@
+ #endif
+ 
+     int secIdx = 0, newPwdLastSecIdx = -1;
+-    for(auto &sec : pwd_)
++    for(const auto &sec : pwd_)
+     {
+ #ifdef _WIN32
+         if(secIdx == 1)
+@@ -193,7 +195,7 @@
+     {
+         int i = 0;
+         std::filesystem::path newPwd;
+-        for(auto &sec : pwd_)
++        for(const auto &sec : pwd_)
+         {
+             if(i++ > newPwdLastSecIdx)
+                 break;
