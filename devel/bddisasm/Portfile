@@ -1,0 +1,27 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        bitdefender bddisasm 3.1.2 v
+github.tarball_from archive
+revision            0
+categories          devel
+license             Apache-2
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Fast, lightweight x86/x64 instruction decoder and emulator library.
+long_description    bddisasm is a fast, lightweight x86/x64 instruction decoder written in C. \
+                    It comes with bdshemu, a shellcode emulator built on the decoder, and the \
+                    disasmtool command line utility.
+
+checksums           rmd160  77c4e3ca13cedef5811754d05b2080f9f7c950bf \
+                    sha256  bd4cebcdb56b950d89147834dcb5c3703aacc76eca89aae3ca926b5fbf716fac \
+                    size    2382990
+
+# Upstream only builds static libraries.
+configure.args-append \
+                    -DBDD_INCLUDE_ISAGENERATOR_X86=OFF \
+                    -DBDD_INCLUDE_TESTS=OFF \
+                    -DBDD_INCLUDE_FUZZERS=OFF \
+                    -DBDD_LTO=OFF
