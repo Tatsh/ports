@@ -1,0 +1,44 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        softcane cc-session-recover 0.2.1 v
+github.tarball_from archive
+revision            0
+categories          llm sysutils
+platforms           any
+supported_archs     noarch
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Recover Claude Code sessions after quota or rate-limit stops.
+long_description    cc-session-recover installs a Claude Code workflow into a project: a \
+                    StopFailure hook that records quota and rate-limit stops, handoff notes, a \
+                    status line that caches the quota reset time, and a watcher that resumes \
+                    the exact session once the limit resets.
+
+checksums           rmd160  16c08cc75c9efc3e84679b8f8c66b44a7e6193c3 \
+                    sha256  da617c83a557e18c9b2b34839784a2a666be2d7a1bde7ccc4510d0c7ff0e5cd3 \
+                    size    4914854
+
+depends_run         path:bin/node:nodejs22 \
+                    port:jq
+
+use_configure       no
+build {}
+
+# The files npm would install; bin/cli.js finds its templates relative to itself.
+destroot {
+    set dest ${prefix}/lib/node_modules/${name}
+    xinstall -d ${destroot}${dest}
+    foreach f {bin lib scripts templates package.json session-recover.yaml .claude} {
+        copy ${worksrcpath}/${f} ${destroot}${dest}/
+    }
+    reinplace "1s|^#!.*node.*\$|#!${prefix}/bin/node|" ${destroot}${dest}/bin/cli.js
+    file attributes ${destroot}${dest}/bin/cli.js -permissions 0755
+    ln -s ${dest}/bin/cli.js ${destroot}${prefix}/bin/${name}
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} CHANGELOG.md LICENSE README.md SECURITY.md \
+        ${destroot}${prefix}/share/doc/${name}/
+    copy ${worksrcpath}/docs ${destroot}${prefix}/share/doc/${name}/
+}
