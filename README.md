@@ -20,8 +20,9 @@ or download and inspect it before running.
 curl -fsSL https://raw.githubusercontent.com/Tatsh/ports/master/_resources/bin/setup-macports-source | sudo zsh
 ```
 
-The script clones to `~/tatsh-ports` by default; set `PORTS_TREE` to use a different path (e.g.
-`PORTS_TREE=~/ports curl -fsSL ... | sudo zsh`).
+The script clones to `~/tatsh-ports` by default, owned by your user (only `sources.conf` is edited
+as root). Set `PORTS_TREE` to use a different path (e.g.
+`curl -fsSL ... | sudo PORTS_TREE=~/ports zsh`).
 
 ### Manual setup
 
@@ -40,7 +41,7 @@ The script clones to `~/tatsh-ports` by default; set `PORTS_TREE` to use a diffe
    To do this from the clone's directory (a backup is saved as `sources.conf.bak`):
 
    ```shell
-   sudo perl -i.bak -pe "print qq(file://$PWD\n) if /^[^#].*\[default\]/" /opt/local/etc/macports/sources.conf
+   sudo perl -i.bak -pe "print qq(file://${PWD}\n) if /^[^#].*\[default\]/" /opt/local/etc/macports/sources.conf
    ```
 
 1. Now installing a port from this source should work. Try running `port search battery-stat` and
