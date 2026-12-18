@@ -1,0 +1,99 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+
+name                onnxruntime-node
+version             1.31.1
+revision            0
+
+categories          science devel
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Node.js binding of ONNX Runtime, built against the MacPorts library
+long_description    The onnxruntime-node package for Node.js, with its native binding built \
+                    against the onnxruntime port instead of the bundled prebuilt library. It is \
+                    installed in ${prefix}/lib/node_modules, so require('onnxruntime-node') \
+                    finds it when NODE_PATH includes that directory.
+homepage            https://onnxruntime.ai/
+supported_archs     x86_64 arm64
+
+set addon_api_version 6.1.0
+# GitHub no longer serves the repository's archives; the onnxruntime port fetches the same
+# tarball from the overlay's mirror, so share its dist_subdir. Only the binding sources are used.
+dist_subdir         onnxruntime
+master_sites        https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/:ort \
+                    https://registry.npmjs.org/${name}/-/:node \
+                    https://registry.npmjs.org/onnxruntime-common/-/:common \
+                    https://registry.npmjs.org/node-addon-api/-/:addonapi
+distfiles           onnxruntime-${version}.tar.gz:ort \
+                    ${name}-${version}.tgz:node \
+                    onnxruntime-common-${version}.tgz:common \
+                    node-addon-api-${addon_api_version}.tgz:addonapi
+
+checksums           onnxruntime-1.31.1.tar.gz \
+                    rmd160  df19c860db0ed3c0a28e0488346ce19781113892 \
+                    sha256  92ffbf8b97872fd1e73c9eebdf3319d9a3b24919ae438d27db903b72ee08939e \
+                    size    280354523 \
+                    onnxruntime-node-1.31.1.tgz \
+                    rmd160  cd523ff8760a04954c986e4061119124307460ad \
+                    sha256  d7a3de2b1bba92614abc74af909cc0ba4f4dd5347735418794edeb58cfef2d22 \
+                    size    115391311 \
+                    onnxruntime-common-1.31.1.tgz \
+                    rmd160  c583d7432daff32eb3be9aba4df252710a3b1a03 \
+                    sha256  967acac0c2a22122461e526aeda07305da7289d94f276920d8a6919483f07bfc \
+                    size    72322 \
+                    node-addon-api-6.1.0.tgz \
+                    rmd160  f1e6e0ce8e6a44aaa00b8a8d1e0bec6443a076a4 \
+                    sha256  441ddeef9b009b74f79e840f3e4d469e89a29e1304c573b8f48b355c7d088086 \
+                    size    59623
+
+# The binding uses the C API of the onnxruntime port (1.32.0); npm has no onnxruntime-node 1.32.0 yet.
+depends_lib         port:onnxruntime
+depends_build       path:include/node/node_api.h:nodejs22
+depends_run         path:bin/node:nodejs22
+
+worksrcdir          onnxruntime-${version}/js/node
+
+extract {
+    system -W ${workpath} "/usr/bin/tar -xzf [shellescape ${distpath}/onnxruntime-${version}.tar.gz] \
+        onnxruntime-${version}/js/node/src"
+    foreach {dir tgz} [list ${name} ${name}-${version}.tgz \
+                           common onnxruntime-common-${version}.tgz \
+                           addon-api node-addon-api-${addon_api_version}.tgz] {
+        file mkdir ${workpath}/${dir}
+        system -W ${workpath}/${dir} "/usr/bin/tar -xzf [shellescape ${distpath}/${tgz}] --strip-components 1"
+    }
+}
+
+use_configure       no
+
+# What the CMake project (driven by cmake-js) builds for the CPU and CoreML providers.
+build {
+    set objs {}
+    foreach src [glob ${worksrcpath}/src/*.cc] {
+        set obj [file rootname ${src}].o
+        system -W ${worksrcpath} "${configure.cxx} ${configure.cxxflags} [get_canonical_archflags cxx] \
+            -std=c++20 -fPIC -DNAPI_VERSION=6 -DORT_API_MANUAL_INIT \
+            -I${prefix}/include/node -I${prefix}/include/onnxruntime -I${workpath}/addon-api \
+            -c [shellescape ${src}] -o [shellescape ${obj}]"
+        lappend objs [shellescape ${obj}]
+    }
+    system -W ${worksrcpath} "${configure.cxx} ${configure.ldflags} [get_canonical_archflags ld] \
+        -bundle -undefined dynamic_lookup -o onnxruntime_binding.node [join ${objs}] \
+        -L${prefix}/lib -lonnxruntime"
+}
+
+destroot {
+    set dir ${prefix}/lib/node_modules/${name}
+    set arch [expr {${configure.build_arch} eq "arm64" ? "arm64" : "x64"}]
+    xinstall -d ${destroot}${dir}/bin/napi-v6/darwin/${arch} \
+        ${destroot}${dir}/node_modules/onnxruntime-common ${destroot}${prefix}/share/doc/${name}
+    copy ${workpath}/${name}/dist ${workpath}/${name}/package.json ${destroot}${dir}
+    xinstall -m 0755 ${worksrcpath}/onnxruntime_binding.node ${destroot}${dir}/bin/napi-v6/darwin/${arch}
+    # Its only runtime dependency (the other two serve the download script).
+    copy ${workpath}/common/dist ${workpath}/common/package.json \
+        ${destroot}${dir}/node_modules/onnxruntime-common
+    xinstall -m 0644 ${workpath}/${name}/README.md ${destroot}${prefix}/share/doc/${name}
+}
+
+livecheck.type      none
