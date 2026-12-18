@@ -1,0 +1,305 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        emoose xvdtool 0.53 v
+github.tarball_from archive
+revision            0
+categories          games
+license             GPL-2
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Tools for Xbox One XVD/XVC packages and XBFS images.
+long_description    xvdtool reads, verifies, decrypts and extracts Xbox One XVD and XVC packages. \
+                    xbfstool reads and extracts XBFS flash images and durangokeyextractor finds \
+                    keys in Xbox One binaries.
+supported_archs     x86_64 arm64
+platforms           {darwin >= 21}
+
+# The NuGet packages the build restores, as {id version}.
+set nugets          {discutils.core 0.15.1-ci0002 \
+                     discutils.ntfs 0.15.1-ci0002 \
+                     discutils.streams 0.15.1-ci0002 \
+                     discutils.vhd 0.15.1-ci0002 \
+                     microsoft.csharp 4.5.0 \
+                     microsoft.netcore.platforms 1.1.0 \
+                     microsoft.netcore.targets 1.1.0 \
+                     microsoft.win32.primitives 4.3.0 \
+                     ndesk.options.core 1.2.4 \
+                     portable.bouncycastle 1.8.5 \
+                     runtime.native.system 4.3.0 \
+                     system.collections 4.3.0 \
+                     system.data.datasetextensions 4.5.0 \
+                     system.diagnostics.debug 4.3.0 \
+                     system.globalization 4.3.0 \
+                     system.io 4.3.0 \
+                     system.io.filesystem 4.3.0 \
+                     system.io.filesystem.driveinfo 4.3.0 \
+                     system.io.filesystem.primitives 4.3.0 \
+                     system.io.packaging 4.5.0 \
+                     system.reflection 4.3.0 \
+                     system.reflection.primitives 4.3.0 \
+                     system.resources.resourcemanager 4.3.0 \
+                     system.runtime 4.3.0 \
+                     system.runtime.extensions 4.3.0 \
+                     system.runtime.handles 4.3.0 \
+                     system.runtime.interopservices 4.3.0 \
+                     system.security.accesscontrol 4.3.0 \
+                     system.security.claims 4.3.0 \
+                     system.security.principal 4.3.0 \
+                     system.security.principal.windows 4.3.0 \
+                     system.text.encoding 4.3.0 \
+                     system.text.encoding.codepages 4.3.0 \
+                     system.text.encoding.extensions 4.3.0 \
+                     system.text.regularexpressions 4.3.0 \
+                     system.threading 4.3.0 \
+                     system.threading.tasks 4.3.0 \
+                     system.threading.tasks.extensions 4.3.0 \
+                     system.threading.thread 4.3.0 \
+                     system.xml.readerwriter 4.3.0 \
+                     system.xml.xmldocument 4.3.0}
+set i 0
+foreach {id ver} ${nugets} {
+    master_sites-append https://www.nuget.org/api/v2/package/${id}/${ver}?dummy=:n${i}
+    distfiles-append    ${id}.${ver}.nupkg:n${i}
+    incr i
+}
+extract.only        ${distname}${extract.suffix}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  db6642dec633fd75d66ec884024829ebc8a119a8 \
+                    sha256  41345e4290a4e6539b5c2bc6132f690d9df265b311867a3588dc359189bf62b9 \
+                    size    95763 \
+                    discutils.core.0.15.1-ci0002.nupkg \
+                    rmd160  cf29f31371b62cd9c7b24e86552819c8b7d1b6d2 \
+                    sha256  643de262c5455c2e87d4019b77a367ae0d79e23fbecd8d9c4334c64628a3eb61 \
+                    size    360655 \
+                    discutils.ntfs.0.15.1-ci0002.nupkg \
+                    rmd160  4cff7b5fb6f3efc39b426f4306f4c7bdd90d174c \
+                    sha256  800cade284f1e7ba7a7e13e3cf0f9b5b786684a7e61f8ba98ff7385b844cd2c3 \
+                    size    422068 \
+                    discutils.streams.0.15.1-ci0002.nupkg \
+                    rmd160  b0cb1d33062e7c959a7a83b64be7c0c7f24f2a3b \
+                    sha256  824e0dec4743c57f0f26bb3be246b4650e9997773276ca5965af7fa04945300b \
+                    size    169047 \
+                    discutils.vhd.0.15.1-ci0002.nupkg \
+                    rmd160  81f075e44e373b30ed7995b0dbd4cd1a5e272f2f \
+                    sha256  2a77d8d538c48dc100473f377a82649c2d946cf40d97423fd8547ed67be63ebc \
+                    size    110237 \
+                    microsoft.csharp.4.5.0.nupkg \
+                    rmd160  a94c6305beaecf582f159ec40cc82caa4f39ceb5 \
+                    sha256  740863fc28171b9548cb6768a75c69954b0b8deeee04f163c5ab33f6b7452206 \
+                    size    627579 \
+                    microsoft.netcore.platforms.1.1.0.nupkg \
+                    rmd160  a333e6098805f91d5cdbcc08d83b7d50aff3010d \
+                    sha256  15e338d24b5c39b4099389cc612841eb51ff13c07bb4829f97d39b27420e7023 \
+                    size    17960 \
+                    microsoft.netcore.targets.1.1.0.nupkg \
+                    rmd160  aa3cb4c1b89fda7386779341e5a53a002a3ba42f \
+                    sha256  d00a90da0312f22365624ac3f81c6d220edc5cc9ebf71647b4a02e3786e37da4 \
+                    size    18162 \
+                    microsoft.win32.primitives.4.3.0.nupkg \
+                    rmd160  a7b2d1185b79ab2dcca513740fbeb251a506b1f7 \
+                    sha256  98134398f5cd4d6e785cb9cf014c0146f90839114ceff8f40f42364b240f0c48 \
+                    size    63333 \
+                    ndesk.options.core.1.2.4.nupkg \
+                    rmd160  edd0e216eac60f9a09c5972e316340fe26202181 \
+                    sha256  be4c77c4f5bdec53acf2d090db0cbd6e526ffac603871fecca9fdd1d29b727ff \
+                    size    43556 \
+                    portable.bouncycastle.1.8.5.nupkg \
+                    rmd160  cd123306024bab104d433cb12c4badfb13176cf4 \
+                    sha256  ab30dfdd947826b07528d815d4f4148a10171bb93f95657074c531b3ef1de622 \
+                    size    5933470 \
+                    runtime.native.system.4.3.0.nupkg \
+                    rmd160  c34feeb41149f892c9012156570a05275fc3adb0 \
+                    sha256  64165aa1d9e3bcb5c04d6a575da90581ccba3fe82386c8455e6825acbe710f96 \
+                    size    16854 \
+                    system.collections.4.3.0.nupkg \
+                    rmd160  d1d036177d9dd5f8edacf458d9eaf4e702119e41 \
+                    sha256  69f63b554b43eb0ff9998aab71ef2442bbc321f4b61970c834387bdc88f124a7 \
+                    size    810001 \
+                    system.data.datasetextensions.4.5.0.nupkg \
+                    rmd160  e17665ca59e5c531fd1a95adeee81465971a9999 \
+                    sha256  aa9a4ed0bf01a48edc81a4ada81867e9825816315d4b0a579518a1d1716c693e \
+                    size    62293 \
+                    system.diagnostics.debug.4.3.0.nupkg \
+                    rmd160  c800d221629c6daa7d4e71799a440f4ae72efa94 \
+                    sha256  7e403bf528cf6d27a211cadb6d4b1bef4bbd07bc2a6ec74cf6cd4b9e82a3d203 \
+                    size    149774 \
+                    system.globalization.4.3.0.nupkg \
+                    rmd160  259dfb092f80645ae4d0444bd9acdcbe50704869 \
+                    sha256  71a2f4a51985484b1aa1e65e58de414d0b46ac0b5a40fc058bc60e64f646e6b2 \
+                    size    589136 \
+                    system.io.4.3.0.nupkg \
+                    rmd160  697dc9950e1fceef74d9381a385cb1a7e535b354 \
+                    sha256  aeeca74077a414fe703eb0e257284d891217799fc8f4da632b9a54f873c38916 \
+                    size    703652 \
+                    system.io.filesystem.4.3.0.nupkg \
+                    rmd160  39de3dacefcbae21f7a110e5ecc0a25f421c6331 \
+                    sha256  bcd2189ef95acae563d167d17d82a90eb843a6d961a75a4df026269557764d7c \
+                    size    274316 \
+                    system.io.filesystem.driveinfo.4.3.0.nupkg \
+                    rmd160  de8919b6d6e999e96815607f650df650bbf8d86c \
+                    sha256  90da8e000d951b5cbb98fb31d63e610afea3270be48f58da718dd372189cc748 \
+                    size    156189 \
+                    system.io.filesystem.primitives.4.3.0.nupkg \
+                    rmd160  56cbcdf81b70a722912ac182e23848c7efcbab6f \
+                    sha256  2cc9df83c5706afb3d70c9eaf67347f085ad02d49f934fc5cb8b3846df6bd648 \
+                    size    94996 \
+                    system.io.packaging.4.5.0.nupkg \
+                    rmd160  dbc7b3569997ed5c0f54ce1f2fb38c1e77f07042 \
+                    sha256  ed00e30b0f0b1ff4e84150dcc769ba72e654332d50306c412b6b4916e4cef678 \
+                    size    218854 \
+                    system.reflection.4.3.0.nupkg \
+                    rmd160  27db196eec73de2c9ee1fe0ba28f94affcaeafc9 \
+                    sha256  35049946964bbed3d60e5be6308746c5c56ec949f0f76654468d215ec12c8576 \
+                    size    700821 \
+                    system.reflection.primitives.4.3.0.nupkg \
+                    rmd160  b86dead119d94a37cdb425cc6fb8d7bb2b416dec \
+                    sha256  e68830581e2f9504e5de38e4d718e7886da8cdb1488d94cbf6e834bac650b813 \
+                    size    281679 \
+                    system.resources.resourcemanager.4.3.0.nupkg \
+                    rmd160  a38f80eba11352756f9b1db25a404f51381684fa \
+                    sha256  89d88e0fddf16dbadbc304a70f898e440f51622fc3fd4e3c79152c9ff5a7586a \
+                    size    85908 \
+                    system.runtime.4.3.0.nupkg \
+                    rmd160  7b11f54f903b72c530ba7cbcf3667914383ba15b \
+                    sha256  e75f35dd65e9048b2e03a7d4b44e57691423716750dbf966128909b7deeed118 \
+                    size    7263712 \
+                    system.runtime.extensions.4.3.0.nupkg \
+                    rmd160  31d8eb049b423af2211c0a2225ed893c8bf6eca7 \
+                    sha256  c0b0c79a8cebf38bf55b6cd8096631c63d0547424360749545a46e0e6d1b77fa \
+                    size    1060357 \
+                    system.runtime.handles.4.3.0.nupkg \
+                    rmd160  b5bc9d62e413c3e7d647da03f214948f5ace1ba3 \
+                    sha256  289e5a5e81a9079e98ebe89ea4191da71fc07da243022b71e2fae42ea47b826b \
+                    size    54854 \
+                    system.runtime.interopservices.4.3.0.nupkg \
+                    rmd160  d061c321b1b335a06f8e00ceffeaba0cd1ed797b \
+                    sha256  f2c0c7f965097c247eedee277e97ed8fffa5b2d122662c56501b9e476ce61e02 \
+                    size    2597020 \
+                    system.security.accesscontrol.4.3.0.nupkg \
+                    rmd160  4623a7b667e867b4f0d72585410235c1de84cb2e \
+                    sha256  71c96c2df6c95ab926e02d8ca9730986560726cf55b0c064fd90575aa7ce53bd \
+                    size    364467 \
+                    system.security.claims.4.3.0.nupkg \
+                    rmd160  72837964501916b5731afe35e995f560140c67f3 \
+                    sha256  16e6bfac3c00aaae14072455a2603130f983046779788991a8755021e4b16e4b \
+                    size    147933 \
+                    system.security.principal.4.3.0.nupkg \
+                    rmd160  46fafbc00649f4e4fed0352074508df761241b20 \
+                    sha256  ae3b9d5541dda3ca4d260d845449f45f1c70368e61d84698a3e41ba0f9179589 \
+                    size    94590 \
+                    system.security.principal.windows.4.3.0.nupkg \
+                    rmd160  31529a7d27c6f8ab8b4d02d91b80c47e13faff9e \
+                    sha256  99b74b554704c1eefca7766707a8d8b22ccd12ac4c682016237b4440d8514001 \
+                    size    220931 \
+                    system.text.encoding.4.3.0.nupkg \
+                    rmd160  fd1e5dc5161e0b87cb6070bb57177cbe0b7cc248 \
+                    sha256  19cb475462d901afebaa404d86c0469ec89674acafe950ee6d8a4692e3a404b8 \
+                    size    327281 \
+                    system.text.encoding.codepages.4.3.0.nupkg \
+                    rmd160  4f3961894f559d2d6c08176cdcb4287fe81a8283 \
+                    sha256  7b3615c1ef5ab5191111cf0efc74ff55f183136bee0a921c90e7dd635f78fd51 \
+                    size    1615064 \
+                    system.text.encoding.extensions.4.3.0.nupkg \
+                    rmd160  7e031befdc5955446e37d0288101301fecf55d7e \
+                    sha256  bee7c75e0f1000ac4796e8cf1c772bb46c00a859ac083e872a37c30221f20187 \
+                    size    244195 \
+                    system.text.regularexpressions.4.3.0.nupkg \
+                    rmd160  5c5c28eefaf75275f6af3cbbd6e6d89bb51ea34d \
+                    sha256  54b0a4d43d6470ddb06c07b777461033f3ea0ac3c73aeaa5058d72776628f8ad \
+                    size    530523 \
+                    system.threading.4.3.0.nupkg \
+                    rmd160  96213c4cc6c8a6bdbd787d6f00ffd5b0c8f438fa \
+                    sha256  643437751e29cd5c266aa060e2169c65a55e9d0ff7c8017fb95ec15d95e38967 \
+                    size    708088 \
+                    system.threading.tasks.4.3.0.nupkg \
+                    rmd160  dc5b7aa8420b302298afb5ea974951fd2511c657 \
+                    sha256  679ad77c9d445e9dc6df620a646899ea4a0c8d1bb49fc0b5346af0a5d21e9f8c \
+                    size    840017 \
+                    system.threading.tasks.extensions.4.3.0.nupkg \
+                    rmd160  49a086489f49ad59ff07ec7c710ca2c7b63be97d \
+                    sha256  5f6850e63f9fc5c9a79bcf0b7bf9126af8e218e9a472e98119364a04bbe8acf7 \
+                    size    52499 \
+                    system.threading.thread.4.3.0.nupkg \
+                    rmd160  bb8acdd142f2c1ecdb1128e69150db2a5f362390 \
+                    sha256  a4cb3a44d142de740e1b3f44a887325a63bc60b6aa6b2faafd075ee61a8f5d78 \
+                    size    98902 \
+                    system.xml.readerwriter.4.3.0.nupkg \
+                    rmd160  1b5c86fd7653f514202ff0346a605554f586b3ca \
+                    sha256  410f0a814d25bb817952787e4db79c84efffcda00667831f82f5bbd829f58730 \
+                    size    1388897 \
+                    system.xml.xmldocument.4.3.0.nupkg \
+                    rmd160  f03471a3cdb9d0821e52a71ca5e904d7ee7f70e2 \
+                    sha256  91bb95e18eeb54991f329d8a8288bc66f75ab66f4264d9a5281dc666000dbf2e \
+                    size    285212
+
+depends_build-append \
+                    port:dotnet-sdk-10
+depends_run-append  port:dotnet-cli \
+                    port:dotnet-runtime-10
+
+set tools           {XVDTool XBFSTool DurangoKeyExtractor}
+
+post-patch {
+    # Upstream targets the long unsupported netcoreapp3.1, and netstandard2.1, whose reference pack
+    # the dotnet-sdk ports do not include.
+    foreach proj [concat ${tools} LibXboxOne] {
+        reinplace -E {s#<TargetFramework>(netcoreapp3\.1|netstandard2\.1)</TargetFramework>#<TargetFramework>net10.0</TargetFramework>#} \
+            ${worksrcpath}/${proj}/${proj}.csproj
+    }
+    # Restore from the bundled packages only, never from nuget.org.
+    file mkdir ${workpath}/nuget-feed
+    foreach {id ver} ${nugets} {
+        file copy ${distpath}/${id}.${ver}.nupkg ${workpath}/nuget-feed/
+    }
+    set fd [open ${worksrcpath}/NuGet.config w]
+    puts ${fd} "<?xml version=\"1.0\" encoding=\"utf-8\"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key=\"local\" value=\"${workpath}/nuget-feed\" />
+  </packageSources>
+</configuration>"
+    close ${fd}
+}
+
+use_configure       no
+
+set dotnet_env      [list DOTNET_CLI_HOME=${workpath}/dotnet-home \
+                         NUGET_PACKAGES=${workpath}/nuget-packages \
+                         DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+                         DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \
+                         DOTNET_NOLOGO=1]
+
+# The test project is not built: its xunit packages are not bundled. No build servers: a compiler
+# server left running holds the build's output open.
+build {
+    foreach tool ${tools} {
+        system -W ${worksrcpath} "env [join ${dotnet_env}] ${prefix}/bin/dotnet publish\
+            ${tool}/${tool}.csproj -c Release -f net10.0 --no-self-contained\
+            -p:UseAppHost=false -p:UseSharedCompilation=false --disable-build-servers\
+            -o ${workpath}/out"
+    }
+}
+
+destroot {
+    set dest ${prefix}/libexec/${name}
+    xinstall -d ${destroot}${dest}
+    foreach f [glob -directory ${workpath}/out *] {
+        if {[file extension ${f}] ne ".pdb"} {
+            copy ${f} ${destroot}${dest}/
+        }
+    }
+    foreach tool ${tools} {
+        set bin ${destroot}${prefix}/bin/[string tolower ${tool}]
+        set fd [open ${bin} w]
+        puts ${fd} "#!/bin/sh\nexec ${prefix}/bin/dotnet ${dest}/${tool}.dll \"\$@\""
+        close ${fd}
+        file attributes ${bin} -permissions 0755
+    }
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} CHANGELOG.md LICENSE README.md xvd_info.md ${docdir}/
+}
