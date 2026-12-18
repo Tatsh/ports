@@ -5,9 +5,9 @@ PortGroup           github 1.0
 PortGroup           ghidra_extension 1.0
 
 # Upstream has never tagged a release, so this is a snapshot of the default branch.
-github.setup        CBongo ghidra-retro-machines 3aeb76c6de507427dc989f2be39bf60eb0c6d453
+github.setup        CBongo ghidra-retro-machines 2981c002c7210d27c9e5cec36f4f05d57678e3f6
 github.tarball_from archive
-version             0.20261119
+version             0.20261208
 revision            0
 license             Apache-2
 maintainers         {gmail.com:audvare @Tatsh} openmaintainer
@@ -23,10 +23,10 @@ master_sites-append https://repo1.maven.org/maven2/org/yaml/snakeyaml/${snakeyam
 distfiles-append    snakeyaml-${snakeyaml_ver}-sources.jar:snakeyaml
 extract.only        ${distname}${extract.suffix}
 
-checksums           ghidra-retro-machines-3aeb76c6de507427dc989f2be39bf60eb0c6d453.tar.gz \
-                    rmd160  47a4c03d08f9f2c9127c75d38cb552e69903ba4b \
-                    sha256  d6d7a3cbb614bb05832e146e72b0af580b79f45ae20b056583a1d9ecc62e129e \
-                    size    5912097 \
+checksums           ghidra-retro-machines-2981c002c7210d27c9e5cec36f4f05d57678e3f6.tar.gz \
+                    rmd160  f2d275a4a04f683b0ada7c0218c386390c3f178e \
+                    sha256  f799de115e2523f548e4648f808fa4083dd17365d4f3bcb03979f01c4a8e4917 \
+                    size    5508250 \
                     snakeyaml-2.2-sources.jar \
                     rmd160  e29105028dd46bc97549829390a3a24b4de74d39 \
                     sha256  8f7cf911cf63db55fd980a926d155bd846317737351a2f48ef1c1088c414538a \
