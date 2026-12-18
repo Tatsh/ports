@@ -1,0 +1,42 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        posva catimg 2.8.0 v
+github.tarball_from archive
+revision            0
+categories          graphics
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Print images in the terminal.
+long_description    catimg is a small program that prints images (PNG, JPEG, GIF and others \
+                    supported by stb_image) in the terminal using 256 or true colours.
+
+checksums           rmd160  e628b07967c8871a8a7e60133a2bdaf861629833 \
+                    sha256  1f4f54c237cd3b70c8a125044eb2578e8263c12b42d401a42c02c32f10f62548 \
+                    size    90793
+
+# patch-n-colors.diff: upstream c5e6946 (N_COLORS must match the colour map size).
+# patch-respect-build-type.diff: do not force CMAKE_BUILD_TYPE and -Os.
+patchfiles          patch-n-colors.diff \
+                    patch-respect-build-type.diff
+
+depends_build-append \
+                    port:stb
+
+post-patch {
+    # Use the stb port instead of the bundled copy.
+    delete ${worksrcpath}/src/stb_image.h
+}
+
+configure.cppflags-append \
+                    -I${prefix}/include/stb
+
+post-destroot {
+    xinstall -d ${destroot}${prefix}/share/zsh/site-functions
+    xinstall -m 0644 ${worksrcpath}/completion/_catimg ${destroot}${prefix}/share/zsh/site-functions/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}
+}
