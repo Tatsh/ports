@@ -1,0 +1,68 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        TomHarte CLK 2026-12-17
+github.tarball_from archive
+name                clk
+version             [string map {- {}} ${github.version}]
+revision            0
+categories          emulators games
+platforms           darwin linux freebsd
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Multi-system 8/16-bit emulator focused on cycle accuracy (Clock Signal).
+long_description    Clock Signal (CLK) is a latency-hating emulator of 8- and 16-bit platforms \
+                    including the Acorn Electron and Archimedes, Amstrad CPC, Apple II and IIgs, \
+                    Atari 2600 and ST, ColecoVision, Commodore Vic-20 and 64, Enterprise, MSX, \
+                    Macintosh, Oric, Sega Master System, Sinclair ZX80/81 and ZX Spectrum. This \
+                    port builds the SDL frontend, clksignal.
+dist_subdir         ${name}/${version}
+
+checksums           rmd160  759732ed0dd8cb37ef2de057cb4047d98a662045 \
+                    sha256  f78f11f3991f5f82210bc5e12a73acf4fbd6b54e7fbeee629e596b4c8d1f2b6c \
+                    size    70826263
+
+depends_lib-append  port:libsdl2 \
+                    port:zlib
+
+# Also look for system ROMs in ${prefix}/share/CLK.
+patchfiles          patch-rom-path.diff
+
+post-patch {
+    reinplace "s|@PREFIX@|${prefix}|g" ${worksrcpath}/OSBindings/SDL/main.cpp
+}
+
+compiler.cxx_standard 2020
+# Parenthesised aggregate initialisation (C++20), which Apple clang 15 lacks.
+compiler.whitelist  macports-clang-20
+
+# Link Apple's OpenGL framework rather than Mesa's libGL.
+configure.pre_args-replace -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_FIND_FRAMEWORK=FIRST
+configure.args-append \
+                    -DCLK_UI=SDL
+
+post-destroot {
+    # Each system directory's readme lists the ROM file names it expects.
+    fs-traverse f ${worksrcpath}/ROMImages {
+        if {[file isfile ${f}] && [file extension ${f}] eq ".txt"} {
+            set rel [string range [file dirname ${f}] [string length ${worksrcpath}/ROMImages] end]
+            xinstall -d ${destroot}${prefix}/share/CLK${rel}
+            xinstall -m 0644 ${f} ${destroot}${prefix}/share/CLK${rel}/
+        }
+    }
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} BUILD.md LICENCE README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+System ROMs are not included. Copy them into ${prefix}/share/CLK/<system>/ (see the readme.txt\
+there) or pass --rompath to clksignal.
+"
+
+livecheck.type      regex
+livecheck.url       ${github.homepage}/tags
+livecheck.regex     {/tag/(\d{4}-\d{2}-\d{2})"}
+livecheck.version   ${github.version}

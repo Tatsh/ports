@@ -1,0 +1,27 @@
+--- OSBindings/SDL/main.cpp.orig
++++ OSBindings/SDL/main.cpp
+@@ -756,6 +756,7 @@
+ 
+ 	// For vanilla SDL purposes, assume system ROMs can be found in one of:
+ 	//
++	//	@PREFIX@/share/CLK/[system];
+ 	//	/usr/local/share/CLK/[system];
+ 	//	/usr/share/CLK/[system]; or
+ 	//	[user-supplied path]/[system]
+@@ -764,6 +765,7 @@
+ 	ROMMachine::ROMFetcher rom_fetcher = [&missing_roms, &arguments, &checked_paths]
+ 		(const ROM::Request &roms) -> ROM::Map {
+ 			std::vector<std::string> paths = {
++				"@PREFIX@/share/CLK/",
+ 				"/usr/local/share/CLK/",
+ 				"/usr/share/CLK/"
+ 			};
+@@ -846,7 +848,7 @@
+ 		switch(error) {
+ 			default: break;
+ 			case ::Machine::Error::MissingROM: {
+-				std::cerr << "Could not find system ROMs; please install to /usr/local/share/CLK/ or /usr/share/CLK/, ";
++				std::cerr << "Could not find system ROMs; please install to @PREFIX@/share/CLK/, /usr/local/share/CLK/ or /usr/share/CLK/, ";
+ 				std::cerr << "or provide a --rompath, e.g. --rompath=~/ROMs." << std::endl;
+ 				std::cerr << "Needed but didn't find";
+ 
