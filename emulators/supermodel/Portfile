@@ -1,0 +1,66 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        trzy Supermodel 0.4-20261218-git-1e71a77 v
+github.tarball_from archive
+name                supermodel
+version             0.4.20261218
+revision            0
+categories          emulators games
+license             GPL-3+
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Sega Model 3 arcade emulator.
+long_description    Supermodel emulates the Sega Model 3 arcade platform, with OpenGL rendering, \
+                    force feedback, networked multi-cabinet play and a configurable input \
+                    system. Game ROMs are not included.
+homepage            https://supermodel3.com/
+
+checksums           rmd160  1c40be45718bd7e726c61423c149edf22414d424 \
+                    sha256  8f13cbb9c95dc3c79e4b8abc5d99f2e3d5b92d7c85be3fe887bdfb1172a4dc8a \
+                    size    79883741
+
+depends_lib-append  port:libsdl2 \
+                    port:libsdl2_net \
+                    port:zlib
+
+use_configure       no
+
+# Makefile.OSX downloads the SDL2 frameworks and uses the framework include layout, so use the UNIX
+# makefile with the port's SDL2 and the OpenGL framework. Its Unix FileSystemPath keeps the user
+# files in ~/.config/supermodel and ~/.local/share/supermodel (or the current directory when it
+# has a Config directory).
+set sm_cxxflags     "-I${prefix}/include/SDL2 -I${prefix}/include -D_THREAD_SAFE"
+set sm_ldflags      "${configure.ldflags} [get_canonical_archflags ld] -lSDL2 -lSDL2_net\
+                    -framework OpenGL -lz -lm -lpthread"
+set sm_opt          "${configure.cxxflags} [get_canonical_archflags cxx]"
+
+build.args          -f Makefiles/Makefile.UNIX \
+                    CC=${configure.cc} \
+                    CXX=${configure.cxx} \
+                    LD=${configure.cxx} \
+                    PLATFORM_CXXFLAGS="${sm_cxxflags}" \
+                    PLATFORM_LDFLAGS="${sm_ldflags}" \
+                    OPT="${sm_opt}" \
+                    LDOPT=
+build.target        all
+
+pre-build {
+    file mkdir ${worksrcpath}/obj ${worksrcpath}/bin
+}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/bin/supermodel ${destroot}${prefix}/bin/
+    set sharedir ${destroot}${prefix}/share/${name}
+    xinstall -d ${sharedir}
+    copy ${worksrcpath}/Config ${worksrcpath}/Assets ${sharedir}/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath}/Docs LICENSE.txt README.txt ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "Supermodel looks for Config/Games.xml in ~/.config/supermodel/Config (or ./Config). Copy\
+the files from ${prefix}/share/${name}/Config there, and ${prefix}/share/${name}/Assets to\
+~/.local/share/supermodel/Assets."
+
+github.livecheck.regex {([0-9.]+-[0-9]+-git-[0-9a-f]+)}
