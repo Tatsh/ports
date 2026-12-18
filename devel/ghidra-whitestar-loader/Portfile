@@ -1,0 +1,33 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           ghidra_extension 1.0
+
+# Upstream has never tagged a release, so this is a snapshot of the default branch.
+github.setup        c0rner ghidra_whitestar_loader 51332e3ae89ef801c524cbc919908fb16569ebe5
+github.tarball_from archive
+name                ghidra-whitestar-loader
+version             0.20261117
+revision            0
+# Upstream publishes no licence.
+license             Restrictive
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Ghidra loader for Sega/Stern Whitestar pinball CPU ROMs.
+long_description    ${description}
+dist_subdir         ${name}/${version}
+
+checksums           rmd160  4c70714feacd82c795537e4f7ef8864f8d5fe5ca \
+                    sha256  841f746f0f4d7bf500246de504300e470f459f63dfdd64f35c72579d616d2b17 \
+                    size    21246
+
+ghidra_extension.name ghidra_whitestar_loader
+
+# Upstream left the unmodified Ghidra module templates in ("My Analyzer", which is enabled for
+# every program, a no-op "My Exporter" that no longer builds against Ghidra 12.2, a file system and
+# a plugin). Only the loader is real.
+post-patch {
+    foreach f {Analyzer Exporter FileSystem Plugin} {
+        file delete ${worksrcpath}/src/main/java/whitestar/Whitestar${f}.java
+    }
+}
