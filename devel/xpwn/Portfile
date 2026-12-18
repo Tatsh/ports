@@ -1,0 +1,76 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        planetbeing xpwn 20c32e5c12d1b22a9d55a59a0ff6267f539b77f4
+github.tarball_from archive
+version             20240331
+revision            0
+categories          devel sysutils
+license             GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Tools for manipulating iOS firmware, DMG and IPSW files.
+long_description    XPwn is a portable, barebones PwnageTool implementation for old iPhone and \
+                    iPod touch firmware. It installs ipsw (custom IPSW builder), xpwntool and \
+                    imagetool (IMG2/IMG3/8900 image tools), dmg, hdutil and hfsplus (UDIF disk \
+                    image and HFS+ tools), dripwn, xpwn and xpwn-dfu-util (renamed from \
+                    dfu-util to avoid a conflict with the dfu-util port).
+
+checksums           rmd160  a52be9a947bc0cbc7d49248f7a4a5d6d76f4bca7 \
+                    sha256  633a34c602bc95c27342eb63ac2502a15f7394ad8dcc9ace1781ba4bb2fb6e0d \
+                    size    16396679
+
+depends_lib-append  port:bzip2 \
+                    port:libpng \
+                    port:libusb-compat \
+                    path:lib/libssl.dylib:openssl \
+                    port:zlib
+
+set datadir         ${prefix}/share/${name}
+
+post-patch {
+    # Load firmware bundles and the ramdisk from the installed data directory instead of the
+    # current directory.
+    reinplace "s|\"FirmwareBundles/\"|\"${datadir}/FirmwareBundles/\"|" \
+        ${worksrcpath}/ipsw-patch/main.c \
+        ${worksrcpath}/xpwn/src/xpwn.cpp
+    reinplace "s|\"ramdisk.dmg\"|\"${datadir}/ramdisk.dmg\"|" ${worksrcpath}/xpwn/src/xpwn.cpp
+    # Use the bundled minizip's zip.h rather than libzip's from ${prefix}/include.
+    reinplace {s|include_directories(${PROJECT_SOURCE_DIR}/minizip)|include_directories(BEFORE ${PROJECT_SOURCE_DIR}/minizip)|} \
+        ${worksrcpath}/dripwn/CMakeLists.txt \
+        ${worksrcpath}/ipsw-patch/CMakeLists.txt
+}
+
+# The internal libraries have no install rule, so link them statically. Point at MacPorts'
+# libcrypto, not the system stub. The bundled minizip is pre-C99 and dfu-util defines a global in
+# a header.
+configure.args-append \
+                    -DBUILD_SHARED_LIBS=OFF \
+                    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+                    -DCRYPTO_LIBRARIES=${prefix}/lib/libcrypto.dylib \
+                    -DUSB_INCLUDE_DIR=${prefix}/include \
+                    -DUSB_LIBRARY=${prefix}/lib/libusb.dylib
+configure.cflags-append \
+                    -fcommon \
+                    -Wno-error=implicit-function-declaration \
+                    -Wno-error=incompatible-pointer-types \
+                    -Wno-error=int-conversion
+
+# Upstream installs everything to the root of the prefix.
+destroot {
+    set bin ${destroot}${prefix}/bin
+    foreach b {dmg/dmg dripwn/dripwn hdutil/hdutil hfs/hfsplus ipsw-patch/imagetool
+               ipsw-patch/ipsw ipsw-patch/xpwntool xpwn/xpwn} {
+        xinstall -m 0755 ${build.dir}/${b} ${bin}/
+    }
+    xinstall -m 0755 ${build.dir}/dfu-util/dfu-util ${bin}/xpwn-dfu-util
+    xinstall -d ${destroot}${datadir}
+    copy ${worksrcpath}/ipsw-patch/FirmwareBundles ${worksrcpath}/ipsw-patch/bundles \
+        ${destroot}${datadir}/
+    xinstall -m 0644 ${worksrcpath}/xpwn/ramdisk.dmg ${destroot}${datadir}/
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.markdown ${docdir}
+}
