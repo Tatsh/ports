@@ -1,0 +1,98 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+
+name                opennfs
+version             0.4
+revision            0
+categories          games
+license             MIT Unlicense
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Open source Need for Speed 1-5 engine reimplementation.
+long_description    OpenNFS is an open source engine reimplementation of the classic Need for \
+                    Speed games 1 to 5. It needs the data of the original games.
+homepage            https://github.com/OpenNFS/OpenNFS
+
+set bullet_commit   63c4d67e337017f9d8b298c900e9aabdb69296e7
+
+# Upstream's tag with its git submodules, from tatsh-overlay; that archive leaves out the Bullet
+# submodule, which is fetched separately.
+master_sites        https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/:main \
+                    https://github.com/bulletphysics/bullet3/archive/:bullet
+distname            ${name}-${version}-full
+use_xz              yes
+distfiles           ${distname}${extract.suffix}:main \
+                    ${bullet_commit}.tar.gz:bullet
+dist_subdir         ${name}/${version}
+worksrcdir          ${name}-${version}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  1564819d04dc3e2996038317cbd32617469cc156 \
+                    sha256  64b7344d82f4150b2a05f3b1aa0ddf21ae6adf3db56c01e053fdd6251a5f7ee4 \
+                    size    15457328 \
+                    ${bullet_commit}.tar.gz \
+                    rmd160  92ee8b19fcab01a11672692743f34bde3e36d443 \
+                    sha256  33a284eb5411c35f62f92ca2777021bdc91158c55c1e89cacd5beeb2954e949b \
+                    size    139817935
+
+extract.only        ${distname}${extract.suffix}
+post-extract {
+    file delete ${worksrcpath}/lib/bullet3
+    system -W ${workpath} "/usr/bin/gzip -dc ${distpath}/${bullet_commit}.tar.gz | /usr/bin/tar -xf -"
+    move ${workpath}/bullet3-${bullet_commit} ${worksrcpath}/lib/bullet3
+}
+
+depends_build-append \
+                    port:glslang \
+                    port:stb
+depends_lib-append  path:lib/pkgconfig/freetype2.pc:freetype \
+                    port:glew \
+                    port:glfw
+
+# From tatsh-overlay: use the system FreeType, GLEW, GLFW and stb, and make the tests optional.
+# The bundled Bullet stays: the bullet port does not build for arm64.
+patchfiles          patch-system-libs.diff
+
+compiler.cxx_standard 2020
+# std::format needs a newer libc++ than the macOS 13 SDK's, and macOS 13.3 or later at run time.
+if {${os.platform} eq "darwin" && ${os.major} == 22} {
+    configure.sdk_version 14
+    macosx_deployment_target 13.3
+    # The libc++ of Xcode 15 still keeps std::format behind its experimental switch.
+    configure.cxxflags-append -fexperimental-library
+}
+
+# LibOpenNFS and the audio and physics helpers are internal libraries.
+configure.args-append \
+                    -DBUILD_SHARED_LIBS=OFF \
+                    -DONFS_BUILD_TESTS=OFF \
+                    -DONFS_BUILD_TOOLS=OFF \
+                    -DONFS_SYSTEM_LIBS=ON
+
+# Use the OpenGL framework, not Mesa's libGL.
+configure.args-append \
+                    -DOPENGL_gl_LIBRARY=${configure.sdkroot}/System/Library/Frameworks/OpenGL.framework \
+                    -DOPENGL_INCLUDE_DIR=${configure.sdkroot}/System/Library/Frameworks/OpenGL.framework
+
+# The game runs from a bin directory next to resources and shaders.
+destroot {
+    xinstall -d ${destroot}${prefix}/libexec/${name}
+    xinstall -m 0755 ${build.dir}/OpenNFS ${destroot}${prefix}/libexec/${name}/
+    set sharedir ${destroot}${prefix}/share/${name}
+    xinstall -d ${sharedir}
+    copy ${worksrcpath}/resources ${worksrcpath}/shaders ${sharedir}/
+    xinstall -m 0755 ${filespath}/opennfs.sh ${destroot}${prefix}/bin/${name}
+    reinplace "s|@PREFIX@|${prefix}|g" ${destroot}${prefix}/bin/${name}
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+Copy each Need for Speed game into ~/Library/Application Support/OpenNFS/resources as NFS_2_SE,\
+ NFS_3, NFS_4 and so on (see the OpenNFS README), then run opennfs.
+"
+
+livecheck.type      regex
+livecheck.url       https://github.com/OpenNFS/OpenNFS/tags
+livecheck.regex     {/releases/tag/v([0-9.]+)"}
