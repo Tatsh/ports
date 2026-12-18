@@ -1,0 +1,56 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        uvcat7 ArrowVortex 1.1.0 v
+github.tarball_from archive
+name                arrowvortex
+revision            0
+categories          games audio
+license             GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         StepMania and osu!mania simfile (chart) editor.
+long_description    ArrowVortex is an editor for StepMania and osu!mania simfiles (charts) with \
+                    tempo detection, a waveform view and pattern generation.
+
+checksums           rmd160  72a37528adb403709b32df215cd02bfbc6735597 \
+                    sha256  b566fac10f3c2929aa0e34568490d748fc7c640428ed1d9d19b5ae8d34463787 \
+                    size    4170215
+
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig \
+                    port:stb
+depends_lib-append  port:aubio \
+                    path:lib/libavcodec.dylib:ffmpeg \
+                    port:freetype \
+                    port:iir1 \
+                    port:libmad \
+                    port:libogg \
+                    port:libvorbis \
+                    port:SDL3
+
+# Use MacPorts' libraries instead of vcpkg (or Homebrew's SDL3).
+patchfiles          patch-without-vcpkg.diff
+# The system libc++ (15) has no std::format.
+patchfiles-append   patch-no-std-format.diff
+
+compiler.cxx_standard 2020
+# Emplacing aggregates needs C++20 parenthesized aggregate initialisation: clang 16 or later.
+compiler.blacklist-append {clang < 1600} {macports-clang-[3-9].*} {macports-clang-1[0-5]}
+
+# Link the system OpenGL framework, not the X11 libGL from mesa.
+configure.pre_args-replace -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_FIND_FRAMEWORK=FIRST
+
+# YML (as on upstream CI) drops the clang-format check from the default target.
+configure.args-append \
+                    -DCLANG_TIDY_EXE=OFF \
+                    -DYML=ON
+
+# The bundle carries its assets, noteskins and settings in Contents/Resources.
+destroot {
+    copy ${build.dir}/bin/ArrowVortex.app ${destroot}${applications_dir}/ArrowVortex.app
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} CREDITS README.md ${destroot}${prefix}/share/doc/${name}/
+}

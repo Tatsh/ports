@@ -1,0 +1,51 @@
+--- src/Editor/Editor.cpp
++++ src/Editor/Editor.cpp
+@@ -532,8 +532,7 @@ struct EditorImpl : public Editor, public InputHandler {
+         if (gHistory->hasUnsavedChanges()) {
+             std::string title = gSimfile->get()->title;
+             if (title.empty()) title = "the current file";
+-            std::string msg =
+-                std::format("Do you want to save changes to {}?", title);
++            std::string msg = "Do you want to save changes to " + title + "?";
+ 
+             int res = gSystem->showMessageDlg(
+                 "ArrowVortex", msg, System::T_YES_NO_CANCEL, System::I_NONE);
+--- src/Managers/TempoMan.cpp
++++ src/Managers/TempoMan.cpp
+@@ -27,7 +27,7 @@
+ 
+ #include <optional>
+ #include <utility>
+-#include <format>
++#include <sstream>
+ #include <string>
+ #include <tuple>
+ #include <algorithm>
+@@ -1038,10 +1038,12 @@ struct TempoManImpl : public TempoMan {
+         std::string msg;
+         if (myVisualSync->mode == VisualSyncMode::DESTRUCTIVE) {
+             const double newBpm = this->getBpm(myVisualSync->leftLimitRow);
+-            msg = std::format(
+-                "Shifted anchor row destructively, modifying BPM "
+-                "at row {0} from {1} to {2}",
+-                myVisualSync->leftLimitRow, myVisualSync->initialBpm, newBpm);
++            std::ostringstream out;
++            out << "Shifted anchor row destructively, modifying BPM "
++                   "at row "
++                << myVisualSync->leftLimitRow << " from "
++                << myVisualSync->initialBpm << " to " << newBpm;
++            msg = out.str();
+         } else if (myVisualSync->mode == VisualSyncMode::NON_DESTRUCTIVE) {
+             msg = "Shifted anchor row non-destructively";
+         } else if (myVisualSync->mode == VisualSyncMode::OFFSET) {
+--- src/Simfile/SegmentGroup.cpp
++++ src/Simfile/SegmentGroup.cpp
+@@ -108,7 +108,7 @@ static std::string GetSegmentDescription(uint32_t num, const char* singular,
+         case 1:
+             return singular;
+     }
+-    return std::format("{} {}", num, plural);
++    return std::to_string(num) + " " + plural;
+ }
+ 
+ std::string SegmentGroup::description() const {
