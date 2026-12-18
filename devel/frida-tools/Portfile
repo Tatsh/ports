@@ -1,0 +1,46 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                frida-tools
+version             14.13.2
+revision            0
+platforms           darwin linux freebsd
+license             wxwidgets-3.1
+supported_archs     noarch
+categories          devel python security
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Frida command line tools.
+long_description    The Frida command line tools: the frida REPL, frida-trace, frida-ps, \
+                    frida-ls-devices, frida-kill, frida-discover, frida-compile, frida-create, \
+                    frida-apk, frida-pm and others, for dynamic instrumentation of processes on \
+                    macOS, iOS, Android, Windows and Linux.
+homepage            https://frida.re
+
+# The sdist compiles its JavaScript agents with npm at build time, fetching packages from the
+# network. The wheel holds the compiled agents and is otherwise pure Python.
+master_sites        https://files.pythonhosted.org/packages/py3/f/frida-tools/
+distname            frida_tools-${version}-py3-none-any
+extract.suffix      .whl
+extract.only
+
+checksums           rmd160  94f319f02f382b5d7853628483a6303087c5e948 \
+                    sha256  98c43665a08702c2d100bd942ab0356602481f99767fe9fa398aa423f5814db6 \
+                    size    4658315
+
+python.default_version  313
+
+depends_run-append  port:py${python.version}-colorama \
+                    port:py${python.version}-frida \
+                    port:py${python.version}-prompt_toolkit \
+                    port:py${python.version}-pygments \
+                    port:py${python.version}-websockets
+
+build {}
+
+destroot.target     ${distpath}/${distfiles}
+
+livecheck.type      regex
+livecheck.url       https://pypi.org/pypi/${name}/json
+livecheck.regex     {"version": *"([0-9.]+)"}
