@@ -1,0 +1,81 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        X16Community x16-emulator 49 r
+github.tarball_from archive
+revision            0
+categories          emulators
+license             BSD
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Commander X16 emulator.
+long_description    x16emu is the official emulator of the Commander X16, a modern 8-bit computer \
+                    based on the 65C02. The matching ROM image from the X16Community x16-rom \
+                    project is installed with it.
+
+set rom_distfile    Release.R${version}.ROM.Image.zip
+master_sites        ${github.master_sites}:source \
+                    https://github.com/X16Community/x16-rom/releases/download/r${version}/:rom
+distfiles           ${distname}${extract.suffix}:source \
+                    ${rom_distfile}:rom
+extract.only        ${distname}${extract.suffix}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  0dae289bb0375c4383b271f83199ab856f91e10b \
+                    sha256  6a235f18a2d3fa5c86e3d3bdd6ef06a35eb7a7ffa8de1263770b5e28faae9ccd \
+                    size    330393 \
+                    ${rom_distfile} \
+                    rmd160  95381a54dab4f8bd3bcf50c130c6f8ba174dd2b0 \
+                    sha256  95b4e3566fa44f23dda9c8295b18a5fa9ea297e5db49dc978ae241e6114e39aa \
+                    size    1164323
+
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:libsdl2 \
+                    port:zlib
+depends_extract-append \
+                    bin:unzip:unzip
+
+post-extract {
+    system -W ${worksrcpath} "unzip -q -o ${distpath}/${rom_distfile} rom.bin"
+}
+
+# Drop -Werror and the forced -O3, -g and LTO; pass MacPorts flags through.
+post-patch {
+    reinplace -E {s/-O3 -Wall -Werror -g/-Wall/} ${worksrcpath}/Makefile
+    reinplace -E {s/-O3 -Wall -Werror/-Wall/} ${worksrcpath}/Makefile
+    reinplace -E {s|^(CFLAGS=.*)|\1 $(EXTRA_CFLAGS)|} ${worksrcpath}/Makefile
+    reinplace -E {s|^(CXXFLAGS=.*)|\1 $(EXTRA_CXXFLAGS)|} ${worksrcpath}/Makefile
+    reinplace -E {s|^(LDFLAGS=.*)|\1 $(EXTRA_LDFLAGS)|} ${worksrcpath}/Makefile
+}
+
+use_configure       no
+
+build.target        x16emu makecart
+build.args          CC=${configure.cc} \
+                    CXX=${configure.cxx} \
+                    NOLTO=1 \
+                    GIT_REV=r${version}
+build.env-append    "EXTRA_CFLAGS=${configure.cppflags} ${configure.cflags} [get_canonical_archflags cc]" \
+                    "EXTRA_CXXFLAGS=${configure.cppflags} ${configure.cxxflags} [get_canonical_archflags cxx]" \
+                    "EXTRA_LDFLAGS=${configure.ldflags} [get_canonical_archflags ld]"
+
+# x16emu loads rom.bin from the directory of its executable, so keep both in libexec and start it
+# through a wrapper.
+destroot {
+    set libexecdir ${prefix}/libexec/${name}
+    xinstall -d ${destroot}${libexecdir}
+    xinstall -m 0755 ${worksrcpath}/x16emu ${destroot}${libexecdir}/
+    xinstall -m 0644 ${worksrcpath}/rom.bin ${destroot}${libexecdir}/
+    xinstall -m 0755 ${worksrcpath}/makecart ${destroot}${prefix}/bin/
+    set fp [open ${destroot}${prefix}/bin/x16emu w]
+    puts ${fp} "#!/bin/sh"
+    puts ${fp} "exec \"${libexecdir}/x16emu\" \"\$@\""
+    close ${fp}
+    file attributes ${destroot}${prefix}/bin/x16emu -permissions 0755
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+github.livecheck.regex {([0-9]+)}
