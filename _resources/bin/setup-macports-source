@@ -20,9 +20,9 @@ if grep -qF "$FILE_ENTRY" "$SOURCES_CONF" 2>/dev/null; then
 else
   echo "Adding source to ${SOURCES_CONF} ..."
   cp "$SOURCES_CONF" "${SOURCES_CONF}.bak"
-  # Insert our file:// line before the line containing [default].
-  if grep -q '\[default\]' "$SOURCES_CONF" 2>/dev/null; then
-    sed -i '' "/\[default\]/i\\
+  # Insert our file:// line before the (uncommented) line containing [default].
+  if grep -q '^[^#].*\[default\]' "$SOURCES_CONF" 2>/dev/null; then
+    sed -i '' "/^[^#].*\[default\]/i\\
 ${FILE_ENTRY}
 " "$SOURCES_CONF"
   else
