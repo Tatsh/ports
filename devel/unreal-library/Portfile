@@ -1,0 +1,136 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        EliotVU Unreal-Library 1.13.4
+github.tarball_from archive
+name                unreal-library
+revision            0
+categories          devel games
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Read Unreal Engine packages and decompile UnrealScript.
+long_description    UELib (Unreal-Library) reads Unreal Engine 1, 2 and 3 packages (.u, .upk, \
+                    .utx and so on). This installs its command-line front end, uelib, which lists \
+                    the objects of a package and decompiles their UnrealScript.
+supported_archs     x86_64 arm64
+platforms           {darwin >= 21}
+
+# The NuGet packages the build restores (including build-time analyzers and
+# Nerdbank.GitVersioning), as {id version}.
+set nugets          {errorprone.net.coreanalyzers 0.1.2 \
+                     errorprone.net.structs 0.6.1-beta.1 \
+                     microsoft.csharp 4.7.0 \
+                     nerdbank.gitversioning 3.9.50 \
+                     system.io.hashing 10.0.8 \
+                     system.memory 4.6.3 \
+                     system.numerics.vectors 4.6.1 \
+                     system.runtime.compilerservices.unsafe 6.1.2 \
+                     system.text.encoding.codepages 10.0.8}
+set i 0
+foreach {id ver} ${nugets} {
+    master_sites-append https://www.nuget.org/api/v2/package/${id}/${ver}?dummy=:n${i}
+    distfiles-append    ${id}.${ver}.nupkg:n${i}
+    incr i
+}
+extract.only        ${distname}${extract.suffix}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  e29c1d52c74646d5265f57b744b5bc7faf41ee48 \
+                    sha256  bd9a5bed497b25243f0c92e4d40494745e088139012c632dd04186927edc338b \
+                    size    288814 \
+                    errorprone.net.coreanalyzers.0.1.2.nupkg \
+                    rmd160  7149d63717550fdea6cddf5110d50f29f278ff55 \
+                    sha256  975e482efd04e708ab267273e2dce285cb579e602fc62369241ebf78a9de5d34 \
+                    size    59869 \
+                    errorprone.net.structs.0.6.1-beta.1.nupkg \
+                    rmd160  5f50fe82b41ce675e00650ca49709577d2f0c405 \
+                    sha256  a4ef89daf8ff396c8cb9d27393b11623e5ead2d90896b8f200d674353b6024ea \
+                    size    81647 \
+                    microsoft.csharp.4.7.0.nupkg \
+                    rmd160  402a7a81fda868c87415e7d46c769119ef3692aa \
+                    sha256  127927bf646c145ebc9443ddadfe4cf81a55d641e82d3551029294c2e93fa63d \
+                    size    627100 \
+                    nerdbank.gitversioning.3.9.50.nupkg \
+                    rmd160  796cfa4c052a0dc7846647bc001006a704cc83b4 \
+                    sha256  06205f5f0afca1bd874da164d8be53c0082dbddfc43e8aae75223d9e102340f2 \
+                    size    12864146 \
+                    system.io.hashing.10.0.8.nupkg \
+                    rmd160  892f97857f9894c71ca030d85691aa8f1e281b41 \
+                    sha256  9ec0ccbc2bc078a0b2a79eba884ca9dc93967d09d33e00d4ddd205320d2250bd \
+                    size    206233 \
+                    system.memory.4.6.3.nupkg \
+                    rmd160  9743334c49299e928fc3e6f5b38889bc81d56a6b \
+                    sha256  26078aeb758c9ae985e8bf851f973026061da6a5eb4837204d0c2d2204c72955 \
+                    size    192935 \
+                    system.numerics.vectors.4.6.1.nupkg \
+                    rmd160  d28411a40ec4587755a9378547a72b5fd6d51795 \
+                    sha256  2bc500a86dcb02f2032d6d877f9e2d6e9e4a79080e57239b4198679d4031f2c7 \
+                    size    136872 \
+                    system.runtime.compilerservices.unsafe.6.1.2.nupkg \
+                    rmd160  17126fb6be7782069eda1bdfa3b899bda2838208 \
+                    sha256  5f6a7f53af3465f92beb6da873ebe0e496206c313313b98badee4355a6b25937 \
+                    size    75106 \
+                    system.text.encoding.codepages.10.0.8.nupkg \
+                    rmd160  1520c081d63615f0611de930cfeedfac1d94c654 \
+                    sha256  17cadd1bb8a3eb7bb09684574843d15b772c17e40e1eaf18e6eb62b4d4118323 \
+                    size    4282793
+
+depends_build-append \
+                    port:dotnet-sdk-10
+depends_run-append  port:dotnet-cli \
+                    port:dotnet-runtime-10
+
+post-patch {
+    # Restore from the bundled packages only, never from nuget.org.
+    file mkdir ${workpath}/nuget-feed
+    foreach {id ver} ${nugets} {
+        file copy ${distpath}/${id}.${ver}.nupkg ${workpath}/nuget-feed/
+    }
+    set fd [open ${worksrcpath}/NuGet.config w]
+    puts ${fd} "<?xml version=\"1.0\" encoding=\"utf-8\"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key=\"local\" value=\"${workpath}/nuget-feed\" />
+  </packageSources>
+</configuration>"
+    close ${fd}
+}
+
+use_configure       no
+
+set dotnet_env      [list DOTNET_CLI_HOME=${workpath}/dotnet-home \
+                         NUGET_PACKAGES=${workpath}/nuget-packages \
+                         DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+                         DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \
+                         DOTNET_NOLOGO=1]
+
+# The library multi-targets .NET Standard and .NET; build only the latter. Nerdbank.GitVersioning
+# reads the version from git history, which the tarball lacks. No build servers: a compiler
+# server left running holds the build's output open.
+build {
+    system -W ${worksrcpath} "env [join ${dotnet_env}] ${prefix}/bin/dotnet publish\
+        CLI/Eliot.UELib.CLI.csproj -c Release -f net10.0 --no-self-contained\
+        -p:TargetFrameworks=net10.0 -p:NBGV_GitEngine=Disabled\
+        -p:UseAppHost=false -p:UseSharedCompilation=false --disable-build-servers\
+        -o ${workpath}/out"
+}
+
+destroot {
+    set dest ${prefix}/libexec/${name}
+    xinstall -d ${destroot}${dest}
+    foreach f [glob -directory ${workpath}/out *] {
+        copy ${f} ${destroot}${dest}/
+    }
+    set fd [open ${destroot}${prefix}/bin/uelib w]
+    puts ${fd} "#!/bin/sh\nexec ${prefix}/bin/dotnet ${dest}/Eliot.UELib.CLI.dll \"\$@\""
+    close ${fd}
+    file attributes ${destroot}${prefix}/bin/uelib -permissions 0755
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} CHANGELOG.md LICENSE README.md ${docdir}/
+}
+
+github.livecheck.regex  {([0-9]+\.[0-9]+\.[0-9]+)}
