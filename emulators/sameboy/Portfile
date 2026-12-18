@@ -1,0 +1,75 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        LIJI32 SameBoy 1.0.5 v
+github.tarball_from archive
+name                sameboy
+revision            0
+categories          emulators games
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Game Boy and Game Boy Color emulator focused on accuracy.
+long_description    SameBoy is an accurate Game Boy, Game Boy Color and Super Game Boy emulator \
+                    with its own open-source boot ROMs, a debugger, rewinding and link cable \
+                    emulation. This port builds the SDL frontend.
+homepage            https://sameboy.github.io/
+
+# Building the boot ROMs needs RGBDS, which is not in MacPorts. Use the ones from upstream's own
+# release archive instead (built from the same BootROMs sources).
+set bootroms_distfile \
+                    sameboy_winsdl_v${version}.zip
+master_sites        ${github.master_sites}:source \
+                    https://github.com/LIJI32/SameBoy/releases/download/v${version}/:bootroms
+distfiles           ${distname}${extract.suffix}:source \
+                    ${bootroms_distfile}:bootroms
+extract.only        ${distname}${extract.suffix}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  c60eb4b2878e31ef305d1f68d4e132822d792454 \
+                    sha256  fb61a80c829a340069c05435c05fdc861a3ef42f2d51c6f1316af55928189f60 \
+                    size    7910337 \
+                    ${bootroms_distfile} \
+                    rmd160  44280ed515175cc003c6380eef1b4bd513501de0 \
+                    sha256  5aa92fb376b53b57361b15c29a6ff5a4494f7ae6f4ba7cbdfa6ef8375765b655 \
+                    size    1632304
+
+depends_extract-append \
+                    bin:unzip:unzip
+depends_lib-append  port:libsdl2
+
+post-extract {
+    xinstall -d ${workpath}/BootROMs
+    system -W ${workpath}/BootROMs "unzip -q -o ${distpath}/${bootroms_distfile} '*_boot.bin'"
+}
+
+# No -Werror.
+post-patch {
+    reinplace {s/WARNINGS += -Werror /WARNINGS += /} ${worksrcpath}/Makefile
+}
+
+use_configure       no
+
+build.target        sdl
+build.args          CC=${configure.cc} \
+                    CONF=release \
+                    BOOTROMS_DIR=${workpath}/BootROMs \
+                    DATA_DIR=${prefix}/share/${name}/ \
+                    STRIP=true
+build.env-append    "CFLAGS=${configure.cflags} [get_canonical_archflags cc]" \
+                    "LDFLAGS=${configure.ldflags} [get_canonical_archflags ld]"
+
+destroot {
+    set sdldir ${worksrcpath}/build/bin/SDL
+    xinstall -m 0755 ${sdldir}/sameboy ${destroot}${prefix}/bin/
+    set datadir ${destroot}${prefix}/share/${name}
+    xinstall -d ${datadir}
+    foreach f [glob -directory ${sdldir} *] {
+        if {[file tail ${f}] ne "sameboy"} {
+            copy ${f} ${datadir}/
+        }
+    }
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}/
+}
