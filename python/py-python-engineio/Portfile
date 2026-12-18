@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-python-engineio
-version             4.15.1
+version             4.15.3
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            python_engineio-${version}
 
-checksums           rmd160  4e5d2741366c862708887fcfda6d327da399d0a9 \
-                    sha256  1a412e798a90c64fabe7b20798939ae6d4a03f34da8a33d5a21a25a8bbbc3612 \
-                    size    93104
+checksums           rmd160  06ef8fe7d13a72e4fbf5e285363ecaabd35af065 \
+                    sha256  c68ffc88051cefa525ba86a075397c58d49c3a447fc776ff4cd46ab54669b4e1 \
+                    size    83748
 
 python.versions         313 314
 python.pep517_backend   setuptools
