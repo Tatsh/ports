@@ -1,0 +1,155 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        EXOK Celeste64 1.1.1 v
+github.tarball_from archive
+name                celeste64
+revision            0
+categories          games
+# Code MIT; the game content and the FMOD audio libraries are proprietary.
+license             MIT Restrictive
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Small 3D platformer made by the Celeste team for its 6th anniversary.
+long_description    Celeste 64: Fragments of the Mountain is a small 3D platformer made by the \
+                    Celeste team in a week for the game's 6th anniversary. The game content is \
+                    included.
+homepage            https://maddymakesgamesinc.itch.io/celeste64
+supported_archs     x86_64 arm64
+platforms           {darwin >= 21}
+
+# Foster's native platform library is built from source against MacPorts' SDL2 (the one in the
+# NuGet package has SDL2 linked in).
+set foster_ver      0.1.18-alpha
+master_sites-append https://github.com/FosterFramework/Foster/archive/refs/tags/v${foster_ver}.tar.gz?dummy=:foster
+distfiles-append    Foster-${foster_ver}.tar.gz:foster
+
+set nugets [list \
+    FosterFramework         ${foster_ver} \
+    SharpGLTF.Core          1.0.0-alpha0031 \
+    SharpGLTF.Runtime       1.0.0-alpha0031 \
+    Sledge.Formats          1.2.2 \
+    Sledge.Formats.Map      1.1.5 \
+    System.Numerics.Vectors 4.5.0]
+set nupkgs {}
+set i 0
+foreach {id ver} ${nugets} {
+    master_sites-append https://www.nuget.org/api/v2/package/${id}/${ver}?dummy=:n${i}
+    set f [string tolower ${id}].${ver}.nupkg
+    distfiles-append    ${f}:n${i}
+    lappend nupkgs ${f}
+    incr i
+}
+extract.only        ${distname}${extract.suffix} Foster-${foster_ver}.tar.gz
+
+checksums           Celeste64-1.1.1.tar.gz \
+                    rmd160  9e8a8ca328a6c418dfa084b65ca9ed435f782118 \
+                    sha256  5f78ce9043a77bd0811974d65a043f7d538cf1dcf1947680625bde255a89a72d \
+                    size    28155831 \
+                    Foster-0.1.18-alpha.tar.gz \
+                    rmd160  011ffec9f7b9be751d6b2f32562306e569b75189 \
+                    sha256  8498d981866a5e53177987b5111ca46eb581a7cbfa3847ed3b2034bd3f941d85 \
+                    size    5529414 \
+                    fosterframework.0.1.18-alpha.nupkg \
+                    rmd160  0100716431401246623ab4d6e77e99382b1f934f \
+                    sha256  eae01b458aff6bd8705e9d7ed77c21d8d3d65ad7b4a98a3522d737e7c264f449 \
+                    size    5377649 \
+                    sharpgltf.core.1.0.0-alpha0031.nupkg \
+                    rmd160  bf6d50d852ba43375d5ce55574abe9b3068108ee \
+                    sha256  06ce1b683e703481fac006c62b85da7a6d22de5b9090e42cdfb8b3056745c752 \
+                    size    764153 \
+                    sharpgltf.runtime.1.0.0-alpha0031.nupkg \
+                    rmd160  805ae7d67da36add6f27bc0fefba0c5c2a53517c \
+                    sha256  4f024ee9bf2e6e6c01421e8dc8785af3e253e731c32787513816ec11b51a6b53 \
+                    size    200521 \
+                    sledge.formats.1.2.2.nupkg \
+                    rmd160  289274f67708e58bef4edeee1e64fad37257ea2f \
+                    sha256  d03761bb0a6edf0c08cc0e0db8f68455d324c7ab54ba487cb8a0fa9caa3114f8 \
+                    size    57140 \
+                    sledge.formats.map.1.1.5.nupkg \
+                    rmd160  b896e41de0ad77792866104d1fff528b03484bee \
+                    sha256  864609da2588cfbbe13d69433b0d9fbd37a7961fb8fc3ff7ed9ef5b421309caf \
+                    size    48348 \
+                    system.numerics.vectors.4.5.0.nupkg \
+                    rmd160  d7e80649719b508d74f3e88344a435b9d148587c \
+                    sha256  a9d49320581fda1b4f4be6212c68c01a22cdf228026099c20a8eabefcf90f9cf \
+                    size    382792
+
+depends_build-append \
+                    port:cmake \
+                    port:dotnet-sdk-8
+depends_lib-append  port:libsdl2
+depends_run-append  port:dotnet-cli \
+                    port:dotnet-runtime-8
+
+set foster_dir      ${workpath}/Foster-${foster_ver}/Platform
+
+post-patch {
+    # A framework-dependent build for the installed runtime: single-file, trimmed and
+    # self-contained output only matter to upstream's release packages.
+    reinplace -E {/<(PublishSingleFile|PublishTrimmed|SelfContained)>/d} ${worksrcpath}/Celeste64.csproj
+    # Build for this architecture only, and link SDL2 as a plain library (not a CMake target).
+    reinplace {/set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64")/d} ${foster_dir}/CMakeLists.txt
+    reinplace {/POSITION_INDEPENDENT_CODE/d} ${foster_dir}/CMakeLists.txt
+    # Restore from the bundled packages only, never from nuget.org.
+    file mkdir ${workpath}/nuget-feed
+    foreach f ${nupkgs} {
+        file copy ${distpath}/${f} ${workpath}/nuget-feed/
+    }
+    set fd [open ${worksrcpath}/NuGet.config w]
+    puts ${fd} "<?xml version=\"1.0\" encoding=\"utf-8\"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key=\"local\" value=\"${workpath}/nuget-feed\" />
+  </packageSources>
+</configuration>"
+    close ${fd}
+}
+
+use_configure       no
+
+set dotnet_env      [list HOME=${workpath}/dotnet-home \
+                         DOTNET_CLI_HOME=${workpath}/dotnet-home \
+                         NUGET_PACKAGES=${workpath}/nuget-packages \
+                         DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+                         DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \
+                         DOTNET_NOLOGO=1]
+
+# No build servers: a compiler server left running holds the build's output open.
+build {
+    system -W ${foster_dir} "${prefix}/bin/cmake -S . -B build -DCMAKE_BUILD_TYPE=Release\
+        -DCMAKE_C_COMPILER=${configure.cc} -DCMAKE_OSX_ARCHITECTURES=${configure.build_arch}\
+        -DCMAKE_OSX_DEPLOYMENT_TARGET=${macosx_deployment_target}\
+        -DFOSTER_SDL2_LIBS=${prefix}/lib/libSDL2.dylib -DFOSTER_SDL2_INCLUDE=${prefix}/include/SDL2"
+    system -W ${foster_dir} "${prefix}/bin/cmake --build build"
+    system -W ${worksrcpath} "env [join ${dotnet_env}] ${prefix}/bin/dotnet publish\
+        Celeste64.csproj -c Release --no-self-contained -p:UseAppHost=false\
+        -p:UseSharedCompilation=false --disable-build-servers -o ${workpath}/out"
+}
+
+destroot {
+    set dest ${prefix}/libexec/${name}
+    xinstall -d ${destroot}${dest}
+    foreach f [glob -directory ${workpath}/out *] {
+        copy ${f} ${destroot}${dest}/
+    }
+    # Keep only the macOS platform library, replaced with the one built above.
+    foreach d [glob -directory ${destroot}${dest}/runtimes *] {
+        if {[file tail ${d}] ne "osx"} {
+            delete ${d}
+        }
+    }
+    xinstall -m 0755 ${foster_dir}/libs/osx/libFosterPlatform.dylib \
+        ${destroot}${dest}/runtimes/osx/native/libFosterPlatform.dylib
+    # The game looks for Content next to (or above) its assemblies.
+    copy ${worksrcpath}/Content ${destroot}${dest}/Content
+    set fd [open ${destroot}${prefix}/bin/${name} w]
+    puts ${fd} "#!/bin/sh\nexec ${prefix}/bin/dotnet ${dest}/Celeste64.dll \"\$@\""
+    close ${fd}
+    file attributes ${destroot}${prefix}/bin/${name} -permissions 0755
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/ReadMe.md ${worksrcpath}/Source/License.txt \
+        ${destroot}${prefix}/share/doc/${name}/
+}
