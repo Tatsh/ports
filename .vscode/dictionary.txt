@@ -1,4 +1,5 @@
 aanand
+aapt
 aarch
 abcabcabc
 absl
@@ -17,6 +18,7 @@ aenum
 afero
 ahash
 aica
+aidl
 aiofile
 aiofiles
 aiohttp
@@ -55,6 +57,7 @@ anythingllm
 apcupsd
 apfs
 apidir
+apksigner
 appdir
 appdirs
 appicon
@@ -71,6 +74,7 @@ archflags
 archs
 argcomplete
 argminmax
+argp
 argparse
 arieleg
 arith
@@ -78,6 +82,7 @@ armmac
 arrayref
 arrayvec
 artifex
+asar
 asaskevich
 asciidoctor
 asciinema
@@ -88,6 +93,7 @@ asgiref
 asgiwebdav
 ashpd
 asio
+asmlnk
 assetcatalog
 astc
 astd
@@ -130,6 +136,7 @@ azidentity
 babelfish
 backgroundremover
 backon
+bankpack
 bascom
 baserom
 bbolt
@@ -158,6 +165,7 @@ bincomp
 bincookie
 bindgen
 binpath
+binrw
 binutils
 bioacoustic
 biojppm
@@ -454,6 +462,7 @@ destroot
 destrooted
 destroots
 deunicode
+dexdump
 dfetchcontent
 dfilter
 dflac
@@ -661,6 +670,7 @@ fatfs
 fatih
 fatx
 favorite
+fceux
 fconfigure
 fcopy
 fdeflate
@@ -723,6 +733,7 @@ fpermissive
 freeband
 freeglut
 freeintv
+freem
 freemkv
 freetype
 frida
@@ -736,6 +747,7 @@ fslock
 fsnotify
 fsrcnn
 fsrcnnx
+fsspec
 fsst
 fsutil
 fsutils
@@ -760,6 +772,8 @@ gamedb
 gamemode
 gandarez
 gaussfilt
+gbcompress
+gbdk
 gcdb
 gcfg
 gdbserver
@@ -905,6 +919,7 @@ herbygillot
 herumi
 hetelek
 hexf
+hicolorgb
 hidpi
 hifijson
 hinnant
@@ -931,6 +946,7 @@ httplib
 httprate
 httpserver
 httpsig
+httptest
 httpx
 huggingface
 humanify
@@ -953,6 +969,7 @@ ifaddr
 ifndef
 ifneeded
 ifunc
+ihxcheck
 iinclude
 iiqqqq
 imageio
@@ -1161,6 +1178,7 @@ libfat
 libfl
 libfmt
 libfreemkv
+libfrida
 libfuse
 libfuzzer
 libgcc
@@ -1235,6 +1253,7 @@ libsmacker
 libsndfile
 libsqlite
 libsrmdnv
+libssh
 libssp
 libstdc
 libstdcxx
@@ -1340,8 +1359,11 @@ macprefs
 madler
 magiconair
 magika
+makebin
+makecom
 makemkv
 makemkvcon
+makenes
 malcommac
 malloc
 mame
@@ -1389,6 +1411,7 @@ memoffset
 memoizer
 memononen
 mergo
+mesen
 meshoptimizer
 metaflac
 metalcpp
@@ -1570,6 +1593,7 @@ normpath
 nosystem
 noto
 notolicense
+novacom
 noverify
 nowarn
 npkg
@@ -1603,6 +1627,7 @@ objx
 occivink
 ocornut
 ocsp
+odzhan
 offscreen
 olefile
 ollama
@@ -1715,6 +1740,7 @@ pnach
 pngdefry
 pnggroup
 pnglibconf
+polib
 polycool
 polyval
 pongo
@@ -1813,6 +1839,7 @@ pynacl
 pyobjc
 pypackages
 pyparsebluray
+pypdf
 pypdfium
 pype's
 pyperclip
@@ -1897,7 +1924,10 @@ rapidfuzz
 rapidhash
 rapidjson
 rapidyaml
+rarfile
 rasn
+ratarmount
+ratarmountcore
 ratatui
 ravif
 raviqqe
@@ -1971,6 +2001,7 @@ retryablehttp
 revanced
 revc
 revealjs
+reversebox
 revwalk
 rewise
 rgba
@@ -1988,6 +2019,7 @@ robpike
 rocm
 rodio
 rollup
+romusage
 rootcerts
 rootname
 roxmltree
@@ -2045,6 +2077,8 @@ screamf
 screencode
 sctk
 sctp
+sdcc
+sdccman
 sdir
 sdist
 sdkroot
@@ -2056,6 +2090,7 @@ sectcreate
 securecookie
 securejoin
 seedbox
+seekable
 segmenter
 segno
 sekrit
@@ -2126,8 +2161,11 @@ smithay
 smlab
 smol
 smoltcp
+snailquote
+snaipe
 snakeyaml
 sndfile
+sndhdr
 sndio
 snes
 snesrev
@@ -2145,6 +2183,7 @@ soundfile
 soundfont
 soundtouch
 sourceforge
+soversion
 soxr
 spaghettify
 spaghettikart
@@ -2163,6 +2202,7 @@ spvh
 spvr
 spvt
 sqlalchemy
+sqlar
 sqlfluff
 sqlparser
 sqlx
@@ -2460,6 +2500,7 @@ wdio
 webauthn
 webbrowser
 webdav
+webosbrew
 webp
 webpki
 webrtc
@@ -2603,6 +2644,7 @@ zerofill
 zerofrom
 zerokilo
 zerolog
+zeromcp
 zerotrie
 zerovec
 zeux
@@ -2614,6 +2656,7 @@ zhtw
 zigimg
 zimg
 zimg's
+zipalign
 zippath
 zizmor
 zlibwrapper
