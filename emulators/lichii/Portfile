@@ -6,11 +6,11 @@ PortGroup           cmake 1.1
 PortGroup           github 1.0
 PortGroup           qt6 1.0
 
-github.setup        zortos293 Lichii 341 build-
+github.setup        zortos293 Lichii 715 build-
 github.tarball_from archive
 name                lichii
-version             0.1.0-rc1.341
-revision            2
+version             0.1.0-rc1.715
+revision            0
 categories          emulators games
 license             GPL-3+ BSD MIT LGPL-3+ MPL-2 Apache-2
 maintainers         {gmail.com:audvare @Tatsh} openmaintainer
@@ -20,12 +20,13 @@ long_description    Lichii is an experimental Nintendo Switch and Switch 2 emula
 dist_subdir         ${name}/${version}
 worksrcdir          ${github.project}-build-${github.version}
 
-set git_commit      9c9a1dfa56973c26fa1159f323c05e307496e17c
+set git_commit      774b225ac282a6427503436188f770b63b688f3e
 
 boost.version       1.88
 
 # Packages that MacPorts does not have (or, for QuaZip, has only for Qt 5), unpacked where
-# CPMUtil's <name>_CUSTOM_DIR points. The rest come from MacPorts.
+# CPMUtil's <name>_CUSTOM_DIR points. The rest come from MacPorts. xz and libarchive are in MacPorts,
+# but the build uses the targets (liblzma, archive_static) of its own static builds of them.
 set bundled [list \
     xbyak       herumi/xbyak                v7.40.1 \
     enet        lsalzman/enet               v1.3.18 \
@@ -35,7 +36,9 @@ set bundled [list \
     QuaZip-Qt6  stachenov/quazip            2e95c9001bf1ad0177c54923029ed8f4c53b70e0 \
     reshade     crosire/reshade             v6.8.0 \
     zbic        kinnay/zbic                 11b08f2712264bbed731545085cbd9702096ceb7 \
-    zstd        facebook/zstd               33618c89e511637f8a6ef955b3501766d71feb53]
+    zstd        facebook/zstd               33618c89e511637f8a6ef955b3501766d71feb53 \
+    xz          tukaani-project/xz          v5.8.5 \
+    LibArchive  libarchive/libarchive       v3.8.11]
 set i 0
 foreach {pkg repo rev} ${bundled} {
     master_sites-append https://github.com/${repo}/archive/${rev}.tar.gz?dummy=:b${i}
@@ -46,10 +49,10 @@ set tzdb_ver        230326
 master_sites-append https://git.eden-emu.dev/eden-emu/tzdb_to_nx/releases/download/${tzdb_ver}/:tzdb
 distfiles-append    ${tzdb_ver}.tar.gz:tzdb
 
-checksums           Lichii-341.tar.gz \
-                    rmd160  832bed5b58254f5efde9face8e54d9e4abe6481c \
-                    sha256  d52f673f64d86d7927210762ddb587032e5cf5645a0459d8ff588aa404fc8a0f \
-                    size    30369943 \
+checksums           Lichii-715.tar.gz \
+                    rmd160  aaa99572e3879e97793823fadf7f5fd50ff9332c \
+                    sha256  695f0a8c67a6c48fee724d811a6e7fcedd32af474487be7235eb9bace6a064bc \
+                    size    32989977 \
                     xbyak-v7.40.1.tar.gz \
                     rmd160  5d308efc8fd4dea98e5af0e8b4263d31a2e3dd42 \
                     sha256  2af7aee286b0ce94422b7894de4308d26eba06ef63c1c80a3bd9719b5d798fe2 \
@@ -86,6 +89,14 @@ checksums           Lichii-341.tar.gz \
                     rmd160  b0fbb03b415addf591babf96dc0d36e7e067ffa9 \
                     sha256  4e63f3f2e6e4eb37fec3cc768168f31be835d4a141bb6355cff8f764ebdb1862 \
                     size    2482193 \
+                    xz-v5.8.5.tar.gz \
+                    rmd160  f22d55fc7436b28681b7c1ac745537bbb3adf61e \
+                    sha256  bb8cd43164df8cc54ed3359a66a78e8805a1fed0d40c7bac04ba89fac837c4f1 \
+                    size    1859135 \
+                    libarchive-v3.8.11.tar.gz \
+                    rmd160  427788d594b947f63eb740ca080758f112d7805f \
+                    sha256  6e9560b2e0659ff688c5efb7717a68bb06b28ef65a69addcd6c424eaf9c319b1 \
+                    size    6845602 \
                     230326.tar.gz \
                     rmd160  e8ef7f81f9ded54a9c89d4223a7d068b505c6885 \
                     sha256  e5db90dd681b6e6bb4aa13ad446b138d424762e996a5830ba5dbcd88b3a9038b \
@@ -121,6 +132,8 @@ patchfiles          patch-rename-binaries.diff \
                     patch-vulkan-library-prefix.diff
 # The standard macOS directories (Application Support and Caches) instead of the XDG ones.
 patchfiles-append   patch-macos-user-paths.diff
+# libc++ 16 cannot project through a member pointer to a union member in std::ranges::equal.
+patchfiles-append   patch-libcxx16-ranges-projection.diff
 
 post-patch {
     reinplace "s|@PREFIX@|${prefix}|g" ${worksrcpath}/src/video_core/vulkan_common/vulkan_library.cpp
@@ -128,9 +141,13 @@ post-patch {
     reinplace {/target_sources(lichii PRIVATE ${MOLTENVK_LIBRARY})/d} \
         ${worksrcpath}/src/lichii/CMakeLists.txt
     # CPMUtil applies its own patches only to packages it downloads itself.
-    foreach p [glob ${worksrcpath}/.patch/reshade/*.patch] {
-        system -W ${workpath}/reshade-6.8.0 "patch -p1 < [shellescape ${p}]"
+    foreach {d pkg} {reshade-6.8.0 reshade sirit-1.0.5 sirit libarchive-3.8.11 libarchive} {
+        foreach p [glob ${worksrcpath}/.patch/${pkg}/*.patch] {
+            system -W ${workpath}/${d} "patch -p1 < [shellescape ${p}]"
+        }
     }
+    # libarchive rejects build types other than the standard ones, MacPorts among them.
+    reinplace {s/|MINSIZEREL|NONE)/|MINSIZEREL|NONE|MACPORTS)/} ${workpath}/libarchive-3.8.11/CMakeLists.txt
     # Read by GetSCMRev in place of git.
     set tag build-${github.version}
     foreach {f v} [list GIT-TAG ${tag} GIT-RELEASE ${tag} GIT-COMMIT ${git_commit} GIT-REFSPEC nx2] {

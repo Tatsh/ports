@@ -1,0 +1,20 @@
+Compare the image members in a predicate instead of through member-pointer projections, which
+libc++ 16 cannot apply to a union member (std::projected rejects them).
+
+--- src/video_core/renderer_vulkan/vk_graphics_pipeline.cpp
++++ src/video_core/renderer_vulkan/vk_graphics_pipeline.cpp
+@@ -3264,9 +3264,11 @@
+                                     same_image));
+             if ((verify_kept->ranges != kept_image_ranges ||
+                  verify_kept->rescaling != kept_rescaling || !separate_matches ||
+-                 !std::ranges::equal(verify_kept->entries, kept_image_entries, same_image,
+-                                     &DescriptorUpdateEntry::image,
+-                                     &DescriptorUpdateEntry::image)) &&
++                 !std::ranges::equal(verify_kept->entries, kept_image_entries,
++                                     [&same_image](const DescriptorUpdateEntry& lhs,
++                                                   const DescriptorUpdateEntry& rhs) {
++                                         return same_image(lhs.image, rhs.image);
++                                     })) &&
+                 delta_descriptor_stats.mismatches++ < 16) {
+                 LOG_ERROR(Render_Vulkan,
+                           "Delta descriptors verify: pipeline {:016x} resolved other image "
