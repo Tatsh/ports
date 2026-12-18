@@ -106,8 +106,10 @@ asgiwebdav
 ashpd
 asio
 asmlnk
+asound
 aspnetcore
 assetcatalog
+assetmgr
 astc
 astd
 astdr
@@ -160,6 +162,7 @@ bascom
 baserom
 bbolt
 bcder
+bcnencoder
 bddisasm
 bdir
 bdist
@@ -184,6 +187,7 @@ bidi
 bidict
 bigdecimal
 bigfft
+biggustave
 binarycookies
 binaryinternals
 binaryornot
@@ -242,6 +246,7 @@ bsnes
 bsnes's
 bstr
 btzy
+bucanero
 buger
 buildfromsource
 buildmakejobs
@@ -385,6 +390,7 @@ configor
 configurator
 conftest
 connectionpool
+constexpr
 contrib
 conv
 cooldown
@@ -458,6 +464,7 @@ daggerate
 dakrk
 dalek
 dallow
+dalsoft
 danielpaulus
 dannav
 danwakefield
@@ -494,6 +501,7 @@ dclk
 dcmake
 dcmd
 dcoastline
+dcompiler
 dconfig
 dcpmutil
 dcpu
@@ -632,6 +640,7 @@ dmio
 dmlc
 dmsc
 dmupenplusapi
+dmusic
 dnapi
 dncil
 dncine
@@ -647,11 +656,13 @@ dockutil
 docopt
 docstrfmt
 docstrings
+donfs
 donnx
 donnxruntime
 doomsnd
 dopenal
 dopengl
+dopenloco
 doptimize
 dorkster
 dort
@@ -675,6 +686,7 @@ dreamcast
 dredumper
 drelcs
 drelease
+drenderer
 dreproducible
 drevc
 drhelius
@@ -689,10 +701,12 @@ dskip
 dspirv
 dstatic
 dstaticdeps
+dstrict
 dstroot
 dsupermodel
 dsystem
 dtarget
+dtempest
 dtgr
 dtiff
 dtls
@@ -720,6 +734,7 @@ dwith
 dxbox
 dxboxrecomp
 dxcompiler
+dxgi
 dxil
 dxxhash
 dyld
@@ -799,6 +814,7 @@ exok
 expanduser
 extensionmanager
 extern
+extractps
 extruct
 exzap
 ezpwd
@@ -932,8 +948,10 @@ gabomdq
 gambatte
 gamecontrollerdb
 gamecube
+gamedata
 gamedb
 gamemode
+gamepath
 gandarez
 gaussfilt
 gbcompress
@@ -1093,6 +1111,7 @@ harens
 harf
 harfbuzzsharp
 harfrust
+harmonix
 harrypm
 hartator's
 harte
@@ -1119,6 +1138,7 @@ hfsplus
 hicolorgb
 hidpi
 hifijson
+highperformance
 hinnant
 hinterwaeldlers
 hkdf
@@ -1174,6 +1194,7 @@ ifaddr
 ifndef
 ifneeded
 ifunc
+ihatecompvir
 ihxcheck
 iidx
 iidxonear
@@ -1637,6 +1658,7 @@ makecom
 makemkv
 makemkvcon
 makenes
+makeps
 malcommac
 malloc
 mame
@@ -1699,6 +1721,7 @@ mesenflags
 meshoptimizer
 metaflac
 metainfo
+metalbindings
 metalcpp
 metaprogramming
 metavar
@@ -1715,6 +1738,7 @@ miekg
 miette
 mikke
 mileusna
+milolib
 mimalloc
 minchoc
 miniaudio
@@ -1732,6 +1756,7 @@ mintplex
 mipsdisasm
 mipsel
 miscfilters
+misshexa
 mistune
 mitchellh
 mixtrics
@@ -1832,6 +1857,7 @@ natefinch
 nativeaot
 nativeassets
 nativefiledialog
+nativelibraryloader
 natord
 naurdw
 nbgv
@@ -1866,6 +1892,7 @@ netstandard
 networkx
 neverpanic
 newlib
+newtonsoft
 newtype
 nextgeniuspro
 nfde
@@ -1914,6 +1941,7 @@ noteskins
 noto
 notofonts
 notolicense
+notr
 novacom
 noverify
 nowarn
@@ -1965,6 +1993,7 @@ ollama
 ollvm
 omnilib
 omnisharp
+omnispeak
 onedev
 oneshot
 onig
@@ -1976,11 +2005,17 @@ openal
 opencensus
 opencore
 opendal
+opendune
+openglbindings
+opengothic
 openlara
+openloco
 openmaintainer
 openmpt
+opennfs
 openps
 openpyxl
+openrw
 openvcl
 openxr
 optflags
@@ -1998,6 +2033,7 @@ oscrypt
 osxfuse
 otelhttp
 otool
+ouncecake
 outref
 oxffaa
 oxps
@@ -2018,6 +2054,7 @@ passthrough
 pastey
 patchfile
 patchfiles
+patchps
 pathable
 pathdiff
 pathspec
@@ -2036,12 +2073,14 @@ pelletier
 pemfile
 peniko
 perfare
+perfectdark
 perfstat
 permuter
 peterbourgon
 petgraph
 petscii
 pexpect
+pfim
 pflag
 pfsshell
 pgls
@@ -2088,6 +2127,7 @@ pnggroup
 pnglibconf
 polib
 polycool
+polysharp
 polyval
 pongo
 popd
@@ -2152,6 +2192,7 @@ puae
 publicsuffix
 pugixml
 pulldown
+pulseaudio
 pumpkinos
 purego
 puremagic
@@ -2390,6 +2431,7 @@ robfig
 roboto
 robotstxt
 robpike
+rockstar
 rocm
 rodio
 rollup
@@ -2410,6 +2452,7 @@ rstfmt
 rstrip
 rsvg
 rtcp
+rtkit
 rtti
 ruamel
 rubygems
@@ -2425,6 +2468,9 @@ rustversion
 rustybuzz
 rustyline
 ruzstd
+rwcore
+rwengine
+rwgame
 ryml
 safeint
 safetensors
@@ -2494,6 +2540,7 @@ shaderc
 shadpkg
 shadps
 sharedir
+sharpgen
 sharpgltf
 shazam
 shellcode
@@ -2600,6 +2647,7 @@ spir
 spirv
 spki
 splitlines
+splitps
 spotbugs
 spvh
 spvr
@@ -2627,6 +2675,7 @@ starslayer
 startswith
 startupitem
 startupitems
+startuputilities
 stashapp
 staticlink
 statrs
@@ -2661,6 +2710,7 @@ subclassing
 subosito
 subport
 subports
+sulix
 sunau
 supabase
 superctr
@@ -2755,6 +2805,7 @@ tinflate
 tink
 tinkup
 tinycmmc
+tinydialogsnet
 tinygettext
 tinylib
 tinystr
@@ -2874,6 +2925,7 @@ vbam
 vcaesar
 vcrtool
 vdex
+veldrid
 vello
 vendored
 venv
@@ -2895,7 +2947,9 @@ vitc
 vite
 vivserver
 vladikcomper
+vobreflection
 volk
+vortice
 vpinball
 vsaa
 vsdeband
