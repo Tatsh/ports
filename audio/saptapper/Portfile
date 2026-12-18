@@ -1,0 +1,34 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        loveemu saptapper 2.1
+github.tarball_from archive
+revision            0
+categories          audio emulators
+license             LGPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Convert Game Boy Advance sound data into GSF files.
+long_description    Saptapper is an automated GSF ripper for Game Boy Advance games using the \
+                    MusicPlayer2000 (Sappy) sound driver, reimplemented by loveemu from \
+                    Caitsith2's original tool.
+
+checksums           rmd160  4e7f7389f3f48d7d62d8c3c76740e8605982ac95 \
+                    sha256  6cbd98ce0dd29e8393f37a7467f026bf9a091ab3197579af72fe4f1fbc54e9b4 \
+                    size    537542
+
+depends_lib-append  port:zlib
+
+# Upstream requires CMake 2.8.
+configure.args-append \
+                    -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
+# Upstream CMake defines no install rule.
+destroot {
+    xinstall -m 0755 ${build.dir}/saptapper ${destroot}${prefix}/bin/
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE.txt README.md ${docdir}
+}
