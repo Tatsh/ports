@@ -1,8 +1,8 @@
 diff --git 3rdparty/CMakeLists.txt 3rdparty/CMakeLists.txt
-index e687029..cad7c9d 100644
+index 5da8dc0d..32eca441 100644
 --- 3rdparty/CMakeLists.txt
 +++ 3rdparty/CMakeLists.txt
-@@ -2,151 +2,58 @@ set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+@@ -32,151 +32,58 @@ install(FILES openal-soft/COPYING openal-soft/BSD-3Clause openal-soft/LICENSE-pf
  
  add_subdirectory(cpuinfo)
  
@@ -50,7 +50,10 @@ index e687029..cad7c9d 100644
 -	target_compile_options(openxr_loader PRIVATE -fexceptions)
 -endif()
 -install(FILES "${openxr_SOURCE_DIR}/LICENSE" DESTINATION "licenses/openxr")
--
++add_subdirectory(openxr EXCLUDE_FROM_ALL)
++target_compile_options(openxr_loader PRIVATE -fexceptions)
++install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/openxr/LICENSE" DESTINATION "licenses/openxr")
+ 
 -# Noto Sans v2.015 (SIL Open Font License 1.1) is libFont's fallback font.
 -set(KYTY_NOTO_SANS_REPOSITORY "https://raw.githubusercontent.com/notofonts/notofonts.github.io")
 -set(KYTY_NOTO_SANS_COMMIT 42af67ccd12bc0e31ed85384bf73e39248265374)
@@ -72,24 +75,19 @@ index e687029..cad7c9d 100644
 -	1b602a9d6353be42c91df097a4857b69fa2696f26703d7a33b54a15d87c2622c)
 -install(FILES "${KYTY_NOTO_SANS_DIR}/LICENSE" DESTINATION "licenses/noto-sans")
 -set(KYTY_NOTO_SANS_DIR "${KYTY_NOTO_SANS_DIR}" PARENT_SCOPE)
--
++# Noto Sans is libFont's fallback font.
++set(KYTY_NOTO_SANS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/noto-sans" PARENT_SCOPE)
+ 
 -# The guest instruction patcher needs a decoder/encoder and a small
 -# trampoline assembler. Pin the same revisions used by shadPS4's implementation.
--set(XBYAK_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+ set(XBYAK_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 -FetchContent_Declare(
 -	xbyak
 -	GIT_REPOSITORY https://github.com/herumi/xbyak.git
 -	GIT_TAG 44a72f369268f7d552650891b296693e91db86bb
 -	GIT_SHALLOW FALSE
 -)
-+add_subdirectory(openxr EXCLUDE_FROM_ALL)
-+target_compile_options(openxr_loader PRIVATE -fexceptions)
-+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/openxr/LICENSE" DESTINATION "licenses/openxr")
-+
-+# Noto Sans is libFont's fallback font.
-+set(KYTY_NOTO_SANS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/noto-sans" PARENT_SCOPE)
- 
-+set(XBYAK_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+-
 +add_subdirectory(xbyak EXCLUDE_FROM_ALL)
  set(ZYDIS_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
  set(ZYDIS_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
@@ -187,19 +185,15 @@ index e687029..cad7c9d 100644
  
  add_library(imgui STATIC
  	imgui/imgui.cpp
-@@ -167,60 +74,29 @@ else()
+@@ -197,56 +104,31 @@ else()
  	target_compile_options(imgui PRIVATE -w)
  endif()
  
--set(SPIRV_SKIP_TESTS ON CACHE BOOL "" FORCE)
 -set(SPIRV_SKIP_EXECUTABLES ON CACHE BOOL "" FORCE)
 -set(SKIP_SPIRV_TOOLS_INSTALL ON CACHE BOOL "" FORCE)
 -set(SPIRV_WERROR OFF CACHE BOOL "" FORCE)
 -set(SPIRV-Headers_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/SPIRV-Headers" CACHE PATH "" FORCE)
--add_subdirectory(SPIRV-Tools)
--
--add_library(spirv-tools ALIAS SPIRV-Tools-static)
--add_library(spirv-tools-opt ALIAS SPIRV-Tools-opt)
+-add_subdirectory(SPIRV-Tools EXCLUDE_FROM_ALL)
 -
 -add_subdirectory(xxHash/build/cmake)
 -
@@ -251,6 +245,8 @@ index e687029..cad7c9d 100644
 +target_link_libraries(spirv-tools INTERFACE SPIRV-Tools)
 +add_library(spirv-tools-opt INTERFACE)
 +target_link_libraries(spirv-tools-opt INTERFACE SPIRV-Tools-opt)
++add_library(SPIRV-Tools-static INTERFACE)
++target_link_libraries(SPIRV-Tools-static INTERFACE SPIRV-Tools-opt SPIRV-Tools)
 +
 +pkg_check_modules(XXHASH REQUIRED IMPORTED_TARGET libxxhash)
 +add_library(xxhash INTERFACE)
@@ -272,10 +268,10 @@ index e687029..cad7c9d 100644
  file(GLOB LIBATRAC9_SOURCES LibAtrac9/C/src/*.c)
  add_library(LibAtrac9 STATIC ${LIBATRAC9_SOURCES})
 diff --git CMakeLists.txt CMakeLists.txt
-index e378707..68a0194 100644
+index a55da3bf..445cd405 100644
 --- CMakeLists.txt
 +++ CMakeLists.txt
-@@ -149,11 +149,13 @@ endif()
+@@ -140,11 +140,13 @@ endif()
  
  project(Kyty${KYTY_PROJECT_NAME}${CMAKE_BUILD_TYPE}${KYTY_COMPILER} VERSION 0.3.0)
  
@@ -290,10 +286,10 @@ index e378707..68a0194 100644
  	${PROJECT_BINARY_DIR}
  	${KYTY_SOURCE_DIR}
  )
-@@ -634,9 +636,8 @@ target_sources(shader_recompiler_compute_tests PRIVATE
- 	"${gpu_test_ms_depth_header}")
+@@ -773,9 +775,8 @@ endforeach()
  
- add_kyty_full_emulator_test(virtual_memory_allocation_tests "${KYTY_TESTS_DIR}/VirtualMemoryAllocationTests.cpp")
+ add_kyty_full_emulator_test(virtual_memory_allocation_tests "${KYTY_TESTS_DIR}/VirtualMemoryAllocationTests.cpp"
+ 	${kyty_emulator_src})
 -add_library(kyty_test_gtest STATIC EXCLUDE_FROM_ALL
 -	"${KYTY_THIRD_PARTY_DIR}/fmt/test/gtest/gmock-gtest-all.cc")
 -target_include_directories(kyty_test_gtest PUBLIC "${KYTY_THIRD_PARTY_DIR}/fmt/test/gtest")
@@ -302,7 +298,7 @@ index e378707..68a0194 100644
  target_sources(virtual_memory_allocation_tests PRIVATE "${KYTY_TESTS_DIR}/TrinityTests.cpp")
  target_link_libraries(virtual_memory_allocation_tests kyty_test_gtest)
  
-@@ -941,7 +942,6 @@ if(KYTY_BUILD_LAUNCHER)
+@@ -1131,7 +1132,6 @@ if(KYTY_BUILD_LAUNCHER)
  
  	if(LINUX)
  		target_link_options(launcher PRIVATE $<$<CONFIG:Release>:-Wl,--strip-all>)

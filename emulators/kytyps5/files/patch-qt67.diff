@@ -1,5 +1,5 @@
 diff --git src/launcher/src/mainDialog.cpp src/launcher/src/mainDialog.cpp
-index 10ccdb9..28bc7f8 100644
+index 348dae6b..603d75da 100644
 --- src/launcher/src/mainDialog.cpp
 +++ src/launcher/src/mainDialog.cpp
 @@ -85,6 +85,7 @@ private:

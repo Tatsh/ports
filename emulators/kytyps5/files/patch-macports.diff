@@ -1,6 +1,6 @@
 diff --git src/common/userDataDir.h src/common/userDataDir.h
 new file mode 100644
-index 0000000..5b4d795
+index 00000000..5b4d7955
 --- /dev/null
 +++ src/common/userDataDir.h
 @@ -0,0 +1,27 @@
@@ -32,10 +32,10 @@ index 0000000..5b4d795
 +
 +#endif /* KYTY_COMMON_USER_DATA_DIR_H_ */
 diff --git src/graphics/presentation/window/window.cpp src/graphics/presentation/window/window.cpp
-index 71657be..c0bbae5 100644
+index d6bb8f2f..d71bee9f 100644
 --- src/graphics/presentation/window/window.cpp
 +++ src/graphics/presentation/window/window.cpp
-@@ -805,7 +805,7 @@ static void WindowCreate(WindowContext& context) {
+@@ -814,7 +814,7 @@ static void WindowCreate(WindowContext& context) {
  			const std::string base_path_str = base_path;
  			std::string moltenvk_path = base_path_str + "libMoltenVK.dylib";
  			if (!Common::File::IsFileExisting(moltenvk_path)) {
@@ -45,7 +45,7 @@ index 71657be..c0bbae5 100644
  			if (Common::File::IsFileExisting(moltenvk_path) &&
  			    SDL_setenv_unsafe("SDL_VULKAN_LIBRARY", moltenvk_path.c_str(), 0) == 0) {
 diff --git src/launcher/CMakeLists.txt src/launcher/CMakeLists.txt
-index 997f105..2f30e0f 100644
+index 67d63f46..fc9ab448 100644
 --- src/launcher/CMakeLists.txt
 +++ src/launcher/CMakeLists.txt
 @@ -1,6 +1,5 @@
@@ -56,7 +56,7 @@ index 997f105..2f30e0f 100644
  
  set(CMAKE_AUTOUIC_SEARCH_PATHS forms)
  set(CMAKE_INCLUDE_CURRENT_DIR ON)
-@@ -54,13 +53,7 @@ elseif(LINUX)
+@@ -64,13 +63,7 @@ elseif(LINUX)
  	set_target_properties(launcher PROPERTIES LINK_FLAGS "${KYTY_LD_OPTIONS}")
  endif()
  
@@ -71,7 +71,7 @@ index 997f105..2f30e0f 100644
  
  if(KYTY_CLANG_CL)
  	add_custom_command(TARGET launcher POST_BUILD
-@@ -99,12 +92,9 @@ if(APPLE)
+@@ -109,12 +102,9 @@ if(APPLE)
  	# kyty_emulator as helper inside Contents/MacOS. MoltenVK is found
  	# next to a flat executable or in the bundle's Contents/Frameworks;
  	# no rpath fixup is needed because SDL loads it by absolute path.
@@ -84,7 +84,7 @@ index 997f105..2f30e0f 100644
  	)
  endif()
  
-@@ -114,28 +104,12 @@ install(TARGETS launcher
+@@ -124,28 +114,12 @@ install(TARGETS launcher
  
  if(APPLE)
  	install(TARGETS kyty_emulator DESTINATION "KytyPS5.app/Contents/MacOS")
@@ -115,7 +115,7 @@ index 997f105..2f30e0f 100644
  if(WIN32)
      install(CODE "
 diff --git src/launcher/Info.plist.in src/launcher/Info.plist.in
-index 74f2e05..8b87475 100644
+index 74f2e05a..8b874750 100644
 --- src/launcher/Info.plist.in
 +++ src/launcher/Info.plist.in
 @@ -10,6 +10,7 @@
@@ -127,10 +127,10 @@ index 74f2e05..8b87475 100644
  	<key>NSHighResolutionCapable</key><true/>
  	<key>NSRequiresAquaSystemAppearance</key><false/>
 diff --git src/launcher/src/cheatFile.cpp src/launcher/src/cheatFile.cpp
-index 1c14454..ad3cb9f 100644
+index 2dc2f0cf..376aebb8 100644
 --- src/launcher/src/cheatFile.cpp
 +++ src/launcher/src/cheatFile.cpp
-@@ -48,7 +48,7 @@ QString PlanPath(const QString& title_id) {
+@@ -122,7 +122,7 @@ QString PlanPath(const QString& title_id) {
  	if (!IsSupportedTitleId(title_id)) {
  		return {};
  	}
@@ -140,10 +140,10 @@ index 1c14454..ad3cb9f 100644
  }
  
 diff --git src/launcher/src/configurationEditDialog.cpp src/launcher/src/configurationEditDialog.cpp
-index 193dc10..22e6192 100644
+index 8a42cde7..253b6227 100644
 --- src/launcher/src/configurationEditDialog.cpp
 +++ src/launcher/src/configurationEditDialog.cpp
-@@ -263,7 +263,7 @@ void ConfigurationEditDialog::Init(const Configuration& info) {
+@@ -277,7 +277,7 @@ void ConfigurationEditDialog::Init(const Configuration& info) {
  		const auto base    = QCoreApplication::applicationDirPath();
  		auto       library = base + "/libMoltenVK.dylib";
  		if (!QFileInfo::exists(library)) {
@@ -153,7 +153,7 @@ index 193dc10..22e6192 100644
  		if (QFileInfo::exists(library)) {
  			qputenv("QT_VULKAN_LIB", library.toUtf8());
 diff --git src/launcher/src/main.cpp src/launcher/src/main.cpp
-index 6310d40..09f5842 100644
+index 6310d40e..09f5842d 100644
 --- src/launcher/src/main.cpp
 +++ src/launcher/src/main.cpp
 @@ -1,11 +1,13 @@
@@ -171,10 +171,10 @@ index 6310d40..09f5842 100644
  	const QIcon small_art(QStringLiteral(":/icons/kyty-small.svg"));
  	const QIcon large_art(QStringLiteral(":/icons/kyty.svg"));
 diff --git src/launcher/src/mainDialog.cpp src/launcher/src/mainDialog.cpp
-index 717aa43..10ccdb9 100644
+index 90afb684..348dae6b 100644
 --- src/launcher/src/mainDialog.cpp
 +++ src/launcher/src/mainDialog.cpp
-@@ -436,7 +436,7 @@ void MainDialog::RunInterpreter(QProcess* process, const Configuration& info, bo
+@@ -452,7 +452,7 @@ void MainDialog::RunInterpreter(QProcess* process, const Configuration& info, bo
  	process->setNativeArguments(
  	    CmdCommand(QDir::toNativeSeparators(interpreter), args, close_terminal));
  #endif
@@ -184,18 +184,18 @@ index 717aa43..10ccdb9 100644
  	process->setCreateProcessArgumentsModifier([](QProcess::CreateProcessArguments* args) {
  		args->flags |= static_cast<uint32_t>(CREATE_NEW_CONSOLE);
 diff --git src/main.cpp src/main.cpp
-index feebc42..1365cd9 100644
+index 1c36aca6..ea14b4d9 100644
 --- src/main.cpp
 +++ src/main.cpp
-@@ -5,6 +5,7 @@
+@@ -3,6 +3,7 @@
  #include "common/file.h"
  #include "common/stringUtils.h"
  #include "common/threads.h"
 +#include "common/userDataDir.h"
- #include "common/virtualMemory.h"
  #include "emulator.h"
  #include "kytyGitVersion.h"
-@@ -455,6 +456,25 @@ static int Main(int argc, char* argv[]) {
+ 
+@@ -479,6 +480,25 @@ static int Main(int argc, char* argv[]) {
  		return 0;
  	}
  

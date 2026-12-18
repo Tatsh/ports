@@ -5,14 +5,14 @@ PortGroup           cmake 1.1
 PortGroup           github 1.0
 PortGroup           qt6 1.0
 
-set tag             KytyPS5-2026-11-02-dfec14a
+set tag             KytyPS5-2026-12-04-d3e3251
 github.setup        KytyPS5 KytyPS5 ${tag}
 github.tarball_from archive
 name                kytyps5
-version             20261102
+version             20261204
 revision            0
 categories          emulators games
-license             GPL-2 MIT MIT-0 BSD OFL-1.1
+license             GPL-2 MIT MIT-0 BSD LGPL-2+ OFL-1.1
 maintainers         {gmail.com:audvare @Tatsh} openmaintainer
 description         PlayStation 5 translation layer based on Kyty.
 long_description    KytyPS5 runs PlayStation 5 games by translating the system calls of their \
@@ -27,7 +27,8 @@ platforms           {darwin >= 22}
 distname            ${github.project}-${tag}
 
 # Bundled sources as directory under 3rdparty, owner/repo and commit; MacPorts has none of these
-# (or, for imgui, LibAtrac9 and ZArchive, upstream needs a particular revision or fork).
+# (or, for imgui, LibAtrac9, ZArchive and OpenAL Soft, a static build without backends, upstream
+# needs a particular revision or fork).
 set bundled {
     imgui           ocornut/imgui                   f1cc2ae15e53a861a874c3034aae6798fde194ab
     LibAtrac9       shadps4-emu/ext-LibAtrac9       ec8899dadf393f655f2871a94e0fe4b3d6220c9a
@@ -37,6 +38,7 @@ set bundled {
     zydis           zyantific/zydis                 120e0e705f8e3b507dc49377ac2879979f0d545c
     zydis/dependencies/zycore zyantific/zycore-c    38d4f0285e6157ee840ea82a9b90aba71c8a705d
     openxr          KhronosGroup/OpenXR-SDK         f2448a8797c85814aa892efc1ab8707900fbcc78
+    openal-soft     kcat/openal-soft                b2c48f7718ef3fcf67921a8b6534c4914e328970
 }
 set i 0
 foreach {path repo rev} ${bundled} {
@@ -64,10 +66,10 @@ foreach d ${distfiles} {
     }
 }
 
-checksums           KytyPS5-KytyPS5-2026-11-02-dfec14a.tar.gz \
-                    rmd160  ec6a7aa0c4f00a444d91621861b21cdabaf72486 \
-                    sha256  5b6810f8ae43bb360982e7c1d08d183e39661fef1fdd90012abbecb078609ec0 \
-                    size    17160555 \
+checksums           KytyPS5-KytyPS5-2026-12-04-d3e3251.tar.gz \
+                    rmd160  ced182c47af7e3f9bc1e3c328443b0f6ba78a9ff \
+                    sha256  608c161f3c1af968beabf48ab873c430f49d65abefe2132b0946e08728a5701c \
+                    size    17398682 \
                     imgui-f1cc2ae15e53a861a874c3034aae6798fde194ab.tar.gz \
                     rmd160  0315565697a65cef9b7440a141fcb7cd74c1a196 \
                     sha256  f30be7f3e2136615b1848a9afb72f6dfd8a60820ddf1c1a85997bf3b722e7cfc \
@@ -100,6 +102,10 @@ checksums           KytyPS5-KytyPS5-2026-11-02-dfec14a.tar.gz \
                     rmd160  f5abe4c7264fadb3e690deae41d1f69b34a2b028 \
                     sha256  1681e0f6c9633c73117c2fc376d1fe71cbd6fdd2aeb896ed5854ff022aa82eaa \
                     size    997219 \
+                    openal-soft-b2c48f7718ef3fcf67921a8b6534c4914e328970.tar.gz \
+                    rmd160  bc693b66f6edb944d897b06f0952d8a711b59def \
+                    sha256  6a3e5f80058ecf994a6885d7db5013629a259c659ab40a6f17db8963ceb211b2 \
+                    size    1409284 \
                     NotoSans-Regular.ttf \
                     rmd160  09ebad0b1ccedeba9ad4d5bf6ebca70b1fc8b6b2 \
                     sha256  478c558ea716033cd60c03438f628dfa75694dcf6b5f6d505a2f05fd2b4f3823 \
@@ -176,13 +182,17 @@ post-patch {
         ${worksrcpath}/src/launcher/src/configurationEditDialog.cpp
     reinplace -E "s|set\\(KYTY_GIT_VERSION \"unknown\"\\)|set(KYTY_GIT_VERSION \"${tag}\")|" \
         ${worksrcpath}/src/generate_version.cmake
-    reinplace -E "s|set\\(KYTY_GIT_HASH \"unknown\"\\)|set(KYTY_GIT_HASH \"dfec14a\")|" \
+    reinplace -E "s|set\\(KYTY_GIT_HASH \"unknown\"\\)|set(KYTY_GIT_HASH \"d3e3251\")|" \
         ${worksrcpath}/src/generate_version.cmake
 }
 
 # C++20 with newer library features than Xcode 15's libc++; libc++'s availability markup keeps the
 # code to what macOS 13's libc++ provides.
 compiler.whitelist  macports-clang-20
+
+# Upstream bundles magic_enum 0.9.8; 0.10 rejects the decoder opcode enum's COUNT value, which is
+# deliberately left out of its range.
+configure.cppflags-append -DMAGIC_ENUM_NO_CHECK_OUT_OF_RANGE
 
 cmake.build_type    Release
 cmake.generator     Ninja
