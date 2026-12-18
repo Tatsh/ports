@@ -1,0 +1,236 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        ihatecompvir MiloEditor 71 continuous-
+github.tarball_from archive
+name                milo-editor
+revision            0
+categories          games graphics
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Cross-platform editor for Harmonix Milo scene files.
+long_description    ImMilo, from the MiloEditor project, is a cross-platform editor for the Milo \
+                    scene and asset files of Harmonix games such as Rock Band and Guitar Hero II.
+supported_archs     x86_64 arm64
+platforms           {darwin >= 21}
+
+set milolib_commit  05852f2b35456de92ad109ca3ce20d297d6811f2
+master_sites-append https://github.com/ihatecompvir/MiloLib/archive/${milolib_commit}.tar.gz?dummy=:milolib
+distfiles-append    MiloLib-${milolib_commit}.tar.gz:milolib
+
+# NuGet packages, restored offline. Veldrid is a fork published on its author's own feed.
+set nugets [list \
+    bcnencoder.net                        2.1.0 \
+    biggustave                            1.0.6 \
+    imgui.net                             1.91.6.1 \
+    microsoft.dotnet.platformabstractions 2.0.3 \
+    microsoft.extensions.dependencymodel  2.0.3 \
+    microsoft.toolkit.highperformance     7.0.2 \
+    nativelibraryloader                   1.0.13 \
+    newtonsoft.json                       9.0.1 \
+    pfim                                  0.11.3 \
+    polysharp                             1.10.0 \
+    sharpgen.runtime.com                  2.0.0-beta.13 \
+    sharpgen.runtime                      2.0.0-beta.13 \
+    tinydialogsnet                        2.0.0 \
+    vk                                    1.0.25 \
+    vortice.d3dcompiler                   2.4.2 \
+    vortice.direct3d11                    2.4.2 \
+    vortice.directx                       2.4.2 \
+    vortice.dxgi                          2.4.2 \
+    vortice.mathematics                   1.4.25]
+set veldrid_version 4.9.1-g40604dfc88
+set nupkgs {}
+set i 0
+foreach {id ver} ${nugets} {
+    master_sites-append https://www.nuget.org/api/v2/package/${id}/${ver}?dummy=:n${i}
+    distfiles-append    ${id}.${ver}.nupkg:n${i}
+    lappend nupkgs ${id}.${ver}.nupkg
+    incr i
+}
+foreach id {veldrid veldrid.metalbindings veldrid.openglbindings veldrid.sdl2 veldrid.startuputilities} {
+    master_sites-append https://git.sulfrix.com/api/packages/Sulfrix/nuget/package/${id}/${veldrid_version}/:n${i}
+    distfiles-append    ${id}.${veldrid_version}.nupkg:n${i}
+    lappend nupkgs ${id}.${veldrid_version}.nupkg
+    incr i
+}
+extract.only        ${distname}${extract.suffix} MiloLib-${milolib_commit}.tar.gz
+worksrcdir          MiloEditor-continuous-${version}
+dist_subdir         ${name}/${version}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  51a515515856ffd2f7f7845c72ba8517b0f6286a \
+                    sha256  28c0f3305361e848775fb9038d51ff53129c4653746304c87521baad2ebe3e8f \
+                    size    2047966 \
+                    MiloLib-${milolib_commit}.tar.gz \
+                    rmd160  2cb8861253db06dab0228c225f3b91b9009496a3 \
+                    sha256  36b3d2676441df35156357055d0e30c367339c1645d271b74cf94b6f5afdaa44 \
+                    size    337195 \
+                    bcnencoder.net.2.1.0.nupkg \
+                    rmd160  a60594fdb766cf7496fc2a2f3579b23707244963 \
+                    sha256  bf26dd401475f3285ddc44fea4d7d23c3c1e865de91bf8c127b4f0adcb7a637e \
+                    size    122350 \
+                    biggustave.1.0.6.nupkg \
+                    rmd160  82aae84d6962a471e67ede99548fc1b79819927f \
+                    sha256  08a3f34e007eebf2417482e45fd9e3932c9b515487c54d3e3a1ce771161f8b6a \
+                    size    38160 \
+                    imgui.net.1.91.6.1.nupkg \
+                    rmd160  9e9ac25b3862eadf77c7078af59d92d9ecde51a7 \
+                    sha256  57d4056932835b9a9cb517bfbe8579bcc5106551347f63ad7123cdef470b2a82 \
+                    size    4402114 \
+                    microsoft.dotnet.platformabstractions.2.0.3.nupkg \
+                    rmd160  4236f01f893d837fadb6e8fa18a4b2ecc9d09670 \
+                    sha256  a91a038c097723c8581fab50c34e94567e5c7f9e5abed4c28d10d4ce35090208 \
+                    size    38880 \
+                    microsoft.extensions.dependencymodel.2.0.3.nupkg \
+                    rmd160  c0560c06051977e6361ce7fc3b5db55c8fd46499 \
+                    sha256  8ada70458ce625952dda4609aeb72ad883b0aaa3ac91d6c4dc73260fc195fe36 \
+                    size    95922 \
+                    microsoft.toolkit.highperformance.7.0.2.nupkg \
+                    rmd160  d35d489d7d5d29568fa919c6012fad2005a54d6c \
+                    sha256  d5157bf4b0e85a5628397b8dbf9d158706f8fd7b826669fabca8a8ab6ec4fd25 \
+                    size    697877 \
+                    nativelibraryloader.1.0.13.nupkg \
+                    rmd160  b5e3ecab07223e9294b1bc6a124fa3c886212f82 \
+                    sha256  10db9bbf06c5cb4641f08f3cc474d19248c6f25ad0f7c8d0df7210a1ee2b71a3 \
+                    size    21157 \
+                    newtonsoft.json.9.0.1.nupkg \
+                    rmd160  dde631562d0fa8caac215a4bbb955a8a86ccbb1c \
+                    sha256  998081ae052120917346e2cb57d488888147a2fcdf47c52ea9f83a7b4f049e55 \
+                    size    1613054 \
+                    pfim.0.11.3.nupkg \
+                    rmd160  b85deddec329e0580fff8ad56e9814cacb7e3093 \
+                    sha256  48d9e022c9684e3472998eb8006c3e6a05de1b8537908804f8f93c36ac4c04ef \
+                    size    50489 \
+                    polysharp.1.10.0.nupkg \
+                    rmd160  bba3f3b611a2792fd15b145d6fcc17d55339c65f \
+                    sha256  df420162ccbbcd8b441c3646c3a2bd6ac16ad9d5db5be0ab04ca4c084764111b \
+                    size    87007 \
+                    sharpgen.runtime.com.2.0.0-beta.13.nupkg \
+                    rmd160  c58d619b96d931d5f33217b2c414cd7856e2793a \
+                    sha256  c68410adff1121e370c786998d70c409dd913990a3dd2164f2af9e27ae1cbbd2 \
+                    size    519850 \
+                    sharpgen.runtime.2.0.0-beta.13.nupkg \
+                    rmd160  701e839bdfde3c8bb4b7e1daf93341a14db15f77 \
+                    sha256  081e3af35409698a0bdcc0859f84b08025b1b457fb4ffa19410ebea4b4f9a088 \
+                    size    267678 \
+                    tinydialogsnet.2.0.0.nupkg \
+                    rmd160  d867b621bea5f0d122d99aacfd937b062566be03 \
+                    sha256  7c1cd0e9416148e639e705369f822366a34b317ed82de1901801e8fc96aebb1f \
+                    size    442667 \
+                    vk.1.0.25.nupkg \
+                    rmd160  03d283ae728d8aa741037f087863fbf19f8ad217 \
+                    sha256  74943e16ff67197156ae142239d5dbfcf1208c71d5daef0740250884c01b7da2 \
+                    size    221120 \
+                    vortice.d3dcompiler.2.4.2.nupkg \
+                    rmd160  66999cdebcbf14f808adcc19c715aca73d3eb023 \
+                    sha256  2d7760b6cf2529b4d4ebb7355b4d355d16eae677a7cdff17718091c5cef98d1f \
+                    size    79944 \
+                    vortice.direct3d11.2.4.2.nupkg \
+                    rmd160  9a464ee862d1d67125af453da31229868279fa47 \
+                    sha256  854e2accb2a1bf843188fd9cf6ce086541a0790c6c3a346182eaeb9575eafea3 \
+                    size    994958 \
+                    vortice.directx.2.4.2.nupkg \
+                    rmd160  4e11b60e286c8cd15174f949d516aee7942a06d4 \
+                    sha256  2ce2317444f4ca7689cfbd1f6a45700d8534aa6fb53f449f0f5f88f4fdf6d287 \
+                    size    1127577 \
+                    vortice.dxgi.2.4.2.nupkg \
+                    rmd160  f8a9d35636750ce7c6d464709cd2c66adfab4df2 \
+                    sha256  ff9af87fd88cff0c592ec6ae4036eae83a134ddbeeba16dc98d81ac552b57a9f \
+                    size    348799 \
+                    vortice.mathematics.1.4.25.nupkg \
+                    rmd160  18f88efc96227cb8a0e92d7d1db47de8b180449d \
+                    sha256  32bfc756fc0879e0c9b4c353a0fea4876872aae776cd3df5f75dc7761078866e \
+                    size    360426 \
+                    veldrid.${veldrid_version}.nupkg \
+                    rmd160  fda41d7b89ba3d26423d0a68a9f51d5a162ff03f \
+                    sha256  f789341f01cce6ce704266259d5508d92f85006bfbde94c4a11d51300a655e4e \
+                    size    609234 \
+                    veldrid.metalbindings.${veldrid_version}.nupkg \
+                    rmd160  b067fb8210a5ce272cb311edeae5c1731346150c \
+                    sha256  9661d3a31c8c862554f8e608a2f84a7f78e58fa7e7a3fa90e87c18ccee33ecec \
+                    size    47744 \
+                    veldrid.openglbindings.${veldrid_version}.nupkg \
+                    rmd160  9e70228cad8b740035bbbb0931ce2eb2f8254be3 \
+                    sha256  7af69d3f2da5eebecbdae6215e8f1f6e8ec87a88519bff5e6c5f3ab06bbd4cdb \
+                    size    57077 \
+                    veldrid.sdl2.${veldrid_version}.nupkg \
+                    rmd160  3f2918578a7205febbcce4193b280b023cd1fd94 \
+                    sha256  e083d517ff719bb625f20ebe2c5a13cf75b653672c5ec96252b80fcf31de88ce \
+                    size    1515810 \
+                    veldrid.startuputilities.${veldrid_version}.nupkg \
+                    rmd160  a1e5e0b0177006f7769bc4df383d7bce0d4ac6a2 \
+                    sha256  1a04241ac2831c01ed8b4ca9aef12d1e81ee53f6892a7893381f0cd24bfcf060 \
+                    size    16963
+
+depends_build-append \
+                    port:dotnet-sdk-10
+depends_lib-append  port:libsdl2
+depends_run-append  port:dotnet-cli \
+                    port:dotnet-runtime-10
+
+post-extract {
+    file delete ${worksrcpath}/MiloLib
+    move ${workpath}/MiloLib-${milolib_commit} ${worksrcpath}/MiloLib
+}
+
+post-patch {
+    # The SDK has only the .NET 10 targeting pack.
+    reinplace {s|<TargetFramework>netcoreapp8.0<|<TargetFramework>net10.0<|} \
+        ${worksrcpath}/MiloIcons/MiloIcons.csproj
+    # Restore from the bundled packages only, never from nuget.org or upstream's feed.
+    file mkdir ${workpath}/nuget-feed
+    foreach f ${nupkgs} {
+        file copy ${distpath}/${f} ${workpath}/nuget-feed/
+    }
+    set fd [open ${worksrcpath}/NuGet.config w]
+    puts ${fd} "<?xml version=\"1.0\" encoding=\"utf-8\"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key=\"local\" value=\"${workpath}/nuget-feed\" />
+  </packageSources>
+</configuration>"
+    close ${fd}
+}
+
+use_configure       no
+
+set dotnet_env      [list DOTNET_CLI_HOME=${workpath}/dotnet-home \
+                         NUGET_PACKAGES=${workpath}/nuget-packages \
+                         DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+                         DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \
+                         DOTNET_NOLOGO=1]
+
+# No build servers: a compiler server left running holds the build's output open. The WinForms
+# MiloEditor project is left out.
+build {
+    system -W ${worksrcpath} "env [join ${dotnet_env}] ${prefix}/bin/dotnet publish\
+        ImMilo/ImMilo.csproj -c Release --no-self-contained -p:UseAppHost=false\
+        -p:UseSharedCompilation=false --disable-build-servers -o ${workpath}/out"
+}
+
+destroot {
+    set dest ${prefix}/libexec/${name}
+    xinstall -d ${destroot}${dest}
+    foreach f [glob -directory ${workpath}/out *] {
+        copy ${f} ${destroot}${dest}/
+    }
+    # Use MacPorts' SDL2 instead of the x86_64-only copy in Veldrid.SDL2, on either architecture.
+    file delete -force ${destroot}${dest}/runtimes/osx-x64/native/libsdl2.dylib
+    # Native libraries for Linux and Windows are not needed.
+    foreach d [glob -directory ${destroot}${dest}/runtimes linux-* win-*] {
+        file delete -force ${d}
+    }
+    ln -s ${prefix}/lib/libSDL2.dylib ${destroot}${dest}/libsdl2.dylib
+    set fd [open ${destroot}${prefix}/bin/${name} w]
+    puts ${fd} "#!/bin/sh\nexec ${prefix}/bin/dotnet ${dest}/ImMilo.dll \"\$@\""
+    close ${fd}
+    file attributes ${destroot}${prefix}/bin/${name} -permissions 0755
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE.md README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+livecheck.regex     {/releases/tag/continuous-([0-9]+)"}
