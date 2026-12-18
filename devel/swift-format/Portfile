@@ -11,8 +11,9 @@ PortGroup           github 1.0
 #
 # Only the macOS 13 combination is tested; the dependency versions for each branch are the newest
 # ones SwiftPM resolves for that toolchain.
+set swift_format_newest         604.0.0
 if {${os.major} >= 23} {
-    set swift_format_version    604.0.0
+    set swift_format_version    ${swift_format_newest}
     set swift_syntax_version    604.0.0
     set swift_markdown_version  0.9.0
     set swift_cmark_version     0.9.0
@@ -140,3 +141,10 @@ if {${os.major} < 22} {
         return -code error "incompatible macOS version"
     }
 }
+
+# The tags also include development snapshots and prereleases, so check the latest release, against
+# the version of the newest branch above.
+livecheck.type      regex
+livecheck.url       ${github.homepage}/releases/latest
+livecheck.regex     {releases/tag/([0-9]+\.[0-9]+\.[0-9]+)\"}
+livecheck.version   ${swift_format_newest}
