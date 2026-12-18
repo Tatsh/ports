@@ -1,0 +1,13 @@
+--- range.hh.orig
++++ range.hh
+@@ -43,8 +43,8 @@
+ class rangecollection
+ {
+     typedef std::map<Key, Valueholder, std::less<Key>,
+-      //typename Allocator::template rebind<std::pair<const Key, Valueholder> >::other
+-                                                       Allocator
++      typename std::allocator_traits<Allocator>::template rebind_alloc<
++                                                       std::pair<const Key, Valueholder> >
+                     > Cont;
+     Cont data;
+ public:
