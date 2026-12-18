@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-fastmcp-slim
-version             4.2.4
+version             4.2.10
 platforms           darwin linux freebsd
 license             Apache-2
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            fastmcp_slim-${version}
 
-checksums           rmd160  d5e33f051763f86c4f53a9df45623ab4efa16af8 \
-                    sha256  2aa508dace0e5d9176fe116077cdbf22a18c62f97ddd1decf5625b9f4faf55df \
-                    size    812850
+checksums           rmd160  404423b2a6fbeca5d28cba0ee256862f179725cc \
+                    sha256  dc0513078d42a5f4382c827ea137fa72a7e437040d2233881a36be7c3e22d4cd \
+                    size    872263
 
 python.versions         313 314
 python.pep517_backend   hatch
@@ -38,7 +38,6 @@ if {$subport ne $name} {
         port:py${python.version}-python-dotenv \
         port:py${python.version}-rich \
         port:py${python.version}-typing_extensions \
-        port:py${python.version}-authlib \
         port:py${python.version}-exceptiongroup \
         port:py${python.version}-httpx2 \
         port:py${python.version}-mcp \
