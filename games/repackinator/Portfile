@@ -1,0 +1,404 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        Team-Resurgent Repackinator 2.0.5 V
+github.tarball_from archive
+name                repackinator
+revision            0
+categories          games sysutils
+license             GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Original Xbox ISO repacker, scrubber and CCI converter.
+long_description    Repackinator repacks, scrubs and trims Original Xbox ISO images, converts \
+                    them to and from the compressed CCI format and attaches the default.xbe \
+                    loaders. It has an Avalonia interface (repackinator) and a command line \
+                    interface (repackinator-shell).
+supported_archs     x86_64 arm64
+
+# The NuGet packages the projects restore, fetched as distfiles.
+set nugets [list \
+    avalonia.angle.windows.natives                        2.1.25547.20250602 \
+    avalonia.buildservices                                11.3.1 \
+    avalonia.controls.colorpicker                         11.3.8 \
+    avalonia.controls.datagrid                            11.3.8 \
+    avalonia.desktop                                      11.3.8 \
+    avalonia.diagnostics                                  11.3.8 \
+    avalonia.fonts.inter                                  11.3.8 \
+    avalonia.freedesktop                                  11.3.8 \
+    avalonia.native                                       11.3.8 \
+    avalonia.reactiveui                                   11.3.8 \
+    avalonia.remote.protocol                              11.3.8 \
+    avalonia.skia                                         11.3.8 \
+    avalonia.themes.fluent                                11.3.8 \
+    avalonia.themes.simple                                11.3.8 \
+    avalonia.win32                                        11.3.8 \
+    avalonia.x11                                          11.3.8 \
+    avalonia                                              11.1.0 \
+    avalonia                                              11.1.5 \
+    avalonia                                              11.3.8 \
+    communitytoolkit.mvvm                                 8.4.0 \
+    dialoghost.avalonia                                   0.8.1 \
+    downloader                                            4.0.3 \
+    dynamicdata                                           8.4.1 \
+    fftsharp                                              1.1.6 \
+    harfbuzzsharp.nativeassets.linux                      8.3.1.1 \
+    harfbuzzsharp.nativeassets.macos                      8.3.1.1 \
+    harfbuzzsharp.nativeassets.webassembly                8.3.1.1 \
+    harfbuzzsharp.nativeassets.win32                      8.3.1.1 \
+    harfbuzzsharp                                         8.3.1.1 \
+    k4os.compression.lz4                                  1.3.8 \
+    libdeflate.native                                     1.19.0 \
+    libdeflate.net                                        1.19.0 \
+    managedbass.fftsignalprovider                         1.0.1 \
+    managedbass                                           3.1.1 \
+    messagebox.avalonia                                   3.3.0 \
+    microcom.runtime                                      0.11.0 \
+    microsoft.dotnet.platformabstractions                 3.1.6 \
+    microsoft.extensions.dependencyinjection.abstractions 8.0.2 \
+    microsoft.extensions.logging.abstractions             8.0.3 \
+    mono.options                                          6.12.0.148 \
+    reactiveui                                            20.1.1 \
+    sharpcompress                                         0.41.0 \
+    sixlabors.imagesharp                                  3.1.12 \
+    skiasharp.nativeassets.linux                          2.88.9 \
+    skiasharp.nativeassets.macos                          2.88.9 \
+    skiasharp.nativeassets.webassembly                    2.88.9 \
+    skiasharp.nativeassets.win32                          2.88.9 \
+    skiasharp                                             2.88.9 \
+    splat                                                 15.1.1 \
+    system.buffers                                        4.6.0 \
+    system.componentmodel.annotations                     5.0.0 \
+    system.io.pipelines                                   8.0.0 \
+    system.reactive                                       6.0.0 \
+    system.reactive                                       6.0.1 \
+    tmds.dbus.protocol                                    0.21.2 \
+    xboxtoolkit                                           1.3.2 \
+    zstdsharp.port                                        0.8.6]
+set nupkgs {}
+set i 0
+foreach {id ver} ${nugets} {
+    master_sites-append https://www.nuget.org/api/v2/package/${id}/${ver}?dummy=:n${i}
+    set f ${id}.${ver}.nupkg
+    distfiles-append    ${f}:n${i}
+    lappend nupkgs ${f}
+    incr i
+}
+extract.only        ${distname}${extract.suffix}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  0b5f6b23e2e0858e4e833c20094e873df1367e34 \
+                    sha256  4ddfe4c36b81978538fd99052d8c19a917619a39a381320ca868952af9d6ad2e \
+                    size    9618311 \
+                    avalonia.angle.windows.natives.2.1.25547.20250602.nupkg \
+                    rmd160  c964410d94ce5900f2f76133f85ad8bf4f4a255f \
+                    sha256  2c4fe510d007a6d9b3eaddd3fc0a09c2786975afb1b3b3eaae2346cdd71f83c3 \
+                    size    6132962 \
+                    avalonia.buildservices.11.3.1.nupkg \
+                    rmd160  4c42e51d77d38fb7dad6bc4de357897727a008a0 \
+                    sha256  258700fc38131d1274dbf15c511aad2675d8861773922f0318408b919e3338d8 \
+                    size    68252 \
+                    avalonia.controls.colorpicker.11.3.8.nupkg \
+                    rmd160  a96c6b9e2053063fef095406f8ea8049eae2c548 \
+                    sha256  701de6611d57f06ceed4541f5822697d6a2c9e9a232108514b1ae3633e330fa8 \
+                    size    344042 \
+                    avalonia.controls.datagrid.11.3.8.nupkg \
+                    rmd160  821df34a12420e93e987afd1327463e2bf82dc14 \
+                    sha256  e6b077deca8b2280c812394694915119fd652f0be7561f28f3fd7a190ceed794 \
+                    size    551759 \
+                    avalonia.desktop.11.3.8.nupkg \
+                    rmd160  7e8acf87fdab354dbd6ea410ea0a8275b1a78f8d \
+                    sha256  5ff820b11cec37ba373b8230e2ebe380e7655b9f176def09a6fe25951b857280 \
+                    size    43171 \
+                    avalonia.diagnostics.11.3.8.nupkg \
+                    rmd160  6651dd26d1f02b1e34ab7c1f2b8bb95b841996c3 \
+                    sha256  78e2dfd887783a56eafe73161116ab91e77ebe0e599d5302c4c28e5c17ea02a3 \
+                    size    809588 \
+                    avalonia.fonts.inter.11.3.8.nupkg \
+                    rmd160  6f73d65fc84319d8f25735620f7664f3f8a3cb1c \
+                    sha256  11a523259f8afb91da489d6198b830b87e071a9d4ddacd53349a2066e969553f \
+                    size    2873293 \
+                    avalonia.freedesktop.11.3.8.nupkg \
+                    rmd160  ac198e5c7703e3d3cad0fd076c198ce8df53afe0 \
+                    sha256  5c9a20696a3864d83f3ef72403a0f9104bb242779850a0de3e74fdb27370687b \
+                    size    252620 \
+                    avalonia.native.11.3.8.nupkg \
+                    rmd160  c0fd65127353fd3c3773cb0ee518cdbe50c378b0 \
+                    sha256  1e6e2e9de10ddeb415992a75022e1c0d24c9a62c580f3609cc49007acbf0c4fc \
+                    size    755815 \
+                    avalonia.reactiveui.11.3.8.nupkg \
+                    rmd160  ed7c8f8f3ff26b1375a6a1e30f5b55910b136575 \
+                    sha256  43020fadfa31370feefdd7967390b7a6cd1e4030453a870c1fbe279556a142e3 \
+                    size    78772 \
+                    avalonia.remote.protocol.11.3.8.nupkg \
+                    rmd160  8e46dbabe97d099ee5cfdfb981043824dc397f8f \
+                    sha256  a4221c42e4d37298a4e31839c7c63f42e5da5bf1a6367cbfe59055af46e198d5 \
+                    size    142132 \
+                    avalonia.skia.11.3.8.nupkg \
+                    rmd160  669bd6eb6f1b4b5e055ebf98f1ed28ec60e2f712 \
+                    sha256  15e27ab5d81e18a1e4bf424a3ceab67874f16834d3d2ddb227bc1abc12a7afaf \
+                    size    231556 \
+                    avalonia.themes.fluent.11.3.8.nupkg \
+                    rmd160  ea9da45f1210f49143d55a9f4fa8bb3a9d7c7ac3 \
+                    sha256  7d55dcf3e58f45add8917e0422dfd68f3f619c8ef2ea9bf73f570206110f80e8 \
+                    size    325760 \
+                    avalonia.themes.simple.11.3.8.nupkg \
+                    rmd160  455b8dc0ae017701d69326717f2afea5d4668115 \
+                    sha256  1920f8cafc832aa052195febc04fc43b7093a7d746e1e4780791f463fbbdfa11 \
+                    size    203243 \
+                    avalonia.win32.11.3.8.nupkg \
+                    rmd160  e1afeb2de12248c11ec329fb5b01bc7273fc3a1c \
+                    sha256  630cf2178609b42cdc2e91b10dee94dd3a718dca9fb7c99c62350d9cbd8e7248 \
+                    size    1052368 \
+                    avalonia.x11.11.3.8.nupkg \
+                    rmd160  e0a00f50330284c4cd152dde9a509a6e8f878d6c \
+                    sha256  4a501692268661cf989eae1070edffc68af3d842165b2ad97075c893b17af22d \
+                    size    485222 \
+                    avalonia.11.1.0.nupkg \
+                    rmd160  0540c4b54fc0fc93872c433316c9fa7d4a058a82 \
+                    sha256  1d573048a73e7faf6fb911c9f424f440be3a58533f82082763a5a7f08510abe5 \
+                    size    11939477 \
+                    avalonia.11.1.5.nupkg \
+                    rmd160  7fc1a2e1c46236df4c0d1701a5860e0f01c5ac74 \
+                    sha256  db08097a9c6925f3b6ea00a0aa77f83598e3ee3f8e23291af4129dde9e38b51f \
+                    size    11998381 \
+                    avalonia.11.3.8.nupkg \
+                    rmd160  4e914f45aab22cd4fe2a5942132535336e9b4761 \
+                    sha256  d1c337555b9d0d410b344fdf59e86e0a994f28b2138f0d616e0f481ad226db48 \
+                    size    12879827 \
+                    communitytoolkit.mvvm.8.4.0.nupkg \
+                    rmd160  940100a134e4b9311753523f30e62060aca6a349 \
+                    sha256  6b40f9e74abe7dfade53d67e9103ddcc960f35a8f55238323e87cbcd4834d992 \
+                    size    1108366 \
+                    dialoghost.avalonia.0.8.1.nupkg \
+                    rmd160  f5853ef6381578c3a3550c347757fc696343817b \
+                    sha256  e6031bf00a79dd8148c8561fa5c780779dd1ce52b4385e4f6e242dc824f985ec \
+                    size    55507 \
+                    downloader.4.0.3.nupkg \
+                    rmd160  054fa7c294ca02ec46311afbd528dcbd0d92388a \
+                    sha256  4014afbd599e8e79caf10952fce1240d73a96eb516e691a96cf47eeb3cc5b2d8 \
+                    size    216981 \
+                    dynamicdata.8.4.1.nupkg \
+                    rmd160  0228bf2249a87ef34a3307eeded5fec124766ab3 \
+                    sha256  afe85a1f95659991494c427751e76c6326f0fa875d9ff092bdf9bac7b3ebad0e \
+                    size    2329139 \
+                    fftsharp.1.1.6.nupkg \
+                    rmd160  5d6c35c74e1673e138f765ad6b6f943c1efd1b1e \
+                    sha256  b8942463f40177857d46d32389f15d53e2e6a8626b3eacc748637dc3f6c8232d \
+                    size    48757 \
+                    harfbuzzsharp.nativeassets.linux.8.3.1.1.nupkg \
+                    rmd160  d6932c8774bb8489d09b7ecc9f9eea8fffa6db9b \
+                    sha256  b016decfa7dcf5ac5572c05b2076e9421fcc33934794c2604aee85cae6735725 \
+                    size    10890070 \
+                    harfbuzzsharp.nativeassets.macos.8.3.1.1.nupkg \
+                    rmd160  de1db33970f65d7b93cebcec0c05a4b4047c2b4f \
+                    sha256  84adb429b5f63a97b020ee6a1b9816c39221e86a0b7080e014ea822488d747f4 \
+                    size    1358176 \
+                    harfbuzzsharp.nativeassets.webassembly.8.3.1.1.nupkg \
+                    rmd160  9f95acb46cc4e472807713357b1427b7c97a89e3 \
+                    sha256  98b2a82ea238ed91d7a9330bc0fd540a6edf683a6d51f42e90dbddabac3fc71c \
+                    size    13701263 \
+                    harfbuzzsharp.nativeassets.win32.8.3.1.1.nupkg \
+                    rmd160  9725d98e202041c39104f50a251f6536676cf892 \
+                    sha256  526e22c0b773f57b5a0d202cb6135975ebfa74c8b2ece0681ceae8accacc632a \
+                    size    2502549 \
+                    harfbuzzsharp.8.3.1.1.nupkg \
+                    rmd160  28cb8c5b892c2fe2fa549503f2d4de8c100ef5a3 \
+                    sha256  eb5e32bfa6caf729e17549ef5b8c08920a417b6b2a4e1dbc53d7036737613dcd \
+                    size    1029897 \
+                    k4os.compression.lz4.1.3.8.nupkg \
+                    rmd160  61d384592c017a9ea22e5f6d6cf1a72372b7443b \
+                    sha256  3a64f72703b8aa99190cbed7aa216a642cb1c928fae2cf6dfa65dc3754fe2320 \
+                    size    206853 \
+                    libdeflate.native.1.19.0.nupkg \
+                    rmd160  ac88b0cde938b109e690119d32355792117a60ae \
+                    sha256  5557c779e632c239220fe5164a0524c191f66d3e3b250ee95f3f573fb07269ab \
+                    size    621471 \
+                    libdeflate.net.1.19.0.nupkg \
+                    rmd160  4cc2aed8bd0a35b68c39c3db262e79a17991a06b \
+                    sha256  12c05d8a06bb91fc51cadb45cdea4c5c121885651eda9ac979d0bd5d2d58665d \
+                    size    33429 \
+                    managedbass.fftsignalprovider.1.0.1.nupkg \
+                    rmd160  99335ab20fd389deef83d5ed238b40148b014ee4 \
+                    sha256  e0aae7aae7c242820b3b18633de7baa1d5a53bfbb0798a77c66e3e7bd7536b26 \
+                    size    29961 \
+                    managedbass.3.1.1.nupkg \
+                    rmd160  b4b5bee8b65c6e5fa6f1c95df1f207c6395cc421 \
+                    sha256  2617266622dc840417ac51bafb27bfc375b8206e9feb72bf847f9f01634cf742 \
+                    size    420434 \
+                    messagebox.avalonia.3.3.0.nupkg \
+                    rmd160  97b6c5259c018a74cb5ca4ea86900a4ecf8fa9b1 \
+                    sha256  9cc838dffd4bf8917ccf25b9084024dc1d4fc1174f0530f89bffc100da6110bc \
+                    size    389028 \
+                    microcom.runtime.0.11.0.nupkg \
+                    rmd160  4fc05a27189c55fff0539c1888dabc29dfbf727a \
+                    sha256  55dc293f97ec725bcda89ba9a5a3afc04c2fda87e7008e594b3d95f9411d2c5d \
+                    size    28122 \
+                    microsoft.dotnet.platformabstractions.3.1.6.nupkg \
+                    rmd160  003863826a6215e811f3248089f47059fd8f80aa \
+                    sha256  45f336a978aa7626a63e45ebe080e435cd0865217d89366fe2ea2efc4ef3352d \
+                    size    72146 \
+                    microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg \
+                    rmd160  64eaa0f9de7a87f8a1250b37c801bbb3228f17a6 \
+                    sha256  51f2df1100245f10da54f0bb7e813f277155117777d4fbbab902214e27372606 \
+                    size    278862 \
+                    microsoft.extensions.logging.abstractions.8.0.3.nupkg \
+                    rmd160  50feebce31955b772f3dfa2d6decd6159e78271c \
+                    sha256  e4c498d5a13051b4577a148f1d8c3470167215c507e2392069b75dc61322bb74 \
+                    size    802188 \
+                    mono.options.6.12.0.148.nupkg \
+                    rmd160  fe936d1deb2bdb3cee3df00575dd4599d86b7b19 \
+                    sha256  60a61be63b8b0431710cd0b4bb5a1ab064631994e80f3d4752403ac5e44c6a1f \
+                    size    149022 \
+                    reactiveui.20.1.1.nupkg \
+                    rmd160  5398664afb41bcba05d17a8a98ea2ddfcd0864a3 \
+                    sha256  a7d97618ccc145c84a6f8816f694370c82a1b363bd7d7dedfd5ee30c3ced06a1 \
+                    size    3012074 \
+                    sharpcompress.0.41.0.nupkg \
+                    rmd160  c7856d40083402db1e102f63a70bbfe32b2d8c3c \
+                    sha256  8a57f9ead8ed60c17db547ccd2cc726ee884d0e1c90c200509b27cd7c6536eb4 \
+                    size    2051285 \
+                    sixlabors.imagesharp.3.1.12.nupkg \
+                    rmd160  03e22bad02bab7845f261c597fc8737ed619c19e \
+                    sha256  151f2fef8c383ffd4065d5b90115b4cbcce00ea2edbe1c5098bd422afebcc51d \
+                    size    1059559 \
+                    skiasharp.nativeassets.linux.2.88.9.nupkg \
+                    rmd160  a7295c9412555373b2408efb3d74a6d8d606f477 \
+                    sha256  990fe805aa9147bd567d2eba9890af71cdee296ec23441e83cdd898a50dbc3f0 \
+                    size    15619648 \
+                    skiasharp.nativeassets.macos.2.88.9.nupkg \
+                    rmd160  e6855f957647fb6360fcea548a9ac144b827030a \
+                    sha256  aaf1ae0268d71a318a33338f06f3fd55645538809219beda3557a353494b7bf8 \
+                    size    6830677 \
+                    skiasharp.nativeassets.webassembly.2.88.9.nupkg \
+                    rmd160  3a5906e027ee6747c35a6251c149ca4c32446c0d \
+                    sha256  be014be0f772dced51281a7e4fd3775b89e41fdcaead9d2cba8f2ede03e69a16 \
+                    size    71804127 \
+                    skiasharp.nativeassets.win32.2.88.9.nupkg \
+                    rmd160  889efc0520a949f6382c87acd779d40827496ab2 \
+                    sha256  90fe573391a0c0719f3497dee13db23b934866d885ef50dda74a5dd6f1b957fe \
+                    size    10918525 \
+                    skiasharp.2.88.9.nupkg \
+                    rmd160  1eb034aad9396a95da0984c44d4abe2f9e4e3eef \
+                    sha256  8d9ff89d55d826daf3f5205feac61cfecd05c52ed178860ce24324ae1652fb6e \
+                    size    7150003 \
+                    splat.15.1.1.nupkg \
+                    rmd160  be0f207d530032cc2fc9c706b8027aade8067f47 \
+                    sha256  5a2a4055a531d87ad8350f4b7189b8f7a2e77664a955bbb3271ccff4503a3a18 \
+                    size    266810 \
+                    system.buffers.4.6.0.nupkg \
+                    rmd160  cb6a7fd83455050586971198089a5796956eff42 \
+                    sha256  736425805075e8895f066b3960bb1308543f41e2a84baa61d5af6675192afc97 \
+                    size    67596 \
+                    system.componentmodel.annotations.5.0.0.nupkg \
+                    rmd160  66d2d8872f331c475258e2769e9003c605080802 \
+                    sha256  d29493d541e0a5e13ac49ad87f947e53b0302251f7ad50b74a982e8a523f3008 \
+                    size    771145 \
+                    system.io.pipelines.8.0.0.nupkg \
+                    rmd160  264f32de4d445d2b4d0842d070f455f636b42a9c \
+                    sha256  2dda41d6ce2f433b0e3836b188ab2d2e4b39ed7f434c3e43e9c3f1f03135c301 \
+                    size    267394 \
+                    system.reactive.6.0.0.nupkg \
+                    rmd160  0de314957beb860e5fb7d20aa969b693113fa00b \
+                    sha256  857075f0eb22507482991177ba701f75411c6d755b1bafe7671732cf5de87bd6 \
+                    size    2716934 \
+                    system.reactive.6.0.1.nupkg \
+                    rmd160  a551c4e6e2a0af4a6153464b7c9fd0ac790bccb7 \
+                    sha256  2e8e5432aa7c0ec6d5494c5ad94a42951d46a18cea410712c647f216a07f7784 \
+                    size    2721369 \
+                    tmds.dbus.protocol.0.21.2.nupkg \
+                    rmd160  383052cb0cc59d6e2dff6bf3c53d8de05ccbab87 \
+                    sha256  81a2bfe5a02e9a6ca29faa6d9e16896e70348a1e3edb1003aedacb7c56c7c182 \
+                    size    380551 \
+                    xboxtoolkit.1.3.2.nupkg \
+                    rmd160  2eb20e673186af18516a540e8fe759520f3f1e6a \
+                    sha256  178a136602f7cd2d366cf8487ea845e6f798d02dec1001f395de199d87a7a69e \
+                    size    89971 \
+                    zstdsharp.port.0.8.6.nupkg \
+                    rmd160  29c0dd0f272e1e213aa0506c61a97d92828009b5 \
+                    sha256  adcdd858ff347f292aba30ec0fbd925ce035b410e8cb62abbd5113382f1e4f1f \
+                    size    1387185
+
+depends_build-append \
+                    port:dotnet-sdk-8
+depends_run-append  port:dotnet-cli \
+                    port:dotnet-runtime-8
+
+# The About window's music needs the proprietary BASS library that upstream ships as binaries; it
+# is not installed, and the window then runs silently.
+patchfiles          patch-optional-bass.diff
+
+post-patch {
+    # A framework-dependent build for the installed runtime: self-contained, ReadyToRun output only
+    # matters to upstream's release packages.
+    reinplace -E {/<(SelfContained|PublishReadyToRun|IncludeNativeLibrariesForSelfExtract)>/d} \
+        ${worksrcpath}/Repackinator/Repackinator.UI.csproj \
+        ${worksrcpath}/Repackinator.Shell/Repackinator.Shell.csproj
+    # Use the .NET 8 SDK that the projects target even when a newer one is installed.
+    set fd [open ${worksrcpath}/global.json w]
+    puts ${fd} {{"sdk": {"version": "8.0.100", "rollForward": "latestFeature"}}}
+    close ${fd}
+    # Restore from the bundled packages only, never from nuget.org.
+    file mkdir ${workpath}/nuget-feed
+    foreach f ${nupkgs} {
+        file copy ${distpath}/${f} ${workpath}/nuget-feed/
+    }
+    set fd [open ${worksrcpath}/Nuget.config w]
+    puts ${fd} "<?xml version=\"1.0\" encoding=\"utf-8\"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key=\"local\" value=\"${workpath}/nuget-feed\" />
+  </packageSources>
+</configuration>"
+    close ${fd}
+}
+
+use_configure       no
+
+set dotnet_env      [list AVALONIA_TELEMETRY_OPTOUT=1 \
+                         DOTNET_CLI_HOME=${workpath}/dotnet-home \
+                         HOME=${workpath}/dotnet-home \
+                         NUGET_PACKAGES=${workpath}/nuget-packages \
+                         DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+                         DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \
+                         DOTNET_NOLOGO=1]
+
+# No build servers: a compiler server left running holds the build's output open.
+build {
+    foreach proj {Repackinator/Repackinator.UI.csproj Repackinator.Shell/Repackinator.Shell.csproj} {
+        system -W ${worksrcpath} "env [join ${dotnet_env}] ${prefix}/bin/dotnet publish ${proj}\
+            -c Release --no-self-contained -p:UseAppHost=false -p:UseSharedCompilation=false\
+            --disable-build-servers -o ${workpath}/out"
+    }
+}
+
+destroot {
+    set dest ${prefix}/libexec/${name}
+    xinstall -d ${destroot}${dest}
+    foreach f [glob -directory ${workpath}/out *] {
+        if {[file tail ${f}] ni {bass.dll libbass.dylib libbass.so}} {
+            copy ${f} ${destroot}${dest}/
+        }
+    }
+    # Only the macOS native libraries are used.
+    foreach d [glob -nocomplain -type d -directory ${destroot}${dest}/runtimes *] {
+        if {![string match osx* [file tail ${d}]]} {
+            delete ${d}
+        }
+    }
+    foreach {cmd dll} {repackinator repackinator.ui.dll repackinator-shell repackinator.shell.dll} {
+        set fd [open ${destroot}${prefix}/bin/${cmd} w]
+        puts ${fd} "#!/bin/sh\nexec ${prefix}/bin/dotnet ${dest}/${dll} \"\$@\""
+        close ${fd}
+        file attributes ${destroot}${prefix}/bin/${cmd} -permissions 0755
+    }
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE.md README.md Repackinator.nfo \
+        ${destroot}${prefix}/share/doc/${name}/
+}
+
+livecheck.type      regex
+livecheck.url       https://github.com/Team-Resurgent/Repackinator/tags
+livecheck.regex     {archive/refs/tags/V([0-9.]+)\.tar\.gz}
