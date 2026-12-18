@@ -1,0 +1,57 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        svkaiser Doom64EX e6170320a22973fa3aab05f499030bf6778ce602
+github.tarball_from archive
+name                doom64ex
+version             0.20251116
+revision            0
+categories          games
+license             GPL-2+
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Faithful port of Doom 64 to modern systems.
+long_description    Doom64EX is a reverse-engineered port of the Nintendo 64 game Doom 64. Its \
+                    data files (doom64.wad and doomsnd.sf2) are generated from a Doom 64 ROM with \
+                    doom64ex -wadgen.
+
+checksums           rmd160  2f61905bfe8b15bd71483cc3f86e2a6f3ad03526 \
+                    sha256  46531b876b672edd53aad472e6426db7a611cf7b6df9352f51e0c00fb70a382a \
+                    size    1115555
+
+depends_lib-append  port:fluidsynth \
+                    port:libpng \
+                    port:libsdl2 \
+                    port:libsdl2_net \
+                    port:zlib
+
+# Link the system OpenGL framework, not the X11 libGL from mesa.
+configure.pre_args-replace -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_FIND_FRAMEWORK=FIRST
+
+# The bundled fluidsynth-lite is a git submodule, absent from the archive.
+configure.args-append \
+                    -DENABLE_GTK3=OFF \
+                    -DENABLE_SYSTEM_FLUIDSYNTH=ON \
+                    -DENABLE_TESTING=OFF \
+                    -DVERSION_DEV=OFF
+
+# The install rules write to /Applications and the user's home directory. The game finds
+# doom64ex.pk3 in the bundle's resources (SDL_GetBasePath()).
+destroot {
+    set app ${destroot}${applications_dir}/Doom64EX.app
+    copy ${build.dir}/doom64ex.app ${app}
+    xinstall -d ${app}/Contents/Resources
+    xinstall -m 0644 ${build.dir}/doom64ex.pk3 ${app}/Contents/Resources/
+    ln -s ${applications_dir}/Doom64EX.app/Contents/MacOS/doom64ex ${destroot}${prefix}/bin/doom64ex
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} AUTHORS README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+Generate doom64.wad and doomsnd.sf2 from a Doom 64 ROM with: doom64ex -wadgen /path/to/rom.\
+ They are written to ~/Library/Application Support/doom64ex.
+"
+
+github.livecheck.branch master
