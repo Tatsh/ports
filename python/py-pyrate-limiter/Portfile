@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-pyrate-limiter
-version             4.5.1
+version             4.6.0
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            pyrate_limiter-${version}
 
-checksums           rmd160  98677e28c4c252bee87ef50458c8ec183cecdee9 \
-                    sha256  7f03c6a9235b00a4ba3c7b1e8cb6b23fbacc9d40b09f326220917a12ef22cc09 \
-                    size    129966
+checksums           rmd160  aa0d22add55c52c2bdeef6e6c179479e7302cf21 \
+                    sha256  9530258e021193e776ff348a95106c88569e033fa43248e5fc484959ae9d4b40 \
+                    size    139338
 
 python.versions         313 314 315
 python.pep517_backend   hatch
