@@ -6,8 +6,7 @@ PortGroup           mpi 1.0
 PortGroup           python 1.0
 PortGroup           select 1.0
 
-github.setup        pytorch pytorch 2.13.0 v
-revision            2
+github.setup        pytorch pytorch 2.16.0 v
 name                py-${github.project}
 license             BSD
 maintainers         nomaintainer
@@ -29,11 +28,15 @@ homepage            https://pytorch.org/
 
 distname            ${github.project}-${github.tag_prefix}${version}
 
-checksums           rmd160  3aeee7728281a84c2a7ebf5b15aa39df50bb3d1c \
-                    sha256  66614a19060f69cfd63cd0295f65a1241bd15df2fa65c60ae51066c11c2ce812 \
-                    size    485291648
+checksums           rmd160  7046db65c2128f006fdab5f8f471c40a06d09de5 \
+                    sha256  946cc8ab1c15a156f9721e0e6a627fce099284cce883aefe8d152706dccbb098 \
+                    size    833712763
 
-python.versions     310 311 312 313 314
+# PyTorch 2.16 requires Python 3.11 or later.
+python.versions     311 312 313 314
+# Upstream builds with scikit-build-core; USE_*/BUILD_* environment variables are still
+# forwarded to CMake by cmake/EnvVarForwarding.cmake.
+python.pep517_backend scikit
 
 # third_party/pthreadpool needs DISPATCH_APPLY_AUTO (as of torch 2.0.0), requiring 10.12+
 # But builds fail for 10.12 - 10.14, so exclude those too
@@ -140,9 +143,6 @@ port select --set ${select.group} [file tail ${select.file}]
         port:py${python.version}-packaging \
         port:py${python.version}-zstd
 
-    # remove unnecessary dependencies and version pinning
-    patchfiles-append       patch-pyproject_toml.diff
-
     # Patch to fix init issue with google-glog 0.5.0, caused by breaking API change.
     # Refer to patch comments for detailed background.
     # Upstream PyTorch issue: https://github.com/pytorch/pytorch/issues/58054
@@ -212,6 +212,10 @@ port select --set ${select.group} [file tail ${select.file}]
         build.env-append \
                     CMAKE_BUILD_PARALLEL_LEVEL=${max_build_jobs}
     }
+
+    # CMake otherwise scans the bundled fmt for C++20 modules, which needs clang-scan-deps.
+    build.env-append \
+                    SKBUILD_CMAKE_ARGS=-DCMAKE_CXX_SCAN_FOR_MODULES=OFF
 
     # The tests are not run (see below), and building the bundled googletest picks up the
     # gtest port's headers from ${prefix}/include, which do not match the bundled gmock.
