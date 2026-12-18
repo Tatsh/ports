@@ -1,0 +1,51 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        devinacker xkas-plus 14+1 v
+github.tarball_from archive
+# Upstream tags v14+1; GitHub names the extracted directory xkas-plus-14-1.
+version             14.1
+revision            0
+categories          devel cross
+platforms           darwin linux freebsd
+license             public-domain
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Fork of xkas v14, a multi-architecture cross assembler.
+long_description    xkas-plus is a fork of byuu's xkas v14 cross assembler. It can assemble \
+                    directly to IPS patches, export labels and defines (assembly, FCEUX and \
+                    bsnes formats) and adds the 6502, 65C02, 65CE02, HuC6280 and SPC700 \
+                    architectures to the original SNES 65816 support.
+
+master_sites        https://github.com/devinacker/xkas-plus/archive/refs/tags/
+distname            v14+1
+dist_subdir         ${name}
+worksrcdir          xkas-plus-14-1
+
+checksums           rmd160  ebe72e6af42772c0d638258aeee32b6e9d2dcf15 \
+                    sha256  2bd75fbdaca9e8f5b6b119be2f16f1b18757d6972f0f4bd29dd19066451a4bc3 \
+                    size    71314
+
+post-patch {
+    # Drop the forced static link and pre-strip.
+    reinplace "s/ -s -I\\. -static/ -I./" ${worksrcpath}/Makefile
+}
+
+use_configure       no
+
+build.target        xkas
+build.args-append   CXX=${configure.cxx}
+build.env-append    "CXXFLAGS=${configure.cxxflags} [get_canonical_archflags cxx]" \
+                    "LDFLAGS=${configure.ldflags} [get_canonical_archflags ld]"
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/xkas ${destroot}${prefix}/bin/
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 ${worksrcpath}/README.md ${docdir}
+    copy {*}[glob ${worksrcpath}/doc/*] ${docdir}
+}
+
+# Tags are v14+N, which do not compare against version.
+livecheck.type      none
