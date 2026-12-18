@@ -32,6 +32,7 @@ alexedwards
 aliftype
 alitto
 aliyun
+alloca
 aloader
 alsa
 alti
@@ -92,6 +93,7 @@ astc
 astd
 astdr
 astrelsky
+asyncband
 asyncer
 asyncio
 asynk
@@ -104,6 +106,7 @@ atty
 audioadapter
 audioconv
 audioread
+auditwheel
 audvare
 authlib
 autocfg
@@ -112,6 +115,7 @@ automagic
 autoreconf
 autotools
 autovenv
+avahi
 avcodec
 avformat
 avutil
@@ -167,6 +171,8 @@ blacktop
 blas
 blastem
 boltdb
+bonjour
+bookstyle
 boostorg
 bootstrapper
 borsh
@@ -198,6 +204,7 @@ bumpalo
 burnrariso
 bytebufferpool
 bytecheck
+bytecount
 bytemuck
 byteorder
 byteshuf
@@ -210,6 +217,7 @@ cambi
 capa
 capa's
 capi
+catppuccin
 cbindgen
 cbor
 ccdec
@@ -238,6 +246,7 @@ cfloat
 cglue
 chacha
 changedetection
+changedetectionio
 changeme
 chaoticgd
 charconv
@@ -249,7 +258,9 @@ checkm
 checkra
 cheevos
 cheke
+cheynewallace
 chgrp
+chiapos
 chlayout
 chlumsky
 choco
@@ -370,6 +381,7 @@ dataclass
 dataclasses
 datafusion
 datagen
+datasketches
 datetimes
 dateutil
 davecgh
@@ -398,6 +410,7 @@ ddecoder
 ddirectx
 ddisable
 ddownload
+ddsketch
 ddspp
 ddxc
 ddynarmic
@@ -488,6 +501,7 @@ dlmalloc
 dlopen
 dlopened
 dlpack
+dlpark
 dlsym
 dlua
 dlvfx
@@ -543,6 +557,7 @@ dtgr
 dtiff
 dtls
 dtool
+dtype
 dubhater
 dubhater's
 dubhatervapoursynth
@@ -576,6 +591,7 @@ dzbarsky
 dzlib
 dzstd
 ealayer
+earcut
 ebitengine
 eclass
 ecolor
@@ -588,6 +604,7 @@ eigen
 elementpath
 eleonore
 elfio
+eliben
 elif
 eloader
 emath
@@ -624,6 +641,7 @@ exelban
 exmc
 expanduser
 extensionmanager
+extern
 extruct
 exzap
 ezpwd
@@ -661,6 +679,7 @@ filippo
 filt
 findall
 findmyhistory
+findshlibs
 finl
 fium
 fixbaserom
@@ -706,6 +725,7 @@ freemkv
 freetype
 frida
 fromstring
+frostem
 frostwork
 fsclient
 fseek
@@ -752,6 +772,10 @@ genconfig
 gendisc
 genout
 genv
+geoarrow
+geodatafusion
+geographiclib
+geohash
 getattr
 getenv
 gethostname
@@ -820,16 +844,19 @@ golangci
 gonetz
 googlefonts
 gookit
+goosefs
 gopath
 goph
 gopkg
 gopls
 goproxy
 gopsutil
+goretk
 gorm
 gotenv
 gotoolchain
 govalidator
+goversion
 gowebdav
 goxpp
 gpgconf
@@ -841,6 +868,7 @@ greenpy
 griffelib
 groupcache
 grumbel
+gryf
 gsed
 gskit
 gstreamer
@@ -851,6 +879,7 @@ guinpin
 gulrak
 hackerb
 hactool
+halfbrown
 hardfp
 harens
 harfrust
@@ -872,6 +901,7 @@ herumi
 hetelek
 hexf
 hidpi
+hifijson
 hinnant
 hinterwaeldlers
 hkdf
@@ -956,6 +986,7 @@ iosevka
 ipadiff
 ipatool
 ipsw
+ipswd's
 ipython
 irix
 irssi
@@ -973,6 +1004,7 @@ isystem
 itertools
 itoa
 itoap
+itree
 itunesnp
 ixdtf
 jackc
@@ -989,6 +1021,7 @@ jdoe
 jedib
 jeepney
 jehna
+jellydator
 jemalloc
 jemallocator
 jenv
@@ -1098,6 +1131,7 @@ libb
 libbotan
 libbz
 libc
+libcapstone
 libcc
 libcdio
 libchdr
@@ -1180,9 +1214,11 @@ librosa
 librsvg
 librusty
 librw
+libsais
 libsamplerate
 libscriptlua
 libsdl
+libseat
 libshared
 libslirp
 libsmacker
@@ -1194,6 +1230,7 @@ libstdc
 libstdcxx
 libtess
 libtheora
+libtom
 libtomcrypt
 libtommath
 libtoolchain
@@ -1284,10 +1321,12 @@ lzma
 lzss
 macdeployqt
 macfuse
+machinezone
 macholib
 mackron
 macports
 macprefs
+madler
 magiconair
 magika
 makemkv
@@ -1320,6 +1359,7 @@ matthewbauer
 mattn
 mawen
 maxpayne
+mbed
 mbedcrypto
 mbedtls
 mcuadros
@@ -1343,6 +1383,7 @@ metaflac
 metalcpp
 metaprogramming
 metavar
+meteorjson
 mgree
 miasm
 michaeldfallen
@@ -1363,11 +1404,13 @@ minitel
 miniupnpc
 miniz
 minizip
+minsizerel
 mintplex
 mipsdisasm
 mipsel
 miscfilters
 mitchellh
+mixtrics
 mizo
 mkisofs
 mklvers
@@ -1441,6 +1484,7 @@ namco
 nanoarrow
 nanolib
 nanomdm
+nanorand
 napi
 nargs
 narmjep
@@ -1531,6 +1575,7 @@ nurio
 nvme
 nvmrc
 nvscaler
+nxformat
 nygard
 obfstr
 obfuscator
@@ -1652,6 +1697,7 @@ pmap
 pmezard
 pnach
 pngdefry
+pnggroup
 pnglibconf
 polycool
 polyval
@@ -1677,6 +1723,7 @@ prboom
 prdp
 prebuilts
 prettyplease
+primefield
 primeorder
 priv
 proc
@@ -1692,6 +1739,7 @@ prost
 prosystem
 protoc
 protocolbuffers
+pseudorand
 psimd
 psutil
 psvpfsparser
@@ -1745,6 +1793,7 @@ pylzss
 pymatting
 pymobiledevice
 pymupdf
+pyobjc
 pypackages
 pyparsebluray
 pypdfium
@@ -1819,6 +1868,7 @@ quic
 quickcheck
 quickpvr
 rabbitizer
+radare
 ranav's
 rancor
 randn
@@ -1826,6 +1876,7 @@ rangemap
 raphnet
 raphnetraw
 rapidfuzz
+rapidhash
 rapidjson
 rapidyaml
 rasn
@@ -1842,6 +1893,7 @@ rcnv
 rdfa
 rdflib
 rdparty
+rdst
 reactivex
 readlines
 readlink
@@ -1925,6 +1977,7 @@ rpkg
 rrdtool
 rsnv
 rspolib
+rstar
 rstest
 rstfmt
 rstrip
@@ -2110,6 +2163,7 @@ startupitem
 startupitems
 stashapp
 statrs
+statsig
 stdc
 stdcxx
 stdlib
@@ -2150,6 +2204,7 @@ swiftmodule
 swresample
 swscale
 symbolicate
+symbolicator
 symphonia
 sympy
 symroot
@@ -2183,6 +2238,7 @@ termina
 terminfo
 termion
 termios
+termsize
 termtree
 termwiz
 testbin
@@ -2249,7 +2305,9 @@ tronkko
 trustme
 truststore
 ttconv
+ttlcache
 ttml
+tukaani
 tungstenite
 twox
 typenum
@@ -2372,6 +2430,7 @@ wasmparser
 wasmtime
 wasmtimer
 watchfiles
+watgo
 waylybaye
 wbfs
 wbmgt
@@ -2411,11 +2470,13 @@ winresource
 winrt
 winsafe
 winsplit
+winx
 wiswa
 wkclt
 wkmpt
 wlect
 wmdlt
+wnaf
 wolfpld
 wordadd
 workpath
@@ -2483,6 +2544,7 @@ xtlid
 xxhash
 xxhashlib
 yabause
+yada
 yadpcm
 yamls
 yamlutils
@@ -2514,6 +2576,7 @@ zcheapstr
 zeebo
 zeldaret
 zenyd
+zeroconf
 zerocopy
 zerofill
 zerofrom
