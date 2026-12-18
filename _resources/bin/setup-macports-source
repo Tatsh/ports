@@ -1,18 +1,35 @@
 #!/bin/sh
 set -e
 
-PORTS_TREE="${PORTS_TREE:-${HOME}/tatsh-ports}"
+MACPORTS_PREFIX="${MACPORTS_PREFIX:-/opt/local}"
 REPO_URL='https://github.com/Tatsh/ports.git'
-SOURCES_CONF="${MACPORTS_PREFIX:-/opt/local}/etc/macports/sources.conf"
+SOURCES_CONF="${MACPORTS_PREFIX}/etc/macports/sources.conf"
 
-if [[ ! -d "$PORTS_TREE/.git" ]]; then
+# Run via sudo: only sources.conf needs root. Clone and index as the invoking user so they own the
+# tree and can update it without sudo.
+VIA_SUDO=
+if [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ] && [ "$SUDO_USER" != root ]; then
+  VIA_SUDO=1
+  as_user() { sudo -u "$SUDO_USER" -H "$@"; }
+  USER_HOME=$(dscl . -read "/Users/${SUDO_USER}" NFSHomeDirectory | awk '{ print $2 }')
+else
+  as_user() { "$@"; }
+  USER_HOME="$HOME"
+fi
+PORTS_TREE="${PORTS_TREE:-${USER_HOME}/tatsh-ports}"
+
+if [ ! -d "$PORTS_TREE/.git" ]; then
   echo "Cloning ${REPO_URL} to ${PORTS_TREE} ..."
-  git clone "$REPO_URL" "$PORTS_TREE"
+  as_user git clone "$REPO_URL" "$PORTS_TREE"
+elif [ -n "$VIA_SUDO" ] && [ "$(/usr/bin/stat -f %Su "$PORTS_TREE")" != "$SUDO_USER" ]; then
+  # Earlier versions of this script cloned as root.
+  echo "Changing the owner of ${PORTS_TREE} to ${SUDO_USER} ..."
+  chown -R "$SUDO_USER" "$PORTS_TREE"
 fi
 
 PORTS_TREE_ABS=$(cd "$PORTS_TREE" && pwd)
 echo "Running portindex in ${PORTS_TREE_ABS} ..."
-(cd "$PORTS_TREE_ABS" && portindex)
+(cd "$PORTS_TREE_ABS" && as_user "${MACPORTS_PREFIX}/bin/portindex")
 
 FILE_ENTRY="file://${PORTS_TREE_ABS}"
 if grep -qF "$FILE_ENTRY" "$SOURCES_CONF" 2>/dev/null; then
