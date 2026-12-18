@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-backports-zstd
-version             1.8.0
+version             1.9.0
 platforms           darwin linux freebsd
 license             PSF-2.0
 categories          python python
@@ -16,9 +16,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            backports_zstd-${version}
 
-checksums           rmd160  8b8eeba498d76d480291921da7869a3abd7546bd \
-                    sha256  9dae4f4c481716e3db473d667457b4f508ff7459c0931b567a5c9677fb3db316 \
-                    size    1006566
+checksums           rmd160  bf974edf866103b40f60a00a97b7b580ba4e741f \
+                    sha256  18d072683dbfb748642acb90a42a115d67486892828ef39601d1ccd35e7bbe66 \
+                    size    1034323
 
 python.versions         313 314
 python.pep517_backend   setuptools
