@@ -6,10 +6,10 @@ PortGroup           github 1.0
 PortGroup           wxWidgets 1.0
 PortGroup           boost 1.0
 
-github.setup        cemu-project Cemu 04eaa92ae8e093ce161a9319ec09b9602fee6b7f
+github.setup        cemu-project Cemu 2a7f632d26fb1e3d02a07d6a8055c1bb2a391c13
 github.tarball_from archive
 name                cemu
-version             2.6.20261118
+version             2.6.20261217
 categories          emulators games aqua
 platforms           darwin
 license             MPL-2 ISC
@@ -30,10 +30,10 @@ distfiles-append    imgui-${imgui_version}.tar.gz:imgui \
                     glslang-${glslang_commit}.tar.gz:glslang \
                     metal-cpp-${metalcpp_commit}.tar.gz:metalcpp
 
-checksums           Cemu-04eaa92ae8e093ce161a9319ec09b9602fee6b7f.tar.gz \
-                    rmd160  ef3c916d6cfb9f4e6bb0b75e7e18a63237db21da \
-                    sha256  2fca0bfdec32e99b393fc25124acf7750447744742776eceff9bf425d5c0acb3 \
-                    size    21385776 \
+checksums           Cemu-2a7f632d26fb1e3d02a07d6a8055c1bb2a391c13.tar.gz \
+                    rmd160  929a84964335efbc438108f09ba2c0381ae655bc \
+                    sha256  11d95c2b1979173ac39cd548c95f8bc7a325312acfc53b99786000190a6a7f37 \
+                    size    21389052 \
                     imgui-1.88.tar.gz \
                     rmd160  17f8eb9d1e3024fb786e6bf3d602546824088ae6 \
                     sha256  9f14c788aee15b777051e48f868c5d4d959bd679fc5050e3d2a29de80d8fd32e \
@@ -75,6 +75,7 @@ depends_lib-append  port:cubeb \
                     path:lib/libssl.dylib:openssl \
                     port:MoltenVK \
                     port:pugixml \
+                    port:spirv-tools \
                     port:${wxWidgets.port} \
                     port:zarchive \
                     port:zstd \
