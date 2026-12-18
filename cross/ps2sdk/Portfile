@@ -3,9 +3,9 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        ps2dev ps2sdk cf9557d3c931544c6940c0f5e1ad24fe7d2ac596
+github.setup        ps2dev ps2sdk f59ffda0353e847c113978693cf4bce13bf6c22b
 github.tarball_from archive
-version             2.0.0.20261117
+version             2.0.0.20261211
 categories          cross devel games
 platforms           darwin
 license             AFL-2 BSD Permissive
@@ -22,10 +22,10 @@ master_sites-append https://github.com/lwip-tcpip/lwip/archive/refs/tags/${lwip_
 distfiles-append    lwip-${lwip_tag}.tar.gz:lwip \
                     FatFs-${fatfs_commit}.tar.gz:fatfs
 
-checksums           ps2sdk-cf9557d3c931544c6940c0f5e1ad24fe7d2ac596.tar.gz \
-                    rmd160  c1c20a25cdaa4543a66b9989194d0a2bdc8870f8 \
-                    sha256  0b6b3b108eb4769022141cf5a4f1b5fd00f5391ebb6272207d4a7c972ba14524 \
-                    size    2561885 \
+checksums           ps2sdk-f59ffda0353e847c113978693cf4bce13bf6c22b.tar.gz \
+                    rmd160  ea9cdd8ac1fd66b28881b9d604a2302b214f031b \
+                    sha256  ec9f18bead67cbad00f5291b334dff142f19d655f6ce234aab9aaf3bea59c42c \
+                    size    2568094 \
                     lwip-STABLE-2_2_1_RELEASE.tar.gz \
                     rmd160  3368022b5430f610a7c9db99b60818bf4e688248 \
                     sha256  ce0b7461c0ad9602c376f0bf07c5eb7253b48c7bf66f011c6bf3e2a96731c539 \
