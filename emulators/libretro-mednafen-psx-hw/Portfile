@@ -4,19 +4,19 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           libretro_core 1.0
 
-github.setup        libretro beetle-psx-libretro cb4577ab8b2171d8c838e777bbd863e46e1815c4
+github.setup        libretro beetle-psx-libretro f55413f4a3d6ca925d29bf8f40cfa03e63fa7c66
 github.tarball_from archive
 name                libretro-mednafen-psx-hw
-version             20261119
+version             20261208
 revision            0
 
 license             GPL-2
 description         PlayStation emulator (Beetle PSX HW, OpenGL and Vulkan renderers) as a libretro core.
 long_description    {*}${description}
 
-checksums           rmd160  5a1fb20e67e0ea19f554518cd15370487498abd4 \
-                    sha256  a65f31f0a7fa2cca9eacccd394b7bdbc473dbe6b9fa40677d64e932b8ffd3708 \
-                    size    7026142
+checksums           rmd160  aba65767d73358930251a4a09668ae03d984edb1 \
+                    sha256  471a810dc9f327dbb96248f8e11961f44d2b3a567aa141cd0887388dde37ccbe \
+                    size    7256570
 libretro.cores      mednafen_psx_hw
 build.args-append   HAVE_HW=1 \
                     HAVE_LIGHTREC=1 \
