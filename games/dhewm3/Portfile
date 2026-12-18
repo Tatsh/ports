@@ -1,0 +1,57 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        dhewm dhewm3 1.5.5
+github.tarball_from archive
+revision            0
+categories          games
+license             GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Doom 3 GPL source port based on SDL.
+long_description    dhewm3 is a source port of the GPL release of Doom 3 with SDL, OpenAL Soft \
+                    and widescreen support, gamepad support and a settings menu. It plays Doom 3 \
+                    and its Resurrection of Evil expansion with the data files of the original \
+                    game (patched to 1.3.1).
+homepage            https://dhewm3.org
+
+checksums           rmd160  f826b59572e7be400a0b2ca716c7e199b32f7748 \
+                    sha256  7e12a41cbf837eb2b7543b623f6d2a28a8a108a9ce55a221233e50a71d781c36 \
+                    size    8587754
+
+depends_lib-append  path:lib/libcurl.dylib:curl \
+                    port:libsdl2 \
+                    port:openal-soft
+
+cmake.source_dir    ${worksrcpath}/neo
+
+post-patch {
+    # MacPorts sets the architecture and deployment target.
+    reinplace -E {s/ ?-arch (x86_64|arm64) -mmacosx-version-min=10\.7//} ${worksrcpath}/neo/CMakeLists.txt
+}
+
+# The system OpenAL is not OpenAL Soft.
+configure.args-append \
+                    -DOPENAL_INCLUDE_DIR=${prefix}/include \
+                    -DOPENAL_LIBRARY=${prefix}/lib/libopenal.dylib \
+                    -DREPRODUCIBLE_BUILD=ON
+
+# On macOS there are no install rules. The game libraries are loaded from next to the bundle,
+# which is also the default base path.
+destroot {
+    set dir ${applications_dir}/dhewm3
+    xinstall -d ${destroot}${dir}/base
+    copy ${build.dir}/dhewm3.app ${destroot}${dir}/dhewm3.app
+    xinstall -m 0755 ${build.dir}/base.dylib ${build.dir}/d3xp.dylib ${destroot}${dir}/
+    xinstall -m 0644 {*}[glob ${worksrcpath}/base/*.cfg] ${destroot}${dir}/base/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} Changelog.md COPYING.txt Configuration.md README.md \
+        ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+Copy the base directory of Doom 3 (and the d3xp directory of Resurrection of Evil) into\
+ ~/Library/Application Support/dhewm3.
+"
