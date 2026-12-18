@@ -1,0 +1,30 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           ghidra_extension 1.0
+
+# Upstream has never tagged a release, so this is a snapshot of the default branch.
+github.setup        DMaroo GhidRust e24fdf08e0db8ecedb9427b94b8248f69b9d4a2c
+github.tarball_from archive
+name                ghidrust
+version             0.20261110
+revision            0
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Ghidra extension for Rust binaries: detection, FID databases and a Rust view.
+long_description    ${description}
+dist_subdir         ${name}/${version}
+
+checksums           rmd160  294bb700a2c661c9abd498c401389c6e77a6a0d7 \
+                    sha256  a77d9576aab22f39f8efe72e8e6fe214bcf1741c6e0ca8eb5dad78d1993c5446 \
+                    size    1863091
+
+ghidra_extension.name GhidRust
+
+# The help TOC hangs off Base's "Ghidra Functionality" entry, which the PortGroup does not pass to
+# GHelpBuilder as dependency help; put the entry at the top level instead.
+post-patch {
+    reinplace -E {/<tocref id=|<\/tocref>/d} ${worksrcpath}/src/main/help/help/TOC_Source.xml
+    file delete -force ${worksrcpath}/build.sh ${worksrcpath}/checkstyle.xml ${worksrcpath}/media
+}
