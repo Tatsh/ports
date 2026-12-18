@@ -4,17 +4,17 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           libretro_core 1.0
 
-github.setup        libretro Genesis-Plus-GX f27655b592ef43f317272d79883bcaa10d3ac8ad
+github.setup        libretro Genesis-Plus-GX 51348f65738b0c75f4b8b4488fbc67645e3769af
 github.tarball_from archive
 name                libretro-genesis-plus-gx
-version             20261109
+version             20261125
 revision            0
 
 license             Restrictive/Distributable
 description         Sega Genesis, Sega CD, Master System and Game Gear emulator (Genesis Plus GX) as a libretro core.
 long_description    {*}${description}
 
-checksums           rmd160  ef30d4b9721e880b0599fcf365857e05945be8e5 \
-                    sha256  4720dce8f219994951fe5d021e433f3b107ad7c3c64b6295a6a12928f31a73ea \
-                    size    16984977
+checksums           rmd160  75fa745425ccbbf772ed703a60a31013f44d4982 \
+                    sha256  b7714f7956e36403f4c064af7c78b903c975e6fb5f2e373c14389b92c2f49848 \
+                    size    16990614
 libretro.cores      genesis_plus_gx
