@@ -4,16 +4,16 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           libretro_core 1.0
 
-github.setup        libretro libretro-uae 356160901b4563a60d663829a2e1d07a9207671c
+github.setup        libretro libretro-uae f239f06419b39829881cd3b4d4511ea4a54df4a3
 github.tarball_from archive
 name                libretro-puae
-version             20261108
+version             20261202
 revision            0
 
 license             GPL-2
 description         Commodore Amiga emulator (P-UAE) as a libretro core.
 long_description    {*}${description}
 
-checksums           rmd160  d6974d4d43146a8d6e4561358e346b87006ec385 \
-                    sha256  00e9532adaecb6244a5553ccbbae2a0194d9bf80f349217238530930f97289e1 \
-                    size    20405989
+checksums           rmd160  2d4d7f7d65dead8e86949fff74e2e439b25de38e \
+                    sha256  8aa783f0da01beeda3db0a76d14f8709518de83f6b0b7754c55034f3d8fc6473 \
+                    size    20408056
