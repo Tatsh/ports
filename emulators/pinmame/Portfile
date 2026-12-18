@@ -1,0 +1,50 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+# Upstream tags are in git describe form, v<base>-<count>-<hash>.
+github.setup        vpinball pinmame 3.7.0-1262-22e78fd v
+github.tarball_from archive
+version             3.7.0.1262
+revision            0
+categories          emulators games
+license             Restrictive BSD
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Pinball Multiple Arcade Machine Emulator (MAME derivative).
+long_description    PinMAME emulates the hardware of most solid-state pinball machines. This \
+                    port builds sdl3pinmame, the command line emulator using SDL3, installed as \
+                    pinmame. Game ROMs are not included.
+
+checksums           rmd160  4f993d078a3d3db2bd6a8e3534910d36f1c2cf33 \
+                    sha256  c8b1446a30250c2469a47e9eb7e6d846f4d82b91f9273293533879c92abb4657 \
+                    size    20896765
+
+depends_lib-append  port:SDL3 \
+                    port:zlib
+
+# The SDL3 build is the command line one now. Do not force the macOS 14 deployment target, the
+# architecture or link-time optimisation, and use ${prefix}/share/pinmame as the data root.
+post-extract {
+    copy -force ${worksrcpath}/cmake/sdl3pinmame/CMakeLists.txt ${worksrcpath}/CMakeLists.txt
+}
+
+post-patch {
+    reinplace {/set(CMAKE_OSX_DEPLOYMENT_TARGET/d} ${worksrcpath}/CMakeLists.txt
+    reinplace {/set(CMAKE_OSX_ARCHITECTURES/d} ${worksrcpath}/CMakeLists.txt
+    reinplace {/CMAKE_INTERPROCEDURAL_OPTIMIZATION_[A-Z]* TRUE/d} ${worksrcpath}/CMakeLists.txt
+    reinplace "s|/usr/local/share/sdl3pinmame|${prefix}/share/${name}|" ${worksrcpath}/CMakeLists.txt
+}
+
+configure.args-append \
+                    -DPLATFORM=macos \
+                    -DSDL3PINMAME_SYSTEM_SDL=ON
+
+destroot {
+    xinstall -m 0755 ${build.dir}/sdl3pinmame ${destroot}${prefix}/bin/pinmame
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+github.livecheck.regex {([0-9.]+-[0-9]+-[0-9a-f]+)}
