@@ -4,9 +4,9 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 
-github.setup        stepmania stepmania 21bb8dcd6c7e3782f23d5f4e01b6ee4c82cccc71
+github.setup        stepmania stepmania 7cbaff8ce2dcbede32dd3d6f3f2d8fafeafd674e
 github.tarball_from archive
-version             5.1.0.20260709
+version             5.1.0.20261108
 categories          games
 platforms           darwin
 license             MIT
@@ -16,48 +16,85 @@ long_description    ${description}
 homepage            https://www.stepmania.com/
 dist_subdir         ${name}/${version}
 
-checksums           rmd160  02184e504d06b0022140ee5880ab258c7a6d9b3b \
-                    sha256  f43c782c857182c6d89074de3e64699cd21288ee3837352d210e4474603e6dfc \
-                    size    200539803
+# Git submodules, absent from the GitHub archive. FFmpeg comes from MacPorts instead, and hidapi
+# and libusb are only used on Linux.
+set submodules {
+    IXWebSocket machinezone/IXWebSocket 2efe037c9cc96fd536774f17bdb5215161ee5087
+    libpng      pnggroup/libpng         3061454d980de7d53608f594194cfac722721d2a
+    libtomcrypt libtom/libtomcrypt      7e7eb695d581782f04b24dc444cbfde86af59853
+    libtommath  libtom/libtommath       6ca6898bf37f583c4cc9943441cd60dd69f4b8f2
+    mbedtls     Mbed-TLS/mbedtls        daca7a3979c22da155ec9dce49ab1abf3b65d3a9
+    ogg         xiph/ogg                be05b13e98b048f0b5a0f5fa8ce514d56db5f822
+    vorbis      xiph/vorbis             0657aee69dec8508a0011f47f3b69d7538e9d262
+    zlib        madler/zlib             da607da739fa6047df13e66a2af6b8bec7c2a498
+}
+foreach {dir repo commit} ${submodules} {
+    master_sites-append https://github.com/${repo}/archive/${commit}.tar.gz?dummy=:${dir}
+    distfiles-append    [file tail ${repo}]-${commit}.tar.gz:${dir}
+}
 
-depends_build-append port:pkgconfig \
-                    port:yasm
+checksums           ${distname}${extract.suffix} \
+                    rmd160  b1a74b37db282b444a631e9cb000f47e09fcd819 \
+                    sha256  550c8468f02f0f61e00a3849ab63886349dacd92b0f7da52516434121b51e38f \
+                    size    189823547 \
+                    IXWebSocket-2efe037c9cc96fd536774f17bdb5215161ee5087.tar.gz \
+                    rmd160  6a7611720b9cb9d5f01738f09a42b81016ca8f73 \
+                    sha256  df061a0a255c938b680d4c738e2b3da74ee9dd5340bf636118061e1e0092170d \
+                    size    639793 \
+                    libpng-3061454d980de7d53608f594194cfac722721d2a.tar.gz \
+                    rmd160  4ab7856502b15c4fabbe217761ffd5f6116fcefb \
+                    sha256  a2569b7553971e36e86c8f75b9d1b5abbe92c436e05169afe3f0072e937f3536 \
+                    size    1593214 \
+                    libtomcrypt-7e7eb695d581782f04b24dc444cbfde86af59853.tar.gz \
+                    rmd160  c2d1797eb7c55caf9b2a3a9d4e62f0c2135a599b \
+                    sha256  46a3fa896a8e565aea3d5fec18753befdf2266141d3a4e5e4a0ca8da743ec14a \
+                    size    2304028 \
+                    libtommath-6ca6898bf37f583c4cc9943441cd60dd69f4b8f2.tar.gz \
+                    rmd160  974751a231be11828607db9251b9e86d7ae090c7 \
+                    sha256  b3292e7fbf25f593f69037e2d6dc35972e4c661f1fb817c27fc6cc87d4f9d5d7 \
+                    size    242413 \
+                    mbedtls-daca7a3979c22da155ec9dce49ab1abf3b65d3a9.tar.gz \
+                    rmd160  b3c7989a3d9906e144e5c01990954f86e9791fb2 \
+                    sha256  d58e67ccdfc1a210c95012ca81b0f6940093537851008f9cdc95adc1b928497b \
+                    size    5588628 \
+                    ogg-be05b13e98b048f0b5a0f5fa8ce514d56db5f822.tar.gz \
+                    rmd160  5254cc439e88f8085520561f027daa4db33cb1c3 \
+                    sha256  b2ff5c003e5697507169f7d614d64dc4e8bf030c85ad081bec75c164566f8246 \
+                    size    254382 \
+                    vorbis-0657aee69dec8508a0011f47f3b69d7538e9d262.tar.gz \
+                    rmd160  abb05b297420530c9727182273266a38e8a73d94 \
+                    sha256  6ccc3fa4cfd3072f9a772025cc8fd712098d081c00171b09b6627ffced7faa88 \
+                    size    1235008 \
+                    zlib-da607da739fa6047df13e66a2af6b8bec7c2a498.tar.gz \
+                    rmd160  d5702c39a6e885cf698cd94d63c75da6484df419 \
+                    sha256  b9258cf6254e7f7c37f1cd61dba943a1c5ea3cff5718c789834dac359094f5f7 \
+                    size    1567269
+
+post-extract {
+    foreach {dir repo commit} ${submodules} {
+        file delete ${worksrcpath}/extern/${dir}
+        move ${workpath}/[file tail ${repo}]-${commit} ${worksrcpath}/extern/${dir}
+    }
+}
+
 depends_lib-append  path:lib/libavcodec.dylib:ffmpeg \
-                    port:glew \
-                    port:jpeg \
-                    port:libmad \
-                    port:libogg \
-                    port:libtomcrypt \
-                    port:libtommath \
-                    port:libvorbis \
-                    port:pcre \
-                    port:zlib
+                    port:libiconv
 
-# Build against current FFmpeg.
-patchfiles          patch-ffmpeg-6.diff \
-                    patch-ffmpeg-7.diff \
-                    patch-ffmpeg-8.diff \
+# Build against current FFmpeg from MacPorts rather than the bundled FFmpeg 5.1 submodule. The rest
+# of the libraries are bundled: the build has no options to use system copies any more.
+patchfiles          patch-ffmpeg-8.diff \
                     patch-macos-system-ffmpeg.diff
 
 # Link Apple's OpenGL framework rather than Mesa's libGL (a GLX implementation for X11).
 configure.pre_args-replace -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_FIND_FRAMEWORK=FIRST
 
+# The bundled libraries' headers must win over the MacPorts copies in ${prefix}/include (libjpeg's
+# TRUE macro, for one); FFmpeg's directory is added after them by the patch.
+configure.cppflags-delete -I${prefix}/include
+
 configure.args-append \
-                    -DWITH_FFMPEG=yes \
-                    -DWITH_SYSTEM_FFMPEG=yes \
-                    -DWITH_FULL_RELEASE=yes \
-                    -DWITH_PORTABLE_TOMCRYPT=no \
-                    -DWITH_SYSTEM_GLEW=yes \
-                    -DWITH_SYSTEM_TOMCRYPT=yes \
-                    -DWITH_SYSTEM_TOMMATH=yes \
-                    -DWITH_SYSTEM_MAD=yes \
-                    -DWITH_SYSTEM_ZLIB=yes \
-                    -DWITH_SYSTEM_JSONCPP=no \
-                    -DWITH_SYSTEM_PNG=no \
-                    -DWITH_SYSTEM_JPEG=yes \
-                    -DWITH_SYSTEM_PCRE=yes \
-                    -DWITH_SYSTEM_OGG=yes \
-                    -DWITH_CRASH_HANDLER=no
+                    -DWITH_FULL_RELEASE=ON \
+                    -DWITH_SYSTEM_FFMPEG=ON
 
 # The macOS build makes StepMania.app in the source tree and has no install rules. StepMania reads
 # its game data from the directory that contains the app bundle.

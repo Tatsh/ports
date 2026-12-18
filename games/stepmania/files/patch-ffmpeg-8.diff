@@ -1,35 +1,45 @@
 diff --git src/arch/MovieTexture/MovieTexture_FFMpeg.cpp src/arch/MovieTexture/MovieTexture_FFMpeg.cpp
-index 935ddf324b..cd6239e254 100644
+index 13c7627..a4deb37 100644
 --- src/arch/MovieTexture/MovieTexture_FFMpeg.cpp
 +++ src/arch/MovieTexture/MovieTexture_FFMpeg.cpp
-@@ -506,7 +506,7 @@ RString MovieDecoder_FFMpeg::OpenCodec()
+@@ -515,7 +515,14 @@ RString MovieDecoder_FFMpeg::OpenCodec()
  
- 	ASSERT( m_pStream != nullptr );
- 	if( m_pStreamCodec->codec )
--		avcodec::avcodec_close( m_pStreamCodec );
-+		avcodec::avcodec_free_context( &m_pStreamCodec );
+ 	ASSERT(av_stream_ != nullptr);
+ 	if (av_stream_codec_->codec)
+-		avcodec::avcodec_close(av_stream_codec_);
++	{
++		// avcodec_close() is gone from FFmpeg 8; start again with a fresh context.
++		avcodec::avcodec_free_context(&av_stream_codec_);
++		av_stream_codec_ = avcodec::avcodec_alloc_context3(nullptr);
++		if (av_stream_codec_ == nullptr ||
++			avcodec::avcodec_parameters_to_context(av_stream_codec_, av_stream_->codecpar) < 0)
++			return "Could not get codec context";
++	}
  
- 	avcodec::AVCodec *pCodec = avcodec::avcodec_find_decoder( m_pStreamCodec->codec_id );
- 	if( pCodec == nullptr )
-@@ -535,7 +535,7 @@ void MovieDecoder_FFMpeg::Close()
+ 	const avcodec::AVCodec* pCodec = avcodec::avcodec_find_decoder(av_stream_codec_->codec_id);
+ 	if (pCodec == nullptr)
+@@ -537,9 +544,9 @@ RString MovieDecoder_FFMpeg::OpenCodec()
+ 
+ void MovieDecoder_FFMpeg::Close()
  {
- 	if( m_pStream && m_pStreamCodec->codec )
+-	if (av_stream_ && av_stream_codec_->codec)
++	if (av_stream_ && av_stream_codec_ && av_stream_codec_->codec)
  	{
--		avcodec::avcodec_close( m_pStreamCodec );
-+		avcodec::avcodec_free_context( &m_pStreamCodec );
- 		m_pStream = nullptr;
+-		avcodec::avcodec_close(av_stream_codec_);
++		avcodec::avcodec_free_context(&av_stream_codec_);
+ 		av_stream_ = nullptr;
  	}
  
 diff --git src/arch/MovieTexture/MovieTexture_FFMpeg.h src/arch/MovieTexture/MovieTexture_FFMpeg.h
-index c092b765fc..6279f267fa 100644
+index 04a994e..b28a8bb 100644
 --- src/arch/MovieTexture/MovieTexture_FFMpeg.h
 +++ src/arch/MovieTexture/MovieTexture_FFMpeg.h
-@@ -32,7 +32,7 @@ namespace avcodec
+@@ -22,7 +22,7 @@ namespace avcodec
  };
  
  #define STEPMANIA_FFMPEG_BUFFER_SIZE 4096
--static const int sws_flags = SWS_BICUBIC; // XXX: Reasonable default?
-+static const int sws_flags = avcodec::SWS_BICUBIC; // XXX: Reasonable default?
+-static const int kSwsFlags = SWS_BICUBIC; // XXX: Reasonable default?
++static const int kSwsFlags = avcodec::SWS_BICUBIC; // XXX: Reasonable default?
  
- class MovieTexture_FFMpeg: public MovieTexture_Generic
- {
+ struct FrameHolder {
+ 	avcodec::AVFrame* frame = avcodec::av_frame_alloc();

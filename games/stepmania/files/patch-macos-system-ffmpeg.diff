@@ -1,41 +1,65 @@
-diff -ru a/StepmaniaCore.cmake b/StepmaniaCore.cmake
---- StepmaniaCore.cmake	2026-11-21 09:47:53
-+++ StepmaniaCore.cmake	2026-11-21 09:48:12
-@@ -328,6 +328,9 @@
-   if(WITH_FFMPEG AND NOT WITH_SYSTEM_FFMPEG)
-     include("${SM_CMAKE_DIR}/SetupFfmpeg.cmake")
-     set(HAS_FFMPEG TRUE)
-+  elseif(WITH_FFMPEG)
-+    find_package("FFMPEG" REQUIRED)
-+    set(HAS_FFMPEG TRUE)
+diff --git StepmaniaCore.cmake StepmaniaCore.cmake
+index f280a4f..1604df7 100644
+--- StepmaniaCore.cmake
++++ StepmaniaCore.cmake
+@@ -216,7 +216,11 @@ elseif(MACOSX)
+       "${CMAKE_SYSTEM_PROCESSOR}). Set CMAKE_OSX_ARCHITECTURES to arm64 or x86_64.")
    endif()
  
-   set(WITH_CRASH_HANDLER TRUE)
-diff -ru a/src/CMakeLists.txt b/src/CMakeLists.txt
---- src/CMakeLists.txt	2026-11-21 09:47:53
-+++ src/CMakeLists.txt	2026-11-21 10:58:31
-@@ -554,8 +554,14 @@
-               "${BZIP2_LIBRARY_RELEASE}"
-               "${ICONV_LIBRARIES}")
+-  include("${SM_CMAKE_DIR}/SetupFfmpeg.cmake")
++  if(WITH_SYSTEM_FFMPEG)
++    find_package(FFMPEG REQUIRED)
++  else()
++    include("${SM_CMAKE_DIR}/SetupFfmpeg.cmake")
++  endif()
  
--  if(HAS_FFMPEG)
-+  if(HAS_FFMPEG AND WITH_SYSTEM_FFMPEG)
-     list(APPEND SMDATA_LINK_LIB
+   set(WITH_CRASH_HANDLER TRUE)
+   set(CMAKE_OSX_DEPLOYMENT_TARGET "11")
+diff --git src/CMakeLists.txt src/CMakeLists.txt
+index b4ec21c..c17b4a5 100644
+--- src/CMakeLists.txt
++++ src/CMakeLists.txt
+@@ -387,11 +387,21 @@ elseif(APPLE)
+               ${MAC_FRAME_COREAUDIO}
+               ${MAC_FRAME_CORESERVICES}
+               ${MAC_FRAME_SYSTEM}
+-              "${ICONV_LIBRARIES}"
+-              "${SM_FFMPEG_LIB}/libavformat.a"
+-              "${SM_FFMPEG_LIB}/libavcodec.a"
+-              "${SM_FFMPEG_LIB}/libswscale.a"
+-              "${SM_FFMPEG_LIB}/libavutil.a"
++              "${ICONV_LIBRARIES}")
++  if(WITH_SYSTEM_FFMPEG)
++    list(APPEND SMDATA_LINK_LIB
 +                "${FFMPEG_avformat_LIBRARY}"
 +                "${FFMPEG_avcodec_LIBRARY}"
 +                "${FFMPEG_swscale_LIBRARY}"
 +                "${FFMPEG_avutil_LIBRARY}")
-+  elseif(HAS_FFMPEG)
++  else()
 +    list(APPEND SMDATA_LINK_LIB
-                 "${SM_FFMPEG_ROOT}/libavformat/libavformat.a"
-                 "${SM_FFMPEG_ROOT}/libavcodec/libavcodec.a"
-                 "${SM_FFMPEG_ROOT}/libswscale/libswscale.a"
-@@ -706,7 +712,7 @@
-                 "${SM_EXTERN_DIR}/newvorbis/include")
-   endif()
++                "${SM_FFMPEG_LIB}/libavformat.a"
++                "${SM_FFMPEG_LIB}/libavcodec.a"
++                "${SM_FFMPEG_LIB}/libswscale.a"
++                "${SM_FFMPEG_LIB}/libavutil.a")
++  endif()
++  list(APPEND SMDATA_LINK_LIB
+               "${MAC_FRAME_COREMEDIA}"
+               "${MAC_FRAME_COREVIDEO}"
+               "${MAC_FRAME_VIDEOTOOLBOX}")
+@@ -453,8 +463,14 @@ list(APPEND SM_INCLUDE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}
+ if(APPLE)
    list(APPEND SM_INCLUDE_DIRS "archutils/Unix")
--  if(HAS_FFMPEG)
-+  if(HAS_FFMPEG AND NOT WITH_SYSTEM_FFMPEG)
-     add_dependencies("${SM_EXE_NAME}" "ffmpeg")
-     list(APPEND SM_INCLUDE_DIRS "${SM_FFMPEG_SRC_DIR}" "${SM_FFMPEG_ROOT}")
-   endif()
+ 
+-  add_dependencies("${SM_EXE_NAME}" "ffmpeg")
+-  list(APPEND SM_INCLUDE_DIRS "${SM_FFMPEG_INCLUDE}")
++  if(WITH_SYSTEM_FFMPEG)
++    # After the bundled libraries' directories, so that the headers of the system copies of those
++    # beside FFmpeg's are not used instead.
++    target_include_directories("${SM_EXE_NAME}" SYSTEM AFTER PRIVATE "${FFMPEG_INCLUDE_DIR}")
++  else()
++    add_dependencies("${SM_EXE_NAME}" "ffmpeg")
++    list(APPEND SM_INCLUDE_DIRS "${SM_FFMPEG_INCLUDE}")
++  endif()
+ else()
+   if(MSVC)
+     list(APPEND SM_INCLUDE_DIRS "${SM_EXTERN_DIR}/ffmpeg-w32/include")
