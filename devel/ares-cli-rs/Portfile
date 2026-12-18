@@ -1,0 +1,314 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cargo 1.0
+PortGroup           github 1.0
+
+github.setup        webosbrew ares-cli-rs 0.7.3 v
+github.tarball_from archive
+revision            0
+categories          devel
+platforms           darwin linux freebsd
+license             Apache-2
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Command line tools for webOS TV development.
+long_description    ares-cli-rs is a Rust rewrite of the webOS ares-cli tools: ares-setup-device, \
+                    ares-device, ares-package, ares-install, ares-launch, ares-shell, ares-push, \
+                    ares-pull, ares-novacom and ares-do, each a native binary. The device list is \
+                    shared with the official ares-cli.
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  7e0b0eb31ad44c1e9d00ca73061d133628437c5a \
+                    sha256  2d47faed69aa57b172fbaa6310425526c5aa1f353076af44a74a0a166e9c4a82 \
+                    size    155158
+
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:libssh \
+                    path:lib/libssl.dylib:openssl
+
+# Link the libssh port instead of building libssh and OpenSSL from the vendored sources.
+patchfiles          patch-system-libssh.diff
+
+set tools           {ares-device ares-do ares-install ares-launch ares-novacom ares-package \
+                     ares-pull ares-push ares-setup-device ares-shell}
+
+destroot {
+    foreach tool ${tools} {
+        xinstall -m 0755 ${worksrcpath}/target/[cargo.rust_platform]/release/${tool} \
+            ${destroot}${prefix}/bin/
+    }
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 ${worksrcpath}/README.md ${docdir}/
+    foreach tool ${tools} {
+        xinstall -m 0644 ${worksrcpath}/${tool}/README.md ${docdir}/${tool}.md
+    }
+}
+
+cargo.crates \
+    addr2line                              0.24.2                          dfbe277e56a376000877090da837660b4427aad530e3028d44e0bffe4f89a1c1 \
+    adler2                                 2.0.0                           512761e0bb2578dd7380c6baaa0f4ce03e84f95e960231d1dec8bf4d7d6e2627 \
+    aho-corasick                           1.1.3                           8e60d3430d3a69478ad0993f19238d2df97c507009a52b3c10addcd7f6bcb916 \
+    anstream                               0.6.18                          8acc5369981196006228e28809f761875c0327210a891e941f4c683b3a99529b \
+    anstyle                                1.0.10                          55cc3b69f167a1ef2e161439aa98aed94e6028e5f9a59be9a6ffb47aef1651f9 \
+    anstyle-parse                          0.2.6                           3b2d16507662817a6a20a9ea92df6652ee4f94f914589377d69f3b21bc5798a9 \
+    anstyle-query                          1.1.2                           79947af37f4177cfead1110013d678905c37501914fba0efea834c3fe9a8d60c \
+    anstyle-wincon                         3.0.6                           2109dbce0e72be3ec00bed26e6a7479ca384ad226efdd66db8fa2e3a38c83125 \
+    ar                                     0.9.0                           d67af77d68a931ecd5cbd8a3b5987d63a1d1d1278f7f6a60ae33db485cdebb69 \
+    async-trait                            0.1.83                          721cae7de5c34fbb2acd27e21e6d2cf7b886dce0c27388d46c4e6c47ea4318dd \
+    atk                                    0.18.0                          b4af014b17dd80e8af9fa689b2d4a211ddba6eb583c1622f35d0cb543f6b17e4 \
+    atk-sys                                0.18.0                          251e0b7d90e33e0ba930891a505a9a35ece37b2dd37a14f3ffc306c13b980009 \
+    atomic-waker                           1.1.2                           1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0 \
+    autocfg                                1.4.0                           ace50bade8e6234aa140d9a2f552bbee1db4d353f69b8217bc503490fc1a9f26 \
+    backtrace                              0.3.74                          8d82cb332cdfaed17ae235a638438ac4d4839913cc2af585c3c6746e8f8bee1a \
+    bitflags                               1.3.2                           bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a \
+    bitflags                               2.10.0                          812e12b5285cc515a9c72a5c1d3b6d46a19dac5acfef5265968c166106e31dd3 \
+    block-buffer                           0.10.4                          3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71 \
+    bstr                                   1.13.0                          1f7dc094d718f2e1c1559ad110e27eeaae14a5465d3d56dd6dbd793079fbd530 \
+    bumpalo                                3.16.0                          79296716171880943b8470b5f8d03aa55eb2e645a4874bdbb28adb49162e012c \
+    bytes                                  1.8.0                           9ac0150caa2ae65ca5bd83f25c7de183dea78d4d366469f148435e2acfbad0da \
+    cairo-rs                               0.18.5                          8ca26ef0159422fb77631dc9d17b102f253b876fe1586b03b803e63a309b4ee2 \
+    cairo-rs                               0.22.11                         62bf7f026ae17fe688938438ec1da2b69f69832f1428a17258f6ee9a7f6e1815 \
+    cairo-sys-rs                           0.18.2                          685c9fa8e590b8b3d678873528d83411db17242a73fccaed827770ea0fedda51 \
+    cairo-sys-rs                           0.22.9                          ee548131103ad8f698c6725669647b9c757b3b66992dd6a026037596417bee21 \
+    cc                                     1.1.37                          40545c26d092346d8a8dab71ee48e7685a7a9cba76e634790c215b41a4a7b4cf \
+    cfg-expr                               0.15.8                          d067ad48b8650848b989a59a86c6c36a995d02d2bf778d45c3c5d57bc2718f02 \
+    cfg-expr                               0.20.11                         edd44d82755fb9210fb10d9daf8dd7e522da0efe1d5f263cffc5db07725663ff \
+    cfg-if                                 1.0.4                           9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801 \
+    cfg_aliases                            0.2.2                           f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527 \
+    clap                                   4.5.20                          b97f376d85a664d5837dbae44bf546e6477a679ff6610010f17276f686d867e8 \
+    clap_builder                           4.5.20                          19bc80abd44e4bed93ca373a0704ccbd1b710dc5749406201bb018272808dc54 \
+    clap_derive                            4.5.18                          4ac6a0c7b1a9e9a5186361f67dfa1b88213572f427fb9ab038efb2bd8c582dab \
+    clap_lex                               0.7.2                           1462739cb27611015575c0c11df5df7601141071f07518d56fcc1be504cbec97 \
+    clipboard-win                          5.4.1                           bde03770d3df201d4fb868f2c9c59e66a3e4e2bd06692a0fe701e7103c7e84d4 \
+    colorchoice                            1.0.3                           5b63caa9aa9397e2d9480a9b13673856c78d8ac123288526c37d7839f2a86990 \
+    console                                0.15.8                          0e1f83fc076bd6dd27517eacdf25fef6c4dfe5f1d7448bafaaf3a26f13b5e4eb \
+    convert_case                           0.10.0                          633458d4ef8c78b72454de2d54fd6ab2e60f9e02be22f3c6104cdc8a4e0fceb9 \
+    cpufeatures                            0.2.14                          608697df725056feaccfa42cffdaeeec3fccc4ffc38358ecd19b243e716a78e0 \
+    crc32fast                              1.4.2                           a97769d94ddab943e4510d138150169a2758b5ef3eb191a9ee688de3e23ef7b3 \
+    crossbeam-channel                      0.5.15                          82b8f8f868b36967f9606790d1903570de9ceaf870a7bf9fbbd3016d636a2cb2 \
+    crossbeam-utils                        0.8.20                          22ec99545bb0ed0ea7bb9b8e1e9122ea386ff8a48c0922e43f36d45ab09e0e80 \
+    crossterm                              0.29.0                          d8b9f2e4c67f833b660cdb0a3523065869fb35570177239812ed4c905aeff87b \
+    crossterm_winapi                       0.9.1                           acdd7c62a3665c7f6830a51635d9ac9b23ed385797f70a83bb8bafe9c572ab2b \
+    crypto-common                          0.1.6                           1bfb12502f3fc46cca1bb51ac28df9d618d813cdc3d2f25b9fe775a34af26bb3 \
+    derive_more                            2.1.1                           d751e9e49156b02b44f9c1815bcb94b984cdcc4396ecc32521c739452808b134 \
+    derive_more-impl                       2.1.1                           799a97264921d8623a957f6c3b9011f3b5492f557bbb7a5a19b7fa6d06ba8dcb \
+    digest                                 0.10.7                          9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292 \
+    document-features                      0.2.12                          d4b8a88685455ed29a21542a33abd9cb6510b6b129abadabdcef0f4c55bc8f61 \
+    elf                                    0.8.0                           55dd888a213fc57e957abf2aa305ee3e8a28dbe05687a251f33b637cd46b0070 \
+    embed-manifest                         1.5.0                           94cdc65b1cf9e871453ce2f86f5aaec24ff2eaa36a1fa3e02e441dddc3613b99 \
+    encode_unicode                         0.3.6                           a357d28ed41a50f9c765dbfe56cbc04a64e53e5fc58ba79fbc34c10ef3df831f \
+    equivalent                             1.0.1                           5443807d6dff69373d433ab9ef5378ad8df50ca6298caf15de6e52e24aaf54d5 \
+    errno                                  0.3.14                          39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb \
+    error-code                             3.3.2                           dea2df4cf52843e0452895c455a1a2cfbb842a1e7329671acf418fdc53ed4c59 \
+    field-offset                           0.3.6                           38e2275cc4e4fc009b0669731a1e5ab7ebf11f469eaede2bab9309a5b4d6057f \
+    filetime                               0.2.25                          35c0522e981e68cbfa8c3f978441a5f34b30b96e146b33cd3359176b50fe8586 \
+    flate2                                 1.1.8                           b375d6465b98090a5f25b1c7703f3859783755aa9a80433b36e0379a3ec2f369 \
+    fnv                                    1.0.7                           3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1 \
+    form_urlencoded                        1.2.1                           e13624c2627564efccf4934284bdd98cbaa14e79b0b5a141218e507b3a823456 \
+    futures                                0.3.31                          65bc07b1a8bc7c85c5f2e110c476c7389b4554ba72af57d8445ea63a576b0876 \
+    futures-channel                        0.3.31                          2dff15bf788c671c1934e366d07e30c1814a8ef514e1af724a602e8a2fbe1b10 \
+    futures-core                           0.3.31                          05f29059c0c2090612e8d742178b0580d2dc940c837851ad723096f87af6663e \
+    futures-executor                       0.3.31                          1e28d1d997f585e54aebc3f97d39e72338912123a67330d723fdbb564d646c9f \
+    futures-io                             0.3.31                          9e5c1b78ca4aae1ac06c48a526a655760685149f0d465d21f37abfe57ce075c6 \
+    futures-macro                          0.3.31                          162ee34ebcb7c64a8abebc059ce0fee27c2262618d7b60ed8faf72fef13c3650 \
+    futures-sink                           0.3.31                          e575fab7d1e0dcb8d0c7bcf9a63ee213816ab51902e6d244a95819acacf1d4f7 \
+    futures-task                           0.3.31                          f90f7dce0722e95104fcb095585910c0977252f286e354b5e3bd38902cd99988 \
+    futures-util                           0.3.31                          9fa08315bb612088cc391249efdc3bc77536f16c91f6cf495e6fbe85b20a4a81 \
+    gdk                                    0.18.0                          f5ba081bdef3b75ebcdbfc953699ed2d7417d6bd853347a42a37d76406a33646 \
+    gdk-pixbuf                             0.18.5                          50e1f5f1b0bfb830d6ccc8066d18db35c487b1b2b1e8589b5dfe9f07e8defaec \
+    gdk-pixbuf                             0.22.11                         aabb44971913eb9f7bf6747f6e88889386007d8ce8cfd1ca2735751b664e7079 \
+    gdk-pixbuf-sys                         0.18.0                          3f9839ea644ed9c97a34d129ad56d38a25e6756f99f3a88e15cd39c20629caf7 \
+    gdk-pixbuf-sys                         0.22.9                          9d5209294ba3775f9b650bf78bfadeba4332089f2329b3e2f6ce0a4957a45bff \
+    gdk-sys                                0.18.0                          31ff856cb3386dae1703a920f803abafcc580e9b5f711ca62ed1620c25b51ff2 \
+    gdk4                                   0.11.5                          e77c579bac9eff8b84c0625d5f533da6d69988c063062fe92c2e955ede8f28eb \
+    gdk4-sys                               0.11.5                          3eff6238a30c1f198fb3c8d3d445fa7faf211d11d9075af0772e6e0ca32ae001 \
+    generic-array                          0.14.7                          85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a \
+    gimli                                  0.31.1                          07e28edb80900c19c28f1072f2e8aeca7fa06b23cd4169cefe1af5aa3260783f \
+    gio                                    0.18.4                          d4fc8f532f87b79cbc51a79748f16a6828fb784be93145a322fa14d06d354c73 \
+    gio                                    0.22.11                         536990682bab3b8bf68a78d298ccae69702a114290b096edf2bec6eb2e4013b3 \
+    gio-sys                                0.18.1                          37566df850baf5e4cb0dfb78af2e4b9898d817ed9263d1090a2df958c64737d2 \
+    gio-sys                                0.22.11                         b9c253490f9a475047f109bf6ccb68c407e9d186b7bfab01849188f4e669e669 \
+    glib                                   0.18.5                          233daaf6e83ae6a12a52055f568f9d7cf4671dabb78ff9560ab6da230ce00ee5 \
+    glib                                   0.22.11                         c9c4cbf1972a07741ae5ce9b23a582a90efc69745fc713f8b037b8d962f604da \
+    glib-macros                            0.18.5                          0bb0228f477c0900c880fd78c8759b95c7636dbd7842707f49e132378aa2acdc \
+    glib-macros                            0.22.11                         d4014e54e2049108c93cf278b64e89f490849402e09b455a25dfa2098cc35093 \
+    glib-sys                               0.18.1                          063ce2eb6a8d0ea93d2bf8ba1957e78dbab6be1c2220dd3daca57d5a9d869898 \
+    glib-sys                               0.22.11                         8b01e8b94529c2698b98f765b887f1e001b76195c1e25d1139aa9336019e745d \
+    gobject-sys                            0.18.0                          0850127b514d1c4a4654ead6dedadb18198999985908e6ffe4436f53c785ce44 \
+    gobject-sys                            0.22.9                          07595c9ba696bd9819cb6a8df39f08078f3dd679508fe052dd558492c2053834 \
+    graphene-rs                            0.22.8                          eb856b9c558971c3f13ab692358926da710b046932a4e087aedcc35b040d7dff \
+    graphene-sys                           0.22.9                          97842c7543828f98aa5583aa54fcda28aa84fa2b0f8c556142177f7bbb638057 \
+    gsk4                                   0.11.5                          eee23d7425c5281ec5a2f40f7b69384aac66c15861d990d248e9d9c9368be464 \
+    gsk4-sys                               0.11.5                          27900c92e47df410bbe43b51818104051e3409da43fb88547a41c0bafddfd39c \
+    gtk                                    0.18.2                          fd56fb197bfc42bd5d2751f4f017d44ff59fbb58140c6b49f9b3b2bdab08506a \
+    gtk-sys                                0.18.0                          771437bf1de2c1c0b496c11505bdf748e26066bbe942dfc8f614c9460f6d7722 \
+    gtk3-macros                            0.18.0                          c6063efb63db582968fb7df72e1ae68aa6360dcfb0a75143f34fc7d616bad75e \
+    gtk4                                   0.11.5                          e0f8226c94dd0b65ba2e8fcd8ff402d380e890f6e5a6488e652a0158e827b9bf \
+    gtk4-macros                            0.11.5                          eb906c98f0b4cc9002594e337e83f40492aa6dca22c97242f13be5b046c5f338 \
+    gtk4-sys                               0.11.5                          bd14af0137f269bdecee73404157d2a852f9651af7d68bd1023d3b8b914a14c3 \
+    h2                                     0.4.6                           524e8ac6999421f49a846c2d4411f337e53497d8ec55d67753beffa43c5d9205 \
+    hashbrown                              0.17.1                          ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a \
+    heck                                   0.4.1                           95505c38b4572b2d910cecb0281560f54b440a19336cbbcb27bf6ce6adc6f5a8 \
+    heck                                   0.5.0                           2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea \
+    hermit-abi                             0.3.9                           d231dfb89cfffdbc30e7fc41579ed6066ad03abda9e567ccafae602b97ec5024 \
+    hex                                    0.4.3                           7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70 \
+    http                                   1.1.0                           21b9ddb458710bc376481b842f5da65cdf31522de232c1ca8146abce2a358258 \
+    http-body                              1.0.1                           1efedce1fb8e6913f23e0c92de8e62cd5b772a67e7b3946df930a62566c93184 \
+    http-body-util                         0.1.2                           793429d76616a256bcb62c2a2ec2bed781c8307e797e2598c50010f2bee2544f \
+    httparse                               1.10.1                          6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87 \
+    httpdate                               1.0.3                           df3b46402a9d5adb4c86a0cf463f42e19994e3ee891101b1841f30a545cb49a9 \
+    httptest                               0.16.4                          a422b4c865d103368628ae1247be6159ad8041f803eb9e2176cf69ad7d13da40 \
+    hyper                                  1.5.0                           bbbff0a806a4728c99295b254c8838933b5b082d75e3cb70c8dab21fdfbcfa9a \
+    hyper-util                             0.1.10                          df2dcfbe0677734ab2f3ffa7fa7bfd4706bfdc1ef393f2ee30184aed67e631b4 \
+    indexmap                               2.14.2                          cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855 \
+    indicatif                              0.17.8                          763a5a8f45087d6bcea4222e7b72c291a054edf80e4ef6efd2a4979878c7bea3 \
+    instant                                0.1.13                          e0242819d153cba4b4b05a5a8f2a7e9bbf97b6055b2a002b395c96b5ff3c0222 \
+    is_terminal_polyfill                   1.70.1                          7943c866cc5cd64cbc25b2e01621d07fa8eb2a1a23160ee81ce38704e97b8ecf \
+    itoa                                   1.0.11                          49f1f14873335454500d59611f1cf4a4b0f786f9ac11f4312a78e4cf2566695b \
+    js-sys                                 0.3.72                          6a88f1bda2bd75b0452a14784937d796722fdebfe50df998aeb3f0b7603019a9 \
+    lazy_static                            1.5.0                           bbd2bcb4c963f2ddae06a2efc7e9f3591312473c50c6685e1f298068316e66fe \
+    libc                                   0.2.180                         bcc35a38544a891a5f7c865aca548a982ccb3b8650a5b06d0fd33a10283c56fc \
+    libm                                   0.1.4                           7fc7aa29613bd6a620df431842069224d8bc9011086b1db4c0e0cd47fa03ec9a \
+    libredox                               0.1.3                           c0ff37bd590ca25063e35af745c343cb7a0271906fb7b37e4813e8f79f00268d \
+    libssh-rs                              0.3.8                           8ac2343ec427a05c0286e26b0b697310689890458189a8f500a6b8739bb004e4 \
+    libssh-rs-sys                          0.2.8                           568b2319d54c0d9094ba4bd1701eae2aedfa3739e18019f0d5c7dc4dc20dc033 \
+    libz-sys                               1.1.20                          d2d16453e800a8cf6dd2fc3eb4bc99b786a9b90c663b8559a5b1a041bf89e472 \
+    linux-raw-sys                          0.4.14                          78b3ae25bc7c8c38cec158d1f2757ee79e9b3740fbc7ccf0e59e4b08d793fa89 \
+    linux-raw-sys                          0.11.0                          df1d3c3b53da64cf5760482273a98e575c651a67eec7f77df96b5b642de8f039 \
+    litrs                                  1.0.0                           11d3d7f243d5c5a8b9bb5d6dd2b1602c0cb0b9db1621bafc7ed66e35ff9fe092 \
+    lock_api                               0.4.12                          07af8b9cdd281b7915f413fa73f29ebd5d55d0d3f0155584dade1ff18cea1b17 \
+    log                                    0.4.29                          5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897 \
+    memchr                                 2.8.3                           cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98 \
+    memoffset                              0.9.1                           488016bfae457b036d996092f6cb448677611ce4449e970ceaf42695203f218a \
+    miniz_oxide                            0.8.9                           1fa76a2c86f704bdb222d66965fb3d63269ce38518b83cb0575fca855ebb6316 \
+    mio                                    1.0.2                           80e04d1dcff3aae0704555fe5fee3bcfaf3d1fdf8a7e521d5b9d2b42acb52cec \
+    native-windows-derive                  1.0.5                           76134ae81020d89d154f619fd2495a2cecad204276b1dc21174b55e4d0975edd \
+    native-windows-gui                     1.0.13                          4f7003a669f68deb6b7c57d74fff4f8e533c44a3f0b297492440ef4ff5a28454 \
+    newline-converter                      0.2.2                           1f71d09d5c87634207f894c6b31b6a2b2c64ea3bdcf71bd5599fdbbe1600c00f \
+    nix                                    0.29.0                          71e2746dc3a24dd78b3cfcb7be93368c6de9963d30f43a6a73998a9cf4b17b46 \
+    num-traits                             0.2.19                          071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841 \
+    number_prefix                          0.4.0                           830b246a0e5f20af87141b25c173cd1b609bd7779a4617d6ec582abaf90870f3 \
+    object                                 0.36.5                          aedf0a2d09c573ed1d8d85b30c119153926a2b36dce0ab28322c09a117a4683e \
+    once_cell                              1.20.2                          1261fe7e33c73b354eab43b1273a57c8f967d0391e80353e51f764ac02cf6775 \
+    openssl-src                            300.4.0+3.4.0                   a709e02f2b4aca747929cca5ed248880847c650233cf8b8cdc48f40aaf4898a6 \
+    openssl-sys                            0.9.117                         b47e7e6bb2c38cd930d25a23b40fa52e068c10e85f3e03a7f5ba5aaca5713695 \
+    pango                                  0.18.3                          7ca27ec1eb0457ab26f3036ea52229edbdb74dee1edd29063f5b9b010e7ebee4 \
+    pango                                  0.22.9                          0b2022dbbd82e1c42bd950a6f1df9b98c796e725dce5ec275e03cbf9772e4efa \
+    pango-sys                              0.18.0                          436737e391a843e5933d6d9aa102cb126d501e815b83601365a948a518555dc5 \
+    pango-sys                              0.22.11                         dd6be7bdb6cde4c49703315c1818a14382ce500dce57179a8d05f1c5efe4955f \
+    parking_lot                            0.12.3                          f1bf18183cf54e8d6059647fc3063646a1801cf30896933ec2311622cc4b9a27 \
+    parking_lot_core                       0.9.10                          1e401f977ab385c9e4e3ab30627d6f26d00e2c73eef317493c4ec6d468726cf8 \
+    path-slash                             0.2.1                           1e91099d4268b0e11973f036e885d652fb0b21fedcf69738c627f94db6a44f42 \
+    pathdiff                               0.2.3                           df94ce210e5bc13cb6651479fa48d14f601d9858cfe0467f43ae157023b938d3 \
+    percent-encoding                       2.3.1                           e3148f5046208a5d56bcfc03053e3ca6334e51da8dfb19b6cdc8b306fae3283e \
+    pin-project-lite                       0.2.15                          915a1e146535de9163f3987b8944ed8cf49a18bb0056bcebcdcece385cece4ff \
+    pin-utils                              0.1.0                           8b870d8c151b6f2fb93e84a13146138f05d02ed11c7e7c54f8826aaaf7c9f184 \
+    pkg-config                             0.3.34                          f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548 \
+    plotters                               0.3.7                           5aeb6f403d7a4911efb1e33402027fc44f29b5bf6def3effcc22d7bb75f2b747 \
+    plotters-backend                       0.3.7                           df42e13c12958a16b3f7f4386b9ab1f3e7933914ecea48da7139435263a4172a \
+    portable-atomic                        1.9.0                           cc9c68a3f6da06753e9335d63e27f6b9754dd1920d941135b7ea8224f141adb2 \
+    proc-macro-crate                       0.1.5                           1d6ea3c4595b96363c13943497db34af4460fb474a95c43f4446ad341b8c9785 \
+    proc-macro-crate                       1.3.1                           7f4c021e1093a56626774e81216a4ce732a735e5bad4868a03f3ed65ca0c3919 \
+    proc-macro-crate                       2.0.2                           b00f26d3400549137f92511a46ac1cd8ce37cb5598a96d382381458b992a5d24 \
+    proc-macro-crate                       3.5.0                           e67ba7e9b2b56446f1d419b1d807906278ffa1a658a8a5d8a39dcb1f5a78614f \
+    proc-macro-error                       1.0.4                           da25490ff9892aab3fcf7c36f08cfb902dd3e71ca0f9f9517bea02a73a5ce38c \
+    proc-macro-error-attr                  1.0.4                           a1be40180e52ecc98ad80b184934baf3d0d29f979574e439af5a55274b35f869 \
+    proc-macro2                            1.0.107                         985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9 \
+    quote                                  1.0.37                          b5b9d34b8991d19d98081b46eacdd8eb58c6f2b201139f7c5f643cc155a633af \
+    redox_syscall                          0.5.7                           9b6dfecf2c74bce2466cabf93f6664d6998a69eb21e39f4207930065b27b771f \
+    regex                                  1.11.1                          b544ef1b4eac5dc2db33ea63606ae9ffcfac26c1416a2806ae0bf5f56b201191 \
+    regex-automata                         0.4.8                           368758f23274712b504848e9d5a6f010445cc8b87a7cdb4d7cbee666c1288da3 \
+    regex-syntax                           0.8.5                           2b15c43186be67a4fd63bee50d0303afffcef381492ebe2c5d87f324e1b8815c \
+    rustc-demangle                         0.1.24                          719b953e2095829ee67db738b3bfa9fa368c94900df327b3f07fe6e794d2fe1f \
+    rustc_version                          0.4.1                           cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92 \
+    rustix                                 0.38.39                         375116bee2be9ed569afe2154ea6a99dfdffd257f533f187498c2a8f5feaf4ee \
+    rustix                                 1.1.3                           146c9e247ccc180c1f61615433868c99f3de3ae256a30a43b49f67c2d9171f34 \
+    rustyline                              15.0.0                          2ee1e066dc922e513bda599c6ccb5f3bb2b0ea5870a579448f2622993f0a9a2f \
+    ryu                                    1.0.18                          f3cb5ba0dc43242ce17de99c180e96db90b235b8a9fdc9543c96d2209116bd9f \
+    same-file                              1.0.6                           93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502 \
+    scopeguard                             1.2.0                           94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49 \
+    semver                                 1.0.23                          61697e0a1c7e512e84a621326239844a24d8207b4669b41bc18b32ea5cbf988b \
+    serde                                  1.0.229                         4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba \
+    serde_core                             1.0.229                         67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48 \
+    serde_derive                           1.0.229                         e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348 \
+    serde_json                             1.0.132                         d726bfaff4b320266d395898905d0eba0345aae23b54aee3a737e260fd46db03 \
+    serde_spanned                          0.6.8                           87607cb1398ed59d48732e575a4c28a7a8ebf2454b964fe3f224f2afc07909e1 \
+    serde_spanned                          1.1.3                           9c187e0a369471c550af028cba56d4f4fa2a489ad28151ae95a4d340a2a8b782 \
+    serde_urlencoded                       0.7.1                           d3491c14715ca2294c4d6a88f15e84739788c1d030eed8c110436aafdaa2f3fd \
+    sha2                                   0.10.8                          793db75ad2bcafc3ffa7c68b215fee268f537982cd901d132f89c6343f3a3dc8 \
+    sha256                                 1.5.0                           18278f6a914fa3070aa316493f7d2ddfb9ac86ebc06fa3b83bffda487e9065b0 \
+    shlex                                  1.3.0                           0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64 \
+    signal-hook                            0.3.17                          8621587d4798caf8eb44879d42e56b9a93ea5dcd315a6487c357130095b62801 \
+    signal-hook-mio                        0.2.4                           34db1a06d485c9142248b7a054f034b349b212551f3dfd19c94d45a754a217cd \
+    signal-hook-registry                   1.4.2                           a9e9e0b4211b72e7b8b6e85c807d36c212bdb33ea8587f7569562a84df5465b1 \
+    simd-adler32                           0.3.8                           e320a6c5ad31d271ad523dcf3ad13e2767ad8b1cb8f047f75a8aeaf8da139da2 \
+    slab                                   0.4.9                           8f92a496fb766b417c996b9c5e57daf2f7ad3b0bebe1ccfca4856390e3d3bb67 \
+    smallvec                               1.16.5                          149309498a5f7334b12ddae0cad8aba81ce785fe91755068867e017cf98fee46 \
+    snailquote                             0.3.1                           ec62a949bda7f15800481a711909f946e1204f2460f89210eaf7f57730f88f86 \
+    socket2                                0.5.7                           ce305eb0b4296696835b71df73eb912e0f1ffd2556a501fcede6e0c50349191c \
+    stretch                                0.3.2                           7b0dc6d20ce137f302edf90f9cd3d278866fd7fb139efca6f246161222ad6d87 \
+    strsim                                 0.11.1                          7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f \
+    syn                                    1.0.109                         72b64191b275b66ffe2469e8af2c1cfe3bafa67b529ead792a6d0160888b4237 \
+    syn                                    2.0.87                          25aa4ce346d03a6dcd68dd8b4010bcb74e54e62c90c573f394c46eae99aba32d \
+    syn                                    3.0.3                           53e9bae58849f64dfa4f5d5ae372c8341f7305f82a3868709269343628b659a3 \
+    system-deps                            6.2.2                           a3e535eb8dded36d55ec13eddacd30dec501792ff23a0b1682c38601b8cf2349 \
+    system-deps                            9.0.1                           db551ad38aac61d5e0343e0eeeb0163be3115c4e23b6a025959570ee0c03c67d \
+    tar                                    0.4.44                          1d863878d212c87a19c1a610eb53bb01fe12951c0501cf5a0d65f724914a667a \
+    target-lexicon                         0.12.16                         61c41af27dd6d1e27b1b16b489db798443478cef1f06a660c96db617ba5de3b1 \
+    target-lexicon                         0.13.5                          adb6935a6f5c20170eeceb1a3835a49e12e19d792f6dd344ccc76a985ca5a6ca \
+    thiserror                              1.0.69                          b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52 \
+    thiserror-impl                         1.0.69                          4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1 \
+    tokio                                  1.41.1                          22cfb5bee7a6a52939ca9224d6ac897bb669134078daa8735560897f69de4d33 \
+    tokio-macros                           2.4.0                           693d596312e88961bc67d7f1f97af8a70227d9f90c31bba5806eec004978d752 \
+    tokio-util                             0.7.12                          61e7c3654c13bcd040d4a03abee2c75b1d14a37b423cf5a813ceae1cc903ec6a \
+    toml                                   0.5.11                          f4f7f0dd8d50a853a531c426359045b1998f04219d88799810762cd4ad314234 \
+    toml                                   0.8.2                           185d8ab0dfbb35cf1399a6344d8484209c088f75f8f68230da55d48d95d43e3d \
+    toml                                   1.2.1+spec-1.1.0                d5755c51863cdac711f1956baf8eb9588e060755f7d3c4c979e70ea1e1f32cd7 \
+    toml_datetime                          0.6.3                           7cda73e2f1397b1262d6dfdcef8aafae14d1de7748d66822d3bfeeb6d03e5e4b \
+    toml_datetime                          1.1.3+spec-1.1.0                173f25c883cd2176a2d8212155638c0a60d484a9d84546d270866f40f56b6e49 \
+    toml_edit                              0.19.15                         1b5bb770da30e5cbfde35a2d7b9b8a2c4b8ef89548a7a6aeab5c9a576e3e7421 \
+    toml_edit                              0.20.2                          396e4d48bbb2b7554c944bde63101b5ae446cff6ec4a24227428f15eb72ef338 \
+    toml_edit                              0.25.19+spec-1.1.0              dd43688c4858d7264ae1cf9a9f874a67c3feb74a883b1cd7bebd6a4ea8307218 \
+    toml_parser                            1.1.5+spec-1.1.0                baa693a8032d7e1cada7d0041e96126df243179ff061456783ac7f12bda4744c \
+    toml_writer                            1.2.0+spec-1.1.0                009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a \
+    tracing                                0.1.40                          c3523ab5a71916ccf420eebdf5521fcef02141234bbc0b8a49f2fdc4544364ef \
+    tracing-core                           0.1.32                          c06d3da6113f116aaee68e4d601191614c9053067f9ab7f6edbcb161237daa54 \
+    typenum                                1.17.0                          42ff0bf0c66b8238c6f3b578df37d0b7848e55df8577b3f74f92a69acceeb825 \
+    unicode-ident                          1.0.13                          e91b56cd4cadaeb79bbf1a5645f6b4f8dc5bde8834ad5894a8db35fda9efa1fe \
+    unicode-segmentation                   1.12.0                          f6ccf251212114b54433ec949fd6a7841275f9ada20dddd2f29e9ceea4501493 \
+    unicode-width                          0.1.14                          7dd6e30e90baa6f72411720665d41d89b9a3d039dc45b8faea1ddd07f617f6af \
+    unicode-width                          0.2.2                           b4ac048d71ede7ee76d585517add45da530660ef4390e49b098733c6e897f254 \
+    unicode_categories                     0.1.1                           39ec24b3121d976906ece63c9daad25b85969647682eee313cb5779fdd69e14e \
+    utf8parse                              0.2.2                           06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821 \
+    vcpkg                                  0.2.15                          accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426 \
+    version-compare                        0.2.0                           852e951cb7832cb45cb1169900d19760cfa39b82bc0ea9c0e5a14ae88411c98b \
+    version_check                          0.9.5                           0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a \
+    walkdir                                2.5.0                           29790946404f91d9c5d06f9874efddea1dc06c5efe94541a7d6863108e3a5e4b \
+    wasi                                   0.11.0+wasi-snapshot-preview1   9c8d87e72b64a3b4db28d11ce29237c246188f4f51057d65a7eab63b7987e423 \
+    wasm-bindgen                           0.2.95                          128d1e363af62632b8eb57219c8fd7877144af57558fb2ef0368d0087bddeb2e \
+    wasm-bindgen-backend                   0.2.95                          cb6dd4d3ca0ddffd1dd1c9c04f94b868c37ff5fac97c30b97cff2d74fce3a358 \
+    wasm-bindgen-macro                     0.2.95                          e79384be7f8f5a9dd5d7167216f022090cf1f9ec128e6e6a482a2cb5c5422c56 \
+    wasm-bindgen-macro-support             0.2.95                          26c6ab57572f7a24a4985830b120de1594465e5d500f24afe89e16b4e833ef68 \
+    wasm-bindgen-shared                    0.2.95                          65fc09f10666a9f147042251e0dda9c18f166ff7de300607007e96bdebc1068d \
+    web-sys                                0.3.72                          f6488b90108c040df0fe62fa815cbdee25124641df01814dd7282749234c6112 \
+    winapi                                 0.3.9                           5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419 \
+    winapi-build                           0.1.1                           2d315eee3b34aca4797b2da6b13ed88266e6d612562a0c46390af8299fc699bc \
+    winapi-i686-pc-windows-gnu             0.4.0                           ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6 \
+    winapi-util                            0.1.9                           cf221c93e13a30d793f7645a0e7762c55d169dbb0a49671918a2319d289b10bb \
+    winapi-x86_64-pc-windows-gnu           0.4.0                           712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f \
+    windows-sys                            0.52.0                          282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d \
+    windows-sys                            0.59.0                          1e38bc4d79ed67fd075bcc251a1c39b32a1776bbe92e5bef1f0bf1f8c531853b \
+    windows-targets                        0.52.6                          9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973 \
+    windows_aarch64_gnullvm                0.52.6                          32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3 \
+    windows_aarch64_msvc                   0.52.6                          09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469 \
+    windows_i686_gnu                       0.52.6                          8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b \
+    windows_i686_gnullvm                   0.52.6                          0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66 \
+    windows_i686_msvc                      0.52.6                          240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66 \
+    windows_x86_64_gnu                     0.52.6                          147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78 \
+    windows_x86_64_gnullvm                 0.52.6                          24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d \
+    windows_x86_64_msvc                    0.52.6                          589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec \
+    winnow                                 0.5.40                          f593a95398737aeed53e489c785df13f3618e41dbcd6718c6addbf1395aa6876 \
+    winnow                                 1.0.5                           8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef \
+    xattr                                  1.3.1                           8da84f1a25939b27f6820d92aed108f83ff920fdf11a7b19366c27c4cda81d4f

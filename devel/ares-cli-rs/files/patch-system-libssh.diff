@@ -1,0 +1,11 @@
+--- common/connection/Cargo.toml.orig
++++ common/connection/Cargo.toml
+@@ -28,7 +28,7 @@
+ httptest = "0.16.3"
+ 
+ [features]
+-default = ["vendored"]
++default = []
+ 
+ # Build libssh and OpenSSL from source on Windows and macOS, so the binaries need
+ # no system libssh and no Homebrew OpenSSL. On Linux this feature changes nothing:
