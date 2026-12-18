@@ -1,0 +1,51 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        8bitbubsy pt2-clone 1.95 v
+github.tarball_from archive
+revision            0
+categories          audio
+license             BSD
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Highly accurate clone of the classic ProTracker 2.3D Amiga tracker.
+long_description    pt2-clone is a highly accurate clone of the classic ProTracker 2.3D \
+                    software for Amiga, with extra features such as MOD/STK/PP/WAV/IFF/AIFF \
+                    loading, a sampler and a configurable audio frequency.
+homepage            https://16-bits.org/pt2.php
+
+checksums           rmd160  a85cb913a90f018d9adc0f006d299a5ca1579050 \
+                    sha256  7255407d69f70812886a7f75d668901d7e1f8ec6c6a549809f77f07923565591 \
+                    size    9119096
+
+depends_lib-append  port:libsdl2
+
+post-patch {
+    # Respect the configured optimisation level.
+    reinplace {/add_compile_options(-O3)/d} ${worksrcpath}/CMakeLists.txt
+}
+
+set app_name        pt2-clone.app
+
+post-destroot {
+    # Use upstream's application bundle template (without its bundled SDL2) around the binary.
+    set template ${worksrcpath}/release/macos/pt2-clone-macos.app/Contents
+    set contents ${destroot}${applications_dir}/${app_name}/Contents
+    xinstall -d ${contents}/MacOS ${contents}/Resources
+    xinstall -m 0644 -W ${template} Info.plist PkgInfo ${contents}/
+    xinstall -m 0644 ${template}/Resources/pt2-clone-macos.icns ${contents}/Resources/
+    reinplace -E "/<key>CFBundle(Short)?Version<\\/key>/{n;s|1\\.0\\.0|${version}|;}" \
+        ${contents}/Info.plist
+    move ${destroot}${prefix}/bin/pt2-clone ${contents}/MacOS/pt2-clone-macos
+    ln -s ${applications_dir}/${app_name}/Contents/MacOS/pt2-clone-macos \
+        ${destroot}${prefix}/bin/pt2-clone
+
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE LICENSES.txt README.md ${docdir}
+    xinstall -m 0644 -W ${worksrcpath}/release effects.txt help.txt keybindings.txt ${docdir}
+    # A template for ~/.config/protracker/protracker.ini.
+    xinstall -m 0644 ${worksrcpath}/release/macos/protracker.ini ${docdir}
+}
