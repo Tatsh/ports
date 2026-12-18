@@ -1,0 +1,48 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        sronsse emux 0.1 v
+github.tarball_from archive
+revision            0
+categories          emulators games
+platforms           darwin linux freebsd
+license             GPL-2
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Cross-platform multi-machine emulator inspired by the Linux kernel.
+long_description    Emux is a cross-platform emulator project with a modular architecture \
+                    inspired by the Linux kernel. It emulates the CHIP-8, Game Boy, NES and Sega \
+                    Master System. Most machines need their BIOS or boot ROM, which are not \
+                    included.
+
+checksums           rmd160  11aa0539772f90b6c43a17a919a836f7337733f3 \
+                    sha256  bbe01993100f7f7c74e8b2bab640addec089b90b3e4cad50778be082bfefca89 \
+                    size    187119
+
+depends_build-append \
+                    port:autoconf \
+                    port:automake \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:libsdl2
+
+post-patch {
+    # Do not build with -Werror.
+    reinplace {s/ -Werror//g} ${worksrcpath}/Makefile.am
+    reinplace {s/ -Werror//} ${worksrcpath}/configure.ac
+}
+
+use_autoreconf      yes
+autoreconf.args     -fvi
+
+# Unprototyped () declarations (e.g. audio_init) are rejected where () means (void) (C23).
+configure.cflags-append \
+                    -std=gnu17
+# The project's include/event.h must win over libevent's event.h in ${prefix}/include.
+configure.cppflags-prepend \
+                    -I${worksrcpath}/include
+
+post-destroot {
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} AUTHORS COPYING NEWS README ${destroot}${prefix}/share/doc/${name}/
+}
