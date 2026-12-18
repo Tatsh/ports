@@ -23,10 +23,10 @@ Signed-off-by: Andrew Udvare <audvare@gmail.com>
  2 files changed, 22 insertions(+), 2 deletions(-)
 
 diff --git CMakeLists.txt CMakeLists.txt
-index 8fe9abbb..0825918c 100644
+index 0c4ec555..6c8ea173 100644
 --- CMakeLists.txt
 +++ CMakeLists.txt
-@@ -332,6 +332,20 @@ if(USE_SYSTEM_CAPSTONE)
+@@ -195,6 +195,20 @@ if(USE_SYSTEM_CAPSTONE)
  	endif()
  endif()
  
@@ -48,7 +48,7 @@ index 8fe9abbb..0825918c 100644
  add_subdirectory(vita3k)
  add_subdirectory(tools/gen-modules)
 diff --git external/CMakeLists.txt external/CMakeLists.txt
-index 5ec54a00..5b82ad7d 100644
+index 9c661ec6..1243152c 100644
 --- external/CMakeLists.txt
 +++ external/CMakeLists.txt
 @@ -22,6 +22,7 @@ function(check_submodules_present)
@@ -59,7 +59,7 @@ index 5ec54a00..5b82ad7d 100644
  	)
  
  	foreach(module ${gitmodules})
-@@ -461,12 +462,17 @@ if(XXH_X86DISPATCH_ALLOW_AVX)
+@@ -501,12 +502,17 @@ if(XXH_X86DISPATCH_ALLOW_AVX)
  	target_compile_definitions(xxhash PRIVATE XXH_X86DISPATCH_ALLOW_AVX)
  endif()
  
@@ -76,7 +76,7 @@ index 5ec54a00..5b82ad7d 100644
  		ON)
 +endif()
 +if(NOT USE_SYSTEM_TRACY AND NOT (CMAKE_BUILD_TYPE STREQUAL "Release"))
- 	option(TRACY_NO_FRAME_IMAGE, ON)
+ 	option(TRACY_NO_FRAME_IMAGE OFF)
  
  	add_library(tracy STATIC tracy/public/TracyClient.cpp)
 -- 

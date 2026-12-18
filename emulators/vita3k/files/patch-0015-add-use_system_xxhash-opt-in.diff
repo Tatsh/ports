@@ -16,10 +16,10 @@ Signed-off-by: Andrew Udvare <audvare@gmail.com>
  2 files changed, 19 insertions(+), 2 deletions(-)
 
 diff --git CMakeLists.txt CMakeLists.txt
-index bd1a9578..84ee8d87 100644
+index c0594d4b..e7dee201 100644
 --- CMakeLists.txt
 +++ CMakeLists.txt
-@@ -387,6 +387,20 @@ if(USE_SYSTEM_SPDLOG)
+@@ -248,6 +248,20 @@ if(USE_SYSTEM_SPDLOG)
  	endif()
  endif()
  
@@ -41,7 +41,7 @@ index bd1a9578..84ee8d87 100644
  add_subdirectory(vita3k)
  add_subdirectory(tools/gen-modules)
 diff --git external/CMakeLists.txt external/CMakeLists.txt
-index a90a0cad..cb5397e6 100644
+index 784963d6..f2d8339b 100644
 --- external/CMakeLists.txt
 +++ external/CMakeLists.txt
 @@ -25,6 +25,7 @@ function(check_submodules_present)
@@ -52,7 +52,7 @@ index a90a0cad..cb5397e6 100644
  		"USE_SYSTEM_YAML_CPP:external/yaml-cpp"
  	)
  
-@@ -466,8 +467,10 @@ option(XXH_X86DISPATCH_ALLOW_AVX "Allow building XXH3 with AVX even if it crashe
+@@ -506,8 +507,10 @@ option(XXH_X86DISPATCH_ALLOW_AVX "Allow building XXH3 with AVX even if it crashe
  if((NOT APPLE) AND (ARCHITECTURE STREQUAL "x86_64"))
  	set(DISPATCH 1)
  endif()

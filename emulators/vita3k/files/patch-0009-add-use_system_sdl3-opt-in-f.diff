@@ -29,11 +29,11 @@ Signed-off-by: Andrew Udvare <audvare@gmail.com>
  2 files changed, 28 insertions(+), 1 deletion(-)
 
 diff --git CMakeLists.txt CMakeLists.txt
-index a19253f0..15a5b397 100644
+index 5a3611f5..b35bc00f 100644
 --- CMakeLists.txt
 +++ CMakeLists.txt
-@@ -294,6 +294,30 @@ if (${BUILD_APPIMAGE})
- 	endif()
+@@ -157,6 +157,30 @@ if(CMAKE_GENERATOR MATCHES "Visual Studio" AND (CMAKE_C_COMPILER_ID MATCHES "MSV
+ 	string(APPEND CMAKE_CXX_FLAGS " /MP")
  endif()
  
 +# Resolve the SDL3 system-libs opt-in at the root level so the imported
@@ -64,7 +64,7 @@ index a19253f0..15a5b397 100644
  add_subdirectory(vita3k)
  add_subdirectory(tools/gen-modules)
 diff --git external/CMakeLists.txt external/CMakeLists.txt
-index f7697a7a..6db384f6 100644
+index 3f29d41f..1f2fd4d7 100644
 --- external/CMakeLists.txt
 +++ external/CMakeLists.txt
 @@ -19,6 +19,7 @@ function(check_submodules_present)
@@ -75,17 +75,15 @@ index f7697a7a..6db384f6 100644
  		"USE_SYSTEM_STB:external/stb"
  	)
  
-@@ -132,7 +133,9 @@ target_include_directories(imgui PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/imgui"
- add_library(miniz STATIC miniz/miniz.c miniz/miniz.h)
- target_include_directories(miniz PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/miniz")
+@@ -139,7 +140,7 @@ add_library(7zip STATIC
+ target_include_directories(7zip PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/7zip/C")
+ target_compile_definitions(7zip PRIVATE Z7_ST)
  
--add_subdirectory(sdl)
-+if(NOT USE_SYSTEM_SDL3)
-+	add_subdirectory(sdl)
-+endif()
+-if(NOT VITA3K_USE_SYSTEM_SDL)
++if(NOT VITA3K_USE_SYSTEM_SDL AND NOT USE_SYSTEM_SDL3)
+ 	add_subdirectory(sdl)
+ endif()
  
- # Cubeb setup, from https://github.com/RPCS3/rpcs3/blob/master/3rdparty/cubeb/CMakeLists.txt
- set(BUILD_SHARED_LIBS FALSE CACHE BOOL "Don't build shared libs")
 -- 
 2.54.0
 

@@ -28,7 +28,7 @@ Signed-off-by: Andrew Udvare <audvare@gmail.com>
  1 file changed, 15 insertions(+)
 
 diff --git CMakeLists.txt CMakeLists.txt
-index 352ef0ad..1c7da0f9 100644
+index 5eb0ee76..714bbdc6 100644
 --- CMakeLists.txt
 +++ CMakeLists.txt
 @@ -9,6 +9,23 @@ endif()

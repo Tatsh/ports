@@ -22,10 +22,10 @@ Signed-off-by: Andrew Udvare <audvare@gmail.com>
  2 files changed, 28 insertions(+), 11 deletions(-)
 
 diff --git CMakeLists.txt CMakeLists.txt
-index 84ee8d87..352ef0ad 100644
+index e7dee201..5eb0ee76 100644
 --- CMakeLists.txt
 +++ CMakeLists.txt
-@@ -401,6 +401,18 @@ if(USE_SYSTEM_XXHASH)
+@@ -262,6 +262,18 @@ if(USE_SYSTEM_XXHASH)
  	endif()
  endif()
  
@@ -45,7 +45,7 @@ index 84ee8d87..352ef0ad 100644
  add_subdirectory(vita3k)
  add_subdirectory(tools/gen-modules)
 diff --git external/CMakeLists.txt external/CMakeLists.txt
-index 642f6d26..d967c43e 100644
+index 1ea0c7a3..ec8cb882 100644
 --- external/CMakeLists.txt
 +++ external/CMakeLists.txt
 @@ -18,6 +18,7 @@ function(check_submodules_present)
@@ -56,7 +56,7 @@ index 642f6d26..d967c43e 100644
  		"USE_SYSTEM_FFMPEG:external/ffmpeg"
  		"USE_SYSTEM_FMT:external/fmt"
  		"USE_SYSTEM_NFDE:external/nativefiledialog-extended"
-@@ -157,18 +158,22 @@ set(BUNDLE_SPEEX TRUE CACHE BOOL "Bundle the speex library")
+@@ -164,18 +165,22 @@ set(BUNDLE_SPEEX TRUE CACHE BOOL "Bundle the speex library")
  set(LAZY_LOAD_LIBS TRUE CACHE BOOL "Lazily load shared libraries")
  set(USE_SANITIZERS FALSE CACHE BOOL "Dont't use sanitizers")
  
@@ -89,7 +89,7 @@ index 642f6d26..d967c43e 100644
 +endif()
  
  if(ANDROID)
- 	add_subdirectory(libadrenotools)
+ 	if(ARCHITECTURE STREQUAL "arm64")
 -- 
 2.54.0
 

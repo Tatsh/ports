@@ -26,10 +26,10 @@ Signed-off-by: Andrew Udvare <audvare@gmail.com>
  1 file changed, 6 insertions(+)
 
 diff --git external/CMakeLists.txt external/CMakeLists.txt
-index d967c43e..b6d28a9e 100644
+index ec8cb882..8705ab70 100644
 --- external/CMakeLists.txt
 +++ external/CMakeLists.txt
-@@ -190,6 +190,12 @@ endif()
+@@ -206,6 +206,12 @@ set(CMAKE_DISABLE_FIND_PACKAGE_xbyak ON)
  set(DYNARMIC_TESTS OFF CACHE BOOL "")
  set(DYNARMIC_NO_BUNDLED_FMT ON CACHE BOOL "")
  set(DYNARMIC_FRONTENDS "A32" CACHE STRING "")

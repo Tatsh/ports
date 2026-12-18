@@ -17,10 +17,10 @@ Signed-off-by: Andrew Udvare <audvare@gmail.com>
  2 files changed, 14 insertions(+), 1 deletion(-)
 
 diff --git CMakeLists.txt CMakeLists.txt
-index 0825918c..3437131c 100644
+index 6c8ea173..1802dc4f 100644
 --- CMakeLists.txt
 +++ CMakeLists.txt
-@@ -348,6 +348,16 @@ if(USE_SYSTEM_TRACY)
+@@ -209,6 +209,16 @@ if(USE_SYSTEM_TRACY)
  	endif()
  endif()
  
@@ -38,7 +38,7 @@ index 0825918c..3437131c 100644
  add_subdirectory(vita3k)
  add_subdirectory(tools/gen-modules)
 diff --git external/CMakeLists.txt external/CMakeLists.txt
-index 5b82ad7d..5aaa1150 100644
+index 1243152c..968cb83f 100644
 --- external/CMakeLists.txt
 +++ external/CMakeLists.txt
 @@ -20,6 +20,7 @@ function(check_submodules_present)
@@ -49,7 +49,7 @@ index 5b82ad7d..5aaa1150 100644
  		"USE_SYSTEM_SDL3:external/sdl"
  		"USE_SYSTEM_STB:external/stb"
  		"USE_SYSTEM_TRACY:external/tracy"
-@@ -269,7 +270,9 @@ target_include_directories(dlmalloc PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/dlmalloc
+@@ -288,7 +289,9 @@ target_include_directories(dlmalloc PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/dlmalloc
  target_compile_definitions(dlmalloc PUBLIC ONLY_MSPACES=1)
  target_compile_definitions(dlmalloc PUBLIC USE_LOCK=0)
  

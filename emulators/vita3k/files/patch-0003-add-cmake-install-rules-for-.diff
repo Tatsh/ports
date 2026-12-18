@@ -26,12 +26,12 @@ Signed-off-by: Andrew Udvare <audvare@gmail.com>
  1 file changed, 31 insertions(+)
 
 diff --git vita3k/CMakeLists.txt vita3k/CMakeLists.txt
-index e8aa40a7..56656b49 100644
+index a364b3c1..5cf3ca55 100644
 --- vita3k/CMakeLists.txt
 +++ vita3k/CMakeLists.txt
-@@ -187,6 +187,39 @@ set_target_properties(vita3k PROPERTIES OUTPUT_NAME Vita3K
- 	LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib"
- 	RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+@@ -196,6 +196,39 @@ if(NOT ANDROID)
+ 		RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+ endif()
  
 +# System-wide install layout for FHS-style packaging (Linux distributions,
 +# Gentoo overlays, AppImage builds, etc.). Files land in conventional XDG
@@ -67,8 +67,8 @@ index e8aa40a7..56656b49 100644
 +endif()
 +
  if(APPLE)
- 	add_custom_command(
- 		OUTPUT Vita3K.icns
+ 	set(VITA3K_APPLE_ICON "${CMAKE_SOURCE_DIR}/dist/image/Vita3K.icon")
+ 	set(VITA3K_ICON_SVG "${CMAKE_CURRENT_SOURCE_DIR}/${VITA3K_APP_ID}.svg")
 -- 
 2.54.0
 

@@ -1,12 +1,9 @@
 diff --git CMakeLists.txt CMakeLists.txt
-index a8223cda..08f44296 100644
+index 714bbdc6..6a4737b6 100644
 --- CMakeLists.txt
 +++ CMakeLists.txt
-@@ -186,9 +186,17 @@ if(USE_SYSTEM_SDL3)
- 	endif()
- endif()
+@@ -200,7 +200,14 @@ endif()
  
-+option(USE_SYSTEM_MOLTENVK "Use the system-installed MoltenVK instead of downloading it (macOS)" OFF)
  option(USE_SYSTEM_CAPSTONE "Use the system-installed Capstone library instead of the bundled submodule" OFF)
  if(USE_SYSTEM_CAPSTONE)
 -	find_package(capstone CONFIG REQUIRED)
@@ -22,28 +19,26 @@ index a8223cda..08f44296 100644
  		set_target_properties(capstone::capstone_shared PROPERTIES IMPORTED_GLOBAL TRUE)
  	endif()
 diff --git external/CMakeLists.txt external/CMakeLists.txt
-index 000cf7b1..decf7d70 100644
+index 8705ab70..77f84980 100644
 --- external/CMakeLists.txt
 +++ external/CMakeLists.txt
-@@ -293,7 +293,12 @@ target_include_directories(CLI11 INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/cli11")
- 
- add_library(vulkan INTERFACE)
- target_include_directories(vulkan INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/VulkanMemoryAllocator-Hpp/Vulkan-Headers/include")
--if(APPLE)
-+if(APPLE AND USE_SYSTEM_MOLTENVK)
-+	# The MoltenVK headers from the system; the Vulkan loader finds the system MoltenVK at run time.
-+	find_path(MOLTENVK_INCLUDE_DIR MoltenVK/mvk_vulkan.h REQUIRED)
-+	target_include_directories(vulkan INTERFACE "${MOLTENVK_INCLUDE_DIR}")
-+	set(MOLTENVK_DYLIB "" PARENT_SCOPE)
-+elseif(APPLE)
- 	if(NOT EXISTS "${CMAKE_BINARY_DIR}/external/MoltenVK-macos.tar")
- 		message(STATUS "Downloading MoltenVK...")
- 		file(DOWNLOAD https://github.com/KhronosGroup/MoltenVK/releases/download/v1.4.1/MoltenVK-macos.tar
+@@ -320,9 +320,9 @@ target_include_directories(vulkan INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/VulkanM
+ if(APPLE)
+ 	if(VITA3K_USE_SYSTEM_MOLTENVK)
+ 		find_path(MOLTENVK_INCLUDE_DIR MoltenVK/mvk_vulkan.h REQUIRED)
+-		find_library(MOLTENVK_LIBRARY MoltenVK REQUIRED)
+ 		target_include_directories(vulkan INTERFACE "${MOLTENVK_INCLUDE_DIR}")
+-		set(MOLTENVK_DYLIB "${MOLTENVK_LIBRARY}" PARENT_SCOPE)
++		# The Vulkan loader finds the system MoltenVK at run time; do not copy it into the bundle.
++		set(MOLTENVK_DYLIB "" PARENT_SCOPE)
+ 	else()
+ 		if(NOT EXISTS "${CMAKE_BINARY_DIR}/external/MoltenVK-macos.tar")
+ 			message(STATUS "Downloading MoltenVK...")
 diff --git vita3k/CMakeLists.txt vita3k/CMakeLists.txt
-index 5c5110e1..697b4047 100644
+index 5cf3ca55..d6b169bc 100644
 --- vita3k/CMakeLists.txt
 +++ vita3k/CMakeLists.txt
-@@ -407,11 +407,14 @@ if(APPLE)
+@@ -342,11 +342,14 @@ if(APPLE)
  	set(MACOSX_BUNDLE_BUNDLE_NAME "Vita3K")
  
  	message(STATUS "MoltenVK dylib path: ${MOLTENVK_DYLIB}")

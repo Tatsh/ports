@@ -4,13 +4,13 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 
-github.setup        Vita3K Vita3K f0a191cccaffec18a148a6431d52b42a883be11d
+github.setup        Vita3K Vita3K 8b94d7fd70aa057d588ad568d57eb8702c1247d1
 github.tarball_from archive
 name                vita3k
-version             20261118
+version             20261218
 revision            0
 categories          emulators games
-license             GPL-2+
+license             GPL-2+ LGPL-2.1+
 maintainers         {gmail.com:audvare @Tatsh} openmaintainer
 description         Experimental PlayStation Vita emulator.
 long_description    Vita3K is an experimental PlayStation Vita emulator, with a Qt interface and a \
@@ -19,14 +19,18 @@ homepage            https://vita3k.org
 supported_archs     x86_64 arm64
 platforms           {darwin >= 22}
 
-checksums           Vita3K-f0a191cccaffec18a148a6431d52b42a883be11d.tar.gz \
-                    rmd160  c82c866641dc9fa98bc334de45645205868b94b1 \
-                    sha256  cc8663e659b9421b58b1cd8eb7f9992e58f59f18ad7318e84b9927c18deadff7 \
-                    size    5907702 \
-                    LibAtrac9-82767fe38823c32536726ea798f392b0b49e66b9.tar.gz \
-                    rmd160  601e2fdf3ec769dba715d7735ae8d28f976be00c \
-                    sha256  cc626f59e4b778f9684fc39afe9147ce1adf158c4fb7eeeb456ba1a14f597f23 \
-                    size    65075 \
+checksums           Vita3K-8b94d7fd70aa057d588ad568d57eb8702c1247d1.tar.gz \
+                    rmd160  22b7922ae876818628ab95c3262ca23b460d79db \
+                    sha256  0eda3f19365aef902b390a40688207b11993eb7ff3e5ef539ae08fcdd4e0dab9 \
+                    size    6108011 \
+                    7zip-d3296e39e1f1f92c7b41c0c3848e65640428d42d.tar.gz \
+                    rmd160  face5d59b0ab30a2a11de1e6e0c4b387a1679860 \
+                    sha256  adef737a73a2668d26c0733e496e1600662af2a8779e084e6475a0162e012576 \
+                    size    2271568 \
+                    LibAtrac9-45cd71243a167ec5795f783cfac50df1357382b8.tar.gz \
+                    rmd160  4b6b554dc8234e1d3adbcb780631a068b1b91e9f \
+                    sha256  b294d87f80011d591d9cab144672c666e44e879f611f046e4ec0383116cff6c7 \
+                    size    65301 \
                     SPIRV-Cross-d8e3e2b141b8c8a167b2e3984736a6baacff316c.tar.gz \
                     rmd160  de9b81d47e956add714ad9624ce32fd9f56bdb5e \
                     sha256  18e4abb4ae97451c3d90bb23eb1c22859c8ef08bd5d8d3ec09e035846bbf6556 \
@@ -55,10 +59,10 @@ checksums           Vita3K-f0a191cccaffec18a148a6431d52b42a883be11d.tar.gz \
                     rmd160  8f2b29e103ea184fc1073ce720820b6e0f9fed00 \
                     sha256  ce07da2ef62a28d6fdd7211057e8794400ae1697b35981c6375c5bc2b8383b31 \
                     size    62875 \
-                    dynarmic-86458a0bd369d63ba4c2ef812cacbb6c9080c065.tar.gz \
-                    rmd160  895c37763fbc8f8359e2d29bfac477bbf77e28d1 \
-                    sha256  660fe8b77f41599635253374b210133783a7c8f0e566b4053ac427bbdf5dd720 \
-                    size    3964614 \
+                    dynarmic-dfa9202165da24c4ec93f5623f6d87e6f22bcd50.tar.gz \
+                    rmd160  efc5208dadcbafd458e55977e30c3bba01e29f2f \
+                    sha256  ad64838de196a684b7bedbfe71b20e9b934115da86ac0d934e7210fa9dc8096c \
+                    size    3966121 \
                     glslang-fc9889c889561c5882e83819dcaffef5ed45529b.tar.gz \
                     rmd160  96f590b7b14ffd5151bb2e4c476193145cc32fdb \
                     sha256  d73a9ac1cf94ef36163ee81ad53308abf3abdfe1e2aad4d51b364baa1e68d8a9 \
@@ -119,7 +123,8 @@ checksums           Vita3K-f0a191cccaffec18a148a6431d52b42a883be11d.tar.gz \
 # Bundled submodules as path, owner/repo and commit, parents before their children. The rest
 # come from MacPorts.
 set submodules {
-    external/LibAtrac9                                      Vita3K/LibAtrac9                 82767fe38823c32536726ea798f392b0b49e66b9
+    external/7zip                                           ip7z/7zip                        d3296e39e1f1f92c7b41c0c3848e65640428d42d
+    external/LibAtrac9                                      Vita3K/LibAtrac9                 45cd71243a167ec5795f783cfac50df1357382b8
     external/SPIRV-Cross                                    KhronosGroup/SPIRV-Cross         d8e3e2b141b8c8a167b2e3984736a6baacff316c
     external/VulkanMemoryAllocator-Hpp                      YaaZ/VulkanMemoryAllocator-Hpp   3843082eaa6a6f67e6780715fcd602fc81942c9c
     external/VulkanMemoryAllocator-Hpp/Vulkan-Headers       KhronosGroup/Vulkan-Headers      19725e4d48082fe78e26622b15d3080ccd54112b
@@ -127,7 +132,7 @@ set submodules {
     external/concurrentqueue                                cameron314/concurrentqueue       9afb99746f0f5fc94ac8aef737053ae0481ba8d1
     external/dirent                                         tronkko/dirent                   31db6474b5231c180bd4618c8c90e43af50c86d0
     external/dlmalloc                                       Vita3K/dlmalloc                  e98f4ee160380d7c39dc1f04e7488bcf0770d391
-    external/dynarmic                                       Vita3K/dynarmic                  86458a0bd369d63ba4c2ef812cacbb6c9080c065
+    external/dynarmic                                       Vita3K/dynarmic                  dfa9202165da24c4ec93f5623f6d87e6f22bcd50
     external/glslang                                        KhronosGroup/glslang             fc9889c889561c5882e83819dcaffef5ed45529b
     external/googletest                                     google/googletest                52eb8108c5bdec04579160ae17225d66034bd723
     external/libadrenotools                                 bylaws/libadrenotools            8fae8ce254dfc1344527e05301e43f37dea2df80
@@ -243,7 +248,7 @@ configure.args-append \
                     -DUSE_SYSTEM_CUBEB=ON \
                     -DUSE_SYSTEM_FFMPEG=ON \
                     -DUSE_SYSTEM_FMT=ON \
-                    -DUSE_SYSTEM_MOLTENVK=ON \
+                    -DVITA3K_USE_SYSTEM_MOLTENVK=ON \
                     -DUSE_SYSTEM_NFDE=ON \
                     -DUSE_SYSTEM_PUGIXML=ON \
                     -DUSE_SYSTEM_SDL3=ON \

@@ -19,7 +19,7 @@ Signed-off-by: Andrew Udvare <audvare@gmail.com>
  1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git external/CMakeLists.txt external/CMakeLists.txt
-index aa05ff76..e10573b4 100644
+index 41c8a979..8fbfa50a 100644
 --- external/CMakeLists.txt
 +++ external/CMakeLists.txt
 @@ -82,8 +82,15 @@ add_subdirectory(spdlog EXCLUDE_FROM_ALL)

@@ -20,10 +20,10 @@ Signed-off-by: Andrew Udvare <audvare@gmail.com>
  2 files changed, 19 insertions(+), 1 deletion(-)
 
 diff --git CMakeLists.txt CMakeLists.txt
-index 3437131c..317c7fb0 100644
+index 1802dc4f..fb0698bc 100644
 --- CMakeLists.txt
 +++ CMakeLists.txt
-@@ -358,6 +358,21 @@ if(USE_SYSTEM_PUGIXML)
+@@ -219,6 +219,21 @@ if(USE_SYSTEM_PUGIXML)
  	endforeach()
  endif()
  
@@ -46,7 +46,7 @@ index 3437131c..317c7fb0 100644
  add_subdirectory(vita3k)
  add_subdirectory(tools/gen-modules)
 diff --git external/CMakeLists.txt external/CMakeLists.txt
-index 5aaa1150..9d7b80ff 100644
+index 968cb83f..4696b145 100644
 --- external/CMakeLists.txt
 +++ external/CMakeLists.txt
 @@ -24,6 +24,7 @@ function(check_submodules_present)
@@ -57,8 +57,7 @@ index 5aaa1150..9d7b80ff 100644
  	)
  
  	foreach(module ${gitmodules})
-@@ -194,8 +195,10 @@ target_include_directories(vita-toolchain INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}
- 
+@@ -211,7 +212,9 @@ target_include_directories(vita-toolchain INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}
  option(YAML_CPP_BUILD_TOOLS "Enable parse tools" OFF)
  option(YAML_CPP_BUILD_CONTRIB "Enable contrib stuff in library" OFF)
  option(BUILD_TESTING "Build tests" OFF)

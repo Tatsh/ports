@@ -19,10 +19,10 @@ Signed-off-by: Andrew Udvare <audvare@gmail.com>
  2 files changed, 18 insertions(+), 1 deletion(-)
 
 diff --git CMakeLists.txt CMakeLists.txt
-index 15a5b397..8fe9abbb 100644
+index b35bc00f..0c4ec555 100644
 --- CMakeLists.txt
 +++ CMakeLists.txt
-@@ -318,6 +318,20 @@ if(USE_SYSTEM_SDL3)
+@@ -181,6 +181,20 @@ if(USE_SYSTEM_SDL3)
  	endif()
  endif()
  
@@ -44,7 +44,7 @@ index 15a5b397..8fe9abbb 100644
  add_subdirectory(vita3k)
  add_subdirectory(tools/gen-modules)
 diff --git external/CMakeLists.txt external/CMakeLists.txt
-index 6db384f6..5ec54a00 100644
+index 1f2fd4d7..9c661ec6 100644
 --- external/CMakeLists.txt
 +++ external/CMakeLists.txt
 @@ -17,6 +17,7 @@ function(check_submodules_present)

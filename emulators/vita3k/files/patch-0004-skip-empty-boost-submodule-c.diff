@@ -15,7 +15,7 @@ Signed-off-by: Andrew Udvare <audvare@gmail.com>
  1 file changed, 24 insertions(+)
 
 diff --git external/CMakeLists.txt external/CMakeLists.txt
-index 4404d314..dc4c378a 100644
+index fc288611..9e941e4e 100644
 --- external/CMakeLists.txt
 +++ external/CMakeLists.txt
 @@ -11,10 +11,34 @@ function(check_submodules_present)

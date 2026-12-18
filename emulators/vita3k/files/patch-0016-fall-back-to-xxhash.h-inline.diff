@@ -18,11 +18,11 @@ Signed-off-by: Andrew Udvare <audvare@gmail.com>
  2 files changed, 7 insertions(+), 2 deletions(-)
 
 diff --git vita3k/modules/SceGxm/SceGxm.cpp vita3k/modules/SceGxm/SceGxm.cpp
-index ac1b4b10..cc2b7f08 100644
+index 60584721..c4056dfb 100644
 --- vita3k/modules/SceGxm/SceGxm.cpp
 +++ vita3k/modules/SceGxm/SceGxm.cpp
-@@ -22,7 +22,9 @@
- 
+@@ -29,7 +29,9 @@
+ #include <span>
  #include <stack>
  #include <string_view>
 -#if defined(__x86_64__) && !defined(__APPLE__)
@@ -33,10 +33,10 @@ index ac1b4b10..cc2b7f08 100644
  #else
  #define XXH_INLINE_ALL
 diff --git vita3k/renderer/src/texture/cache.cpp vita3k/renderer/src/texture/cache.cpp
-index 300593b3..91bb1c81 100644
+index 6bec60ef..8145ae4b 100644
 --- vita3k/renderer/src/texture/cache.cpp
 +++ vita3k/renderer/src/texture/cache.cpp
-@@ -29,7 +29,10 @@
+@@ -28,7 +28,10 @@
  #include <algorithm>
  #include <cstring>
  #include <numeric>
