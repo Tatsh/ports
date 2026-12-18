@@ -1,0 +1,53 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           java 1.0
+
+name                android-build-tools
+version             37
+# The SDK names the directory with the full revision (37 -> 37.0.0, 36.1 -> 36.1.0).
+set sdk_version     [join [lrange [concat [split ${version} .] 0 0] 0 2] .]
+revision            0
+categories          java devel
+installs_libs       no
+platforms           {darwin >= 20}
+supported_archs     x86_64 arm64
+# Different files are covered by different licenses; see NOTICE.txt.
+license             Apache-2 BSD MIT NCSA
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Build-Tools for the Google Android SDK (aapt2, apksigner, d8, zipalign).
+long_description    The Android SDK Build-Tools, as Google ships them for macOS (universal \
+                    binaries): aapt, aapt2, aidl, apksigner, d8, dexdump, zipalign and the \
+                    linkers. They are installed in the SDK layout used by \
+                    android-platform-tools, under \
+                    ${prefix}/share/java/android-sdk-macosx/build-tools/${sdk_version}.
+homepage            https://developer.android.com/tools/releases/build-tools
+
+master_sites        https://dl.google.com/android/repository/
+distname            build-tools_r${version}_macosx
+use_zip             yes
+worksrcdir          android-[join [lrange [split ${sdk_version} .] 0 1] .]
+
+checksums           rmd160  69ba8dc0b7be6af74ef33e7e0c7c6cc04d761f5d \
+                    sha256  b5b1ac529028a49f11b596b89d9b34252e0f39388ee7dbd16ae3110f1c9c5722 \
+                    size    81933386
+
+# apksigner and d8 are Java programs (d8 needs Java 11).
+java.version        11+
+java.fallback       openjdk21
+
+use_configure       no
+build {}
+
+destroot {
+    set sdk_dir ${prefix}/share/java/android-sdk-macosx
+    xinstall -d ${destroot}${sdk_dir}/build-tools
+    copy ${worksrcpath} ${destroot}${sdk_dir}/build-tools/${sdk_version}
+    foreach bin {aapt aapt2 apksigner d8 dexdump zipalign} {
+        ln -s ${sdk_dir}/build-tools/${sdk_version}/${bin} ${destroot}${prefix}/bin/${bin}
+    }
+}
+
+livecheck.type      regex
+livecheck.url       https://dl.google.com/android/repository/repository2-3.xml
+livecheck.regex     {build-tools_r([0-9.]+)_macosx\.zip}
