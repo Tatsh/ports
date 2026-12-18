@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           nodejs 1.0
 
 name                ts-json-schema-generator
-version             2.9.0
+version             2.10.0
 revision            0
 
 license             MIT
@@ -12,8 +12,8 @@ description         Generate JSON Schema from TypeScript types.
 long_description    {*}${description}
 homepage            https://github.com/vega/ts-json-schema-generator
 
-checksums           rmd160  8c5ceea478304d469b32b5ebda1465b91b7197b8 \
-                    sha256  4698a0dcc8f1f0710cd2915586b8e19d36c3f43ab41b2b966b678342a191d60e \
-                    size    3306360
+checksums           rmd160  5b243ab1a84ffbadd383384e97207172a5ed27a1 \
+                    sha256  51cfbb70cfa442a0c1b25dd675d253551971802ff06c8e0635beac8d098a52ce \
+                    size    2649988
 
 nodejs.bins         {ts-json-schema-generator node_modules/ts-json-schema-generator/bin/ts-json-schema-generator.js}
