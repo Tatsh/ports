@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 
-github.setup        superg redumper 773 b
+github.setup        superg redumper 780 b
 github.tarball_from archive
 categories          sysutils
 platforms           darwin
@@ -13,9 +13,9 @@ maintainers         {gmail.com:audvare @Tatsh} openmaintainer
 description         Low level CD and DVD dumper utility.
 long_description    ${description}
 
-checksums           rmd160  8d56f80f732a45f9855f923ae5c7525cccb1995d \
-                    sha256  6f096cbc5fd9fd3f227b1f0536e5ebdf88c1dddada40605ca887f6b69fac2bf1 \
-                    size    261715
+checksums           rmd160  6f7bfb4ee0697a56b8ab03d0fee38d85236363f9 \
+                    sha256  869ce1be8d01fc297f3f564cad5b9d462e9cbabc8f8b6f646be7f81da8b083af \
+                    size    282701
 
 depends_build-append port:ninja
 
@@ -50,5 +50,5 @@ destroot {
 }
 
 livecheck.type      regex
-livecheck.url       https://github.com/superg/redumper/tags
-livecheck.regex     {tags/b([0-9]+)"}
+livecheck.url       ${github.homepage}/releases/latest
+livecheck.regex     {releases/tag/b([0-9]+)\"}
