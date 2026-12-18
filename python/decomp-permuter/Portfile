@@ -1,0 +1,67 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        simonlindholm decomp-permuter 860b6d95b5350c2677c89b0c195c7bf3bb6bad0b
+version             20261110
+revision            0
+categories          python devel games
+platforms           any
+supported_archs     noarch
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Randomly permutes C source to match a target binary, for decompilation.
+long_description    Tool that automatically permutes C files to better match a target binary, \
+                    for use in matching decompilation projects. Also includes the permuter@home \
+                    client.
+homepage            https://github.com/simonlindholm/decomp-permuter
+github.tarball_from archive
+
+checksums           rmd160  c5e0cfeb7ee09dbe3d74ff44fd0a62c0e983037f \
+                    sha256  c2b017467ea8835f88c313ec32627923af481b1b85aa4d6b1b026fbfe84bee22 \
+                    size    2870933
+
+# py-levenshtein has no Python 3.15 subport yet.
+set py_ver          314
+set py_branch       3.14
+
+depends_lib         port:python${py_ver} \
+                    port:py${py_ver}-levenshtein \
+                    port:py${py_ver}-pynacl \
+                    port:py${py_ver}-tomli-w
+
+# Use the standard library tomllib and tomli_w instead of the unmaintained toml package.
+patchfiles          patch-tomllib.diff
+
+use_configure       no
+
+build {}
+
+# No build system; the scripts import their sibling src package and read default_weights.toml
+# relative to it, so install the tree together and launch each script from there.
+set sharedir        ${prefix}/share/${name}
+
+destroot {
+    xinstall -d ${destroot}${sharedir}
+    foreach item {src perm_pycparser default_weights.toml prelude.inc permuter.py import.py \
+                  pah.py strip_other_fns.py} {
+        copy ${worksrcpath}/${item} ${destroot}${sharedir}/
+    }
+    xinstall -d ${destroot}${prefix}/bin
+    foreach {cmd script} {decomp-permuter permuter.py decomp-permuter-import import.py \
+                          decomp-permuter-pah pah.py} {
+        set fd [open ${destroot}${prefix}/bin/${cmd} w]
+        puts ${fd} "#!/bin/sh"
+        puts ${fd} "exec ${prefix}/bin/python${py_branch} ${sharedir}/${script} \"\$@\""
+        close ${fd}
+        file attributes ${destroot}${prefix}/bin/${cmd} -permissions 0755
+    }
+    system "${prefix}/bin/python${py_branch} -m compileall -q -s ${destroot} ${destroot}${sharedir}"
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 {*}[glob ${worksrcpath}/*.md] ${worksrcpath}/LICENSE \
+        ${worksrcpath}/permuter_settings_example.toml ${docdir}
+}
+
+livecheck.type      none
