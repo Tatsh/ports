@@ -1,9 +1,12 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
+PortGroup           github 1.0
 
-name                mupen64plus-input-raphnetraw
-version             1.1.0
+# 1.1.1 is untagged and not on the download page; this commit is the release plus its notes.
+github.setup        raphnet mupen64plus-input-raphnetraw 551360d89221cfb5183d2839d108e3e8bd326a9a
+github.tarball_from archive
+version             1.1.1
 revision            0
 categories          emulators games
 license             GPL-2
@@ -12,16 +15,14 @@ description         Mupen64Plus input plugin that talks to N64 controllers direc
 long_description    {*}${description} The emulator then gets raw controller access (including \
                     accessories such as the Rumble Pak and Transfer Pak) instead of a mapped gamepad.
 homepage            https://www.raphnet-tech.com/products/raphnetraw/index.php
-master_sites        https://www.raphnet-tech.com/downloads/
 
-checksums           rmd160  117b524f403fcfe3f3d00518c793312eea781005 \
-                    sha256  32ea9fd14fc71720b131ddc0a17393e3dd052778d91d6b78e49652950d635245 \
-                    size    31314
+checksums           rmd160  a615ffdab2d50fd9c10ee3c435c7239b93a11bee \
+                    sha256  e9a0be3f8d556d900025607f15f3ba75b9c25747a36eb9883e3af6fd5d6af507 \
+                    size    31081
 
 depends_build-append \
                     port:pkgconfig
 depends_lib-append  port:hidapi \
-                    port:libsdl2 \
                     port:mupen64plus
 
 use_configure       no
@@ -37,11 +38,9 @@ build.dir           ${worksrcpath}/projects/unix
 build.target        all
 build.args-append   CC=${configure.cc} APIDIR=${prefix}/include/mupen64plus OPTFLAGS=-O2 \
                     WARNFLAGS= V=1
-# The Makefile adds its own flags to these. The plugin calls SDL_PumpEvents but does not link
-# SDL2 (from tatsh-overlay).
+# The Makefile adds its own flags to these.
 build.env-append    "CFLAGS=[get_canonical_archflags cc]" \
-                    "LDFLAGS=${configure.ldflags} [get_canonical_archflags ld]" \
-                    LDLIBS=-lSDL2
+                    "LDFLAGS=${configure.ldflags} [get_canonical_archflags ld]"
 
 destroot {
     xinstall -d ${destroot}${prefix}/lib/mupen64plus
