@@ -1,0 +1,20 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           ghidra_extension 1.0
+
+github.setup        Maschell GhidraRPXLoader 0.9.2 v
+github.tarball_from archive
+name                ghidra-rpx-loader
+license             GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Ghidra loader for Nintendo Wii U RPX/RPL executables.
+long_description    ${description} It includes a processor specification for the Espresso \
+                    (Gekko/Broadway) PowerPC with its paired-single instructions.
+
+checksums           rmd160  3ffd52f92eb2a8d9f54dbcf53e56976047abe221 \
+                    sha256  26f3506c24f29efc34f1da59189accb4d35267b330a1abcec50a49554a7e9a22 \
+                    size    132787
+
+ghidra_extension.name GhidraRPXLoader
