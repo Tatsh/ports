@@ -1,0 +1,62 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           wxWidgets 1.0
+
+# Upstream publishes only a moving "release" tag; pin the commit it pointed to.
+github.setup        Hydr8gon NooDS 4cb1439c330248b26cdf5f8dbcfa4e5ac53dcda0
+github.tarball_from archive
+name                noods
+version             20260809
+revision            0
+categories          emulators games aqua
+license             GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Fast and portable Nintendo DS emulator.
+long_description    NooDS is a Nintendo DS (and Game Boy Advance) emulator written from scratch \
+                    with speed and portability in mind. The DS BIOS and firmware are optional \
+                    thanks to high-level emulation.
+
+checksums           rmd160  31d72069a21e10a81e2868b5faf3baa7946cc4fb \
+                    sha256  3baa63bf9a26a2691ceb2ec5f8215325eca86c7bb8379478ed043c4b98bff7c5 \
+                    size    2132344
+
+wxWidgets.use       wxWidgets-3.2
+
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:${wxWidgets.port} \
+                    port:portaudio
+
+# Use the port's compiler and wx-config instead of g++ and the wx-config in PATH.
+post-patch {
+    reinplace {s|^\tg++ |\t$(CXX) |} ${worksrcpath}/Makefile
+    reinplace {s|shell wx-config |shell $(WX_CONFIG) |g} ${worksrcpath}/Makefile
+}
+
+use_configure       no
+
+# Drop the forced -Ofast and LTO.
+set noods_args      "${configure.cxxflags} [get_canonical_archflags cxx] -std=c++11\
+                    -DUSE_GL_CANVAS -DLOG_LEVEL=0 -DMACOS"
+
+build.target        noods
+build.args          CXX=${configure.cxx} \
+                    WX_CONFIG=${wxWidgets.wxconfig} \
+                    ARGS="${noods_args}"
+
+# Upstream's install target bundles all the libraries into the app with meta/mac-bundle.sh; build
+# the bundle here against the port's libraries instead.
+destroot {
+    set app ${destroot}${applications_dir}/NooDS.app
+    xinstall -d ${app}/Contents/MacOS ${app}/Contents/Resources
+    xinstall -m 0644 ${worksrcpath}/meta/Info-macOS.plist ${app}/Contents/Info.plist
+    xinstall -m 0755 ${worksrcpath}/noods ${app}/Contents/MacOS/NooDS
+    xinstall -m 0644 ${worksrcpath}/icon/icon-mac.icns ${app}/Contents/Resources/NooDS.icns
+    ln -s ${applications_dir}/NooDS.app/Contents/MacOS/NooDS ${destroot}${prefix}/bin/noods
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+github.livecheck.branch master
