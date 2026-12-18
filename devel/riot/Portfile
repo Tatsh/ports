@@ -1,0 +1,168 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/vcaesar/riot 1.80.4 v
+revision            0
+categories          devel textproc
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             Apache-2 BSD MIT
+
+description         Command-line tool for the Riot text and vector search engine.
+
+long_description    riot is a distributed full-text and vector search engine written in Go. The \
+                    riot command creates, inspects and queries its indexes.
+
+checksums           ${distname}${extract.suffix} \
+                        rmd160  fe42aaafe2e7e8b3d13b2ff86b6e7ce626dff984 \
+                        sha256  0636053837075449e7bd5f771200d83b2ce6ea95e4661acb17e5d26dc6fa9127 \
+                        size    764976
+
+# go.mod replaces github.com/blevesearch/vellum with github.com/zedsearch/vellum.
+go.vendors          gonum.org/v1/gonum \
+                        repo    github.com/gonum/gonum \
+                        lock    v0.17.0 \
+                        rmd160  20baa6a4c088540a74bac86079ddb467cd091ed4 \
+                        sha256  1d6eb80ead3b36cbc16417ead6fd8159691d5b9761eec02a54d984c8ac88c719 \
+                        size    3501090 \
+                    golang.org/x/text \
+                        lock    v0.44.0 \
+                        rmd160  5fc849102460bd309cedf713c4c60e040c054e9a \
+                        sha256  08fda631faff1132d0a5b1af6c367a289eba143ebc4ae5de8f3e03fd180b3496 \
+                        size    6769272 \
+                    golang.org/x/sys \
+                        lock    v0.50.0 \
+                        rmd160  f38345c9b21f668844a67b744684cc93797946ee \
+                        sha256  52402b0d9bcfd84a1f2843565865fdc16157e2aa4d1f9d6e0aae91829f3b136f \
+                        size    1578413 \
+                    github.com/zeebo/xxh3 \
+                        lock    e05079abbd7d \
+                        rmd160  405df0db7a080a01925c9ad1b4fb5d01733780d3 \
+                        sha256  1f70305bdc2fdb079bfbba958a333d0b6f399b0c8d6c81a6f7f047e1701e4190 \
+                        size    294836 \
+                    github.com/zedsearch/snowballstem \
+                        lock    v0.9.1 \
+                        rmd160  1b5096ec6471813dbf5beef771c66750c3713a44 \
+                        sha256  67f209a07377f8d9e78bde6563b1aaf9f7b8f2595291c2adbfe3713bb1742d52 \
+                        size    62359 \
+                    github.com/zedsearch/segment \
+                        lock    v0.9.2 \
+                        rmd160  a628d19ecd90cd6f54cb6a9d19f5e2724395b492 \
+                        sha256  c709f8056a109b0d796d673981947afc76d3cf10f4598ce444a540a43efe409d \
+                        size    478089 \
+                    github.com/zedsearch/mmap-go \
+                        lock    v1.3.0 \
+                        rmd160  ee9d4ba124609cc6468847d767c94c31ea0332f5 \
+                        sha256  9c7826f6cdc872808066f9c478e328eced9202e01727aa4f64044dbd312837c5 \
+                        size    7829 \
+                    github.com/zedsearch/go-porterstemmer \
+                        lock    v1.0.4 \
+                        rmd160  5cc0cbc15d8e3f35321c9ac76b5684cfe10bb95b \
+                        sha256  ed361e5e93ac6fdef5150453e63ce6b011ef160751cf8410a32f863a1afada31 \
+                        size    10538 \
+                    github.com/vcaesar/ice \
+                        lock    v1.6.3 \
+                        rmd160  238b4cc5595fd1b47b9042190fd65271af48910c \
+                        sha256  c2d50780bf882e792aee21b32dc07a634bdd646f54af5d64a3bba40b7e423886 \
+                        size    204857 \
+                    github.com/vcaesar/cedar \
+                        lock    v0.50.1 \
+                        rmd160  777b07781e2e0064cff85d156c48d854727d070b \
+                        sha256  f59aac81b537d3417870976fe26e3ca59e94a5616d8f54bc02d5f783332be2c0 \
+                        size    22581 \
+                    github.com/vcaesar/bluge_segment_api \
+                        lock    v1.2.3 \
+                        rmd160  5d69c0c07d9b3d7f96841a6a01745a490e5f48c2 \
+                        sha256  f6541e580e3e7cf69886984100441eb0652cc4650e804ef2d5d19bc3a7218ae8 \
+                        size    13150 \
+                    github.com/spf13/pflag \
+                        lock    v1.1.0 \
+                        rmd160  4551cc2315ff00aa5a657c160be951a750d4f9db \
+                        sha256  966ce8880e87909e8046b26f8701f8b362bbacb8f597513f7af0a183ac434c5a \
+                        size    72541 \
+                    github.com/spf13/cobra \
+                        lock    v1.10.2 \
+                        rmd160  88d3b436be943e051ed95bb512ad07508cffab97 \
+                        sha256  35dc1e3b51a9ef4bee86dc22d335293a1d9d9cae242a6efc605fee8f75808d31 \
+                        size    201456 \
+                    github.com/pierrec/lz4/v4 \
+                        lock    v4.1.35 \
+                        rmd160  be850e2984b842d341871fa41f47ad98c4d99682 \
+                        sha256  4bfb265406d90fe77fe6038da6571baaa64563429470a51601d2b68838ae0674 \
+                        size    40019258 \
+                    github.com/mschoch/smat \
+                        lock    v0.2.0 \
+                        rmd160  8beb767cc5fdfb079086b05000f4475638784d62 \
+                        sha256  438a04a11067a81c06942b545ac9550667aba0fa261b85f00341ad14851cc1d4 \
+                        size    12056 \
+                    github.com/minio/minlz \
+                        lock    v1.3.1 \
+                        rmd160  44ebf870b89a8ce62b55a74c7d713bcfaecf1580 \
+                        sha256  c34c664caa63226966a1bb41dfff08b8035e8957953f8a314070ac9d7227976d \
+                        size    15007166 \
+                    github.com/klauspost/cpuid/v2 \
+                        lock    v2.4.2 \
+                        rmd160  589187ac585c51d230f36d40f31a4261afa97697 \
+                        sha256  03fb6eb9e9c2f93ce2acf5560a6cc64fba95c84a5246448f722252e6ccffbfbe \
+                        size    828803 \
+                    github.com/klauspost/compress \
+                        lock    v1.20.5 \
+                        rmd160  3ad488edcefb7922a2c105bd720d8ea43816d0b4 \
+                        sha256  fabd4020bb6000bb589ea22b633a145d35dd1642d88a69378badcd605e169765 \
+                        size    39717034 \
+                    github.com/kamstrup/intmap \
+                        lock    v0.5.2 \
+                        rmd160  e26dea27d3cf8faab6308cf407bd3e5e70bb2a43 \
+                        sha256  056a9fa3e869a7933b21960db0399e5d391fe667624f2b3b9cd253d6f2b5d741 \
+                        size    8123 \
+                    github.com/inconshreveable/mousetrap \
+                        lock    v1.1.0 \
+                        rmd160  88f9577df93ac0f8801d8960adc7f28e38867f3e \
+                        sha256  f69af10ff08c0e87f92dac3ee5172d8ed02463725b74edfc8943ef018a1a632d \
+                        size    5343 \
+                    github.com/go-ego/gse \
+                        lock    v1.3.3 \
+                        rmd160  a7f46d1871a97ddfad938945153ed6060a3d89c9 \
+                        sha256  074d4f445c382cd5db7e12554bccf4ff09d3851dc5dc3e177786ec91c90a3934 \
+                        size    16293029 \
+                    github.com/dgryski/go-metro \
+                        lock    5059e0b1da03 \
+                        rmd160  6c21736dae290d25433a9ef258d3d4055018df38 \
+                        sha256  26b3838cb3722c05927ac6efd7a142ca76f601b7b0dc9373726c9ecd66d799b4 \
+                        size    8702 \
+                    github.com/caio/go-tdigest/v5 \
+                        lock    v5.0.0 \
+                        rmd160  10cab0369859bd2ec9cf3686a5e68282a55c4858 \
+                        sha256  da7897204253eed32de9e322c73fc972f5efc429801727f852d14ef196ecc820 \
+                        size    25691 \
+                    github.com/blevesearch/vellum \
+                        repo    github.com/zedsearch/vellum \
+                        lock    v1.2.3 \
+                        rmd160  80ffbced3fc67d8e54b50b9673ec260dcc277817 \
+                        sha256  4e2a2e8b3099c7aebce302d4626416c1d74b99acdf6373800debe7cc86944bba \
+                        size    254936 \
+                    github.com/bits-and-blooms/bitset \
+                        lock    v1.30.0 \
+                        rmd160  a021aff25b71cd8d51853929b79d06ea65b5883c \
+                        sha256  4064b07ecc0310641cc167fc8f54a55bde8eb72885e152f2c92a770f835f2156 \
+                        size    122427 \
+                    github.com/axiomhq/hyperloglog \
+                        lock    v0.3.0 \
+                        rmd160  e94ff8553102428ff23e252faa775da97c1d6500 \
+                        sha256  acca017b11cddbb8448be6c790465bd5973c40ae085bb42b3f1f254c2f222100 \
+                        size    26861 \
+                    github.com/RoaringBitmap/roaring/v2 \
+                        lock    v2.32.1 \
+                        rmd160  a21ff088df092ddc3dc2aab30d47364e1873e983 \
+                        sha256  828ab24277c0b1c5f523da7038fdc0c8a029ef6013e31daea5eecc4a83d5468d \
+                        size    141821320
+
+build.args          -o ${name} ./cmd/${name}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} AUTHORS LICENSE README.md ${docdir}/
+}
