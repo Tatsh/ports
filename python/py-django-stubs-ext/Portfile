@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-django-stubs-ext
-version             6.1.2
+version             6.1.3
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            django_stubs_ext-${version}
 
-checksums           rmd160  99890a85c5d0c9aee85ec4f5a497953eaee928b7 \
-                    sha256  2142da7fffbbe897ccecf9b4c97e09ea1a2e9291760b0a824b4c402b375ce6f9 \
-                    size    7221
+checksums           rmd160  baf6894e7040870a318b15100aae2800b8ffb8aa \
+                    sha256  b6eda763b19f469a7baefc434b0a2bfea5cf5760be7c1cadc5d63a6f10f13091 \
+                    size    8245
 
 # Upstream pins its build backend versions.
 post-patch {
