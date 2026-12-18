@@ -4,16 +4,16 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           libretro_core 1.0
 
-github.setup        libretro FreeIntv 428915baf2bfc032fc03e645f4f8f9c6c3144979
+github.setup        libretro FreeIntv 23fdc03330c31dc7c866ef216a74baf25e4095e5
 github.tarball_from archive
 name                libretro-freeintv
-version             20260811
+version             20261128
 revision            0
 
 license             GPL-2+
 description         Mattel Intellivision emulator (FreeIntv) as a libretro core.
 long_description    {*}${description}
 
-checksums           rmd160  14d0cbeeffd31410f45555308628c9353869ec14 \
-                    sha256  bc2826e362f78276c21f696c8bece86257d4a7be7484e96eaa79696016a3aac3 \
-                    size    25795467
+checksums           rmd160  0e5f34292d00856aca3a052df2d051b80e957f81 \
+                    sha256  190b5463baf3c19099e293f145a8daba50ddd3b17b59d26eeb27a671ef25a3e1 \
+                    size    25861220
