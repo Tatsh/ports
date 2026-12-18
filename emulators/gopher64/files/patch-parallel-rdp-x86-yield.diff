@@ -1,0 +1,16 @@
+Use the x86 spin-wait hint on Intel Macs; __builtin_arm_yield exists only on arm64.
+
+--- parallel-rdp/parallel-rdp-standalone/util/timer.cpp
++++ parallel-rdp/parallel-rdp-standalone/util/timer.cpp
+@@ -151,7 +151,11 @@
+ 
+ 	// Spin the rest of the way.
+ 	while (get_current_time_nsecs() < timepoint)
++#if defined(__x86_64__) || defined(__i386__)
++		__builtin_ia32_pause();
++#else
+ 		__builtin_arm_yield();
++#endif
+ #else
+ 	constexpr auto timebase = CLOCK_MONOTONIC;
+ 	struct timespec ts = {};
