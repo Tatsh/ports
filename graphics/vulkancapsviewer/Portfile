@@ -1,0 +1,57 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+PortGroup           qt6 1.0
+
+github.setup        SaschaWillems VulkanCapsViewer 4.14
+github.tarball_from archive
+name                vulkancapsviewer
+revision            0
+categories          graphics
+license             LGPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Vulkan hardware capability viewer and gpuinfo.org database client.
+long_description    The Vulkan Hardware Capability Viewer reads and displays the features, \
+                    properties, limits, formats, extensions and queue families of the Vulkan \
+                    devices in the system, and can upload them to the gpuinfo.org database. \
+                    This installs vulkanCapsViewer.app.
+homepage            https://vulkan.gpuinfo.org/
+
+# The Vulkan-Headers submodule: the generated extension tables need this exact header version.
+set vk_headers_commit \
+                    ca4ece43971296ea761ab4d80425b2bdc142db71
+master_sites-append https://github.com/KhronosGroup/Vulkan-Headers/archive/${vk_headers_commit}/:headers
+distfiles-append    Vulkan-Headers-${vk_headers_commit}.tar.gz:headers
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  3c7839f631e143d93910193dfafeb48b69206c49 \
+                    sha256  a8512fc2b86e8462f311c4d21ecfa7f6bc8c05151b12c4dff58ef32d8dfe26f1 \
+                    size    2881875 \
+                    Vulkan-Headers-${vk_headers_commit}.tar.gz \
+                    rmd160  bb842e0a57ce76860e9aae634e1aa0ed49985dfb \
+                    sha256  f8824478c88810ab1430de1a603874158fdcf45ab9784dc4d0c30b693ccede13 \
+                    size    3463722
+
+depends_lib-append  port:vulkan-loader
+depends_run-append  port:MoltenVK
+
+post-extract {
+    delete ${worksrcpath}/Vulkan-Headers
+    move ${workpath}/Vulkan-Headers-${vk_headers_commit} ${worksrcpath}/Vulkan-Headers
+}
+
+compiler.cxx_standard 2020
+
+# Link the vulkan-loader port.
+configure.args-append \
+                    -DVULKAN_LOADER_INSTALL_DIR=${prefix}
+
+# Upstream installs the bundle into bin.
+destroot {
+    xinstall -d ${destroot}${applications_dir}
+    copy ${build.dir}/vulkanCapsViewer.app ${destroot}${applications_dir}/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}/
+}
