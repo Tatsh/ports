@@ -116,6 +116,7 @@ atexit
 atoi
 atomiswave
 atrac
+atrap
 atspi
 atty
 audioadapter
@@ -207,6 +208,7 @@ boltdb
 bonjour
 bookstyle
 boostorg
+bootroms
 bootstrapper
 borsh
 botan
@@ -341,6 +343,7 @@ codegen
 codepages
 codesign
 codespan
+coff
 cogentcore
 coleco
 colecovision
@@ -574,6 +577,7 @@ distname
 distpath
 distr
 distutils
+distversion
 djava
 djbig
 djkaty
@@ -593,6 +597,7 @@ dlisr
 dlith
 dllvm
 dlmalloc
+dlog
 dlopen
 dlopened
 dlpack
@@ -601,6 +606,7 @@ dlsym
 dlua
 dlvfx
 dlzma
+dmacos
 dmagic
 dmio
 dmlc
@@ -633,6 +639,7 @@ dougn
 dpackage
 dpatches
 dphysics
+dplatform
 dplutosvg
 dpng
 dproject
@@ -652,11 +659,13 @@ dripwn
 drwx
 dryml
 dsafeint
+dsdl
 dskip
 dspirv
 dstatic
 dstaticdeps
 dstroot
+dsupermodel
 dsystem
 dtgr
 dtiff
@@ -736,6 +745,7 @@ envrc
 epaint
 epezent
 epub
+errlist
 errno
 errorprone
 esac
@@ -840,6 +850,7 @@ fontdb
 fontique
 fopenmp
 fordpass
+forkinfo
 fourcc
 fpath
 fpermissive
@@ -922,6 +933,7 @@ gevent
 gexf
 gflags
 gfxdis
+ggdb
 ggrs
 ghash
 ghid
@@ -1100,6 +1112,7 @@ humansize
 humantime
 hustcc
 hwview
+hydr
 hyperframe
 hyperium
 hyperloglog
@@ -1144,6 +1157,7 @@ inih
 iniparser
 inkscape
 inlinable
+inolen
 inotify
 inout
 inscriptis
@@ -1154,6 +1168,7 @@ instanceconnectcli
 intellivision
 interner
 interp
+interprocedural
 intervaltree
 intmap
 intv
@@ -1308,6 +1323,7 @@ ldefs
 ldflags
 ldlibs
 ldmakit
+ldopt
 lebe
 leethomason
 lexlib
@@ -1347,6 +1363,7 @@ libefidecompress
 libepoxy
 libevent's
 libexec
+libexecdir
 libexp
 libfat
 libfl
@@ -1475,8 +1492,10 @@ lichii
 lichiiroom
 liconv
 lide
+lightgun
 lightningcss
 lightrec
+liji
 linalg
 lindenb
 lindera
@@ -1514,6 +1533,7 @@ lrange
 lsalzman
 lsdvd
 lsearch
+lseek
 lsenv
 lsort
 lsprotocol
@@ -1546,6 +1566,7 @@ macdeployqt
 macfuse
 machinezone
 macholib
+macii
 mackron
 macports
 macprefs
@@ -1554,6 +1575,7 @@ madler
 magiconair
 magika
 makebin
+makecart
 makecom
 makemkv
 makemkvcon
@@ -1566,6 +1588,7 @@ mandiant
 mandir
 mangerlahn
 manualindexfile
+manymouse
 mapfile
 maplit
 mapstructure
@@ -1811,11 +1834,13 @@ nohash
 noinput
 noisereduce
 nologo
+nolto
 nomaintainer
 nonempty
 nonewline
 nonmax
 nonzero
+noods
 normpath
 nosystem
 noto
@@ -1883,6 +1908,7 @@ opendal
 openlara
 openmaintainer
 openmpt
+openps
 openpyxl
 openvcl
 openxr
@@ -1952,9 +1978,11 @@ pgservicefile
 phasher
 phhusson
 philhofer
+picodrive
 picofe
 pierrec
 pilrc
+pinmame
 pipcl
 pipewire
 pipx
@@ -2031,6 +2059,7 @@ protoc
 protocolbuffers
 protox
 protracker
+pruten
 pseudorand
 psimd
 pspec
@@ -2219,8 +2248,10 @@ recompilers
 recoverjumptable
 rectpack
 redb
+redblack
 redigo
 redorav
+redream
 redumper
 reent
 refcell
@@ -2253,6 +2284,7 @@ reshade
 resolv
 respx
 restapi
+restool
 restringer
 resvg
 retargetable
@@ -2267,6 +2299,7 @@ reversebox
 revwalk
 rewise
 rgba
+rgbds
 rgvs
 richgel
 ridl
@@ -2318,6 +2351,7 @@ safeint
 safetensors
 sagikazarmark
 samber
+sameboy
 sammycage
 samplerate
 sansio
@@ -2349,6 +2383,7 @@ sdccman
 sdir
 sdist
 sdkroot
+sdldir
 sebastianbiallas
 seccompiler
 secretbox
@@ -2409,6 +2444,7 @@ simplejson
 simplelog
 simpleomp
 simplevk
+sinden
 sindresorhus
 siphasher
 sirit
@@ -2522,6 +2558,7 @@ stormlib
 storytold
 strck
 strcpy
+strerror
 stretchr
 strfmt
 strftime
@@ -2573,6 +2610,7 @@ taglib
 tagparser
 tagptr
 takedown
+tamariba
 targetdeps
 tatsh
 tauri
@@ -2665,6 +2703,7 @@ tronkko
 trustme
 truststore
 trybuild
+trzy
 tselai
 ttconv
 ttlcache
@@ -2701,6 +2740,7 @@ unic
 unicase
 unidecode
 unigram
+unistd
 unleashedrecomp
 unlzexe
 unminify
@@ -2761,6 +2801,7 @@ vite
 vivserver
 vladikcomper
 volk
+vpinball
 vsaa
 vsdeband
 vsdehalo
@@ -2849,6 +2890,7 @@ winreg
 winresource
 winrt
 winsafe
+winsdl
 winsplit
 winx
 wiswa
