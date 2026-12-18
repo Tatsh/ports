@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-imageio-ffmpeg
-version             0.8.1
+version             0.8.2
 platforms           darwin linux freebsd
 license             BSD
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            imageio_ffmpeg-${version}
 
-checksums           rmd160  1cb988c8a4093d9dc493d3019c91700e99a37512 \
-                    sha256  9e5162fa482c3c45a6703b2223947d15c37730e63b048d64937fa80243aa5a0c \
-                    size    27375
+checksums           rmd160  e4b5e540ef0f8a885048740c807d2acc62424277 \
+                    sha256  f818b96bcc4af49ac5fd91c69c9b3b4dbb1ed7a7f2209c27f623ccecf38f2be3 \
+                    size    28219
 
 python.versions         313 314 315
 python.pep517_backend   setuptools
