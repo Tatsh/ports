@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-aiofile
-version             3.12.3
+version             3.14.0
 platforms           darwin linux freebsd
 license             Apache-2
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            aiofile-${version}
 
-checksums           rmd160  18946edcde23eef84f79dd1718aff0c80e5b5f1d \
-                    sha256  caa6aa746b5e47e2165f7abd741b6415e49cf4d44fddc0f61844612cc3924d41 \
-                    size    21600
+checksums           rmd160  73c3594fbb2dfa0d7e4f9d6871f442e03ab78bd0 \
+                    sha256  f1ffb649886ebeae06dc7f756d47006310fd1dfa212f42a740e58f01f0ab04e8 \
+                    size    26915
 
 python.versions         313 314 315
 python.pep517_backend   hatch
