@@ -4,8 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-guessit
-version             4.5.4
-revision            1
+version             4.5.5
 platforms           darwin linux freebsd
 license             LGPL-3+
 supported_archs     noarch
@@ -18,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            guessit-${version}
 
-checksums           rmd160  c39fe6fb1e61736f799944c52be51d4fbddf38f3 \
-                    sha256  a1a892d0a08b5bfb6211c1c99019d1e1c9568eab19d95b6e7c93ff526d5b2739 \
-                    size    492613
+checksums           rmd160  91747b6508ecbcf27200c71210f53e2dafa56d44 \
+                    sha256  fe1d6a3881d1b5f4bc3b451257fcc7b405fa5af94785f7696b544e360c79368b \
+                    size    494900
 
 # Read ~/Library/Application Support/guessit instead of ~/.config/guessit on macOS.
 patchfiles          patch-macos-paths.diff
