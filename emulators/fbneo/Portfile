@@ -1,0 +1,60 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        finalburnneo FBNeo 1.0.0.2 v
+github.tarball_from archive
+name                fbneo
+revision            0
+categories          emulators games
+platforms           darwin linux freebsd
+# Non-commercial; also subject to the MAME licence.
+license             Restrictive/Distributable
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         FinalBurn Neo arcade and console emulator (SDL2 frontend).
+long_description    FinalBurn Neo is an emulator for arcade games and select consoles, based on \
+                    FinalBurn and old versions of MAME. This port builds the SDL2 frontend. \
+                    Arcade ROM sets are not included.
+
+checksums           rmd160  8f45e57d01e9673217af9b64984bd43d1d0fdb86 \
+                    sha256  c4f6c7e9854ee5eea41b2bbd33f618fdbeca009c5ac03f9faadf7ecd6cd2b0a3 \
+                    size    12171430
+
+depends_build-append \
+                    port:gmake \
+                    port:perl5
+depends_lib-append  port:libsdl2 \
+                    port:libsdl2_image
+
+post-patch {
+    # Link libc++ through the C++ driver and Apple's OpenGL framework, not libstdc++ and libGL.
+    reinplace {s|^lib[[:space:]]*= -lstdc++ `sdl2-config --libs` -lGL -lSDL2_image -lm$|lib = `sdl2-config --libs` -framework OpenGL -lSDL2_image -lm|} \
+        ${worksrcpath}/makefile.sdl2
+    # Upstream sets no C++ standard, and Apple clang defaults to C++98. C++17 rejects the register
+    # storage class some files use.
+    reinplace {s|^CXXFLAGS = -O2 |CXXFLAGS = -std=gnu++14 -O2 |} ${worksrcpath}/makefile.sdl2
+    reinplace "s|^#!/usr/bin/perl|#!${prefix}/bin/perl|" {*}[glob ${worksrcpath}/src/dep/scripts/*.pl]
+}
+
+use_configure       no
+
+# The makefiles need a newer GNU Make than Apple's 3.81 to find the generated headers.
+build.cmd           ${prefix}/bin/gmake
+
+# The top-level makefile's sdl2 target re-invokes makefile.sdl2 as a sub-make, where the real
+# compile rules live.
+build.target        sdl2
+build.args          CC=${configure.cc} \
+                    CXX=${configure.cxx} \
+                    LD=${configure.cxx} \
+                    RELEASEBUILD=1 \
+                    PLATFLAGS=[shellescape "${configure.cppflags} [get_canonical_archflags cc]"] \
+                    LDFLAGS=[shellescape "${configure.ldflags} [get_canonical_archflags ld]"]
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/fbneo ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} README.md README-SDL.md src/license.txt whatsnew.html \
+        ${destroot}${prefix}/share/doc/${name}/
+}
