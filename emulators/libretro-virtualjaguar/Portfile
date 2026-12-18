@@ -4,16 +4,16 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           libretro_core 1.0
 
-github.setup        libretro virtualjaguar-libretro 34696082dbc0448caf23aa4ecb5ed40817cb8da0
+github.setup        libretro virtualjaguar-libretro 128e158ea460cdf0ff76b1341b7ff12f1bc6c78e
 github.tarball_from archive
 name                libretro-virtualjaguar
-version             3.13.0
+version             3.16.0
 revision            0
 
 license             GPL-3
 description         Atari Jaguar emulator (Virtual Jaguar) as a libretro core.
 long_description    {*}${description}
 
-checksums           rmd160  3cb0e89804a46a60b6edf7c096ad7123ed1e4bca \
-                    sha256  2a0196dd365d6b50fac448557110446a613ade2572a9402a0794da586148e23f \
-                    size    31197277
+checksums           rmd160  2f75cddf372153cd56adea3956337887e229ea74 \
+                    sha256  aed8d08403fc2795d78727e739cb5e1e2dbacc537d930c0dacc1abe0aa39d576 \
+                    size    32315951
