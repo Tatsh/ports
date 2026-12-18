@@ -1,0 +1,60 @@
+Assemble the sound sequences with clang and extract them without a cross binutils.
+--- Makefile.orig
++++ Makefile
+@@ -610,8 +610,9 @@
+ 
+ AS        := $(CROSS)as
+ 
++# The sound sequences only need a GNU syntax assembler that writes ELF; clang's built-in one does.
+ ifeq ($(OSX_BUILD),1)
+-  AS := i686-w64-mingw32-as
++  AS = $(CC) --target=x86_64-unknown-elf -c -x assembler
+ endif
+ 
+ ifeq ($(WINDOWS_AUTO_BUILDER),1)
+@@ -788,6 +789,10 @@
+   ASFLAGS     := $(foreach i,$(INCLUDE_DIRS),-I$(i)) $(foreach d,$(DEFINES),--defsym $(d))
+   RSPASMFLAGS :=
+ endif
++ifeq ($(OSX_BUILD),1)
++  COMMA := ,
++  ASFLAGS := $(subst --defsym ,-Wa$(COMMA)-defsym$(COMMA),$(ASFLAGS))
++endif
+ 
+ # C preprocessor flags
+ CPPFLAGS := -P -Wno-trigraphs $(DEF_INC_CFLAGS)
+@@ -1336,7 +1341,11 @@
+ 
+ $(SOUND_BIN_DIR)/%.m64: $(SOUND_BIN_DIR)/%.o
+ 	$(call print,Converting to M64:,$<,$@)
++ifeq ($(OSX_BUILD),1)
++	$(V)$(PYTHON) $(TOOLS_DIR)/elf_section.py .rodata $< $@
++else
+ 	$(V)$(OBJCOPY) -j .rodata $< -O binary $@
++endif
+ 
+ 
+ #==============================================================================#
+@@ -1477,7 +1486,11 @@
+ # Assemble assembly code
+ $(BUILD_DIR)/%.o: %.s
+ 	$(call print,Assembling:,$<,$@)
++ifeq ($(OSX_BUILD),1)
++	$(V)$(AS) $(ASFLAGS) -MD -MF $(BUILD_DIR)/$*.d -o $@ $<
++else
+ 	$(V)$(AS) $(ASFLAGS) -MD $(BUILD_DIR)/$*.d -o $@ $<
++endif
+ 
+ ifeq ($(TARGET_N64),1)
+   # Assemble RSP assembly code
+--- tools/aiff_extract_codebook.c.orig
++++ tools/aiff_extract_codebook.c
+@@ -2,7 +2,7 @@
+  * Create an ADPCM codebook either by extracting it from an AIFF section, or
+  * by executing tabledesign.
+  */
+-#define _XOPEN_SOURCE 500
++#define _XOPEN_SOURCE 600
+ #include <unistd.h>
+ #include <math.h>
+ #include <string.h>

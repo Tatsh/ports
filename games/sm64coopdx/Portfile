@@ -1,0 +1,115 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        coop-deluxe sm64coopdx 1.5.1 v
+github.tarball_from archive
+revision            0
+categories          games
+license             Restrictive
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Online multiplayer PC port of Super Mario 64 with Lua modding.
+long_description    sm64coopdx is an online multiplayer project for the PC port of Super Mario \
+                    64 with up to 16 players, playable characters such as Luigi, Toad and Wario, \
+                    and mods written in Lua. The game assets are read from your own copy of the \
+                    ROM, which it asks for on the first start.
+
+checksums           rmd160  08c055bab251b1502411f3a96ffe07077a103cf8 \
+                    sha256  1759bdeeed5fae13cc4048f75a07c4fe3b73dcd1a7d2d82ffddb27354557a23a \
+                    size    88606824
+
+depends_build-append \
+                    port:gmake \
+                    port:pkgconfig \
+                    port:python313
+depends_lib-append  port:curl \
+                    port:glew \
+                    port:libsdl2 \
+                    port:zlib
+
+# The build links the system OpenGL framework and the Lua 5.3 static library that upstream ships
+# for each macOS architecture.
+supported_archs     arm64 x86_64
+universal_variant   no
+
+# Assemble the sound sequences with clang and extract them without a cross binutils.
+patchfiles          patch-macos-build.diff
+
+post-patch {
+    # Takes the place of objcopy for the assembled sound sequences.
+    xinstall -m 0644 ${filespath}/elf_section.py ${worksrcpath}/tools/
+}
+
+use_configure       no
+
+# The Makefile needs GNU make 4 (it creates the build directories with !=).
+build.cmd           ${prefix}/bin/gmake
+# Without the Discord Game SDK, the CoopNet libraries and the updater, which upstream ships as
+# binaries; direct connections still work. USE_APP=0 skips upstream's bundle, which copies the
+# Homebrew libraries into it.
+build.args          COMPILER=clang \
+                    CC=${configure.cc} \
+                    CXX=${configure.cxx} \
+                    CPP="${configure.cc} -E -P -x c" \
+                    CP=cp \
+                    BREW_PREFIX=${prefix} \
+                    MIN_MACOS_VERSION=${macosx_deployment_target} \
+                    OPT_FLAGS="${configure.cflags} [get_canonical_archflags cc]" \
+                    PYTHON=${prefix}/bin/python3.13 \
+                    DISCORD_SDK=0 \
+                    COOPNET=0 \
+                    UPDATER=0 \
+                    USE_APP=0 \
+                    VERSION=us
+
+destroot {
+    # The game finds its data in Contents/Resources next to Contents/MacOS.
+    set out ${worksrcpath}/build/us_pc
+    set contents ${destroot}${applications_dir}/sm64coopdx.app/Contents
+    xinstall -d ${contents}/MacOS ${contents}/Resources
+    xinstall -m 0755 ${out}/sm64coopdx ${contents}/MacOS/
+    foreach dir {dynos lang mods palettes} {
+        if {[file exists ${out}/${dir}]} {
+            copy ${out}/${dir} ${contents}/Resources/
+        }
+    }
+    xinstall -m 0644 ${worksrcpath}/res/icon.icns ${contents}/Resources/
+    set fd [open ${contents}/Info.plist w]
+    puts ${fd} "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
+<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">
+<plist version=\"1.0\">
+<dict>
+    <key>CFBundleDisplayName</key>
+    <string>sm64coopdx</string>
+    <key>CFBundleExecutable</key>
+    <string>sm64coopdx</string>
+    <key>CFBundleIconFile</key>
+    <string>icon</string>
+    <key>CFBundleIdentifier</key>
+    <string>org.macports.sm64coopdx</string>
+    <key>CFBundleName</key>
+    <string>sm64coopdx</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>${version}</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+</dict>
+</plist>"
+    close ${fd}
+    # A link would make the game look for Resources next to ${prefix}/bin.
+    set fd [open ${destroot}${prefix}/bin/${name} w]
+    puts ${fd} "#!/bin/sh\nexec ${applications_dir}/sm64coopdx.app/Contents/MacOS/sm64coopdx \"\$@\""
+    close ${fd}
+    file attributes ${destroot}${prefix}/bin/${name} -permissions 0755
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${worksrcpath}/CHANGES ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+On the first start, sm64coopdx asks for an unmodified Super Mario 64 (US) ROM in Z64 format and\
+ copies it to ~/Library/Application Support/sm64coopdx, where settings, saves and your own mods\
+ are kept too.
+"
