@@ -10,6 +10,7 @@ actool
 addonapi
 addopts
 addrs
+adoc
 adoxa
 adubbz
 adwaita
@@ -50,6 +51,8 @@ andreasfertig
 andybalholm
 anes
 angelscript
+angrylion
+angrylion's
 ansilogs
 anstream
 anstyle
@@ -162,6 +165,7 @@ beautysh
 bech
 becheran
 bedrockruntime
+beesnes
 behavior
 benbjohnson
 beorn
@@ -214,6 +218,7 @@ bpmdetect
 bpylist
 bradleyfalzon
 bradleyjkemp
+breaknes
 breakpad
 breml
 briaguya
@@ -317,10 +322,12 @@ clem
 clense
 clienthax
 clippy
+clksignal
 cloudpickle
 clownacy
 clownassembler
 clowncommon
+clownmdemu
 clru
 cmac
 cmakerc
@@ -335,6 +342,8 @@ codepages
 codesign
 codespan
 cogentcore
+coleco
+colecovision
 colima
 color
 colorable
@@ -394,6 +403,7 @@ createdb
 createsuperuser
 createuser
 creds
+cristoper
 crosire
 crossflash
 crossplatformbuild
@@ -464,6 +474,7 @@ dcitra
 dclang
 dcleblanc
 dclib
+dclk
 dcmake
 dcmd
 dcoastline
@@ -507,6 +518,7 @@ deltae
 demangle
 demucs
 denable
+dendy
 denoiser
 denoises
 denoising
@@ -709,6 +721,7 @@ emotionengine
 emplaces
 emscripten
 emutype
+emux
 endi
 endswith
 enet
@@ -757,6 +770,7 @@ fatfs
 fatih
 fatx
 favorite
+fbneo
 fceux
 fcommon
 fconfigure
@@ -781,6 +795,7 @@ filespath
 filetime
 filippo
 filt
+finalburnneo
 findall
 findmyhistory
 findshlibs
@@ -798,6 +813,7 @@ flatbuffers
 flatc
 flate
 flavored
+florents
 flto
 fluxsmooth
 flycast
@@ -876,6 +892,7 @@ gdshader
 gdtbuilder
 gdwarf
 gearboy
+gearcoleco
 gearhash
 gearsystem
 gekkio
@@ -1020,6 +1037,7 @@ harens
 harfrust
 harrypm
 hartator's
+harte
 hashbase
 hashbrown
 hasherezade
@@ -1082,8 +1100,10 @@ hyperframe
 hyperium
 hyperloglog
 hyperloglogplus
+hypseus
 ibtool
 icloudpy
+iconfile
 iconset
 iconutil
 icudata
@@ -1320,6 +1340,7 @@ libdsp
 libdxcompiler
 libefidecompress
 libepoxy
+libevent's
 libexec
 libexp
 libfat
@@ -1341,6 +1362,7 @@ libiberty
 libiconv
 libimagequant
 libjpeg
+libjq
 libjsonnet
 libkeywindowpatch
 liblancedb
@@ -1356,6 +1378,7 @@ libmbedtls
 libmdns
 libmimalloc
 libmpc
+libmpeg
 libmpv
 libmspack
 libmwaw
@@ -1415,6 +1438,7 @@ libtom
 libtomcrypt
 libtommath
 libtoolchain
+libtoolize
 libtorch
 libudev
 libultraship
@@ -1458,6 +1482,7 @@ linkflags
 linktime
 linuxkms
 listdir
+litejq
 litellm
 litemap
 lith
@@ -1486,6 +1511,7 @@ lsearch
 lsenv
 lsort
 lsprotocol
+lstdc
 lstsq
 lsusb
 luabridge
@@ -1583,6 +1609,7 @@ mergo
 mesen
 meshoptimizer
 metaflac
+metainfo
 metalcpp
 metaprogramming
 metavar
@@ -1726,6 +1753,8 @@ neko
 neobrain
 neogeorecomp
 nerdbank
+nescardb
+nescartdb
 nescom
 neslink
 netcore
@@ -1735,6 +1764,7 @@ netlink
 netnode
 netns
 netp
+netplay
 netrc
 netstandard
 networkx
@@ -1826,6 +1856,7 @@ ocsp
 odzhan
 ofast
 offscreen
+offsetof
 olefile
 ollama
 ollvm
@@ -1929,6 +1960,7 @@ pkgname
 pkgs
 pklite
 planetbeing
+platflags
 platformabstractions
 platformdirs
 plistlib
@@ -2133,6 +2165,7 @@ quickpvr
 quicktest
 rabbitizer
 radare
+raii
 ranav's
 rancor
 randn
@@ -2191,6 +2224,7 @@ regsub
 reinplace
 rela
 relcs
+releasebuild
 rels
 relw
 rembg
@@ -2241,6 +2275,7 @@ robpike
 rocm
 rodio
 rollup
+rompath
 romusage
 rootcerts
 rootname
@@ -2347,6 +2382,7 @@ shirou
 shlex
 shnum
 shoff
+shonumi
 shstrndx
 shurcoo
 shutup
@@ -2448,6 +2484,7 @@ srcgen
 srgb
 srmd
 srmdnv
+sronsse
 srtp
 ssim
 ssimulacra
@@ -2466,6 +2503,7 @@ statrs
 statsig
 stdc
 stdcxx
+stdexcept
 stdlib
 stdr
 stdump
@@ -2620,6 +2658,7 @@ tronkko
 trustme
 truststore
 trybuild
+tselai
 ttconv
 ttlcache
 ttml
@@ -2782,6 +2821,7 @@ wezterm
 wfuse
 wgpu
 whats
+whatsnew
 whitestar
 widestring
 wiimm
