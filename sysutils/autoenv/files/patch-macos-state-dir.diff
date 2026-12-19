@@ -1,0 +1,30 @@
+--- activate.sh.orig
++++ activate.sh
+@@ -6,12 +6,7 @@
+ elif [ -f "$HOME/.autoenv_authorized" ]; then
+ 	AUTOENV_AUTH_FILE="$HOME/.autoenv_authorized"
+ else
+-	_autoenv_state_dir="$XDG_STATE_HOME"
+-	case $_autoenv_state_dir in
+-		/*) AUTOENV_AUTH_FILE="$_autoenv_state_dir/autoenv/authorized_list" ;;
+-		*) AUTOENV_AUTH_FILE="$HOME/.local/state/autoenv/authorized_list" ;;
+-	esac
+-	unset -v _autoenv_state_dir
++	AUTOENV_AUTH_FILE="$HOME/Library/Application Support/autoenv/authorized_list"
+ fi
+ if [ -n "${AUTOENV_NOTAUTH_FILE:-}" ]; then
+ 	:
+@@ -22,12 +17,7 @@
+ 	# Ensure file in ~/ is used, even if the authorized file has been moved or deleted.
+ 	AUTOENV_NOTAUTH_FILE="$HOME/.autoenv_not_authorized"
+ else
+-	_autoenv_state_dir="$XDG_STATE_HOME"
+-	case $_autoenv_state_dir in
+-		/*) AUTOENV_NOTAUTH_FILE="$_autoenv_state_dir/autoenv/not_authorized_list" ;;
+-		*) AUTOENV_NOTAUTH_FILE="$HOME/.local/state/autoenv/not_authorized_list" ;;
+-	esac
+-	unset -v _autoenv_state_dir
++	AUTOENV_NOTAUTH_FILE="$HOME/Library/Application Support/autoenv/not_authorized_list"
+ fi
+ AUTOENV_ENV_FILENAME="${AUTOENV_ENV_FILENAME:-.env}"
+ AUTOENV_ENV_LEAVE_FILENAME="${AUTOENV_ENV_LEAVE_FILENAME:-.env.leave}"
