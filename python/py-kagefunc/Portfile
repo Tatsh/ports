@@ -1,0 +1,39 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-kagefunc
+version             1.0.1
+platforms           {darwin any}
+license             MIT
+supported_archs     noarch
+categories-append   multimedia
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         kageru's collection of VapourSynth functions
+long_description    kagefunc provides VapourSynth functions for encoding: inverse scaling \
+                    with detail masks (inverse_scale, mask_descale), adaptive grain, \
+                    retinex edge masks, generic frequency merging and more. adaptive_grain \
+                    needs the AdaptiveGrain plugin and mask_detail or zones need fvsfunc, \
+                    which are not dependencies of this port.
+homepage            https://github.com/Irrational-Encoding-Wizardry/kagefunc
+master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
+
+checksums           rmd160  1b4c5e1228307fafe2a9180ad4efcd07142000e4 \
+                    sha256  3847f6b5ede00c0678b4b1194177c5604d1444fd0e9dfa2b5546c70f9f8f1e3c \
+                    size    8900
+
+# Only for the Python that the vapoursynth port is built for.
+python.versions         314
+python.pep517_backend   hatch
+
+# fvsfunc is only imported by the functions that use it.
+patchfiles              patch-lazy-fvsfunc.diff
+
+if {$subport ne $name} {
+    depends_run-append \
+        port:vapoursynth \
+        port:vapoursynth-descale \
+        port:vapoursynth-mvsfunc \
+        port:py${python.version}-vsutil
+}
