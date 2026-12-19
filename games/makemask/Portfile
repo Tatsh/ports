@@ -1,0 +1,25 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/trhodeos/makemask 0.2.2 v
+categories          games devel
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             GPL-2
+
+description         Mask Nintendo 64 ROMs with the 6102 boot code and fix their CRC.
+
+long_description    makemask writes the CIC-6102 boot code into each given Nintendo 64 ROM \
+                    image in place and recalculates its header checksum, a replacement for the \
+                    makemask tool of the official N64 SDK.
+
+checksums           rmd160  885f5c2d42c0fb09bc85df2f0140b119b197f770 \
+                    sha256  19890330fc3105c686d325196f4d5acb9df61cc1c94125f5b2c00e65ac961d23 \
+                    size    16805
+
+build.args          -o ${name} .
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+}
