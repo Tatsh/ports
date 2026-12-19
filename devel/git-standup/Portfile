@@ -1,0 +1,34 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        nilbuild git-standup 2.3.2
+github.tarball_from archive
+revision            0
+
+categories          devel
+platforms           any
+supported_archs     noarch
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Recall what you did on the last working day
+long_description    git standup lists the commits you, or your team, made since the last \
+                    working day, in one repository or in all repositories below a directory.
+
+checksums           rmd160  529151d2aad4aa147f7f8fc84634d8cf3d923477 \
+                    sha256  48d5aaa3c585037c950fa99dd5be8a7e9af959aacacde9fe94143e4e0bfcd6ba \
+                    size    7661
+
+depends_run         path:bin/git:git
+# git-extras installs its own, different, git-standup.
+conflicts           git-extras
+
+use_configure       no
+build {}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/${name}
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}
+}
