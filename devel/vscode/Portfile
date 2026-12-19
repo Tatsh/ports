@@ -3,7 +3,7 @@
 PortSystem          1.0
 
 name                vscode
-version             1.151.0
+version             1.151.1
 revision            0
 
 categories          devel aqua
@@ -17,17 +17,17 @@ supported_archs     x86_64 arm64
 
 extract.suffix      .zip
 distfiles           VSCode-darwin[expr {${configure.build_arch} eq "arm64" ? "-arm64" : ""}]${extract.suffix}
-set sha             b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97
+set sha             5333c1dd678257d8b3d71cbd683e0923ad2d3d0d
 master_sites        https://vscode.download.prss.microsoft.com/dbazure/download/stable/${sha}/
 
 if {${configure.build_arch} eq "arm64"} {
-    checksums       rmd160  0863cadf6fc3f9c5c662ae81d4c8d213b5e52279 \
-                    sha256  8c989517a3b48e8e76e27265c82bfe37b4817919aa67d6303aa5a0e7531a6624 \
-                    size    356368699
+    checksums       rmd160  f3cd187ff77c41bea43a85748a6d85d47b7fe7fb \
+                    sha256  c802ae7f615d363eb5c1b7e69618b8abf5d7423be6cf513966054431a018e643 \
+                    size    356520939
 } else {
-    checksums       rmd160  c038b5b6ee3e19c6947523c03593af982d592f05 \
-                    sha256  26ef6851ce3059962830f876eb754a768a588c423e4c33ef89e20e842d25e027 \
-                    size    352600774
+    checksums       rmd160  1f079d9ea62c3792196010a774454e380221c208 \
+                    sha256  fefeda8bc56185c816290a444ec71713c9e3f4d1c32c609ba05a5dd73f57d1af \
+                    size    352666144
 }
 
 livecheck.type      regex
