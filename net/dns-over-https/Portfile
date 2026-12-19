@@ -1,0 +1,114 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/m13253/dns-over-https 2.4.0 v
+categories          net
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             MIT
+
+description         DNS-over-HTTPS (RFC 8484) client and server.
+
+long_description    doh-client is a local DNS resolver that forwards queries to DNS-over-HTTPS \
+                    servers, and doh-server is a DNS-over-HTTPS server that answers queries \
+                    through an ordinary DNS resolver, meant to sit behind an HTTPS reverse \
+                    proxy. Both the IETF (RFC 8484) and Google JSON protocols are supported.
+
+checksums           ${distname}${extract.suffix} \
+                        rmd160  efe877d4eb0f33455ac2ba7d96219b7ff553d1ec \
+                        sha256  9891ddd7dc3e7f4f5ec80110572276861704b3c7d0e3033bcb26080038e9f2ac \
+                        size    47038
+
+go.vendors          golang.org/x/text \
+                        lock    v0.43.0 \
+                        rmd160  c41d464475010b28049f857a1835cfc11659d489 \
+                        sha256  9c0870bb9fcf5822f6ca770669ba5f1095f82b37dc0e4ce731bea533cdfda54b \
+                        size    6768792 \
+                    golang.org/x/sys \
+                        lock    v0.49.0 \
+                        rmd160  6ed878be1d13d77e0d3edddde72f331e07838490 \
+                        sha256  a3b736fb807cc342af8da79303e000c845e6d7a3acda8b6404de1477dad0d580 \
+                        size    1574657 \
+                    golang.org/x/net \
+                        lock    v0.61.0 \
+                        rmd160  638acc56111c3dff1700c86be4ebd5e92e4e8f7c \
+                        sha256  2348b791d421bee770375279a2a7550dcd0664a0634fd3b1c712485d14171879 \
+                        size    1410957 \
+                    github.com/miekg/dns \
+                        lock    v1.1.73 \
+                        rmd160  5e3a530e158882ee1121cee5042af2fe0aa8b762 \
+                        sha256  dbe10811ff857de358ecaa32c5ed66e450348ba2ffaf5f27a58efc9d172e0d78 \
+                        size    222393 \
+                    github.com/infobloxopen/go-trees \
+                        lock    66ceba885ebc \
+                        rmd160  6c907fe04428df89321cf59734e56ec8683751c6 \
+                        sha256  92594ff01cc206c58b5c230590d5f5e48775159c1a4c2f06449f5c9ff0a3b1de \
+                        size    474308 \
+                    github.com/gorilla/handlers \
+                        lock    v1.5.2 \
+                        rmd160  c9a876cd31ac04ba520a62fd264b100a3c52c71d \
+                        sha256  7f980edf748b80309344ea73c43d0d516bc673ede5a3dd960969318caf1035aa \
+                        size    21636 \
+                    github.com/felixge/httpsnoop \
+                        lock    v1.1.0 \
+                        rmd160  55386035b0985f544c365f86d8cacf41a5e46694 \
+                        sha256  163677bfcdd12d135cc351e73349aa994024559c032008271cfbb1d117e6b006 \
+                        size    50250 \
+                    github.com/BurntSushi/toml \
+                        lock    v1.6.0 \
+                        rmd160  ee9250da7143a9cf859c12d8c40c6977eb60155a \
+                        sha256  68a2fb378f023b562792f70079c48d68e25e58bdbe0914d4b3f21d70a692beb3 \
+                        size    141986
+
+set conf_dir        ${prefix}/etc/${name}
+
+# Read the configuration from ${conf_dir} by default rather than the current directory.
+post-patch {
+    foreach cmd {doh-client doh-server} {
+        reinplace "s|\"${cmd}.conf\"|\"${conf_dir}/${cmd}.conf\"|" ${worksrcpath}/${cmd}/main.go
+    }
+}
+
+build {
+    foreach cmd {doh-client doh-server} {
+        system -W ${worksrcpath} "env [join ${build.env}] ${go.bin} build -trimpath -o bin/${cmd} ./${cmd}"
+    }
+}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/bin/doh-client ${worksrcpath}/bin/doh-server ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${conf_dir} ${destroot}${prefix}/share/doc/${name}
+    foreach cmd {doh-client doh-server} {
+        xinstall -m 0644 ${worksrcpath}/${cmd}/${cmd}.conf ${destroot}${conf_dir}/${cmd}.conf.sample
+    }
+    xinstall -m 0644 ${worksrcpath}/Readme.md ${worksrcpath}/Changelog.md \
+        ${destroot}${prefix}/share/doc/${name}/
+}
+
+post-activate {
+    foreach cmd {doh-client doh-server} {
+        if {![file exists ${conf_dir}/${cmd}.conf]} {
+            copy ${conf_dir}/${cmd}.conf.sample ${conf_dir}/${cmd}.conf
+        }
+    }
+}
+
+# doh-client listens on port 53, so it runs as root, as upstream's launchd job does.
+startupitem.create  yes
+startupitem.name    doh-client
+startupitem.executable \
+                    ${prefix}/bin/doh-client -conf ${conf_dir}/doh-client.conf
+startupitem.logfile ${prefix}/var/log/doh-client.log
+
+test.run            yes
+test.target         ./...
+
+notes "
+The configuration files are ${conf_dir}/doh-client.conf and ${conf_dir}/doh-server.conf.\
+ To use doh-client as the system resolver, start it with
+  sudo port load ${name}
+and set the DNS server of your network service to 127.0.0.1\
+ (System Settings > Network > Details > DNS, or networksetup -setdnsservers <service> 127.0.0.1).\
+ doh-server listens on 127.0.0.1:8053 and is meant to sit behind an HTTPS reverse proxy.
+"
