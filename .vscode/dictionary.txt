@@ -11,6 +11,7 @@ accesskit
 acconut
 aclocal
 acompress
+activityserve
 actix
 actool
 addonapi
@@ -166,6 +167,7 @@ autarkysoft
 authlib
 authy
 autocfg
+autoenv
 autograd
 automagic
 autopoint
@@ -219,6 +221,7 @@ bech
 becheran
 bedrockruntime
 beesnes
+beevik
 behavior
 benbjohnson
 benburkert
@@ -248,6 +251,7 @@ bioacoustic
 biojppm
 bisqwit
 bisyncd
+bitarray
 bitbubsy
 bitcode
 bitdefender
@@ -304,6 +308,8 @@ bshoshany
 bsnes
 bsnes's
 bstr
+btcr
+btcrecover
 btrfs
 btzy
 bucanero
@@ -337,6 +343,7 @@ cambi
 capa
 capa's
 capi
+captncraig
 carmageddon
 cascadia
 catimg
@@ -402,6 +409,7 @@ chromedp
 chrono
 chsize
 chumsky
+chzyer
 cicm
 cindex
 circl
@@ -411,6 +419,7 @@ cksum
 clahe
 claration
 claunia
+clbanning
 cleanhttp
 clearscreen
 clem
@@ -443,6 +452,7 @@ codesign
 codespan
 coff
 cogentcore
+coincurve
 coleco
 colecovision
 colima
@@ -515,6 +525,7 @@ cpython
 craftlibs
 cranelift
 crccheck
+crcmod
 createdb
 createsuperuser
 createuser
@@ -639,6 +650,8 @@ deathkiller
 deband
 debicubic
 debilinear
+deblocking
+deblocks
 debouncer
 debpalash
 debugid
@@ -820,6 +833,7 @@ dpackage
 dpatches
 dpdfjs
 dphysics
+dpir
 dplatform
 dplutosvg
 dpng
@@ -842,6 +856,7 @@ drhelius
 driftyz
 dripwn
 dromid
+drunet
 drwx
 dryml
 dsafeint
@@ -951,6 +966,7 @@ endswith
 enet
 engineapp
 engineio
+enrollment
 enry
 entityframeworkcore
 entityx
@@ -1000,6 +1016,7 @@ extruct
 exzap
 ezpwd
 faad
+facebookgo
 facetime
 fakecrc
 famicheck
@@ -1048,6 +1065,7 @@ filetime
 filippo
 filt
 finalburnneo
+finalizer
 findall
 finderouter
 findmy
@@ -1253,11 +1271,13 @@ gnullvm
 goarch
 goautoneg
 gobject
+gobuffalo
 gobwas
 gocache
 goccy
 gock
 gocloc
+goconvey
 gocui
 godebug
 godot
@@ -1270,10 +1290,13 @@ gogextract
 gogo
 gogs
 gohugoio
+goid
 goja
 goji
 golangci
 goldmark
+gologme
+gomega
 gomodule
 gonetz
 gonic
@@ -1286,16 +1309,20 @@ goosefs
 gopacket
 gopath
 goph
+gopherjs
 gopkg
 gopls
 goproxy
 gopsutil
+goquery
 goretk
 gorm
+gosimple
 gosrt
 gotenv
 gotoolchain
 goutils
+gouuid
 govalidator
 goversion
 gowebdav
@@ -1312,9 +1339,11 @@ grandcat
 graphdriver
 graphengine
 graphviz
+greaseweazle
 greenpy
 grepip
 griffelib
+groob
 groupcache
 grumbel
 gryf
@@ -1327,6 +1356,7 @@ guidocella
 guillotiere
 guinpin
 gulrak
+guregu
 gvisor
 hackerb
 hactool
@@ -1422,6 +1452,7 @@ hyperframe
 hyperium
 hyperloglog
 hyperloglogplus
+hyperupcall
 hypseus
 hyscaler
 hyscribe
@@ -1448,6 +1479,7 @@ iidx
 iidxonear
 iinclude
 iiqqqq
+ikeikeikeike
 ilgeneration
 iliazeus
 illink
@@ -1573,6 +1605,7 @@ josharian
 jpype
 jroimartin
 jrpc
+jsha
 jsoncpp
 jsonmerge
 jsonname
@@ -1588,6 +1621,7 @@ jsonwebtoken
 jsonxf
 jstyleson
 jthread
+jtolds
 jtool
 juju
 julesverne
@@ -1614,6 +1648,7 @@ kdev
 kdir
 keccak
 keepdirs
+keirf
 kelf
 kelftool
 kelseyhightower
@@ -1660,6 +1695,7 @@ ktrysmt
 kurbo
 kwargs
 kylelemons
+kylemcc
 kyty
 kytyps
 ladislav
@@ -1919,6 +1955,7 @@ localsend
 locid
 lodepng
 logdir
+logfmt
 logiqx
 logr
 logrus
@@ -2000,6 +2037,7 @@ mandiant
 mandir
 mangen
 mangerlahn
+manifoldco
 manualindexfile
 manymouse
 mapfile
@@ -2090,6 +2128,7 @@ mimalloc
 minchoc
 miniaudio
 minibae
+minica
 minicbor
 minideen
 minimp
@@ -2294,6 +2333,7 @@ nocomplain
 noconflict
 nodedir
 nodeheaders
+nodeinfo
 nodemon
 nodownload
 noextract
@@ -2386,6 +2426,7 @@ oneshot
 onig
 onnx
 onnxruntime
+onsi
 oorandom
 opack
 openal
@@ -2485,6 +2526,7 @@ performancecounter
 perfstat
 permuter
 peterbourgon
+petermattis
 petgraph
 petscii
 pexpect
@@ -2588,6 +2630,7 @@ profglue
 proglog
 progname
 progressbar
+promptui
 proportionalstackpanel
 proptest
 prost
@@ -2618,6 +2661,7 @@ pthreads
 ptrcomp
 puae
 publicsuffix
+puerkito
 pugixml
 pulldown
 pulseaudio
@@ -2751,6 +2795,7 @@ quicktest
 rabbitizer
 radare
 raii
+rainycape
 ranav's
 rancor
 randn
@@ -2970,6 +3015,9 @@ scanlex
 scei
 scenechange
 scenedetect
+scep
+scepclient
+scepserver
 schamschula
 schannel
 schappim
@@ -2998,6 +3046,7 @@ sdlpop
 seancfoley
 sebastianbiallas
 seccompiler
+secp
 secretbox
 secretstorage
 secstr
@@ -3006,6 +3055,7 @@ securecookie
 securejoin
 securerandom
 seedbox
+seedrecover
 seekable
 seektune
 segmenter
@@ -3106,6 +3156,7 @@ smallvec
 smartstring
 smat
 smawk
+smetrics
 smithay
 smlab
 smol
@@ -3364,6 +3415,7 @@ tomlplusplus
 tommath
 toolbelt
 toolinfo
+toorop
 toqueteos
 torbrowser
 torchaudio
@@ -3438,6 +3490,7 @@ uniseg
 unistd
 unityextract
 unitypack
+uniuri
 unleashedrecomp
 unlzexe
 unminifies
@@ -3529,6 +3582,7 @@ vsdeband
 vsdehalo
 vsdeinterlace
 vsdenoise
+vsdpir
 vsexprtools
 vsimd
 vsjetpack
@@ -3562,6 +3616,7 @@ wakelock
 wakepy
 waker
 walkdir
+wallycore
 wamr
 wario
 warnflags
@@ -3588,6 +3643,7 @@ webbrowser
 webcrack
 webcrack's
 webdav
+webfinger
 webgpu
 webone
 webosbrew
@@ -3641,6 +3697,7 @@ wnaf
 wneessen
 wolfpld
 wordadd
+wordwrap
 workpath
 worksrcdir
 worksrcpath
@@ -3648,6 +3705,8 @@ worktree
 wpatt
 wrapt
 writable
+writeas
+writefreely
 writename
 wsgi
 wsproto
@@ -3726,6 +3785,7 @@ xpreprocessor
 xpsnr
 xpwn
 xpwntool
+xrash
 xsltproc
 xstrings
 xtjames
