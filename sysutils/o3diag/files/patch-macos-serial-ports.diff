@@ -1,0 +1,10 @@
+--- o3diag.py.orig
++++ o3diag.py
+@@ -85,6 +85,7 @@
+         '/dev/ttyACM*',      # CDC ACM devices
+         '/dev/rfcomm*',      # Bluetooth devices
+         '/dev/ttyS*',        # Standard serial ports
++        '/dev/cu.*',         # macOS serial devices (call-up)
+     ]
+     
+     for pattern in elm327_patterns:
