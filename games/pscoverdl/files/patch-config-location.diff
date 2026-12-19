@@ -1,0 +1,37 @@
+--- src/gui.py
++++ src/gui.py
+@@ -24,6 +24,11 @@
+ import configparser
+ import pscoverdl
+ import requests
++
++# Settings are kept in ~/Library/Application Support, not the working directory.
++CONFIG_FILE = os.path.join(
++    os.path.expanduser("~/Library/Application Support/pscoverdl"), "pscoverdl.ini"
++)
+ 
+ VERSION = 1.1
+ 
+@@ -302,10 +307,10 @@
+                 self.duckstation_covers_directory_textbox.insert(0, file_path)
+ 
+     def load_configurations(self):
+-        if os.path.isfile("pscoverdl.ini"):
++        if os.path.isfile(CONFIG_FILE):
+             try:
+                 config = configparser.ConfigParser()
+-                config.read("pscoverdl.ini")
++                config.read(CONFIG_FILE)
+ 
+                 duckstation_covers_dir = config.get("Duckstation", "cover_directory")
+                 duckstation_game_cache = config.get("Duckstation", "game_cache")
+@@ -350,7 +355,8 @@
+             "use_ssl": str(self.pcsx2_use_ssl_checkbox.get()),
+         }
+ 
+-        with open("pscoverdl.ini", "w") as configfile:
++        os.makedirs(os.path.dirname(CONFIG_FILE), exist_ok=True)
++        with open(CONFIG_FILE, "w") as configfile:
+             config.write(configfile)
+ 
+     def start_download(self, emulator: str):
