@@ -1,0 +1,32 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/ipinfo/cli 3.3.4 ipinfo-
+name                ipinfo-cli
+github.livecheck.regex  {ipinfo-([0-9]+\.[0-9]+\.[0-9]+)}
+categories          net
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             Apache-2
+
+description         Command line interface to the IPinfo.io API.
+
+long_description    ipinfo looks up IP address and ASN details through the IPinfo.io API, in \
+                    bulk or singly, and has offline tools for working with IP ranges and CIDRs \
+                    (grepip, range2cidr, splitcidr, prips and others) as subcommands.
+
+checksums           rmd160  11cc78cfb1aa3fbf52905720e33f516286f3ce5a \
+                    sha256  1cb2eeec72224d527a78e787ab51639d2fcefb21915e10842e66ec4acb699148 \
+                    size    4966654
+
+# The release tarball vendors its modules.
+go.offline_build    no
+
+build.args          -mod=vendor -trimpath -o bin/ipinfo ./ipinfo
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/bin/ipinfo ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
