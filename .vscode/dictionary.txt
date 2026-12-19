@@ -1,12 +1,15 @@
 aanand
 aapt
 aarch
+aaru
 abcabcabc
 absl
 absolutize
 accesscontrol
 accesskit
+acconut
 acompress
+actix
 actool
 addonapi
 addopts
@@ -37,6 +40,7 @@ aleks
 alessio
 alexedwards
 alexheretic
+aliasable
 aliftype
 alitto
 aliyun
@@ -66,11 +70,13 @@ antlr
 antoniovazquezblanco
 anyio
 anyio's
+anymap
 anythingllm
 apcupsd
 apfs
 apidir
 apksigner
+appcontext
 appdir
 appdirs
 appengine
@@ -87,6 +93,7 @@ aras
 arboard
 archflags
 archs
+arcstr
 argcomplete
 argminmax
 argp
@@ -122,14 +129,17 @@ astdr
 astrelsky
 asyncband
 asyncer
+asyncinterfaces
 asyncio
 asynk
+atauenis
 atexit
 atoi
 atomiswave
 atrac
 atrap
 atspi
+attributedmodel
 atty
 aubio
 audioadapter
@@ -137,6 +147,7 @@ audioconv
 audioread
 auditwheel
 audvare
+autarkysoft
 authlib
 autocfg
 autograd
@@ -185,6 +196,7 @@ bedrockruntime
 beesnes
 behavior
 benbjohnson
+benburkert
 beorn
 bethington
 bfcodec
@@ -213,17 +225,22 @@ bitcode
 bitdefender
 bitfield
 bitflags
+bitio
 bitpacking
 bitrock
 bitvec
+blackfriday
 blacktop
 blas
 blastem
 blevesearch
 bluge
+bmizerany
+bogem
 boltdb
 bonjour
 bookstyle
+boolinator
 boostorg
 bootroms
 bootstrapper
@@ -238,6 +255,7 @@ bpmdetect
 bpylist
 bradleyfalzon
 bradleyjkemp
+braheezy
 breaknes
 breakpad
 breml
@@ -252,6 +270,7 @@ bshoshany
 bsnes
 bsnes's
 bstr
+btrfs
 btzy
 bucanero
 buger
@@ -269,6 +288,7 @@ bytemuck
 byteorder
 byteshuf
 bytesize
+bytestring
 bytestruct
 byteswap
 byuu's
@@ -339,6 +359,7 @@ chromecast
 chrono
 chsize
 chumsky
+cicm
 cindex
 circl
 citra
@@ -346,6 +367,7 @@ citraroom
 cksum
 clahe
 claration
+claunia
 cleanhttp
 clearscreen
 clem
@@ -367,7 +389,9 @@ cmarkgfm
 cmdpack
 cmov
 cmrc
+codeanalysis
 codeberg
+codedom
 codegen
 codepages
 codesign
@@ -403,10 +427,12 @@ confdir
 configobj
 configor
 configsources
+configurationmanager
 configurator
 conftest
 connectionpool
 constexpr
+containerregistry
 contrib
 conv
 cooldown
@@ -421,6 +447,7 @@ coreanalyzers
 coreaudio
 coreboot
 corecrypto
+corellium
 coreml
 coremltools
 coreutils
@@ -435,6 +462,7 @@ cppinsights
 cppinspector
 cpubits
 cpufeatures
+cpuguy
 cpuid
 cpython
 craftlibs
@@ -458,9 +486,11 @@ cstdlib
 cstring
 ctest
 ctmf
+ctranslate
 ctutils
 ctypes
 cuda
+cuetools
 cugan
 cunet
 cupaloy
@@ -470,6 +500,7 @@ cxxdemangler
 cxxfilt
 cxxflags
 cxxlib
+cxxopts
 cyclopts
 cygstart
 cyphar
@@ -497,6 +528,8 @@ dataclasses
 datafusion
 datagen
 datagrid
+datanoise
+datarhei
 datasetextensions
 datasketches
 datetimes
@@ -529,10 +562,12 @@ dcpu
 dcrc
 dcrecomp
 dcrypto
+dctranslate
 ddaedalus
 ddatadir
 ddecoder
 ddethrace
+ddie
 ddirectx
 ddisable
 ddownload
@@ -549,6 +584,8 @@ debpalash
 debugid
 debuginfod
 debugserver
+decancer
+deckoder
 declang
 decli
 decomp
@@ -586,6 +623,7 @@ destrooted
 destroots
 dethrace
 deunicode
+devicemapper
 devinacker
 dexclude
 dexdump
@@ -603,9 +641,13 @@ dhave
 dheadless
 dhewm
 dhlsl
+dhowden
+diagnosticsource
 dialog
 dialoghost
 dialogs
+diec
+diel
 difflib
 diffy
 dify
@@ -679,6 +721,7 @@ dnlib
 dnon
 dnspython
 docdir
+dockle
 dockutil
 docopt
 docpath
@@ -691,12 +734,14 @@ doomsnd
 dopenal
 dopengl
 dopenloco
+dopenmp
 doptimize
 dorkster
 dort
 dosx
 dotenv
 dotenvy
+dotnetzip
 dougn
 dpackage
 dpatches
@@ -821,14 +866,17 @@ endswith
 enet
 engineapp
 engineio
+entityframeworkcore
 entityx
 enumflags
 enumn
+envoyproxy
 envrc
 eout
 epaint
 epezent
 epub
+errdefs
 errlist
 errno
 errorprone
@@ -837,6 +885,7 @@ esac
 esaxx
 esbuild
 esrgan
+estargz
 estree
 etagere
 etherparse
@@ -891,6 +940,7 @@ ffprobe
 fftsharp
 fftsignalprovider
 fftw
+fgprof
 fiber
 fidb
 fidbf
@@ -904,6 +954,7 @@ filippo
 filt
 finalburnneo
 findall
+finderouter
 findmyhistory
 findshlibs
 finl
@@ -977,6 +1028,7 @@ fsst
 fsutil
 fsutils
 ftdetect
+ftello
 ftplugin
 ftruncate
 fullwidth
@@ -1026,6 +1078,7 @@ geoarrow
 geodatafusion
 geographiclib
 geohash
+geoip
 getattr
 getenv
 gethostname
@@ -1095,6 +1148,7 @@ goautoneg
 gobject
 gocache
 goccy
+gock
 gocui
 godebug
 godot
@@ -1108,10 +1162,12 @@ gogo
 gogs
 gohugoio
 goja
+goji
 golangci
 gomodule
 gonetz
 gonum
+goodwithtech
 googlefonts
 googollee
 gookit
@@ -1125,6 +1181,7 @@ goproxy
 gopsutil
 goretk
 gorm
+gosrt
 gotenv
 gotoolchain
 govalidator
@@ -1132,11 +1189,13 @@ goversion
 gowebdav
 goxpp
 gpgconf
+gpgme
 gprofng
 gpuinfo
 gqlgen
 gradlew
 grandcat
+graphdriver
 graphengine
 graphviz
 greenpy
@@ -1155,11 +1214,13 @@ gulrak
 gvisor
 hackerb
 hactool
+hajimehoshi
 halfbrown
 handoff
 hardfp
 harens
 harf
+harfbuzz
 harfbuzzsharp
 harfrust
 harmonix
@@ -1175,9 +1236,12 @@ hashtable
 hasura
 havsfunc
 hcli
+hclog
+hcsshim
 hdrhistogram
 hdutil
 headerpad
+healthcheck
 heapify
 heapless
 hephaest
@@ -1207,12 +1271,14 @@ hqdn
 hrydgard
 hschmidt
 htmlcov
+htmlescape
 htmlparser
 htmltree
 htmx
 htobe
 htole
 httparse
+httpauth
 httpdate
 httplib
 httprate
@@ -1221,6 +1287,7 @@ httpsig
 httpsnoop
 httptest
 httpx
+hueristiq
 huggingface
 humanify
 humansize
@@ -1234,11 +1301,13 @@ hyperloglog
 hyperloglogplus
 hypseus
 ibtool
+icecast
 icloudpy
 iconfile
 iconset
 iconutil
 icudata
+icza
 idalib
 idapro
 idevice
@@ -1253,12 +1322,15 @@ iidx
 iidxonear
 iinclude
 iiqqqq
+ilgeneration
 iliazeus
 illink
 imageio
 imagesharp
 imagetool
+imbl
 imdario
+imds
 imerge
 imfilebrowser
 imgbb
@@ -1270,6 +1342,7 @@ imsc
 inal
 inconshreveable
 incr
+indexeddb
 indexmap
 indicatif
 indoc
@@ -1349,6 +1422,7 @@ jemallocator
 jenv
 jessevdk
 jetpytools
+jfreymuth
 jhdev
 jieba
 jinja
@@ -1357,6 +1431,7 @@ jkdansereau
 jktcp
 jlhonora
 jlip
+jmespath
 joblib
 jobserver
 joho
@@ -1390,6 +1465,7 @@ kamina
 kamstrup
 kanaria
 kasuari
+kazzmir
 kcat
 kconfig
 kcrawford
@@ -1425,6 +1501,7 @@ klauspost
 knadh
 knightynite
 knownhosts
+knqyf
 koanf
 kokke
 kolor
@@ -1454,6 +1531,7 @@ langneg
 lappend
 lassign
 launchable
+lber
 lbotan
 ldconfig
 ldefs
@@ -1463,6 +1541,7 @@ ldmakit
 ldopt
 lebe
 leethomason
+lettre
 lexlib
 lfind
 lflags
@@ -1609,6 +1688,7 @@ libtommath
 libtoolchain
 libtoolize
 libtorch
+libtrust
 libudev
 libultraship
 libultraship's
@@ -1654,6 +1734,7 @@ linecast
 linesweeper
 linkflags
 linktime
+linq
 linuxkms
 listdir
 litejq
@@ -1663,6 +1744,7 @@ lith
 litrs
 livecheck
 liveupdate
+lldap
 llength
 llhttp
 lmap
@@ -1729,6 +1811,7 @@ macii
 mackron
 macports
 macprefs
+macroific
 madelynnblue
 madler
 magiconair
@@ -1762,6 +1845,7 @@ marlliton
 marmelroy
 maroo
 martchus
+martinetd
 martinus
 marzer
 maschell
@@ -1771,10 +1855,12 @@ math
 mathutil
 matishsiao
 matplotlib
+matrirc
 matrixmultiply
 matthewbauer
 mattn
 mawen
+maxminddb
 maxpayne
 mbed
 mbedcrypto
@@ -1803,6 +1889,7 @@ mesence
 mesenflags
 meshoptimizer
 messagebox
+messagediff
 metaflac
 metainfo
 metalbindings
@@ -1811,6 +1898,8 @@ metaprogramming
 metavar
 meteorjson
 metroid
+mewkiz
+mewpkg
 mfusepy
 mgree
 miasm
@@ -1842,6 +1931,7 @@ mipsdisasm
 mipsel
 miscfilters
 misshexa
+mistifyio
 mistune
 mitchellh
 mixtrics
@@ -1860,6 +1950,7 @@ mmap
 mmccextr
 mmcdole
 mnamer
+mockall
 mockoidc
 modelcontextprotocol
 modeldir
@@ -1876,6 +1967,7 @@ moschip
 mosen
 mothcdc
 motionmask
+mountinfo
 mountpoint
 mountroot
 moviepy
@@ -1930,6 +2022,7 @@ mywave
 nadermx
 nalgebra
 namco
+nameresolution
 nanoarrow
 nanolib
 nanomdm
@@ -1978,6 +2071,7 @@ netns
 netp
 netplay
 netrc
+netrevisiontask
 netstandard
 networkx
 neverpanic
@@ -2070,10 +2164,12 @@ objcc
 objcopy
 objcxxflags
 objdump
+objectmodel
 objroot
 objs
 objx
 occivink
+ocicrypt
 ocornut
 ocsp
 oddworld
@@ -2082,6 +2178,8 @@ odzhan
 ofast
 offscreen
 offsetof
+oggvorbis
+oklog
 olefile
 ollama
 ollvm
@@ -2097,6 +2195,7 @@ oorandom
 opack
 openal
 opencensus
+opencontainers
 opencore
 opendal
 opendune
@@ -2107,6 +2206,7 @@ openloco
 openmaintainer
 openmpt
 opennfs
+openpgp
 openps
 openpyxl
 openrw
@@ -2123,13 +2223,17 @@ orbis
 orjson
 osascript
 osbgui
+oschwald
 oscrypt
+ostree
+ostreedev
 osxfuse
 otelgrpc
 otelhttp
 otool
 ouncecake
 outref
+owenrumney
 oxffaa
 oxps
 oxygenproject
@@ -2144,6 +2248,7 @@ pango
 panzi
 paramiko
 parrado
+parth
 parti
 partiql
 passthrough
@@ -2172,6 +2277,7 @@ pemfile
 peniko
 perfare
 perfectdark
+performancecounter
 perfstat
 permuter
 peterbourgon
@@ -2184,6 +2290,7 @@ pfsshell
 pgls
 pgpassfile
 pgservicefile
+pgzip
 phasher
 phhusson
 philhofer
@@ -2192,6 +2299,7 @@ picodrive
 picofe
 pidfile
 pierrec
+pigyon
 pilrc
 pinmame
 pipcl
@@ -2206,6 +2314,7 @@ pkgname
 pkgs
 pklite
 planetbeing
+planetscale
 platflags
 platformabstractions
 platformdirs
@@ -2269,6 +2378,7 @@ proportionalstackpanel
 proptest
 prost
 prosystem
+protecteddata
 protoc
 protocolbuffers
 protox
@@ -2422,6 +2532,7 @@ raii
 ranav's
 rancor
 randn
+randutil
 rangemap
 raphnet
 raphnetraw
@@ -2452,6 +2563,7 @@ reactivex
 readerwriter
 readlines
 readlink
+readlock
 realcugan
 realesrgan
 realname
@@ -2501,6 +2613,7 @@ repackinator
 repr
 reqs
 reqsign
+requestty
 requesty
 reqwest
 rerunfailures
@@ -2510,11 +2623,13 @@ reshade
 resl
 resolv
 resourcemanager
+resourcemapping
 respawned
 respx
 restapi
 restool
 restringer
+resumable
 resvg
 retargetable
 retroachievements
@@ -2564,6 +2679,7 @@ rsdk
 rsdkv
 rsnv
 rspolib
+rsrcfork
 rstar
 rstest
 rstfmt
@@ -2571,11 +2687,17 @@ rstrip
 rsvg
 rtcp
 rtkit
+rtmp
 rtti
 ruamel
 rubygems
+ruma
 runewidth
 runfiles
+runtimeinformation
+rusqlite
+rusqlite's
+russross
 rustc
 rustflags
 rusticata
@@ -2599,6 +2721,7 @@ sammycage
 samplerate
 sansio
 saptapper
+sarif
 sascha
 sasl
 saxman
@@ -2635,6 +2758,7 @@ sebastianbiallas
 seccompiler
 secretbox
 secretstorage
+secstr
 sectcreate
 securecookie
 securejoin
@@ -2654,7 +2778,9 @@ seregonwar
 sergi
 serialport
 setdir
+sethgrid
 setproctitle
+setuid
 setuptools
 sevenz
 shaderc
@@ -2692,6 +2818,7 @@ simfile
 simfiles
 simoninns
 simonlindholm
+simpchinese
 simplecss
 simpleini
 simplejson
@@ -2700,6 +2827,7 @@ simpleomp
 simplevk
 sinden
 sindresorhus
+singlebyte
 siphasher
 sirit
 sirupsen
@@ -2781,6 +2909,7 @@ spvt
 sqlalchemy
 sqlar
 sqlfluff
+sqlitepclraw
 sqlparser
 sqlx
 srcgen
@@ -2795,6 +2924,7 @@ sslmate
 ssooidc
 sstream
 stachenov
+stargz
 starlark
 starlette
 starslayer
@@ -2803,6 +2933,7 @@ startupitem
 startupitems
 startuputilities
 stashapp
+statedir
 staticlink
 statrs
 statsig
@@ -2858,6 +2989,7 @@ swiftlang
 swiftmodule
 swresample
 swscale
+sylabs
 symbolicate
 symbolicator
 symphonia
@@ -2877,10 +3009,12 @@ tagparser
 tagptr
 takedown
 tamariba
+tanuki
 targetdeps
 tatsh
 tauri
 tblib
+tchap
 tclfmt
 tclint
 tclsp
@@ -2910,8 +3044,10 @@ tetris
 texinfo
 textlint
 textproc
+texttemplating
 texttospeech
 textwrap
+tfslabs
 themida
 themida's
 theora
@@ -2938,6 +3074,7 @@ tinkup
 tinycmmc
 tinydialogsnet
 tinygettext
+tinyice
 tinylib
 tinystr
 tinytemplate
@@ -2960,14 +3097,18 @@ tomlplusplus
 tommath
 toolbelt
 toolinfo
+toqueteos
 torbrowser
 torchaudio
 torchfrtrace
 torchrun
 torchvision
+torrentcheck
 toupper
+toxiproxy
 tqdm
 tracelogging
+tradchinese
 triforce
 trimleft
 trimpath
@@ -2986,9 +3127,11 @@ ttml
 tukaani
 tungstenite
 twox
+typedparts
 typeextensions
 typenum
 typer
+typeurl
 typeutils
 typewit
 tyrquake
@@ -3003,6 +3146,7 @@ uelib
 uhubctl
 uips
 uiso
+ulikunitz
 umpv
 unarray
 uncc
@@ -3030,15 +3174,20 @@ upconv
 upscalers
 urandom
 ureq
+urfave
 uring
 uriparser
 uritemplate
 urldecode
 urlencoding
 urllib
+usbfluxctl
+usbfluxd
+usbfluxd's
 usbkill
 usbmodem
 usbmuxd
+usbmuxx
 useragent
 usvg
 uthash
@@ -3055,6 +3204,7 @@ vardefunc
 vardë's
 varinteger
 vbam
+vbatts
 vcaesar
 vcrtool
 vdex
@@ -3083,7 +3233,10 @@ vitc
 vite
 vivserver
 vladikcomper
+vlmcs
+vlmcsd
 vobreflection
+vodozemac
 voicestudio
 volk
 vortice
@@ -3110,6 +3263,7 @@ vszip
 vsznedi
 vtable
 vtparse
+vtprotobuf
 vtune
 vulkancapsviewer
 vusec
@@ -3146,6 +3300,7 @@ webauthn
 webbrowser
 webdav
 webgpu
+webone
 webosbrew
 webp
 webpki
@@ -3190,8 +3345,10 @@ wkclt
 wkmpt
 wlect
 wllfaria
+wlynxg
 wmdlt
 wnaf
+wneessen
 wolfpld
 wordadd
 workpath
@@ -3233,6 +3390,7 @@ xcui
 xcursor
 xcworkspace
 xdist
+xdocument
 xdvdfs
 xebyte
 xelf
@@ -3262,6 +3420,7 @@ xmldocument
 xmlparser
 xmltodict
 xmlwriter
+xmseed
 xnvk
 xopen
 xoptions
@@ -3277,6 +3436,7 @@ xsltproc
 xtjames
 xtlid
 xunit
+xurlfind
 xvdtool
 xxhash
 xxhashlib
@@ -3286,6 +3446,7 @@ yada
 yadpcm
 yamls
 yamlutils
+yamux
 yansi
 yapf
 yapfignore
@@ -3308,6 +3469,7 @@ youcompleteme
 youmark
 ytarchive
 yusufpapurcu
+yutopp
 yuzu
 yuzu's
 yylex
