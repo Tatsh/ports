@@ -1,0 +1,14 @@
+--- src/pine-client.ts.orig
++++ src/pine-client.ts
+@@ -65,7 +65,10 @@
+       this.socket = new net.Socket();
+       this.socket.setNoDelay(true);  // disable Nagle for low-latency IPC
+       const timeout = setTimeout(() => { this.socket?.destroy(); reject(new Error('Pine timeout')); }, 3000);
+-      this.socket.connect(this.port, this.host, () => { clearTimeout(timeout); this.connected = true; resolve(); });
++      // Outside Windows, PCSX2 serves PINE on a Unix socket: $TMPDIR/pcsx2.sock on macOS, with the
++      // slot appended when it is not the default one.
++      const sockPath = `${(process.env.TMPDIR || '/tmp').replace(/\/+$/, '')}/pcsx2.sock${this.port === 28011 ? '' : `.${this.port}`}`;
++      this.socket.connect(sockPath, () => { clearTimeout(timeout); this.connected = true; resolve(); });
+       this.socket.on('error', (e) => { clearTimeout(timeout); this.connected = false; reject(e); });
+       this.socket.on('close', () => { this.connected = false; });
+     });

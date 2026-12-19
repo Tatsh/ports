@@ -1,0 +1,86 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        hkmodd PCSX2-MCP 1.0.0 v
+github.tarball_from archive
+name                pcsx2-mcp
+revision            0
+categories          llm emulators
+platforms           {darwin any}
+supported_archs     noarch
+license             GPL-3 BSD ISC MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         MCP server for debugging PS2 games in PCSX2 from an AI assistant.
+long_description    pcsx2-mcp is a Model Context Protocol (MCP) server that lets an AI assistant \
+                    debug PlayStation 2 games running in PCSX2: read and write memory, manage \
+                    save states and, with the DebugServer compiled into PCSX2, set breakpoints, \
+                    read registers and disassemble MIPS code.
+
+worksrcdir          PCSX2-MCP-${version}/pcsx2-mcp-server
+
+# The node_modules (with the TypeScript toolchain) as tatsh-overlay publishes it, so nothing is
+# downloaded while building. It has no native addons.
+set nm_distfile     ${name}-${version}-node_modules.tar.xz
+master_sites-append https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/:nm
+distfiles-append    ${nm_distfile}:nm
+extract.only        ${distname}${extract.suffix}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  2bc9dac117c9496b8d4c4031fe4a9c5c8d724c96 \
+                    sha256  c0a3c12b8d0a7ddd60da63a1a79975b231f22f11d91f0018cf721583ff28ce3b \
+                    size    48218 \
+                    ${nm_distfile} \
+                    rmd160  aebf33f61f5ff374702bca40107a8ad81f8ba225 \
+                    sha256  7464966ec72cfad07350e90327137c0905f3ec131dc29bcde41894ebc3c7538f \
+                    size    4678248
+
+depends_extract-append \
+                    port:xz
+depends_build-append \
+                    path:bin/npm:npm11
+depends_lib-append  path:bin/node:nodejs22
+
+post-extract {
+    system -W ${workpath} "${prefix}/bin/xz -dc [shellescape ${distpath}/${nm_distfile}] | /usr/bin/tar -xf -"
+}
+
+# Outside Windows, PCSX2 serves PINE on a Unix socket, not on TCP port 28011.
+patchfiles          patch-pine-unix-socket.diff
+
+use_configure       no
+
+build {
+    system -W ${worksrcpath} "${prefix}/bin/node node_modules/typescript/bin/tsc"
+    # Drop the TypeScript toolchain before installing node_modules.
+    system -W ${worksrcpath} "${prefix}/bin/npm prune --omit=dev --offline --no-audit --no-fund"
+}
+
+destroot {
+    set app ${prefix}/lib/${name}
+    xinstall -d ${destroot}${app}
+    copy ${worksrcpath}/dist ${worksrcpath}/node_modules ${worksrcpath}/package.json \
+        ${destroot}${app}/
+    fs-traverse f ${destroot}${app}/dist {
+        if {[string match *.d.ts ${f}] || [file extension ${f}] eq ".map"} {
+            delete ${f}
+        }
+    }
+    set bin ${destroot}${app}/dist/index.js
+    file attributes ${bin} -permissions 0755
+    reinplace -q "1s|^#!.*node.*\$|#!${prefix}/bin/node|" ${bin}
+    ln -s ${app}/dist/index.js ${destroot}${prefix}/bin/${name}
+
+    # The DebugServer has to be compiled into PCSX2; ship its sources for that.
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath}/.. LICENSE README.md pcsx2-plugin/DebugServer.cpp \
+        pcsx2-plugin/DebugServer.h ${docdir}
+}
+
+notes "
+Without the DebugServer built into PCSX2, ${name} falls back to PINE (memory access, game\
+ information and save states). Enable PINE in PCSX2 under Settings > Advanced > PINE Settings\
+ (default slot 28011). Configure MCP clients to run: ${prefix}/bin/${name}
+"
