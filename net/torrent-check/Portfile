@@ -1,0 +1,39 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        xmseed234 torrent-check 1.0 v
+github.tarball_from archive
+revision            0
+categories          net
+platforms           darwin linux freebsd
+license             Unlicense
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Catalog a .torrent file and verify the content hashes of downloaded files.
+long_description    torrentcheck displays the metadata and file catalog of a .torrent file and \
+                    verifies downloaded content offline against the piece hashes in the \
+                    torrent. It can also act as a simple SHA-1 filter.
+
+checksums           rmd160  64239570411a71909c44ce420dbfb08e661af626 \
+                    sha256  2fd3bca8ac4a1f7b35adf4bd89b4a6a8dc3abff65af7934aea231cb39f2b2686 \
+                    size    17995
+
+# Declare beStepOver before its first use (an error in C99 and later), and drop <malloc.h>, which
+# macOS does not have. The source has CRLF line endings, as does this patch.
+patchfiles          patch-torrentcheck.diff
+
+use_configure       no
+
+# No build system; upstream's Linux command with large-file support.
+build {
+    system -W ${worksrcpath} "${configure.cc} ${configure.cflags} [get_canonical_archflags cc]\
+        ${configure.cppflags} -DUSE_FTELLO ${configure.ldflags} -o torrentcheck torrentcheck.c sha1.c"
+}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/torrentcheck ${destroot}${prefix}/bin/
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md torrentcheck.txt ${docdir}
+}

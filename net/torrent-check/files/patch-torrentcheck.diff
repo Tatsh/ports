@@ -1,0 +1,19 @@
+--- torrentcheck.c.orig
++++ torrentcheck.c
+@@ -13,7 +13,6 @@
+ #include <stdio.h>
+ #include <fcntl.h>
+ #include <stdlib.h>
+-#include <malloc.h>
+ #include <string.h>
+ 
+ // Begin required for SHA1
+@@ -150,6 +149,8 @@
+ 
+ // Return offset of an element in a dict, or -1 if not found
+ // dictKey is a null-terminated string
++int beStepOver(BYTE* benstr,int benstrLen,int benstrOffset);
++
+ int beFindInDict(BYTE* benstr,int benstrLen,int benstrOffset,BYTE* dictKey) {
+ 	BYTE* stringPtr;
+ 	int stringLen;
