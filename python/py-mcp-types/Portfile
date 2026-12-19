@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-mcp-types
-version             2.3.0
+version             2.4.0
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            mcp_types-${version}
 
-checksums           rmd160  be3b25c633dc1101ec583848ce02c2c8316544c0 \
-                    sha256  d1e46549edb35ee19a94940fcee6d1addd7e589ab7ea92dda83f5d84781fc362 \
-                    size    65898
+checksums           rmd160  8144d1e5866ea6e83dc1d1d6e2c9a3d9e202d870 \
+                    sha256  e4894e2cdea74d676929e7a79d18f48651d4d550be9ef2a4f56287493f8aad53 \
+                    size    66561
 
 python.versions         313 314 315
 python.pep517_backend   hatch
