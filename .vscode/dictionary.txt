@@ -682,6 +682,7 @@ dglslang
 dgryski
 dgst
 dgstreamer
+dhaval
 dhave
 dheadless
 dhewm
@@ -905,6 +906,7 @@ elementpath
 eleonore
 elfio
 elfsharp
+eliasnaur
 eliben
 elif
 eloader
@@ -944,6 +946,7 @@ esac
 esaxx
 esbonio
 esbuild
+esimov
 esrgan
 estargz
 estree
@@ -1058,6 +1061,7 @@ fnmatch
 fobgui
 fobjc
 fody
+fogleman
 foldhash
 fomit
 fontconfig
@@ -1182,6 +1186,7 @@ gidgetlab
 giflib
 gillot
 gimli
+gioui
 gister
 gists
 gitcl
@@ -1205,6 +1210,7 @@ globset
 globwalk
 glog
 gloo
+gloriahallelujah
 glsl
 glslang
 gltf
@@ -1282,6 +1288,7 @@ gryf
 gsed
 gskit
 gstreamer
+gtimeout
 guessit
 guidocella
 guillotiere
@@ -1550,9 +1557,11 @@ justfile
 kaitai
 kalmanfilt
 kamadak
+kamilburda
 kamina
 kamstrup
 kanaria
+kapil
 kasuari
 kazzmir
 kcat
@@ -1892,6 +1901,8 @@ luabridge
 luahelper
 luajit
 luapatch
+luarocks
+luaver
 lucide
 lufia
 lugaresi
@@ -2101,6 +2112,7 @@ mschoch
 msdf
 msdfgen
 msftp
+msgfmt
 msgp
 msgspec
 mslnk
@@ -2617,6 +2629,7 @@ pyqt
 pyrate
 pyrdfa
 pyrescene
+pyscenedetect
 pytcp
 pytcpd
 pytest
@@ -2900,6 +2913,7 @@ sbclaude
 scanlex
 scei
 scenechange
+scenedetect
 schamschula
 schannel
 schappim
@@ -3220,6 +3234,7 @@ termios
 termsize
 termtree
 termwiz
+terryso
 testbin
 testdata
 testfloat
