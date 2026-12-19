@@ -1,0 +1,131 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           meson 1.0
+
+github.setup        nordstjernen-web northstar-browser 1.0.30
+github.tarball_from archive
+revision            0
+categories          www
+# Bundled: QuickJS (MIT), lexbor (Apache-2), Wuffs (Apache-2) and pl_mpeg (MIT).
+license             GPL-3 Apache-2 MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Web browser with its own engine, not based on Firefox or Chromium
+long_description    Northstar is a GTK 4 web browser with its own HTML, CSS and layout engine, \
+                    lexbor for HTML parsing and QuickJS for JavaScript, with audio and video \
+                    (AV1, VP9, H.264 and GStreamer) playback.
+worksrcdir          northstar-web-browser-${version}
+
+# The subprojects meson would otherwise clone or download (from subprojects/*.wrap).
+set qjs_commit      1cbb32a0b5d235b04cfffb55889958b4ea147fed
+set lexbor_commit   a3ef34984689fe514716ccc561234a5a8266db4d
+set wuffs_version   0.4.0-alpha.13
+set qjs_distfile    quickjs-${qjs_commit}.tar.gz
+set lexbor_distfile lexbor-${lexbor_commit}.tar.gz
+set wuffs_distfile  wuffs-${wuffs_version}.tar.gz
+master_sites-append https://github.com/bellard/quickjs/archive/${qjs_commit}/:qjs \
+                    https://github.com/lexbor/lexbor/archive/${lexbor_commit}/:lexbor \
+                    https://github.com/google/wuffs/archive/refs/tags/v${wuffs_version}/:wuffs
+distfiles-append    ${qjs_distfile}:qjs \
+                    ${lexbor_distfile}:lexbor \
+                    ${wuffs_distfile}:wuffs
+extract.only        ${distname}${extract.suffix} \
+                    ${qjs_distfile} \
+                    ${lexbor_distfile}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  788b1ca90daaf3f92a8b5c405beb1a80b5465c25 \
+                    sha256  420b24abbdd0062cf098168aea69435dabf3b690fce3a2696644382af7da4fe8 \
+                    size    4048177 \
+                    ${qjs_distfile} \
+                    rmd160  d36aaac0245b5b53a9a0d06892fe45640d214a17 \
+                    sha256  82313221b9aa8bac101c0f0a656a5bd77d904091c4a493d04ba7fbeb90db1baa \
+                    size    1181297 \
+                    ${lexbor_distfile} \
+                    rmd160  1dbb2a10858275bfde087f4c3df645ac8cb87b6f \
+                    sha256  118889384263879a6de237e4018a6aa39c711efe0f5b153a297a08f96127c7c3 \
+                    size    5925000 \
+                    ${wuffs_distfile} \
+                    rmd160  0a649143dfd2ddb03825c90ec6aa498fb8800b64 \
+                    sha256  1e3c403a5741c80945d2cfcc3f917ac676de121e202e33ac7a08411bfd8d3c0f \
+                    size    15863172
+
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:brotli \
+                    path:lib/pkgconfig/cairo.pc:cairo \
+                    port:curl \
+                    port:dav1d \
+                    port:enchant2 \
+                    port:fontconfig \
+                    port:freetype \
+                    port:fribidi \
+                    path:lib/pkgconfig/gdk-pixbuf-2.0.pc:gdk-pixbuf2 \
+                    port:gettext-runtime \
+                    path:lib/pkgconfig/glib-2.0.pc:glib2 \
+                    port:graphene \
+                    port:gstreamer1 \
+                    port:gstreamer1-gst-plugins-base \
+                    port:gtk4 \
+                    path:lib/pkgconfig/harfbuzz.pc:harfbuzz \
+                    port:libavif \
+                    port:libopus \
+                    port:libpsl \
+                    port:SDL3 \
+                    port:libthai \
+                    port:libvorbis \
+                    port:libvpx \
+                    port:openh264 \
+                    path:lib/libssl.dylib:openssl \
+                    port:opusfile \
+                    path:lib/pkgconfig/pango.pc:pango \
+                    port:sqlite3 \
+                    port:zlib \
+                    port:zstd
+
+# Leave debug flags and stripping to MacPorts in a plain build.
+patchfiles          patch-plain-buildtype.diff
+
+# The wrap-git subprojects are only patched when meson clones them, so do it here. Meson
+# extracts and patches the Wuffs wrap-file itself, from its package cache.
+post-patch {
+    set sub ${worksrcpath}/subprojects
+    move ${workpath}/quickjs-${qjs_commit} ${sub}/quickjs
+    copy {*}[glob ${sub}/packagefiles/quickjs/*] ${sub}/quickjs/
+    set fd [open ${sub}/quickjs.wrap r]
+    set wrap [read ${fd}]
+    close ${fd}
+    regexp -line {^diff_files = (.*)$} ${wrap} -> diffs
+    foreach p [split ${diffs} ","] {
+        system -W ${sub}/quickjs "patch -p1 < ${sub}/packagefiles/[string trim ${p}]"
+    }
+    move ${workpath}/lexbor-${lexbor_commit} ${sub}/lexbor
+    copy {*}[glob ${sub}/packagefiles/lexbor/*] ${sub}/lexbor/
+    xinstall -d ${sub}/packagecache
+    copy ${distpath}/${wuffs_distfile} ${sub}/packagecache/
+    # Clang does not take an element of a const array as a constant initializer.
+    reinplace {s|kwr_enctype\[0\]|"application/x-www-form-urlencoded"|g} ${worksrcpath}/src/js.c
+}
+
+meson.wrap_mode     nodownload
+
+# Upstream's PDF.js wrap is an npm package. WebAssembly needs WAMR, and WebGL glslang, which
+# MacPorts lacks.
+configure.args-append \
+                    -Db_lto=false \
+                    -Daudio=enabled \
+                    -Dav1=enabled \
+                    -Davif=enabled \
+                    -Dgstreamer=enabled \
+                    -Dh264=enabled \
+                    -Dmediafoundation=disabled \
+                    -Dpdfjs=disabled \
+                    -Dvp9=enabled \
+                    -Dwasm=disabled \
+                    -Dwebgl=disabled
+
+notes "
+GTK 4 built with +x11 (the default) needs XQuartz to run; build gtk4 with +quartz for the\
+ native macOS backend.
+"
