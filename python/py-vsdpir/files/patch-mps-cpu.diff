@@ -1,0 +1,101 @@
+--- vsdpir/__init__.py
++++ vsdpir/__init__.py
+@@ -3,7 +3,7 @@
+ import math
+ import os
+ import warnings
+-from contextlib import contextmanager
++from contextlib import contextmanager, nullcontext
+ from dataclasses import dataclass
+ from threading import Lock
+ 
+@@ -35,6 +35,25 @@
+         module: list[torch.nn.Module]
+ 
+ 
++class _SyncStream:
++    """Stands in for torch.cuda.Stream on the MPS and CPU devices."""
++
++    def __init__(self, device: torch.device) -> None:
++        self.device = device
++
++    def synchronize(self) -> None:
++        if self.device.type == "mps":
++            torch.mps.synchronize()
++
++
++def _make_stream(device: torch.device):
++    return torch.cuda.Stream(device) if device.type == "cuda" else _SyncStream(device)
++
++
++def _stream_context(stream):
++    return torch.cuda.stream(stream) if isinstance(stream, torch.cuda.Stream) else nullcontext()
++
++
+ @contextmanager
+ def redirect_stdout_to_stderr():
+     original_stdout = os.dup(1)
+@@ -108,9 +127,6 @@
+ 
+     if clip.format.id not in [vs.RGBH, vs.RGBS, vs.GRAYH, vs.GRAYS]:
+         raise vs.Error("dpir: only RGBH/RGBS/GRAYH/GRAYS formats are supported")
+-
+-    if not torch.cuda.is_available():
+-        raise vs.Error("dpir: CUDA is not available")
+ 
+     if num_streams < 1:
+         raise vs.Error("dpir: num_streams must be at least 1")
+@@ -168,7 +184,13 @@
+         dtype = torch.float
+         noise_format = vs.GRAYS
+ 
+-    device = torch.device("cuda", device_index)
++    # Without CUDA, use the Metal (MPS) device, or else the CPU.
++    if torch.cuda.is_available():
++        device = torch.device("cuda", device_index)
++    elif torch.backends.mps.is_available():
++        device = torch.device("mps")
++    else:
++        device = torch.device("cpu")
+ 
+     if task == "deblock":
+         model_name = f"drunet_deblocking_{color_or_gray}.pth"
+@@ -282,9 +304,9 @@
+     index = -1
+     index_lock = Lock()
+ 
+-    inf_streams = [torch.cuda.Stream(device) for _ in range(num_streams)]
+-    f2t_streams = [torch.cuda.Stream(device) for _ in range(num_streams)]
+-    t2f_streams = [torch.cuda.Stream(device) for _ in range(num_streams)]
++    inf_streams = [_make_stream(device) for _ in range(num_streams)]
++    f2t_streams = [_make_stream(device) for _ in range(num_streams)]
++    t2f_streams = [_make_stream(device) for _ in range(num_streams)]
+ 
+     inf_stream_locks = [Lock() for _ in range(num_streams)]
+     f2t_stream_locks = [Lock() for _ in range(num_streams)]
+@@ -297,14 +319,14 @@
+             index = (index + 1) % num_streams
+             local_index = index
+ 
+-        with f2t_stream_locks[local_index], torch.cuda.stream(f2t_streams[local_index]):
++        with f2t_stream_locks[local_index], _stream_context(f2t_streams[local_index]):
+             img = torch.stack([frame_to_tensor(f[i], device) for i in range(batch_size)]).clamp(0.0, 1.0)
+             noise_level_map = torch.stack([frame_to_tensor(f[i + batch_size], device) for i in range(batch_size)])
+             img = torch.cat([img, noise_level_map], dim=1)
+ 
+             f2t_streams[local_index].synchronize()
+ 
+-        with inf_stream_locks[local_index], torch.cuda.stream(inf_streams[local_index]):
++        with inf_stream_locks[local_index], _stream_context(inf_streams[local_index]):
+             if all(t > 0 for t in tile):
+                 output = tile_process(img, tile, tile_pad, pad_w, pad_h, backend, local_index)
+             else:
+@@ -322,7 +344,7 @@
+ 
+             inf_streams[local_index].synchronize()
+ 
+-        with t2f_stream_locks[local_index], torch.cuda.stream(t2f_streams[local_index]):
++        with t2f_stream_locks[local_index], _stream_context(t2f_streams[local_index]):
+             frame = tensor_to_frame(output[0], f[0].copy(), t2f_streams[local_index])
+             for i in range(1, batch_size):
+                 frame.props[f"vsdpir_batch_frame{i}"] = tensor_to_frame(
