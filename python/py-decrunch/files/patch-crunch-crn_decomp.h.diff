@@ -1,0 +1,30 @@
+--- crunch/crn_decomp.h
++++ crunch/crn_decomp.h
+@@ -341,6 +341,9 @@
+ #include <stdlib.h>
+ #ifdef WIN32
+ #include <memory.h>
++#elif defined(__APPLE__)
++#include <malloc/malloc.h>
++#define malloc_usable_size malloc_size
+ #else
+ #include <malloc.h>
+ #endif
+@@ -2344,7 +2347,7 @@
+ 		return NULL;
+ 	}
+ 
+-	CRND_ASSERT(((uint32)p_new & (CRND_MIN_ALLOC_ALIGNMENT - 1)) == 0);
++	CRND_ASSERT(((uint32)reinterpret_cast<ptr_bits>(p_new) & (CRND_MIN_ALLOC_ALIGNMENT - 1)) == 0);
+ 
+ 	return p_new;
+ }
+@@ -2366,7 +2369,7 @@
+ 	if (pActual_size)
+ 		*pActual_size = actual_size;
+ 
+-	CRND_ASSERT(((uint32)p_new & (CRND_MIN_ALLOC_ALIGNMENT - 1)) == 0);
++	CRND_ASSERT(((uint32)reinterpret_cast<ptr_bits>(p_new) & (CRND_MIN_ALLOC_ALIGNMENT - 1)) == 0);
+ 
+ 	return p_new;
+ }
