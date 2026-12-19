@@ -1,0 +1,69 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           python 1.0
+
+github.setup        3rdIteration btcrecover 30fb4a1cc284f8e13e26937c62f4c5deaa5273c5
+github.tarball_from archive
+version             20261201
+revision            0
+platforms           {darwin any}
+license             GPL-2+
+supported_archs     noarch
+categories          security python
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Bitcoin wallet password and seed recovery tool
+long_description    BTCRecover is an open source wallet password and seed recovery tool for \
+                    Bitcoin and many other cryptocurrency wallets. It can recover passwords from \
+                    token lists and typos, and seeds with missing or incorrect words.
+
+checksums           rmd160  80e83324b5fc35cf62de7f8ec816321465242b83 \
+                    sha256  1b7c3f630fa5150867dfa29d01eac386f639f946eb44c869142e8466915a2bb7 \
+                    size    24219870
+
+python.default_version  314
+python.add_dependencies no
+
+depends_lib-append  port:python${python.version}
+
+# The project is meant to run from a source tree: the bundled lib/ directory is a
+# namespace package that the wheel does not include, so install the tree into
+# libexec and add wrapper scripts.
+build {}
+
+set btcr_dir        ${prefix}/libexec/${name}
+set btcr_scripts    {btcrecover seedrecover create-address-db check-address-db}
+
+destroot {
+    xinstall -d ${destroot}${btcr_dir} ${destroot}${prefix}/bin
+    copy ${worksrcpath}/btcrecover ${worksrcpath}/lib ${worksrcpath}/extract-scripts \
+        ${destroot}${btcr_dir}
+    delete ${destroot}${btcr_dir}/btcrecover/test {*}[glob -directory ${destroot}${btcr_dir}/lib */tests]
+    xinstall -m 0644 ${worksrcpath}/compatibility_check.py ${destroot}${btcr_dir}
+    foreach s ${btcr_scripts} {
+        xinstall -m 0755 ${worksrcpath}/${s}.py ${destroot}${btcr_dir}
+        set wrapper ${destroot}${prefix}/bin/[expr {[string match *-address-db $s] ? "btcrecover-${s}" : $s}]
+        set fd [open ${wrapper} w]
+        puts $fd "#!/bin/sh"
+        puts $fd "exec ${python.bin} ${btcr_dir}/${s}.py \"\$@\""
+        close $fd
+        file attributes ${wrapper} -permissions 0755
+    }
+    system "${python.bin} -m compileall -q -d ${btcr_dir} ${destroot}${btcr_dir}"
+
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE.txt README.md ${destroot}${prefix}/share/doc/${name}
+}
+
+depends_run-append \
+    port:py${python.version}-protobuf3 \
+    port:py${python.version}-pycryptodome
+
+notes "
+coincurve and wallycore are not available, so btcrecover uses its bundled pure-Python\
+secp256k1 implementation, which is slower. The wallet data extraction scripts are in\
+${btcr_dir}/extract-scripts.
+"
+
+livecheck.type      none
