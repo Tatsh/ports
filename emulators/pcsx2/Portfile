@@ -114,4 +114,7 @@ PCSX2 keeps its settings, memory cards and BIOS images in\
 pcsx2-patches port; your own .pnach files go in the patches folder there.
 "
 
-github.livecheck.regex {([0-9.]+)}
+# The tags are mostly nightly builds, which GitHub marks as prereleases.
+livecheck.type      regex
+livecheck.url       ${github.homepage}/releases/latest
+livecheck.regex     {releases/tag/v([0-9.]+)\"}
