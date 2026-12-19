@@ -3464,6 +3464,7 @@ vsimd
 vsjetpack
 vskernels
 vsmasktools
+vsnprintf
 vspyplugin
 vsrgtools
 vsscale
