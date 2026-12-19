@@ -1,0 +1,54 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-ida-mcp
+version             20261207.0.1
+revision            0
+platforms           {darwin any}
+license             MIT
+supported_archs     noarch
+categories          python devel llm
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Official Hex-Rays MCP server for IDA Pro.
+long_description    ida-mcp is the Hex-Rays Model Context Protocol (MCP) server for IDA Pro. It \
+                    lets MCP clients open and analyse databases with idalib, and with its IDA \
+                    plugin, work on databases open in the IDA GUI through IDA Nexus. Requires \
+                    IDA Pro 9.4 or later with idalib.
+homepage            https://github.com/HexRaysSA/ida-mcp
+master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
+
+distname            ida_mcp-${version}
+
+checksums           rmd160  adf41963df7ea7f8744125bcd32b1f8789a61b85 \
+                    sha256  9f0b6fe82f1aefd9370260df015e18432f776d113a121ac2a774b348fcfe4abd \
+                    size    152055
+
+# py-zeromcp is available for these only.
+python.versions         313 314
+python.pep517_backend   hatch
+
+if {$subport ne $name} {
+    livecheck.type      none
+    depends_run-append \
+        port:py${python.version}-ida-nexus \
+        port:py${python.version}-packaging \
+        port:py${python.version}-zeromcp
+
+    # IDA GUI plugin entry point and its plugin manager metadata.
+    post-destroot {
+        set plugindir ${destroot}${prefix}/share/${subport}
+        xinstall -d ${plugindir}
+        xinstall -m 0644 ${worksrcpath}/ida-plugin.json ${worksrcpath}/ida_mcp_plugin.py \
+            ${plugindir}
+    }
+
+    notes "
+To expose IDA GUI databases, link the plugin into your IDA user plugin directory:
+
+ln -s ${prefix}/share/${subport}/ida_mcp_plugin.py ~/.idapro/plugins/
+
+Configure MCP clients to run: ida-mcp-${python.branch} stdio
+"
+}
