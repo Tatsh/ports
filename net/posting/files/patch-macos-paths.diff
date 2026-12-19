@@ -1,0 +1,33 @@
+--- src/posting/locations.py
++++ src/posting/locations.py
+@@ -1,6 +1,5 @@
+ from pathlib import Path
+ 
+-from xdg_base_dirs import xdg_config_home, xdg_data_home
+ 
+ 
+ def _posting_directory(root: Path) -> Path:
+@@ -9,9 +8,13 @@
+     return directory
+ 
+ 
++def _application_support() -> Path:
++    return Path.home() / "Library" / "Application Support"
++
++
+ def data_directory() -> Path:
+     """Return (possibly creating) the application data directory."""
+-    return _posting_directory(xdg_data_home())
++    return _posting_directory(_application_support())
+ 
+ 
+ def theme_directory() -> Path:
+@@ -28,7 +31,7 @@
+ 
+ def config_directory() -> Path:
+     """Return (possibly creating) the application config directory."""
+-    return _posting_directory(xdg_config_home())
++    return _posting_directory(_application_support())
+ 
+ 
+ def config_file() -> Path:
