@@ -1,0 +1,100 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/esimov/diagram 1.1.0 v
+categories          graphics textproc
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             MIT
+
+description         Turn ASCII art diagrams into hand-drawn looking images.
+
+long_description    diagram is a terminal editor for ASCII art diagrams that renders them as \
+                    hand-drawn style PNG images. It can also convert a text file directly with \
+                    -in and -out, optionally showing the result in a preview window.
+
+checksums           ${distname}${extract.suffix} \
+                        rmd160  76d695ff9f44d9b3bdcbd2d74dffb65d64783492 \
+                        sha256  f88bc99975ade753435ecf0e7a6470611f77563eb73b94d56fa6b6bafb4b8561 \
+                        size    314388
+
+go.vendors          golang.org/x/text \
+                        lock    v0.16.0 \
+                        rmd160  ad16ff67d5532f40acbed01650b05611f16b9179 \
+                        sha256  7d2a383b1ec6abcd1a6d29d65fcc8f8adaf42afc9ebe39ba38a7673bbc20a2fa \
+                        size    8972461 \
+                    golang.org/x/sys \
+                        lock    v0.22.0 \
+                        rmd160  462d25bfdd648d7c117aa800e316e4bc1b867438 \
+                        sha256  eb16e06abd89ba057fbfbc74bc30590f02c8ed5570b93753f1b84da610f26c39 \
+                        size    1498756 \
+                    golang.org/x/image \
+                        lock    v0.18.0 \
+                        rmd160  13fc4b75e7303ea2f86d0076bc0dc5d150fab938 \
+                        sha256  0b4ee7752f6eb6c3609a9978502cb1365a86808631722072c84ede42ce18b447 \
+                        size    5104083 \
+                    golang.org/x/exp \
+                        lock    46b078467d37 \
+                        rmd160  73fd8149b456b178648dd30caeca817d5d1a799f \
+                        sha256  a87d31b6def1ec279e552ea1a70da09ec557b05f6c4e6c0a004067d170295f89 \
+                        size    1749571 \
+                    github.com/nsf/termbox-go \
+                        lock    v1.1.1 \
+                        rmd160  a46d55da1ac925e14c15196db1e18707c52938bb \
+                        sha256  1c32821967f105bf1a4a475bbfb53f5301d5d1746ff85a69e83d4c2d2307cbf4 \
+                        size    37573 \
+                    github.com/mattn/go-runewidth \
+                        lock    v0.0.9 \
+                        rmd160  412c0e508e55f4fe437be0f71d7d22eca2b4366f \
+                        sha256  4f0f4a22257ccecfb6beae88052d850380ecc0e806d6bcc92d3656ebcac3b638 \
+                        size    16716 \
+                    github.com/jroimartin/gocui \
+                        lock    v0.5.0 \
+                        rmd160  c7d7bbed2651fb28f55b11dc371179640ad2e680 \
+                        sha256  03c11601c4818856b32b91be01c43b44cbe8224637ff4fec813c87d0e534d172 \
+                        size    28722 \
+                    github.com/golang/freetype \
+                        lock    e2365dfdc4a0 \
+                        rmd160  636766006da15c3fc745a5a914252dd38d57916f \
+                        sha256  0e403fc2de539573a6759940993d4132177f47507ed760c8e827c8381871136f \
+                        size    466227 \
+                    github.com/go-text/typesetting \
+                        lock    v0.2.1 \
+                        rmd160  29a8ab18acbdac4c7307dae207ea08f3bcbd4730 \
+                        sha256  89d025c0a27613fba19ef16f02c0d19836bc6fb8a389f69632a28de7cf5667a8 \
+                        size    1303062 \
+                    github.com/fogleman/gg \
+                        lock    c97f757e6f0e \
+                        rmd160  3295b71c6f18e6ead7af0a0dc5b8ec4e7df5b14d \
+                        sha256  081051b736b434b77d711a5b6bc131e1095dc4543408b62d31aee4f42ab21f0a \
+                        size    528698 \
+                    gioui.org/shader \
+                        repo    git.sr.ht/~eliasnaur/gio-shader \
+                        lock    v1.0.8 \
+                        rmd160  6bcdbc800742f07c2357d567bb4abc308c2691cf \
+                        sha256  50a5e63e974fe6f3a629c87caa155b0f3190ce52ca65492764826b07817f108e \
+                        size    709484 \
+                    gioui.org \
+                        repo    git.sr.ht/~eliasnaur/gio \
+                        lock    v0.8.0 \
+                        rmd160  69feea6700e5867484fb2b09720a20fe86ea4a13 \
+                        sha256  7ce85b3bafbc27eeda7ec4bb9d783c5fcf08d568e095883123795d3804c72854 \
+                        size    471096
+
+# Look for the bundled font in the installed location rather than relative to the current
+# directory.
+post-patch {
+    reinplace "s|\"font/gloriahallelujah.ttf\"|\"${prefix}/share/${name}/gloriahallelujah.ttf\"|" \
+        ${worksrcpath}/main.go
+}
+
+build.args          -ldflags=-X=main.version=v${version} -o ${name} .
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/${name} ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/font/gloriahallelujah.ttf ${destroot}${prefix}/share/${name}/
+    xinstall -m 0644 ${worksrcpath}/README.md ${worksrcpath}/sample.txt \
+        ${destroot}${prefix}/share/doc/${name}/
+}
