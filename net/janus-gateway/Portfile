@@ -1,0 +1,95 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        meetecho janus-gateway 1.4.7 v
+github.tarball_from archive
+revision            0
+categories          net multimedia
+license             GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         General purpose WebRTC server
+long_description    Janus is a WebRTC server: it sets up the media connections with browsers \
+                    and passes the media to plugins (video room, audio bridge, streaming, \
+                    echo test, video call, text room, record and play and others), controlled \
+                    over HTTP (REST) or WebSockets.
+homepage            https://janus.conf.meetecho.com/
+
+checksums           rmd160  c150602c3f78f942cbb1c63fa25ea0396d128813 \
+                    sha256  aac8f377aa75d0fbb52748e559148243649b3a92bac675c13fe75b69524bcbc2 \
+                    size    6349711
+
+depends_build-append \
+                    port:autoconf \
+                    port:automake \
+                    port:libtool \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:curl \
+                    port:gettext-runtime \
+                    path:lib/pkgconfig/glib-2.0.pc:glib2 \
+                    port:jansson \
+                    port:libconfig-hr \
+                    port:libmicrohttpd \
+                    port:libnice \
+                    port:libogg \
+                    port:libopus \
+                    port:libsrtp \
+                    port:libwebsockets \
+                    path:lib/libssl.dylib:openssl \
+                    port:zlib
+
+# Do not look in /usr/local (Homebrew) for headers and libraries.
+post-patch {
+    reinplace -E {s@ -I/usr/local/[^ "]*@@g; s@ -L/usr/local/[^ "]*@@g; s@ -L/opt/local/lib@@} \
+        ${worksrcpath}/configure.ac
+}
+
+pre-configure {
+    system -W ${worksrcpath} "./autogen.sh"
+}
+
+# Data channels need usrsctp, which MacPorts lacks. The other disabled modules need libraries
+# MacPorts lacks (sofia-sip, nanomsg, Paho MQTT) or are niche transports; the JavaScript modules
+# need npm.
+configure.args-append \
+                    --disable-data-channels \
+                    --disable-docs \
+                    --disable-mqtt \
+                    --disable-mqtt-event-handler \
+                    --disable-nanomsg \
+                    --disable-nanomsg-event-handler \
+                    --disable-plugin-duktape \
+                    --disable-plugin-lua \
+                    --disable-plugin-sip \
+                    --disable-post-processing \
+                    --disable-rabbitmq \
+                    --disable-rabbitmq-event-handler \
+                    --disable-systemd-sockets \
+                    --enable-libsrtp2 \
+                    --enable-plugin-audiobridge \
+                    --enable-rest \
+                    --enable-websockets \
+                    --enable-websockets-event-handler
+
+set recordingsdir   ${prefix}/var/janus/recordings
+build.args-append   recordingsdir=${recordingsdir}
+destroot.args-append \
+                    recordingsdir=${recordingsdir}
+destroot.keepdirs   ${destroot}${recordingsdir}
+
+# Only the *.jcfg.sample files are installed: the live configs ("make configs") have default
+# admin secrets.
+post-destroot {
+    foreach f [glob -nocomplain ${destroot}${prefix}/lib/janus/*/*.la] {
+        delete ${f}
+    }
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} CHANGELOG.md README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+Create the configuration from the samples before starting Janus:
+  cd ${prefix}/etc/janus && for f in *.sample; do sudo cp \"\${f}\" \"\${f%.sample}\"; done
+Change every admin_secret and secret (the defaults are janusoverlord and adminpwd).
+"
