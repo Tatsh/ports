@@ -292,6 +292,7 @@ browserify
 browserslist
 brrr
 brrrip
+bscpylgtv
 bsearch
 bshoshany
 bsnes
@@ -353,6 +354,7 @@ cdvd
 cdvdcontrol
 cemu
 cenkalti
+certbuilder
 certifi
 cespare
 cesu
@@ -504,11 +506,13 @@ cpuid
 cpython
 craftlibs
 cranelift
+crccheck
 createdb
 createsuperuser
 createuser
 creds
 cristoper
+crlbuilder
 crosire
 crossflash
 crossplatformbuild
@@ -516,6 +520,7 @@ crossterm
 cryoglyph
 cryptopp
 cspec
+csrbuilder
 csscolorparser
 cssq
 cstdint
@@ -634,6 +639,7 @@ decli
 decomp
 decompollaborate
 decross
+decrunch
 dedot
 deen
 deepsize
@@ -1024,6 +1030,7 @@ filt
 finalburnneo
 findall
 finderouter
+findmy
 findmyhistory
 findshlibs
 finl
@@ -1041,6 +1048,7 @@ flatbuffers
 flatc
 flate
 flavored
+fleep
 flexi
 florents
 flto
@@ -1571,6 +1579,7 @@ kdab
 kddockwidgets
 kdebug
 kdev
+kdir
 keccak
 keepdirs
 kelf
@@ -1715,6 +1724,7 @@ libird
 libjpeg
 libjq
 libjsonnet
+libkeystone
 libkeywindowpatch
 liblancedb
 liblego
@@ -2375,6 +2385,7 @@ osascript
 osbgui
 oschwald
 oscrypt
+oscrypto
 ostree
 ostreedev
 osxfuse
@@ -2478,7 +2489,9 @@ planetscale
 platflags
 platformabstractions
 platformdirs
+platomav
 plistlib
+pltable
 pluggy
 plugindir
 plumeimpactor
@@ -3101,6 +3114,7 @@ spvt
 sqlalchemy
 sqlar
 sqlfluff
+sqlitedict
 sqlitepclraw
 sqlparser
 sqlx
@@ -3159,6 +3173,7 @@ struc
 stylesheet
 subclassing
 subosito
+subpackages
 subport
 subports
 sulix
