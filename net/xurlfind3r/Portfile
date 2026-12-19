@@ -1,0 +1,168 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/hueristiq/xurlfind3r 1.3.0
+revision            0
+categories          net security
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             MIT
+
+description         Passively discover URLs for a domain from many online sources.
+
+long_description    xurlfind3r discovers URLs for a given domain from passive sources such as \
+                    the Wayback Machine, Common Crawl, URLScan, GitHub and OTX AlienVault, \
+                    without contacting the target itself. It can also parse robots.txt and \
+                    sitemaps found in archived snapshots.
+
+# The pinned github.com/hueristiq/hq-go-errors repository is gone from GitHub, so that module
+# comes from the Go module proxy, which rejects a query string in the URL and so fixes the file
+# name.
+set errors_version  v0.0.0-20251117025510-4e6c6664fd58
+set errors_distfile ${errors_version}.zip
+master_sites-append https://proxy.golang.org/github.com/hueristiq/hq-go-errors/@v/:errors
+distfiles-append    ${errors_distfile}:errors
+
+checksums           ${distname}${extract.suffix} \
+                        rmd160  877049a120dd168ce14bb95bc9869d33b8534352 \
+                        sha256  f9ffc3926b86ae3a5b468042fd859af2081835f2066f7f3c52aee25f1e1a8a96 \
+                        size    29341
+
+go.vendors          gopkg.in/yaml.v3 \
+                        lock    v3.0.1 \
+                        rmd160  e85ac1368fb7f9ef945b7fd7bd608a1f0d261c12 \
+                        sha256  f3ea6be3f405ec25f8799773355aba54f8831d11f5315a01155bdc69b92eca7b \
+                        size    91208 \
+                    gopkg.in/check.v1 \
+                        lock    41f04d3bba15 \
+                        rmd160  1e5543a8e6a3159296ee63e28cbde9931a04f6b3 \
+                        sha256  c41575a73d10809f89b05ef9e783f2d53facdc6573697770d30efb05a9d2dc28 \
+                        size    31612 \
+                    golang.org/x/text \
+                        lock    v0.31.0 \
+                        rmd160  4739b997f583cd40e344ce91f5882f4bfef04ac3 \
+                        sha256  11465ea85289ec2c719b442b3fba63c92a8fe01aa67ee2ea5e4f2723540b8809 \
+                        size    8971076 \
+                    golang.org/x/sys \
+                        lock    v0.38.0 \
+                        rmd160  116c6683aefacc223a60af4811ab8d97c4d3f6b0 \
+                        sha256  5a63f5eb3814a66b1988ad9ff703c8d54d79463eed52a49f546091e17682cbc7 \
+                        size    1535499 \
+                    golang.org/x/net \
+                        lock    v0.47.0 \
+                        rmd160  cb483619404f77c733aae4a9529fd361c54dfd5b \
+                        sha256  9921f979b5c270685d3728525236060bd55a1d84c7915ea4bda29503f7465497 \
+                        size    1526927 \
+                    go.yaml.in/yaml/v3 \
+                        repo    github.com/yaml/go-yaml \
+                        lock    v3.0.4 \
+                        rmd160  ff5bc97155b2782fe3dfa394c8be1f8e71cee5ab \
+                        sha256  6dc0cc7a57fb7bc812563a18a71aee2a08d866adc4415cd7eba2bafc3c6185e3 \
+                        size    92702 \
+                    github.com/subosito/gotenv \
+                        lock    v1.6.0 \
+                        rmd160  d99c048eeaed43103fbf28a86902dc5a2311f980 \
+                        sha256  b5890171316a97614d5a45363350e9c575dfc61ec8249742e68ae97ca21a444c \
+                        size    11487 \
+                    github.com/spf13/viper \
+                        lock    v1.21.0 \
+                        rmd160  46819f217f838f1e5b3cf75fa9c80a6721c4f064 \
+                        sha256  468a7844ec08b82e0b82187b31a340ec369a63c52eaeccc32c0e25690335e987 \
+                        size    122030 \
+                    github.com/spf13/pflag \
+                        lock    v1.0.10 \
+                        rmd160  eb2e68c61d88ce1e22cf4b75b31de9815ee375b5 \
+                        sha256  8e29e9893c782030a639e4e1ff4442cef352fa54b64aaa11c35163d550ce10dd \
+                        size    63166 \
+                    github.com/spf13/cast \
+                        lock    v1.10.0 \
+                        rmd160  35f8a183f86e8dd1efd3c7f644ebcd92c8381b03 \
+                        sha256  dd33410713e819171521d94c8588776c11934b25a94ba0306d4e46f8d7ba7d2d \
+                        size    24181 \
+                    github.com/spf13/afero \
+                        lock    v1.15.0 \
+                        rmd160  1dd03d94a671ce5511fee348496eda76fe730fe3 \
+                        sha256  a7af413dee27d418f1caabe2a3be5eb8245d9de3874d680e923e487b0fd6c43f \
+                        size    95836 \
+                    github.com/sagikazarmark/locafero \
+                        lock    v0.12.0 \
+                        rmd160  a945a24b8d11bb1fff0d347fab69178c74230d26 \
+                        sha256  5f06e24e362115ca4ea603ae2e9a4d4347c7e8f80fc9a8cf2305baa0f33339dd \
+                        size    8835 \
+                    github.com/pelletier/go-toml/v2 \
+                        lock    v2.2.4 \
+                        rmd160  c6b4175dbd349733e98c60281e26019a058414e4 \
+                        sha256  490e728a2d923c63d04783a021b5727545f032979233b0bc6b4e20959e35614d \
+                        size    910386 \
+                    github.com/logrusorgru/aurora/v4 \
+                        lock    v4.0.0 \
+                        rmd160  8fa3ac9559c019860599b8db988f0262fbe73936 \
+                        sha256  8cf1c8b8aa4caf2955379f3dc726531db92909ab3b0bc47406987048a8b315ff \
+                        size    322080 \
+                    github.com/hueristiq/hq-go-url \
+                        lock    afc6001dd8c9 \
+                        rmd160  dadfadf36645936025bdef6ca4c7c0e27e31a2e1 \
+                        sha256  e244c0ba39b89261783a136098dcd8bfb5113fde5184ba904166c740e769b366 \
+                        size    72711 \
+                    github.com/hueristiq/hq-go-retrier \
+                        lock    cc4f0c41a7ed \
+                        rmd160  a325ce0a3a9ff80bcbc3796a7a6df8cedf413387 \
+                        sha256  6aba8783537d7a35a9d972451389f05f5b1f793fbb7079019993c150a8d22c78 \
+                        size    14971 \
+                    github.com/hueristiq/hq-go-logger \
+                        lock    9f8200693f59 \
+                        rmd160  3af8289167953d214fd4132dd2da635eedf58811 \
+                        sha256  034b078ce270e10898e9273ad39dcd7b3c59adec5af6cf97c2031d5fd95c7c5c \
+                        size    22806 \
+                    github.com/hueristiq/hq-go-limiter \
+                        lock    b2464255e416 \
+                        rmd160  63085ebebb9d1d0cf46f525f87e89de036754a6e \
+                        sha256  24c992c390d8665f9634d670c5b4e0dd9abe4e0447f53f7befdecb6c611f8d3c \
+                        size    6274 \
+                    github.com/hueristiq/hq-go-http \
+                        lock    ab203c7ac13b \
+                        rmd160  0874e184b1c6a90553be96a1b2675d4023b8d2aa \
+                        sha256  693e3c119c5cf37207ba647fad772950e37ffd58352875be35ade6458a40f589 \
+                        size    36038 \
+                    github.com/go-viper/mapstructure/v2 \
+                        lock    v2.4.0 \
+                        rmd160  05995801229f38d733bd89c6fddc18b634380ec4 \
+                        sha256  cea95a872d7dbfcfe327f65a1299871ddf75dec2a21efab6f1a0294d16e8a45f \
+                        size    53320 \
+                    github.com/fsnotify/fsnotify \
+                        lock    v1.9.0 \
+                        rmd160  24b514b003e8a613b938e13f7df3ba60dc755499 \
+                        sha256  46aaaf931594e32ce1e087da58dc8d3e27f0e34eaca38a9280f6c10a198d4166 \
+                        size    73949 \
+                    dario.cat/mergo \
+                        repo    github.com/imdario/mergo \
+                        lock    v1.0.2 \
+                        rmd160  6e0e389601eb6ff657c9fc9025408fc512728498 \
+                        sha256  462311ba776dd809fccd7032581e93c1e62e1edd50aab06d5ca0efb12eba857e \
+                        size    29108
+
+checksums-append    ${errors_distfile} \
+                        rmd160  871d80be286ce09a6f84bbd894a901e81e0117b0 \
+                        sha256  1f4aecadc39e4670642ae86157aafd9f43e0da9aabfd557a0021723d0e8a6039 \
+                        size    30043
+
+extract.only-delete ${errors_distfile}
+
+post-extract {
+    file mkdir ${workpath}/errors ${workpath}/gopath/src/github.com/hueristiq
+    system -W ${workpath}/errors "/usr/bin/unzip -q [shellescape ${distpath}/${errors_distfile}]"
+    file rename ${workpath}/errors/github.com/hueristiq/hq-go-errors@${errors_version} \
+        ${workpath}/gopath/src/github.com/hueristiq/hq-go-errors
+}
+
+build.args          -o ${name} ./cmd/${name}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+test.run            yes
+test.target         ./...
