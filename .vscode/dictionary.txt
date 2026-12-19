@@ -238,6 +238,7 @@ binaryobjectscanner
 binaryornot
 bincomp
 bincookie
+bindestriche
 bindgen
 bindir
 binpath
@@ -281,6 +282,7 @@ bouncycastle
 bpaf
 bpmdetect
 bpylist
+bradenhilton
 bradleyfalzon
 bradleyjkemp
 braheezy
@@ -622,6 +624,7 @@ ddaedalus
 ddatadir
 ddecoder
 ddethrace
+ddgr
 ddie
 ddirectx
 ddisable
@@ -911,6 +914,7 @@ earcut
 easyjson
 ebitengine
 ebogdum
+eboreg
 eclass
 ecolor
 eedi
@@ -1053,6 +1057,7 @@ finl
 fium
 fixbaserom
 fixedbitset
+fixupmtime
 fixups
 fjxmlzn
 flacted
@@ -2830,6 +2835,7 @@ renderdoc
 reneeotten
 repacker
 repackinator
+replaygain
 repr
 reqs
 reqsign
@@ -2903,6 +2909,7 @@ rpkg
 rrdtool
 rsdk
 rsdkv
+rsgain
 rsnv
 rspolib
 rsrcfork
@@ -3030,6 +3037,9 @@ sharpgen
 sharpgltf
 shazam
 shellcode
+shellcodes
+shellcoding
+shellen
 shellescape
 shellexpand
 shellingham
@@ -3283,6 +3293,7 @@ termbox
 termcolor
 termi
 termina
+terminaltables
 terminfo
 termion
 termios
@@ -3425,6 +3436,8 @@ unidecode
 unigram
 uniseg
 unistd
+unityextract
+unitypack
 unleashedrecomp
 unlzexe
 unminifies
@@ -3508,6 +3521,7 @@ vobreflection
 vodozemac
 voicestudio
 volk
+vorbisgain
 vortice
 vpinball
 vsaa
