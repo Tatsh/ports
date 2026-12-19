@@ -1,0 +1,13 @@
+--- fsb5/utils.py
++++ fsb5/utils.py
+@@ -65,6 +65,10 @@
+ def load_lib(*names):
+ 	for name in names:
+ 		try:
++			return ctypes.CDLL('@PREFIX@/lib/lib%s.dylib' % name)
++		except OSError:
++			pass
++		try:
+ 			libname = ctypes.util.find_library(name)
+ 			if libname:
+ 				return ctypes.CDLL(libname)
