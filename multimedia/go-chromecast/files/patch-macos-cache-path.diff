@@ -1,0 +1,13 @@
+--- storage/storage.go.orig
++++ storage/storage.go
+@@ -9,8 +9,9 @@
+ 	"github.com/pkg/errors"
+ )
+ 
++// On macOS the cache belongs in ~/Library/Caches.
+ var possibleCachePaths = []string{
+-	".config/gochromecast",
++	"Library/Caches/gochromecast",
+ 	".gochromecast",
+ }
+ 
