@@ -5,6 +5,7 @@ PortGroup           github 1.0
 
 github.setup        ps2dev binutils-gdb 3eb45ea37f0efd498d1de3cf9562de07197aefa8
 github.tarball_from archive
+github.livecheck.branch dvp-v2.45.1
 name                ps2-dvp-binutils
 version             2.45.1.20251130
 dist_subdir         ${name}/${version}
