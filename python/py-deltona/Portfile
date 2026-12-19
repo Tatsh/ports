@@ -30,6 +30,8 @@ python.pep517_backend   hatch
 
 if {$subport ne $name} {
     livecheck.type none
+    # Both install the slugify script.
+    conflicts           py${python.version}-slugify
     depends_run-append \
         port:py${python.version}-anyio \
         port:py${python.version}-async-lru \
