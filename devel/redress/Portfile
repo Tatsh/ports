@@ -3,7 +3,7 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/goretk/redress 1.2.108 v
+go.setup            github.com/goretk/redress 1.2.109 v
 categories          devel
 maintainers         {gmail.com:audvare @Tatsh} openmaintainer
 license             AGPL-3
@@ -15,9 +15,9 @@ long_description    redress recovers package, type, interface and source file in
                     source-like listings or load it into radare2.
 
 checksums           ${distname}${extract.suffix} \
-                        rmd160  669c294bce6e7a1341586abc373508439227ac88 \
-                        sha256  132dc2b292c45e090c6182e0fba4ca086c74315733a694107b455122cecc590b \
-                        size    28253
+                        rmd160  2fcca0d6e45a65bd8a61efb15d42f94b8df586a6 \
+                        sha256  1a9b06aa6421687c449e381c48176197a636493e41c63a60887d8f2ec1dcd124 \
+                        size    28255
 
 go.vendors          golang.org/x/arch \
                         lock    v0.34.0 \
@@ -40,10 +40,10 @@ go.vendors          golang.org/x/arch \
                         sha256  f69af10ff08c0e87f92dac3ee5172d8ed02463725b74edfc8943ef018a1a632d \
                         size    5343 \
                     github.com/goretk/gore \
-                        lock    v0.14.9 \
-                        rmd160  e0ddff6dca58c7916aa2c483c36ee2dbb268f63f \
-                        sha256  ebe1f7423cdfc4e5d1dec37d21742d44441dddf560a0e88884484a1ec2129820 \
-                        size    132377 \
+                        lock    v0.14.10 \
+                        rmd160  ea117a53fde261ae53ae3e5204adc461938fd911 \
+                        sha256  b775c12c245a0a7d68b10532c2020c844c1b901d1b5f5d99c37a4ee30bbd3e6d \
+                        size    136110 \
                     github.com/eliben/watgo \
                         lock    v0.9.0 \
                         rmd160  ec9fd38cfa8d4be7fdb2d32225d7ed8fe718588d \
