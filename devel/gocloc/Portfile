@@ -1,0 +1,61 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/hhatto/gocloc 0.7.1 v
+categories          devel textproc
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             MIT
+
+description         Count lines of code by language, quickly.
+
+long_description    gocloc counts blank, comment and code lines in source trees, broken down by \
+                    language, in the manner of cloc, and can report them as text, JSON or XML.
+
+checksums           ${distname}${extract.suffix} \
+                        rmd160  046b5808e999789a4da87bdd1e09300a43b4c537 \
+                        sha256  1a1295e5814acfda39a3050cc5543084efff399b19a5d42d699a9fe59a18c1f1 \
+                        size    25315
+
+go.vendors          golang.org/x/text \
+                        lock    v0.44.0 \
+                        rmd160  5fc849102460bd309cedf713c4c60e040c054e9a \
+                        sha256  08fda631faff1132d0a5b1af6c367a289eba143ebc4ae5de8f3e03fd180b3496 \
+                        size    6769272 \
+                    golang.org/x/sys \
+                        lock    v0.50.0 \
+                        rmd160  f38345c9b21f668844a67b744684cc93797946ee \
+                        sha256  52402b0d9bcfd84a1f2843565865fdc16157e2aa4d1f9d6e0aae91829f3b136f \
+                        size    1578413 \
+                    github.com/spf13/afero \
+                        lock    v1.15.0 \
+                        rmd160  1dd03d94a671ce5511fee348496eda76fe730fe3 \
+                        sha256  a7af413dee27d418f1caabe2a3be5eb8245d9de3874d680e923e487b0fd6c43f \
+                        size    95836 \
+                    github.com/jessevdk/go-flags \
+                        lock    v1.6.1 \
+                        rmd160  61f2591bfa8d5664c9248474d03b3d68dfb06407 \
+                        sha256  255dbce47c61b177d60995976214f79399762861b552fe7a0301c008fbff4ac1 \
+                        size    60634 \
+                    github.com/go-enry/go-oniguruma \
+                        lock    v1.2.1 \
+                        rmd160  e8a8a3ef25044adf974671f6689585be43790c28 \
+                        sha256  7e4f7ca26478a2aa02f4fd85d3d2edd1de24317f0bfafeb14b42c4646189b087 \
+                        size    13805 \
+                    github.com/go-enry/go-enry/v2 \
+                        lock    v2.9.6 \
+                        rmd160  b9b9c54554732fff5ef022803984b1364240e87b \
+                        sha256  a022cb500a5028de4bf728abd12e8e6cfd3045e1ee755fb7c88c467c43d6a26b \
+                        size    4207908
+
+build.args          -ldflags=-X=main.Version=v${version} -o ${name} ./cmd/${name}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+test.run            yes
+test.target         ./...
