@@ -1,0 +1,39 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                shot-scraper
+version             1.12
+platforms           {darwin any}
+license             Apache-2
+supported_archs     noarch
+categories          www python
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Tool for taking automated screenshots of websites
+long_description    shot-scraper takes screenshots of web pages, runs JavaScript against \
+                    them, saves their HTML and prints them to PDF, using Playwright. Run \
+                    'shot-scraper install' once to download the Chromium browser it uses \
+                    into ~/Library/Caches/ms-playwright.
+homepage            https://shot-scraper.datasette.io/
+master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
+
+distname            shot_scraper-${version}
+
+checksums           rmd160  3b251554bf69be222711b38732053f099cce7505 \
+                    sha256  2baed3e5510d759de5eac0a1ef554d0d321d03a561ccbfd3af8c7b29edfe244b \
+                    size    21763
+
+python.default_version  314
+python.pep517_backend   uv
+
+post-patch {
+    reinplace {s/"uv_build>=0.9.18,<0.10.0"/"uv_build>=0.9.18"/} ${worksrcpath}/pyproject.toml
+}
+
+depends_run-append \
+    port:py${python.version}-click \
+    port:py${python.version}-click-default-group \
+    port:py${python.version}-playwright \
+    port:py${python.version}-pydantic \
+    port:py${python.version}-yaml
