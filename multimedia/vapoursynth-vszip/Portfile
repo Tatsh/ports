@@ -10,6 +10,8 @@ PortGroup           vapoursynth_plugin 1.0
 # of vsdenoise.nl_means (added in 23.0.0).
 github.setup        dnjulek vapoursynth-zip 22.1.0
 github.tarball_from archive
+# Releases after 22.x need Zig 0.17 (see above).
+github.livecheck.regex {(22\.[0-9.]+)}
 name                vapoursynth-vszip
 license             MIT
 maintainers         {gmail.com:audvare @Tatsh} openmaintainer
