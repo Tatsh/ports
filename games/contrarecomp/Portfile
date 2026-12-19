@@ -43,6 +43,7 @@ depends_lib-append  port:freetype \
 
 configure.args-append \
                     -DCONTRA_ROM=[fetch_restrict::path contra.nes] \
+                    -DCMAKE_FIND_FRAMEWORK=FIRST \
                     -DPython3_EXECUTABLE=${prefix}/bin/python3.13
 
 destroot {
