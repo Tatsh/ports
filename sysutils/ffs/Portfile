@@ -6,6 +6,8 @@ PortGroup           github 1.0
 
 github.setup        mgree ffs 0.1.2 v
 github.tarball_from archive
+# 0.2.0 builds ffs itself only on Linux; only pack and unpack still support macOS.
+github.livecheck.regex {(0\.1\.[0-9]+)}
 revision            0
 categories          sysutils
 license             GPL-3
