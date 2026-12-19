@@ -1,0 +1,353 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/dstotijn/hetty 0.7.0 v
+categories          net security www
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             MIT BSD Apache-2 MPL-2
+
+description         HTTP toolkit for security research.
+
+long_description    Hetty is an intercepting HTTP(S) proxy with a web interface, in the manner \
+                    of Burp Suite: it logs and filters traffic, intercepts and modifies requests \
+                    and responses, and can replay them from a sender. Projects are kept in an \
+                    embedded database.
+homepage            https://hetty.xyz
+supported_archs     x86_64 arm64
+
+set next_version    12.1.2
+set npm_arch        [expr {${configure.build_arch} eq "arm64" ? "arm64" : "x64"}]
+
+# The admin interface's node_modules, as tatsh-overlay publishes it, so nothing is downloaded
+# while building. It was resolved on Linux, so Next.js's SWC binding is replaced with the macOS
+# build of the same version from npm.
+master_sites-append https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/:overlay \
+                    https://registry.npmjs.org/@next/swc-darwin-${npm_arch}/-/:swc
+distfiles-append    ${name}-${version}-node_modules.tar.xz:overlay \
+                    swc-darwin-${npm_arch}-${next_version}.tgz:swc
+
+checksums           ${distname}${extract.suffix} \
+                        rmd160  2e5284723294454ea7fcc6000dc9159ed528f6f4 \
+                        sha256  24dc2bd011579f121e08b58862e991b5d0881c95704ac493a3bccbb4a785e41c \
+                        size    253323
+
+go.vendors          howett.net/plist \
+                        repo    github.com/DHowett/go-plist \
+                        lock    591f970eefbb \
+                        rmd160  669b6f3406b2dc1452855c0b02d337ed7048b4f6 \
+                        sha256  ebbd86709854778a3acbceac19cd5f96bc9ef6ffd83731fb9e164faa18b5e7d0 \
+                        size    49101 \
+                    gopkg.in/yaml.v2 \
+                        lock    v2.2.8 \
+                        rmd160  cd9df3ede3e0a28cc30fa7f41f59f20acb91edbf \
+                        sha256  7c8b9e36fac643f1b4a5fc1dc578fb569fc3a1d611c02c3338f4efa84de729fa \
+                        size    72749 \
+                    golang.org/x/xerrors \
+                        lock    5ec99f83aff1 \
+                        rmd160  6e8267f353e153297f205e4be219236d6ae43880 \
+                        sha256  9a500a49d83a09e7de6c71b215d1c14b81e315d26884530ef327c95ddf1f2d28 \
+                        size    13667 \
+                    golang.org/x/tools \
+                        lock    v0.1.5 \
+                        rmd160  1bbd33096e15d2084ba543ddbfd86936e5dd09cb \
+                        sha256  66907da0a219e6a27e504acc4c1c58fd9521585de0d6729a43694c950aef1670 \
+                        size    2843627 \
+                    golang.org/x/sys \
+                        lock    3681064d5158 \
+                        rmd160  dbf3935cbe2734d9189231077c342e7ae0c81457 \
+                        sha256  272c29ef9518ba877e16372f78d757e7b0d05abd87226fdcbe251992bf5b776c \
+                        size    1258642 \
+                    golang.org/x/net \
+                        lock    a5a99cb37ef4 \
+                        rmd160  797f072d96e4dae35f374a47f3aeae6df6ecc15b \
+                        sha256  040b4c1ba1728fdac35bba3f4b89d823e1f8c4cf5e8716c969a684fa920ad6ab \
+                        size    1249385 \
+                    golang.org/x/mod \
+                        lock    v0.4.2 \
+                        rmd160  0f3ca57198b4de4eb89b2c1a2bdb01af040d1f36 \
+                        sha256  e2e4cba5719f804f2ec901b4ccdf6d3abf05521868ed54f271be7c1bf6c48549 \
+                        size    104573 \
+                    go.uber.org/zap \
+                        repo    github.com/uber-go/zap \
+                        lock    v1.21.0 \
+                        rmd160  ba2ba8266dcf78e491192ea65fa7360094a66444 \
+                        sha256  c68a8d1b5b0255a5690840684f21239d7792e1bba91dcc298c66ae327d67d384 \
+                        size    183681 \
+                    go.uber.org/multierr \
+                        repo    github.com/uber-go/multierr \
+                        lock    v1.6.0 \
+                        rmd160  d132836fdf8d1853ddff41df3b06d2574b03a768 \
+                        sha256  87ee707f3e3930098315c9045cc651347c7d689d6dec6d9a1424200c20cc17d4 \
+                        size    12375 \
+                    go.uber.org/atomic \
+                        repo    github.com/uber-go/atomic \
+                        lock    v1.7.0 \
+                        rmd160  90f5738aeea3515c0084dc76639a87de557e8a74 \
+                        sha256  9aa45eeb415a1d252b03d08d46dc1e186f4a8a37ce9dd2c5f9fb61602cade57b \
+                        size    18573 \
+                    go.opencensus.io \
+                        repo    github.com/census-instrumentation/opencensus-go \
+                        lock    v0.22.5 \
+                        rmd160  42d6da422ed33a4d60ad8c73fb4dedbc74e48b4d \
+                        sha256  646fa9bb863465c081b3f979815bcfe6e9b17f7eca6eb4fc62172af11e19d75b \
+                        size    171344 \
+                    github.com/vektah/gqlparser/v2 \
+                        lock    v2.2.0 \
+                        rmd160  6da61c4febb96c9d96407d883bb00cf6d08919bf \
+                        sha256  e753637fad5329458dd78374ce66202b3b811c1a683adbfbcfeae3c302d4b916 \
+                        size    94662 \
+                    github.com/vektah/dataloaden \
+                        lock    a19b9a6e7c9e \
+                        rmd160  315e5b8381e6c8758cfb385622baa5506fca65bb \
+                        sha256  99642e6b9a33537b40b618e753cab0efd9b1b610f6703f10a296b61ed5dff932 \
+                        size    10744 \
+                    github.com/urfave/cli/v2 \
+                        lock    v2.1.1 \
+                        rmd160  95efb7ce4c2049d8a002c5aa9e0681e3fb4fee5a \
+                        sha256  13d00c76cdb1c16e8a59da2dbd15842d4f0cf849ecf1a82ca247beada380f826 \
+                        size    89998 \
+                    github.com/smallstep/truststore \
+                        lock    v0.11.0 \
+                        rmd160  2ad8b41971ed226b328713bc5c20753c84b4a3c5 \
+                        sha256  786e983b58f7727d8001f7372b051a0b723512a4e04302fd411ba7bd1b1b9889 \
+                        size    12976 \
+                    github.com/shurcooL/sanitized_anchor_name \
+                        lock    v1.0.0 \
+                        rmd160  c7e5322dba53e10db1711d65c146af5649b0c7c8 \
+                        sha256  ed9418de8c92acfbbd8608745855ebfc67fa686c0a0a5245cf8eece8f540baa9 \
+                        size    2144 \
+                    github.com/russross/blackfriday/v2 \
+                        lock    v2.0.1 \
+                        rmd160  99cb49faff9bf24b8637dcdb3602c27c115810f3 \
+                        sha256  4078d2cd3b1c6952133b214e4eaca95f3b31a01f87a03adabd7712e7d5f20f60 \
+                        size    79665 \
+                    github.com/pkg/errors \
+                        lock    v0.9.1 \
+                        rmd160  dc065c655f8a24c6519b58f9d1202eb266ecda40 \
+                        sha256  208d21a7da574026f68a8c9818fa7c6ede1b514ef9e72dc733b496ddcb7792a6 \
+                        size    13422 \
+                    github.com/peterbourgon/ff/v3 \
+                        lock    v3.1.2 \
+                        rmd160  f25de6e5c7f1dcc41adcdfa6b7bef6eb76fc3a44 \
+                        sha256  572c3c23ddebd38759697714aed13b4ca846ef251a5312f44d36043612b5a79a \
+                        size    27495 \
+                    github.com/oklog/ulid \
+                        lock    v1.3.1 \
+                        rmd160  6f20287010f0162383e398ab047ce7f5d5fc14e2 \
+                        sha256  7db718d8cbd1be538cddf10cb83cfc7f8c861da35cbe0ca88dd4a173b6cc1ecc \
+                        size    55584 \
+                    github.com/mitchellh/mapstructure \
+                        lock    v1.1.2 \
+                        rmd160  a4e01781ea5bb0c987e18e8e450c8f1023d5a857 \
+                        sha256  9c1076f5a8e923d028cb65c36143f3b1478cbaa4420e2e8f332719edc2fc4f71 \
+                        size    20992 \
+                    github.com/mitchellh/go-homedir \
+                        lock    v1.1.0 \
+                        rmd160  44b3985e40e5bbb22d11f8622c340f9ed727ea91 \
+                        sha256  024c8a57316c7fbc0eb23cdbfd57f72a74b51beb83d714034d67ee9aba48100c \
+                        size    3366 \
+                    github.com/matryer/moq \
+                        lock    v0.2.5 \
+                        rmd160  947370eb555df85b7c73cb2c1798fa2e423fd3e2 \
+                        sha256  7798c53f1c60c75a35ece560dfa7dd031bdfb691856c21dd59a3c81e4ad3932f \
+                        size    757107 \
+                    github.com/mailru/easyjson \
+                        lock    v0.7.7 \
+                        rmd160  f40deae988781d59d399784445dc89fe84d69e37 \
+                        sha256  05481ab8b5f3709d4bd49b5459159b32856f426f021225774db000ec15792f2e \
+                        size    81411 \
+                    github.com/klauspost/compress \
+                        lock    v1.12.3 \
+                        rmd160  935320823553891f7b8daa62f03bde07a732ac44 \
+                        sha256  81e146e96e348c4545800505a42822efa6a04a785be7acaf4a243112dba20f7a \
+                        size    15350008 \
+                    github.com/josharian/intern \
+                        lock    v1.0.0 \
+                        rmd160  44b878d7ae64491cd10e1508f8e11b8c0d145798 \
+                        sha256  608fe46ccfa229b67317171cbaf8be29afc1b6f3187447946351f10e4d496143 \
+                        size    1930 \
+                    github.com/hashicorp/golang-lru \
+                        lock    v0.5.1 \
+                        rmd160  dd02645a94c90ef435ed1662531754761e4a4d8b \
+                        sha256  d9393f70b3fcd62d078e0ceefe9f6605d5086a986ba6cd7ed268b980eb1b6bf4 \
+                        size    12986 \
+                    github.com/gorilla/websocket \
+                        lock    v1.4.2 \
+                        rmd160  784f79f05da87fc2f2af618ad4e1eb576d7c16d8 \
+                        sha256  7805b8fc2002f7d1a7acdaa98feee2d6746d9241db0c597e0ee256cf0ff93a0b \
+                        size    54121 \
+                    github.com/gorilla/mux \
+                        lock    v1.7.4 \
+                        rmd160  4177f26ba412c26bb5029dd33d1dbcc9b7c1eac7 \
+                        sha256  c11c86874e7557332d123e778a9f0b413a70a3d41e722f9cd1c9ba53d8df74f4 \
+                        size    45450 \
+                    github.com/google/go-cmp \
+                        lock    v0.5.6 \
+                        rmd160  b93086d92bddc7a3b593fb637776f055c022049f \
+                        sha256  fa1ca0f00fe02f645c4ed12ef753ff6c46b6621db01e09d96599cf1fd990aebe \
+                        size    104422 \
+                    github.com/google/flatbuffers \
+                        lock    v1.12.1 \
+                        rmd160  af6bb4c02e7bd0e6ee683e6d9ce24e7e08f3b575 \
+                        sha256  54bb20fc181b52db56cfb46573651b03d9c16182222e889561233bc293ea0886 \
+                        size    1145588 \
+                    github.com/golang/snappy \
+                        lock    v0.0.3 \
+                        rmd160  171e3de70a1e477829c27cf67e87d29ee461e043 \
+                        sha256  5d2b36b275164254106f20d2843ff65a4e3fccca5aaf0f9a50aa875b59add4f3 \
+                        size    65996 \
+                    github.com/golang/protobuf \
+                        lock    v1.3.1 \
+                        rmd160  801150957b99de8eef10cb8d5ea2a08b240f2cb5 \
+                        sha256  a53c2c8c5c02311d2fa3bc6656614e20f9e5568b87c9f07702f083457e69f7d2 \
+                        size    310935 \
+                    github.com/golang/groupcache \
+                        lock    869f871628b6 \
+                        rmd160  2084d9ccfa9b4a2c851d1523311914d7a1c3b80c \
+                        sha256  7baec0b637c75c392c2a93d3ccb7796841af42be3615182c67f193a98acd005e \
+                        size    26045 \
+                    github.com/golang/glog \
+                        lock    23def4e6c14b \
+                        rmd160  b5bd9166cd1e073a035b5bbd3c4d9febf2c917a7 \
+                        sha256  2826d20759090e909ba0f8771def236ad6433fc3e44bdc28374b309efe3e57cf \
+                        size    19662 \
+                    github.com/gogo/protobuf \
+                        lock    v1.3.2 \
+                        rmd160  c16e6e6fb8f26d3d1ceef9e99fa4dfb5899878fd \
+                        sha256  d24f8e0b99dbc6ffaa0731490bf80d3ab4cb0b332bcf4b57e3fd830c60e0960b \
+                        size    2040306 \
+                    github.com/gobwas/ws \
+                        lock    v1.1.0 \
+                        rmd160  c6036179ab1feba93cdf85e437dd277fbacc406e \
+                        sha256  9d6c2ae37345d36cb8c6b0d30155c064f90e1d1bdd2bf30e978dfe7307d0702d \
+                        size    85203 \
+                    github.com/gobwas/pool \
+                        lock    v0.2.1 \
+                        rmd160  ab7a7e0eb1d0e84b6504dc4b79c5e7727b49f74f \
+                        sha256  1d1e19d51e6a5c94c01dbe74e6f31704f2ce1297bed57273366eae93c3073d34 \
+                        size    8057 \
+                    github.com/gobwas/httphead \
+                        lock    v0.1.0 \
+                        rmd160  4a366efe9b00893dd749afc725f30ebdfc8d00cc \
+                        sha256  4074e5235aac4f5794f989ea1a9e93374d423b37031df77f4db5a80d02b286e1 \
+                        size    17217 \
+                    github.com/dustin/go-humanize \
+                        lock    v1.0.0 \
+                        rmd160  e8641035159ea3e8839ee086f01f966443956303 \
+                        sha256  e45e3181c07b3e2dad8e1317e91a5bbbee4845067e3e3879a585a5254bc6a334 \
+                        size    17273 \
+                    github.com/dgraph-io/ristretto \
+                        lock    v0.1.0 \
+                        rmd160  e7cc4ceac4227ccaad9b21b5f2d19afc89a0244b \
+                        sha256  38fc1990f18b1141672b6236853dd484b1a6993763b7b79376cc521a091b9e21 \
+                        size    310256 \
+                    github.com/dgraph-io/badger/v3 \
+                        lock    v3.2103.2 \
+                        rmd160  ee01113ff591c4e58ff0dfe372125d641e0929fa \
+                        sha256  5b53d88e2f9736ae9e5e6028721e37c00eafe078eb45146b895cf247bce93cb5 \
+                        size    2566452 \
+                    github.com/cpuguy83/go-md2man/v2 \
+                        lock    f79a8a8ca69d \
+                        rmd160  85f342c341fa928e9ec874490c277bdabf1c39c6 \
+                        sha256  2f3f8bc701df4890a5a4baf0b632ad3290be1e0aaf572b2e58fd57df93efc306 \
+                        size    52040 \
+                    github.com/chromedp/sysutil \
+                        lock    v1.0.0 \
+                        rmd160  bd443063806e638168fc81700c6905d5e00be860 \
+                        sha256  8bcd55a835acf4fd0ba8f378871ec0340a61edc335707c592aa8084811c713bd \
+                        size    2418 \
+                    github.com/chromedp/chromedp \
+                        lock    v0.7.8 \
+                        rmd160  7e7b08fc40504162878ade8fb39c491b363ef9ff \
+                        sha256  23b7985789b1ba3e62885d86984f7de07423966059a4de7d9f0b4ef2ee09e3db \
+                        size    327199 \
+                    github.com/chromedp/cdproto \
+                        lock    d8c14a5c6edf \
+                        rmd160  c360fb70b17696601ed838c1ad1c660dfef11ddf \
+                        sha256  345ec3e8859ce99f3e98d92ea5c6bb0bbeda39f6578338df53fd4adbe7c8de95 \
+                        size    427753 \
+                    github.com/cespare/xxhash/v2 \
+                        lock    v2.1.1 \
+                        rmd160  0c0da0840864215209db2afcd2ee92a52ca2d4d1 \
+                        sha256  7416baf9eeefe07e3c50c57826d839cdbba125ea0a6d74af378e865df4f25e00 \
+                        size    9300 \
+                    github.com/cespare/xxhash \
+                        lock    v1.1.0 \
+                        rmd160  881eb63e94fa02d315ee4b023a35832a3d67d672 \
+                        sha256  509b8d4670440aa84dc4e902ed5ca2f9109bf65af830a062da91d23a007fe2e0 \
+                        size    8208 \
+                    github.com/agnivade/levenshtein \
+                        lock    v1.1.0 \
+                        rmd160  4892905c8ee9ce6d2e138ebe972eb1dcaa46e5f4 \
+                        sha256  63c9ec11482c6b6edc0eae8bb52f1e22af64c5bca33cce75a15a886a183bdee4 \
+                        size    1806735 \
+                    github.com/99designs/gqlgen \
+                        lock    v0.14.0 \
+                        rmd160  0a0d7f3bf4bfc98a6c8a38778ad6d54df3e2fb8a \
+                        sha256  f8e9e91fd8295b58ba5b38da81d9bf090cb08cc47df2d69db35e7bc1733ca505 \
+                        size    675336
+
+if {${npm_arch} eq "arm64"} {
+    checksums-append \
+                    swc-darwin-arm64-${next_version}.tgz \
+                    rmd160  f8e5201a1287ea347c64174738142505f823888e \
+                    sha256  1c345aa07a5168abfa640977746c3a043c44b1faaba353fbc9a5c47aece53764 \
+                    size    12074561
+} else {
+    checksums-append \
+                    swc-darwin-x64-${next_version}.tgz \
+                    rmd160  ac6f7bfe222d82ee937beca0b8c20ef661564f5f \
+                    sha256  1ea68c3750ce90fb57365b68f13c2a63295334d5998ae3e05416bbcd0efc499d \
+                    size    13132375
+}
+checksums-append    ${name}-${version}-node_modules.tar.xz \
+                    rmd160  c6be379b9971959b626feed308ad2f7b2fecf0dc \
+                    sha256  1b094359c3cbda15bff5e71646bd8b2cdad452e7bda42e1356fc70d28e9cea10 \
+                    size    53184948
+
+extract.only-delete ${name}-${version}-node_modules.tar.xz \
+                    swc-darwin-${npm_arch}-${next_version}.tgz
+
+depends_build-append \
+                    path:bin/node:nodejs22
+
+post-extract {
+    system -W ${workpath} "/usr/bin/tar -xJf [shellescape ${distpath}/${name}-${version}-node_modules.tar.xz]"
+    set nm ${worksrcpath}/admin/node_modules
+    file rename ${workpath}/${name}-${version}/admin/node_modules ${nm}
+    delete {*}[glob -nocomplain -type d ${nm}/@next/swc-linux-*] ${workpath}/${name}-${version}
+    file mkdir ${nm}/@next/swc-darwin-${npm_arch}
+    system -W ${nm}/@next/swc-darwin-${npm_arch} "/usr/bin/tar -xzf\
+        [shellescape ${distpath}/swc-darwin-${npm_arch}-${next_version}.tgz] --strip-components 1"
+}
+
+# The admin interface is a Next.js application that cmd/hetty embeds from cmd/hetty/admin, so it is
+# exported there before the Go build. The shim restores buffer.SlowBuffer, which newer Node.js
+# removed and Next.js 12's bundled jsonwebtoken still uses.
+pre-build {
+    set admin ${worksrcpath}/admin
+    set node_env [list HOME=${workpath}/home NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_VERSION=${version} \
+                      "NODE_OPTIONS=--require ${filespath}/node-compat-shim.js"]
+    file mkdir ${workpath}/home
+    set node_cmd "env [join [lmap e ${node_env} {shellescape ${e}}]]"
+    system -W ${admin} "${node_cmd} ${prefix}/bin/node node_modules/next/dist/bin/next build"
+    system -W ${admin} "${node_cmd} ${prefix}/bin/node node_modules/next/dist/bin/next export -o dist"
+    file rename ${admin}/dist ${worksrcpath}/cmd/hetty/admin
+}
+
+build.env-append    CGO_ENABLED=0
+build.args          -trimpath -ldflags=-X=main.version=${version} -o ${name} ./cmd/${name}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+Run hetty and open http://localhost:8080. On first run it creates a root CA certificate and key\
+ in ~/.hetty, along with its database. Trust ~/.hetty/hetty_cert.pem in Keychain Access and set\
+ your browser to use localhost:8080 as its HTTP and HTTPS proxy to intercept HTTPS traffic.
+"
