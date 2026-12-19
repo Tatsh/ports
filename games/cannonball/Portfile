@@ -54,3 +54,8 @@ notes "
 cannonball runs in ~/Library/Application Support/cannonball, where it keeps config.xml and\
  high scores. Put the OutRun (revision B) ROM files in its roms directory.
 "
+
+# Old tags such as v0.191 sort above the latest release.
+livecheck.type      regex
+livecheck.url       ${github.homepage}/releases/latest
+livecheck.regex     {releases/tag/v([0-9.]+)\"}
