@@ -37,6 +37,7 @@ aiosqlite
 ajstarks
 akarin
 akarin's
+akratch
 alecthomas
 alegreya
 aleks
@@ -60,6 +61,7 @@ amosshi
 analyzer
 analyzers
 analyzes
+analyzing
 andreasfertig
 andybalholm
 anes
@@ -76,6 +78,7 @@ anyio
 anyio's
 anymap
 anythingllm
+aokoli
 apapsch
 apcupsd
 apfs
@@ -285,6 +288,7 @@ briaguya
 brofield
 brona
 browserchooser
+browserify
 browserslist
 brrr
 brrrip
@@ -401,9 +405,11 @@ cleanhttp
 clearscreen
 clem
 clense
+clickgen
 clienthax
 clippy
 clksignal
+cloc
 cloudpickle
 clownacy
 clownassembler
@@ -516,6 +522,7 @@ cstdint
 cstdlib
 cstring
 ctest
+ctgen
 ctmf
 ctranslate
 ctutils
@@ -525,6 +532,7 @@ cuetools
 cugan
 cunet
 cupaloy
+customtkinter
 cuyler
 cvbs
 cxxdemangler
@@ -550,6 +558,7 @@ danielpaulus
 dannav
 danwakefield
 dargparse
+darkdetect
 dary
 dashcam
 dashmap
@@ -915,6 +924,7 @@ endswith
 enet
 engineapp
 engineio
+enry
 entityframeworkcore
 entityx
 enumflags
@@ -940,6 +950,7 @@ estree
 etagere
 etherparse
 ethnum
+ethteck
 etld
 etree
 eukaryot
@@ -1209,6 +1220,7 @@ gobwas
 gocache
 goccy
 gock
+gocloc
 gocui
 godebug
 godot
@@ -1246,6 +1258,7 @@ gorm
 gosrt
 gotenv
 gotoolchain
+goutils
 govalidator
 goversion
 gowebdav
@@ -1314,6 +1327,7 @@ hetelek
 hexf
 hextion
 hfsplus
+hhatto
 hicolorgb
 hidpi
 hifijson
@@ -1352,6 +1366,7 @@ httpsig
 httpsnoop
 httptest
 httpx
+huandu
 hueristiq
 huggingface
 humanify
@@ -1441,6 +1456,7 @@ ioinp
 ioprp
 ioregistry
 iosevka
+ipachecker
 ipadiff
 ipatool
 ipsw
@@ -1619,6 +1635,7 @@ lestrrat
 lettre
 lexbor
 lexlib
+lfgfx
 lfind
 lflags
 lfreeimage
@@ -1913,6 +1930,7 @@ mailru
 makebin
 makecart
 makecom
+makemask
 makemkv
 makemkvcon
 makenes
@@ -2119,6 +2137,7 @@ mvsfunc
 mvtools
 mvvm
 mwclient
+mwitkow
 mydep
 mypy
 myrsloik
@@ -2195,6 +2214,7 @@ nihongo
 nihstro
 nihui
 nihui's
+nilbuild
 nintendont
 niquests
 njpgdsp
@@ -2511,9 +2531,12 @@ prosystem
 protecteddata
 protoc
 protocolbuffers
+protokit
 protox
 protracker
 pruten
+pscoverdl
+pseudomuto
 pseudorand
 psimd
 pspec
@@ -2837,6 +2860,7 @@ rubygems
 ruma
 runewidth
 runfiles
+runpy
 runtimeinformation
 rusqlite
 rusqlite's
@@ -3079,6 +3103,7 @@ sslmate
 ssooidc
 sstream
 stachenov
+standup
 stargz
 starlark
 starlette
@@ -3270,6 +3295,7 @@ toxiproxy
 tqdm
 tracelogging
 tradchinese
+trhodeos
 triforce
 trimleft
 trimpath
@@ -3331,6 +3357,7 @@ uniseg
 unistd
 unleashedrecomp
 unlzexe
+unminifies
 unminify
 unmutate
 unprototyped
@@ -3472,6 +3499,8 @@ wdio
 webassembly
 webauthn
 webbrowser
+webcrack
+webcrack's
 webdav
 webgpu
 webone
@@ -3591,6 +3620,7 @@ xiso
 xkas
 xkbcommon
 xkeysym
+xlenore
 xlib
 xlinker
 xlrd
@@ -3611,6 +3641,7 @@ xpsnr
 xpwn
 xpwntool
 xsltproc
+xstrings
 xtjames
 xtlid
 xunit
