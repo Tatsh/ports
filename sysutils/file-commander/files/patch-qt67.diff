@@ -1,0 +1,203 @@
+--- code-editor/3rdparty/kde/syntax-highlighting/src/lib/highlightingcontext_p.hpp.orig
++++ code-editor/3rdparty/kde/syntax-highlighting/src/lib/highlightingcontext_p.hpp
+@@ -70,20 +70,23 @@
+ 
+     const RegexpWithSkipOffsetId &registryRegexp(QString const &pattern, QRegularExpression::PatternOptions options)
+     {
+-        auto result = m_regexes.tryEmplace(RegexKey(pattern, options), pattern, options);
+-        if (result.inserted) {
+-            result.iterator->skipOffsetId = nextSkipOffsetId();
++        const RegexKey key(pattern, options);
++        auto it = m_regexes.find(key);
++        if (it == m_regexes.end()) {
++            it = m_regexes.emplace(key, pattern, options);
++            it->skipOffsetId = nextSkipOffsetId();
+         }
+-        return *result.iterator;
++        return *it;
+     }
+ 
+     SkipOffsetId nextSkipOffsetId(const KeywordListRule &keywordListRule)
+     {
+-        auto result = m_keywordLists.tryEmplace(KeywordListRuleKey{&keywordListRule});
+-        if (result.inserted) {
+-            result.iterator.value() = nextSkipOffsetId();
++        const KeywordListRuleKey key{&keywordListRule};
++        auto it = m_keywordLists.find(key);
++        if (it == m_keywordLists.end()) {
++            it = m_keywordLists.emplace(key, nextSkipOffsetId());
+         }
+-        return result.iterator.value();
++        return it.value();
+     }
+ 
+     SkipOffsetId nextSkipOffsetId()
+--- code-editor/src/textfileformat.cpp.orig
++++ code-editor/src/textfileformat.cpp
+@@ -20,7 +20,7 @@
+ static QByteArray byteOrderMarkBytes(const QString& encoding)
+ {
+ 	static constexpr QChar mark = QChar::ByteOrderMark;
+-	QStringEncoder encoder{ encoding };
++	QStringEncoder encoder{ encoding.toLatin1().constData() };
+ 	const QByteArray bytes = encoder(QStringView{ &mark, 1 });
+ 	return encoder.hasError() ? QByteArray{} : bytes;
+ }
+@@ -63,8 +63,8 @@
+ 		result.format.encoding = QString::fromLatin1(QStringConverter::nameForEncoding(*markedEncoding));
+ 
+ 	// The mark is removed here, exactly once: the decoder keeps a U+FEFF that follows it, which is text
+-	QStringDecoder decoder{ result.format.encoding, QStringConverter::Flag::ConvertInitialBom };
+-	QStringEncoder encoder{ result.format.encoding };
++	QStringDecoder decoder{ result.format.encoding.toLatin1().constData(), QStringConverter::Flag::ConvertInitialBom };
++	QStringEncoder encoder{ result.format.encoding.toLatin1().constData() };
+ 	if (!decoder.isValid() || !encoder.isValid())
+ 		return std::unexpected{ TextDecodingError{ Kind::UnsupportedEncoding, translated("%1 is not an encoding this application can convert.").arg(result.format.encoding) } };
+ 
+@@ -94,7 +94,7 @@
+ static QString firstUnencodableCharacterMessage(const QString& text, const QString& encoding)
+ {
+ 	const auto encodes = [&encoding](QStringView part) {
+-		QStringEncoder encoder{ encoding };
++		QStringEncoder encoder{ encoding.toLatin1().constData() };
+ 		(void)QByteArray{ encoder(part) };
+ 		return !encoder.hasError();
+ 	};
+@@ -131,7 +131,7 @@
+ 
+ std::expected<QByteArray, QString> encodeTextFile(const QString& text, const TextFileFormat& format)
+ {
+-	QStringEncoder encoder{ format.encoding };
++	QStringEncoder encoder{ format.encoding.toLatin1().constData() };
+ 	if (!encoder.isValid())
+ 		return std::unexpected{ translated("%1 is not an encoding this application can write.").arg(format.encoding) };
+ 
+@@ -203,7 +203,7 @@
+ 		for (const EditorEncoding& candidate : candidates)
+ 		{
+ 			// A build without ICU converts only UTF and Latin-1
+-			if (QStringEncoder{ candidate.encoding }.isValid() && QStringDecoder{ candidate.encoding }.isValid())
++			if (QStringEncoder{ candidate.encoding.toLatin1().constData() }.isValid() && QStringDecoder{ candidate.encoding.toLatin1().constData() }.isValid())
+ 				result.push_back(candidate);
+ 		}
+ 		return result;
+--- cpputils/timing/profiler.cpp.orig
++++ cpputils/timing/profiler.cpp
+@@ -1,12 +1,24 @@
+ #include "profiler.h"
+ 
++#include <cstdarg>
++#include <cstdio>
+ #include <deque>
+-#include <format>
+ #include <mutex>
+ #include <string>
+ 
+ namespace {
+ 
++// printf rather than std::format: std::to_chars for floating point needs macOS 13.3.
++std::string printed(const char* format, ...)
++{
++	char buffer[1024];
++	va_list args;
++	va_start(args, format);
++	std::vsnprintf(buffer, sizeof(buffer), format, args);
++	va_end(args);
++	return buffer;
++}
++
+ std::function<void (const char*)>& loggingFunc()
+ {
+ 	static std::function<void (const char*)> func;
+@@ -66,7 +78,7 @@
+ 	static uint64_t previousNs = 0;
+ 
+ 	const uint64_t nowNs = timeline().nsElapsed();
+-	log(std::format("@{:9.2f} ms  +{:8.2f} ms  {}", nowNs / 1e6, (nowNs - previousNs) / 1e6, what));
++	log(printed("@%9.2f ms  +%8.2f ms  %s", nowNs / 1e6, (nowNs - previousNs) / 1e6, what));
+ 	previousNs = nowNs;
+ }
+ 
+@@ -79,16 +91,16 @@
+ 	const double elapsedMs = _timer.nsElapsed() / 1e6;
+ 	--scopeDepth();
+ 
+-	log(std::format("@{:9.2f} ms  {:9.2f} ms  {}{}", timeline().nsElapsed() / 1e6, elapsedMs,
+-		std::string(static_cast<size_t>(_indent) * 2, ' '), _what));
++	log(printed("@%9.2f ms  %9.2f ms  %s%s", timeline().nsElapsed() / 1e6, elapsedMs,
++		std::string(static_cast<size_t>(_indent) * 2, ' ').c_str(), _what));
+ }
+ 
+ void Accumulator::report() const
+ {
+ 	const uint64_t ns = _ns.load(std::memory_order_relaxed);
+ 	const uint64_t calls = _calls.load(std::memory_order_relaxed);
+-	log(std::format("@{:9.2f} ms  {:9.2f} ms  {}  ({} calls, {:.2f} us each)", timeline().nsElapsed() / 1e6,
+-		ns / 1e6, _name, calls, calls > 0 ? (ns / 1000.0) / static_cast<double>(calls) : 0.0));
++	log(printed("@%9.2f ms  %9.2f ms  %s  (%llu calls, %.2f us each)", timeline().nsElapsed() / 1e6,
++		ns / 1e6, _name.c_str(), static_cast<unsigned long long>(calls), calls > 0 ? (ns / 1000.0) / static_cast<double>(calls) : 0.0));
+ }
+ 
+ Accumulator& counter(std::string_view name)
+--- qtutils/theme/cthemecontroller.cpp.orig
++++ qtutils/theme/cthemecontroller.cpp
+@@ -74,7 +74,9 @@
+ 	_lightThemeName = settings.value(LightThemeKey).toString();
+ 	_darkThemeName = settings.value(DarkThemeKey).toString();
+ 
++#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+ 	QGuiApplication::styleHints()->setColorScheme(_schemePreference);
++#endif
+ 
+ 	connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [this] {
+ 		emit themeChanged(); // the polarity flipped, so a different theme resolves by definition
+@@ -92,7 +94,9 @@
+ 	// Qt emits colorSchemeChanged if this alters the effective scheme, and that is what reaches
+ 	// themeChanged(). When it does not - pinning Light while the system is already light - nothing
+ 	// visual changed and there is nothing to announce.
++#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+ 	QGuiApplication::styleHints()->setColorScheme(preference);
++#endif
+ }
+ 
+ bool CThemeController::darkActive() const
+--- qtutils/theme/cthemeiconhandler.cpp.orig
++++ qtutils/theme/cthemeiconhandler.cpp
+@@ -68,7 +68,11 @@
+ {
+ }
+ 
++#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+ std::unique_ptr<QAbstractFileEngine> CThemeIconHandler::create(const QString& fileName) const
++#else
++QAbstractFileEngine* CThemeIconHandler::create(const QString& fileName) const
++#endif
+ {
+ 	if (!fileName.startsWith(ThemeIconScheme))
+ 		return nullptr; // not ours - let the next handler or the built-in engines have it
+@@ -86,7 +90,11 @@
+ 
+ 	QByteArray svg = source.readAll();
+ 	svg.replace("currentColor", QStringLiteral("#%1").arg(nameAndTint.sliced(dash + 1)).toLatin1());
++#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+ 	return std::make_unique<MemoryFileEngine>(std::move(svg), fileName);
++#else
++	return new MemoryFileEngine(std::move(svg), fileName);
++#endif
+ }
+ 
+ QString themeIconUrl(const QString& name, const QColor& color)
+--- qtutils/theme/cthemeiconhandler.h.orig
++++ qtutils/theme/cthemeiconhandler.h
+@@ -51,7 +51,11 @@
+ 	// `sourcePrefix` example: ":/theme" - themeicon:/check-3b8fe0.svg reads ":/theme/check.svg".
+ 	explicit CThemeIconHandler(QString sourcePrefix);
+ 
++#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+ 	std::unique_ptr<QAbstractFileEngine> create(const QString& fileName) const override;
++#else
++	QAbstractFileEngine* create(const QString& fileName) const override;
++#endif
+ 
+ private:
+ 	const QString _sourcePrefix;

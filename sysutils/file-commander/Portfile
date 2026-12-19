@@ -1,0 +1,78 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           qmake6 1.0
+
+name                file-commander
+version             2.0.0
+revision            0
+categories          sysutils aqua
+# Bundled: KSyntaxHighlighting (MIT), Turbo Vision (MIT) and other submodules.
+license             Apache-2 LGPL-3 MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Cross-platform dual-panel file manager with Qt and terminal interfaces
+long_description    File Commander is a dual-panel (Total Commander style) file manager with a \
+                    Qt user interface (FileCommander) and a Turbo Vision terminal user interface \
+                    (fcterm), with built-in text, image and CSV viewers.
+homepage            https://github.com/VioletGiraffe/file-commander
+
+# Upstream's tag with its git submodules (tatsh-overlay's tarball).
+master_sites        https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/
+distname            ${name}-${version}-full
+use_xz              yes
+worksrcdir          ${name}-${version}
+
+checksums           rmd160  5059443fbadcd93cb2d20deec965f45b6c24d008 \
+                    sha256  527729a9b1073c497530322e9ae2a2b7afb83f0d76c7fc39d32e2320c5e9cceb \
+                    size    4828860
+
+depends_lib-append  port:ncurses
+
+qt6.depends_lib     qt5compat \
+                    qtsvg
+
+# C++23 (std::expected).
+compiler.cxx_standard   2023
+compiler.whitelist  macports-clang-20
+
+# Qt 6.7: QStringEncoder and QStringDecoder take a name as const char * (Qt 6.8 adds
+# QAnyStringView), QHash has no tryEmplace (Qt 6.9) and QStyleHints no setColorScheme (Qt 6.8, so
+# the light or dark choice follows the system). The profiler uses printf, as std::format of a
+# double needs macOS 13.3.
+patchfiles          patch-qt67.diff
+
+# Respect MacPorts' flags and deployment target: no forced LTO, -O3, ccache or -Werror.
+post-patch {
+    fs-traverse f ${worksrcpath} {
+        if {[file isfile ${f}] && [regexp {\.(pro|pri)$} ${f}]} {
+            reinplace -q -E {s/ -Werror=[a-z-]+//g; s/ -pedantic-errors//g; /flto/d; /ccache/d; s/ optimize_full//; /QMAKE_MACOSX_DEPLOYMENT_TARGET/d} ${f}
+        }
+    }
+}
+
+configure.args-append \
+                    file-commander.pro \
+                    -config release
+
+set app_name        FileCommander.app
+
+# Like upstream's DMG: fcterm goes in the bundle next to FileCommander and the plugins.
+destroot {
+    set bindir ${worksrcpath}/bin/release
+    copy ${bindir}/${app_name} ${destroot}${applications_dir}/
+    set macos_dir ${applications_dir}/${app_name}/Contents/MacOS
+    xinstall -m 0755 ${bindir}/fcterm ${destroot}${macos_dir}/
+    # The plugins are loaded by path but have bare install names.
+    foreach lib [glob ${destroot}${macos_dir}/libplugin_*.dylib] {
+        set id [string range ${lib} [string length ${destroot}] end]
+        system "install_name_tool -id [shellescape ${id}] [shellescape ${lib}]"
+    }
+    ln -s ${macos_dir}/FileCommander ${destroot}${prefix}/bin/FileCommander
+    ln -s ${macos_dir}/fcterm ${destroot}${prefix}/bin/fcterm
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+livecheck.type      regex
+livecheck.url       https://github.com/VioletGiraffe/file-commander/tags
+livecheck.regex     {/tag/v?([0-9.]+)"}
