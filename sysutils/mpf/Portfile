@@ -1,0 +1,374 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        SabreTools MPF 3.12.0
+github.tarball_from archive
+name                mpf
+revision            0
+categories          sysutils
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Media Preservation Frontend for redumper, Aaru and DiscImageCreator
+long_description    MPF (Media Preservation Frontend) runs disc dumping programs (redumper, \
+                    Aaru, DiscImageCreator and dreamdump) with the right settings for the \
+                    disc and system, then gathers the dump's hashes, protection and metadata \
+                    into a Redump submission. It has an Avalonia interface (mpf) and command \
+                    line interfaces (mpf-cli to dump, mpf-check to process existing dumps).
+supported_archs     x86_64 arm64
+
+# The NuGet packages the projects restore, fetched as distfiles.
+set nugets [list \
+    avalonia                                           11.3.12 \
+    avalonia.angle.windows.natives                     2.1.25547.20250602 \
+    avalonia.buildservices                             11.3.2 \
+    avalonia.desktop                                   11.3.12 \
+    avalonia.freedesktop                               11.3.12 \
+    avalonia.native                                    11.3.12 \
+    avalonia.remote.protocol                           11.3.12 \
+    avalonia.skia                                      11.3.12 \
+    avalonia.themes.fluent                             11.3.12 \
+    avalonia.win32                                     11.3.12 \
+    avalonia.x11                                       11.3.12 \
+    binaryobjectscanner                                3.10.0 \
+    blake3                                             3.0.2 \
+    bouncycastle.netcore                               2.2.1 \
+    grindcore                                          0.10.0 \
+    grindcore.sharpcompress                            0.50.8 \
+    harfbuzzsharp                                      8.3.1.1 \
+    harfbuzzsharp.nativeassets.linux                   8.3.1.1 \
+    harfbuzzsharp.nativeassets.macos                   8.3.1.1 \
+    harfbuzzsharp.nativeassets.webassembly             8.3.1.1 \
+    harfbuzzsharp.nativeassets.win32                   8.3.1.1 \
+    libird                                             1.1.0 \
+    microcom.runtime                                   0.11.0 \
+    microsoft.management.infrastructure                3.0.0 \
+    microsoft.management.infrastructure.runtime.unix   3.0.0 \
+    microsoft.management.infrastructure.runtime.win    3.0.0 \
+    microsoft.netcore.platforms                        1.1.0 \
+    microsoft.netcore.platforms                        1.1.1 \
+    microsoft.netcore.targets                          1.1.0 \
+    newtonsoft.json                                    13.0.4 \
+    runtime.native.system                              4.3.0 \
+    runtime.native.system.net.http                     4.3.0 \
+    runtime.native.system.security.cryptography.openssl 4.3.2 \
+    sabretools.commandline                             1.6.0 \
+    sabretools.hashing                                 2.0.0 \
+    sabretools.hashing                                 2.2.0 \
+    sabretools.io                                      2.4.0 \
+    sabretools.redumplib                               3.6.2 \
+    sabretools.serialization                           3.3.0 \
+    skiasharp                                          2.88.9 \
+    skiasharp.nativeassets.linux                       2.88.9 \
+    skiasharp.nativeassets.macos                       2.88.9 \
+    skiasharp.nativeassets.webassembly                 2.88.9 \
+    skiasharp.nativeassets.win32                       2.88.9 \
+    system.io.hashing                                  11.0.0 \
+    system.net.http                                    4.3.4 \
+    system.text.encoding.codepages                     11.0.0 \
+    tmds.dbus.protocol                                 0.21.2]
+set nupkgs {}
+set i 0
+foreach {id ver} ${nugets} {
+    master_sites-append https://www.nuget.org/api/v2/package/${id}/${ver}?dummy=:n${i}
+    set f ${id}.${ver}.nupkg
+    distfiles-append    ${f}:n${i}
+    lappend nupkgs ${f}
+    incr i
+}
+extract.only        ${distname}${extract.suffix}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  0925838bed5a18de90822cfe13e877d8f4b2fd5d \
+                    sha256  0a19cda99b7475cae9fe90be1d54fd08a00869d601f4e72cebd34d169fbade74 \
+                    size    2445192 \
+                    avalonia.11.3.12.nupkg \
+                    rmd160  1fa37d3be91a1e98c253ff8ca6329e193fafc8e4 \
+                    sha256  4f6cbc6a829449f5ea995d912f5412b72b7326473f49961f21d262841e54591d \
+                    size    12961964 \
+                    avalonia.angle.windows.natives.2.1.25547.20250602.nupkg \
+                    rmd160  c964410d94ce5900f2f76133f85ad8bf4f4a255f \
+                    sha256  2c4fe510d007a6d9b3eaddd3fc0a09c2786975afb1b3b3eaae2346cdd71f83c3 \
+                    size    6132962 \
+                    avalonia.buildservices.11.3.2.nupkg \
+                    rmd160  91eacfc22ab5ec72901bfbd87e588a7af0d19a33 \
+                    sha256  eb0c74ead8d229640e957d9ccdda7a5a1d27bb055aa71e6a7ffb3c423e707b8d \
+                    size    68329 \
+                    avalonia.desktop.11.3.12.nupkg \
+                    rmd160  9b9d1617ce54760fcc0366f438e32a61863ce0ec \
+                    sha256  218e93929561d0688290a6deb2d7701fc2842741266f1cbe2587bb970c34c410 \
+                    size    43190 \
+                    avalonia.freedesktop.11.3.12.nupkg \
+                    rmd160  63a5e603e8b269200e4dbb52c5af8f9f1fcbaa7b \
+                    sha256  3537185479f5de51508d335ece6a663c68f1b01cebc97a2b2b42ba865e1966da \
+                    size    257745 \
+                    avalonia.native.11.3.12.nupkg \
+                    rmd160  617c0a86d52a9a39662dd533b1debf2b7bf3657f \
+                    sha256  d6e8cb99868bd734e0b65b0d7ab043b53ba86895fb73b1ee90d2c921a96b0784 \
+                    size    772554 \
+                    avalonia.remote.protocol.11.3.12.nupkg \
+                    rmd160  2f2068e1c3385c95dae6f88d45115d7b51f845d6 \
+                    sha256  745f779cfd4277b65dceb3bb49c187721c58c428d6378e408e2aa23b527e7265 \
+                    size    142557 \
+                    avalonia.skia.11.3.12.nupkg \
+                    rmd160  8c7f20a077f63f23f93080e53828dc180beeea75 \
+                    sha256  8113231fb8a04489b6db3415d16c6dc051def0088c4dc68f951d2c0b9949cbec \
+                    size    233195 \
+                    avalonia.themes.fluent.11.3.12.nupkg \
+                    rmd160  94f385abee4ecffe0a1788e7868985ded24fa431 \
+                    sha256  e134ec5bbccb17467d0b59733ec3df7a41e91eb4b1ed107b23ade3fdc2945fc5 \
+                    size    326421 \
+                    avalonia.win32.11.3.12.nupkg \
+                    rmd160  dbdd9175c52c3a0cf82e88b1652e706c3f4c3b2d \
+                    sha256  85a20abc9d520f5efe11424720ba0524ccbe58926d5ebf48f9960c16dc04b937 \
+                    size    1069133 \
+                    avalonia.x11.11.3.12.nupkg \
+                    rmd160  18ba5dab2a3d95701ec47f021d6247eea54d2170 \
+                    sha256  48473419a6538757863455874fa94688de8b0f4a84fae6d32bb11f9741ff436c \
+                    size    491090 \
+                    binaryobjectscanner.3.10.0.nupkg \
+                    rmd160  d7fd209eb225f34642ae965c9b42a255ad14e1fc \
+                    sha256  56f07d92059e69c03849a5654358db0e4197c4a344bfebc1d41e3871b1420635 \
+                    size    5485665 \
+                    blake3.3.0.2.nupkg \
+                    rmd160  c5a54bb327058fffe210f7162bae6372c276b151 \
+                    sha256  64382975941d1639a3c9dd7b31474537b5b5c8bfd30a2ba535c8e79fe3d44b86 \
+                    size    119324 \
+                    bouncycastle.netcore.2.2.1.nupkg \
+                    rmd160  0db9b5a108fc657e2d593704fce3494709382779 \
+                    sha256  25917f2aaa44656b0792a57f31af551ff7aa4fb0abcf86a387adb83c24620994 \
+                    size    2877296 \
+                    grindcore.0.10.0.nupkg \
+                    rmd160  1f49c201af4ebb6cb91830649855fd008bdc856a \
+                    sha256  5b715ceb360d90d6537a0284e0caf0541f1e945463ce71346189e1495533909f \
+                    size    12785565 \
+                    grindcore.sharpcompress.0.50.8.nupkg \
+                    rmd160  99179ad621d1958fccb3724e53809caebe1bed9e \
+                    sha256  a14c42a623a9dc73f7a2958ecdcbd986e1bd681cec51a975cb30385e369902d5 \
+                    size    4884407 \
+                    harfbuzzsharp.8.3.1.1.nupkg \
+                    rmd160  28cb8c5b892c2fe2fa549503f2d4de8c100ef5a3 \
+                    sha256  eb5e32bfa6caf729e17549ef5b8c08920a417b6b2a4e1dbc53d7036737613dcd \
+                    size    1029897 \
+                    harfbuzzsharp.nativeassets.linux.8.3.1.1.nupkg \
+                    rmd160  d6932c8774bb8489d09b7ecc9f9eea8fffa6db9b \
+                    sha256  b016decfa7dcf5ac5572c05b2076e9421fcc33934794c2604aee85cae6735725 \
+                    size    10890070 \
+                    harfbuzzsharp.nativeassets.macos.8.3.1.1.nupkg \
+                    rmd160  de1db33970f65d7b93cebcec0c05a4b4047c2b4f \
+                    sha256  84adb429b5f63a97b020ee6a1b9816c39221e86a0b7080e014ea822488d747f4 \
+                    size    1358176 \
+                    harfbuzzsharp.nativeassets.webassembly.8.3.1.1.nupkg \
+                    rmd160  9f95acb46cc4e472807713357b1427b7c97a89e3 \
+                    sha256  98b2a82ea238ed91d7a9330bc0fd540a6edf683a6d51f42e90dbddabac3fc71c \
+                    size    13701263 \
+                    harfbuzzsharp.nativeassets.win32.8.3.1.1.nupkg \
+                    rmd160  9725d98e202041c39104f50a251f6536676cf892 \
+                    sha256  526e22c0b773f57b5a0d202cb6135975ebfa74c8b2ece0681ceae8accacc632a \
+                    size    2502549 \
+                    libird.1.1.0.nupkg \
+                    rmd160  f0eea053c5ff70f5b1e27662196b76095e74e1a1 \
+                    sha256  3224aa998df3b24a9a737e349b869c81ebb7f4ec9f3f0592aba708060f8487f6 \
+                    size    513358 \
+                    microcom.runtime.0.11.0.nupkg \
+                    rmd160  4fc05a27189c55fff0539c1888dabc29dfbf727a \
+                    sha256  55dc293f97ec725bcda89ba9a5a3afc04c2fda87e7008e594b3d95f9411d2c5d \
+                    size    28122 \
+                    microsoft.management.infrastructure.3.0.0.nupkg \
+                    rmd160  c60f78957911015c0d06f9159c937a418a3c4e7f \
+                    sha256  bd5a6b8baf5985de61f01ef03fdb240ec817e55ed3b0a237f722d78d65eab272 \
+                    size    108606 \
+                    microsoft.management.infrastructure.runtime.unix.3.0.0.nupkg \
+                    rmd160  6e071e5f18346a72c2d781ff9857125e02fda821 \
+                    sha256  b4f959bad08df9a6e680c33200f5cefe7c1b8222a26eb134d338de0b565425ab \
+                    size    122301 \
+                    microsoft.management.infrastructure.runtime.win.3.0.0.nupkg \
+                    rmd160  c56e4520ab190971c91cdd316e58403aa8b4f2c9 \
+                    sha256  7206e8f30c824066fb34a97795ba88e4733a6958e9e08fba746e035ef6075f34 \
+                    size    787562 \
+                    microsoft.netcore.platforms.1.1.0.nupkg \
+                    rmd160  a333e6098805f91d5cdbcc08d83b7d50aff3010d \
+                    sha256  15e338d24b5c39b4099389cc612841eb51ff13c07bb4829f97d39b27420e7023 \
+                    size    17960 \
+                    microsoft.netcore.platforms.1.1.1.nupkg \
+                    rmd160  6b455e71a726fe3b11d5c54acf24aa46c180ef79 \
+                    sha256  f212e250abf2fd88ab096945c3375e8c3d836f70da5e11f14fb192671ff39c98 \
+                    size    31072 \
+                    microsoft.netcore.targets.1.1.0.nupkg \
+                    rmd160  aa3cb4c1b89fda7386779341e5a53a002a3ba42f \
+                    sha256  d00a90da0312f22365624ac3f81c6d220edc5cc9ebf71647b4a02e3786e37da4 \
+                    size    18162 \
+                    newtonsoft.json.13.0.4.nupkg \
+                    rmd160  d6e9ff73658a0ff8169a7fd657cc24c6e3729a46 \
+                    sha256  f09081d457405baf35a973fa0c50d6bf272ed683f2568c5a620a49da952f6529 \
+                    size    2484726 \
+                    runtime.native.system.4.3.0.nupkg \
+                    rmd160  c34feeb41149f892c9012156570a05275fc3adb0 \
+                    sha256  64165aa1d9e3bcb5c04d6a575da90581ccba3fe82386c8455e6825acbe710f96 \
+                    size    16854 \
+                    runtime.native.system.net.http.4.3.0.nupkg \
+                    rmd160  6b15df9999b05af94c90bc3c5c1886db8b451939 \
+                    sha256  739e7a3f285e470a588707818d27c8c04c991e701407c8d68a8c8a11ca7fd9d8 \
+                    size    16894 \
+                    runtime.native.system.security.cryptography.openssl.4.3.2.nupkg \
+                    rmd160  705c311e989fd4e4b7c9d89254a24deeb415e4ba \
+                    sha256  c6a17a2db6eda73342f67d546b5e8f9d88171d4d0bbdb94444e4df2b8bc8c57f \
+                    size    17049 \
+                    sabretools.commandline.1.6.0.nupkg \
+                    rmd160  f25a7b8b3d7b69c23861b5b968f2980a0ecfe1b7 \
+                    sha256  d3856cb520a784a23973c1d10b6233da361809aa973059c172b009b8e52e3b76 \
+                    size    256422 \
+                    sabretools.hashing.2.0.0.nupkg \
+                    rmd160  a0e102dda4ab33826432d70432c2db49208ffe4e \
+                    sha256  86d15d2fdb30a797d6a5280fba403c9c0fd1da52054c6c03df3ac5e363f73b7d \
+                    size    938350 \
+                    sabretools.hashing.2.2.0.nupkg \
+                    rmd160  c8542eb468fec3e62f5b335fe3e5ca6777e9a8f5 \
+                    sha256  12918f1bcc16587f9c2a827a88b809db203cced9eddae210cf2981bfdc90bffe \
+                    size    1017199 \
+                    sabretools.io.2.4.0.nupkg \
+                    rmd160  88ae33793bb32e4cf2ff2b3eee997dde72b2fcbe \
+                    sha256  c46e34b9b8172e116ba850de0df694537688ae4c099dc1cbfeb0bfa5d383a7e7 \
+                    size    2112202 \
+                    sabretools.redumplib.3.6.2.nupkg \
+                    rmd160  61a8d865e5206047cb38bf2e6b99342a2193d1fb \
+                    sha256  f413dc0d234fc2d636793d423997dfec1ec9dc51175bae5372ce2c8a619b2300 \
+                    size    1907694 \
+                    sabretools.serialization.3.3.0.nupkg \
+                    rmd160  9ffea59aacf13ee0dc0842570bcd3bf120f0e1fa \
+                    sha256  634915b62d27f71cdd7a448c180c004e481220de1d617d9988931797a81776a0 \
+                    size    17558568 \
+                    skiasharp.2.88.9.nupkg \
+                    rmd160  1eb034aad9396a95da0984c44d4abe2f9e4e3eef \
+                    sha256  8d9ff89d55d826daf3f5205feac61cfecd05c52ed178860ce24324ae1652fb6e \
+                    size    7150003 \
+                    skiasharp.nativeassets.linux.2.88.9.nupkg \
+                    rmd160  a7295c9412555373b2408efb3d74a6d8d606f477 \
+                    sha256  990fe805aa9147bd567d2eba9890af71cdee296ec23441e83cdd898a50dbc3f0 \
+                    size    15619648 \
+                    skiasharp.nativeassets.macos.2.88.9.nupkg \
+                    rmd160  e6855f957647fb6360fcea548a9ac144b827030a \
+                    sha256  aaf1ae0268d71a318a33338f06f3fd55645538809219beda3557a353494b7bf8 \
+                    size    6830677 \
+                    skiasharp.nativeassets.webassembly.2.88.9.nupkg \
+                    rmd160  3a5906e027ee6747c35a6251c149ca4c32446c0d \
+                    sha256  be014be0f772dced51281a7e4fd3775b89e41fdcaead9d2cba8f2ede03e69a16 \
+                    size    71804127 \
+                    skiasharp.nativeassets.win32.2.88.9.nupkg \
+                    rmd160  889efc0520a949f6382c87acd779d40827496ab2 \
+                    sha256  90fe573391a0c0719f3497dee13db23b934866d885ef50dda74a5dd6f1b957fe \
+                    size    10918525 \
+                    system.io.hashing.11.0.0.nupkg \
+                    rmd160  a2c3a04118a42f34aa428869d9f70f9389cb36e5 \
+                    sha256  01fdef16298099f4ff330161156eb5e9246f8d476afd9bb0394bfc34a937faa8 \
+                    size    201235 \
+                    system.net.http.4.3.4.nupkg \
+                    rmd160  9b60f8420f4e34b7e7620df56580fca246530780 \
+                    sha256  14ca14d0aee794f2f1a038eed0d2f6d568e581af46a67028423b05845618b74d \
+                    size    620644 \
+                    system.text.encoding.codepages.11.0.0.nupkg \
+                    rmd160  a43a5118f22563b510311e6f07746650f81423dd \
+                    sha256  41667a5baba8d1bd4ae4968a1cee0295e4f86457aafb30d5edc1958be20ae673 \
+                    size    3230595 \
+                    tmds.dbus.protocol.0.21.2.nupkg \
+                    rmd160  383052cb0cc59d6e2dff6bf3c53d8de05ccbab87 \
+                    sha256  81a2bfe5a02e9a6ca29faa6d9e16896e70348a1e3edb1003aedacb7c56c7c182 \
+                    size    380551
+
+depends_build-append \
+                    port:dotnet-sdk-10
+depends_run-append  port:dotnet-cli \
+                    port:dotnet-runtime-10
+
+# Find the dumping programs on PATH (installed by their ports) when they are not bundled next to
+# MPF as in upstream's release archives.
+patchfiles          patch-path-fallback.diff
+
+post-patch {
+    # Use the .NET 10 SDK even when a newer one is installed.
+    set fd [open ${worksrcpath}/global.json w]
+    puts ${fd} {{"sdk": {"version": "10.0.100", "rollForward": "latestFeature"}}}
+    close ${fd}
+    # Restore from the bundled packages only, never from nuget.org.
+    file mkdir ${workpath}/nuget-feed
+    foreach f ${nupkgs} {
+        file copy ${distpath}/${f} ${workpath}/nuget-feed/
+    }
+    set fd [open ${worksrcpath}/NuGet.config w]
+    puts ${fd} "<?xml version=\"1.0\" encoding=\"utf-8\"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key=\"local\" value=\"${workpath}/nuget-feed\" />
+  </packageSources>
+</configuration>"
+    close ${fd}
+}
+
+use_configure       no
+
+set dotnet_env      [list AVALONIA_TELEMETRY_OPTOUT=1 \
+                         DOTNET_CLI_HOME=${workpath}/dotnet-home \
+                         HOME=${workpath}/dotnet-home \
+                         NUGET_PACKAGES=${workpath}/nuget-packages \
+                         DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+                         DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \
+                         DOTNET_NOLOGO=1]
+
+# A framework-dependent build for the installed runtime, for net10.0 only: the projects target
+# every .NET version and publish self-contained single files for each runtime identifier. No
+# build servers: a compiler server left running holds the build's output open.
+build {
+    foreach proj {MPF.Avalonia/MPF.Avalonia.csproj MPF.CLI/MPF.CLI.csproj MPF.Check/MPF.Check.csproj} {
+        system -W ${worksrcpath} "env [join ${dotnet_env}] ${prefix}/bin/dotnet publish ${proj}\
+            -f net10.0 -c Release --no-self-contained -p:TargetFrameworks=net10.0\
+            -p:RuntimeIdentifiers= -p:PublishSelfContained=false -p:PublishSingleFile=false\
+            -p:UseAppHost=false -p:TreatWarningsAsErrors=false -p:UseSharedCompilation=false\
+            --disable-build-servers -o ${workpath}/out"
+    }
+}
+
+destroot {
+    set dest ${prefix}/libexec/${name}
+    xinstall -d ${destroot}${dest}
+    foreach f [glob -directory ${workpath}/out *] {
+        copy ${f} ${destroot}${dest}/
+    }
+    # Only the macOS native libraries are used.
+    foreach d [glob -nocomplain -type d -directory ${destroot}${dest}/runtimes *] {
+        if {![string match osx* [file tail ${d}]]} {
+            delete ${d}
+        }
+    }
+    # The prebuilt native libraries have @rpath or /usr/local/lib install names. Changing one
+    # breaks its signature, so sign it again (ad hoc) for arm64.
+    foreach lib [glob ${destroot}${dest}/runtimes/*/native/*.dylib] {
+        set id [string range ${lib} [string length ${destroot}] end]
+        system "install_name_tool -id [shellescape ${id}] [shellescape ${lib}]"
+        system "/usr/bin/codesign -f -s - [shellescape ${lib}]"
+    }
+    foreach {cmd dll} {mpf MPF.dll mpf-cli MPF.CLI.dll mpf-check MPF.Check.dll} {
+        set fd [open ${destroot}${prefix}/bin/${cmd} w]
+        puts ${fd} "#!/bin/sh\nexec ${prefix}/bin/dotnet ${dest}/${dll} \"\$@\""
+        close ${fd}
+        file attributes ${destroot}${prefix}/bin/${cmd} -permissions 0755
+    }
+    set mandir ${destroot}${prefix}/share/man/man1
+    xinstall -m 0644 ${worksrcpath}/MPF.Avalonia/MPF.1 ${mandir}/mpf.1
+    foreach {page dll} {mpf-cli MPF.CLI.dll mpf-check MPF.Check.dll} {
+        system -W ${workpath} "env [join ${dotnet_env}] ${prefix}/bin/dotnet ${workpath}/out/${dll}\
+            man > ${mandir}/${page}.1"
+    }
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} CHANGELIST.md LICENSE README.md \
+        ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+MPF runs the dumping programs it finds on PATH, such as the aaru and redumper ports.
+"
+
+livecheck.type      regex
+livecheck.url       https://github.com/SabreTools/MPF/tags
+livecheck.regex     {archive/refs/tags/([0-9.]+)\.tar\.gz}
