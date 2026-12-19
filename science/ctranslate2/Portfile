@@ -1,0 +1,82 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        OpenNMT CTranslate2 4.9.2 v
+github.tarball_from archive
+name                ctranslate2
+revision            0
+categories          science textproc llm
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Fast inference engine for Transformer models (CPU backend).
+long_description    CTranslate2 is a C++ library and command-line translator for efficient \
+                    inference with Transformer models such as those of OpenNMT, Marian, \
+                    Hugging Face Transformers and Whisper, using weight quantization, layer \
+                    fusion and batch reordering to cut memory use and speed up execution. This \
+                    port builds the CPU backend with Apple Accelerate.
+homepage            https://opennmt.net/CTranslate2/
+
+# The cpu_features and cxxopts git submodules.
+set cpu_features_commit 8a494eb1e158ec2050e5f699a504fbc9b896a43b
+set cxxopts_commit  44380e5a44706ab7347f400698c703eb2a196202
+master_sites-append https://github.com/google/cpu_features/archive/${cpu_features_commit}.tar.gz?dummy=:cpu_features \
+                    https://github.com/jarro2783/cxxopts/archive/${cxxopts_commit}.tar.gz?dummy=:cxxopts
+distfiles-append    cpu_features-${cpu_features_commit}.tar.gz:cpu_features \
+                    cxxopts-${cxxopts_commit}.tar.gz:cxxopts
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  9e439b31a833b02fa490db8acbdeba83ab364f34 \
+                    sha256  6254246a1aa005b037d364867cfd7905c0582dcd82375a22fa8a0029d6390653 \
+                    size    3723251 \
+                    cpu_features-${cpu_features_commit}.tar.gz \
+                    rmd160  1509276c4b5f93016a246751fa0cd9f67d0db5b8 \
+                    sha256  9b2019dae7608630ab985129a5c3263fc788e4f82e26965a8d8c33b8c035802e \
+                    size    86019 \
+                    cxxopts-${cxxopts_commit}.tar.gz \
+                    rmd160  b32a3f4fd23ab08312770be137b155b64f2b8055 \
+                    sha256  022c823236b96a5136b59eff12e7434cdbbdaab03969a3b71f25ff94e36307e2 \
+                    size    161641
+
+# spdlog's CMake package needs the fmt it was built with (the external fmt of its fmt_external
+# variant), which is versioned and outside the default search path.
+set port_libfmt     libfmt12
+cmake.prefix_path-append \
+                    ${prefix}/lib/${port_libfmt}/cmake
+
+depends_lib-append  port:${port_libfmt} \
+                    port:spdlog
+
+post-extract {
+    foreach {d commit} [list cpu_features ${cpu_features_commit} cxxopts ${cxxopts_commit}] {
+        file delete ${worksrcpath}/third_party/${d}
+        file rename ${workpath}/${d}-${commit} ${worksrcpath}/third_party/${d}
+    }
+}
+
+# Add an option to use the system spdlog instead of the third_party submodule.
+patchfiles          patch-system-spdlog.diff
+
+post-patch {
+    reinplace {s/^cmake_minimum_required(VERSION 3.0)/cmake_minimum_required(VERSION 3.10)/} \
+        ${worksrcpath}/third_party/cpu_features/CMakeLists.txt
+}
+
+compiler.cxx_standard 2017
+
+# Intel MKL is the upstream default; use Accelerate for BLAS, as upstream's macOS arm64 wheels do,
+# and its own thread pool rather than OpenMP, which Apple clang does not provide.
+configure.args-append \
+                    -DCTRANSLATE2_SYSTEM_SPDLOG=ON \
+                    -DWITH_MKL=OFF \
+                    -DWITH_ACCELERATE=ON \
+                    -DOPENMP_RUNTIME=NONE \
+                    -DBUILD_TESTS=OFF
+
+post-destroot {
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} CHANGELOG.md LICENSE README.md ${docdir}
+}
