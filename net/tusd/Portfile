@@ -1,0 +1,641 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/tus/tusd 2.10.4 v
+revision            0
+categories          net www
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             MIT
+
+description         Resumable file upload server implementing the tus protocol.
+
+long_description    tusd is the reference server implementation of tus, an open protocol for \
+                    resumable file uploads over HTTP. It stores uploads on the local disk, in \
+                    Amazon S3, Google Cloud Storage or Azure Blob Storage, and can notify other \
+                    services through file, HTTP and gRPC hooks.
+homepage            https://tus.github.io/tusd/
+
+checksums           ${distname}${extract.suffix} \
+                        rmd160  c5f5b166256250f9e0e50343d4e5ddcd755834b2 \
+                        sha256  1cddd82d3e27c282f8d85de138a5adc52b8c0c47f4412a8c9700e07dfdf1eb2c \
+                        size    272776
+
+go.vendors          gopkg.in/tomb.v1 \
+                        lock    dd632973f1e7 \
+                        rmd160  ae07f5ddbbc6afc772d6dc5273bb72eaba50529a \
+                        sha256  91c562a4e31c89d13e5391143ff653231fc2d80562743db89ce2172ad8f81008 \
+                        size    3636 \
+                    gopkg.in/h2non/gock.v1 \
+                        lock    v1.1.2 \
+                        rmd160  21b8fc568659d19a6c12cbb2c3409f55ed6df45c \
+                        sha256  928df00a02083bf6f4b7d2b265097c4d19a85518033602829c534cd22db691f2 \
+                        size    26431 \
+                    google.golang.org/protobuf \
+                        repo    github.com/protocolbuffers/protobuf-go \
+                        lock    v1.36.12 \
+                        rmd160  aedf211b32f3958061fbf1d6b25efd327b3de630 \
+                        sha256  5898d599c390ab9e87c132f98adb8cdcdb4ecc7492db76f765f0dcddf8ce7871 \
+                        size    1836977 \
+                    google.golang.org/grpc \
+                        repo    github.com/grpc/grpc-go \
+                        lock    v1.85.0 \
+                        rmd160  ab497442172f9f41402bff0dfbf1d577abd2fa42 \
+                        sha256  36dd015c2e58275a35b326a282b037bf2a23b579c6593cb7a590b37a782af471 \
+                        size    3256555 \
+                    google.golang.org/genproto/googleapis/rpc \
+                        repo    github.com/googleapis/go-genproto \
+                        lock    09e21b237f2c \
+                        rmd160  41bd6869a6613e17ab8181ed7af4f334fc0d47c2 \
+                        sha256  41504804a4bd5409e119d86e21021955c43404d7b3a2bc4eefec37254207e6c1 \
+                        size    5052968 \
+                    google.golang.org/genproto/googleapis/api \
+                        repo    github.com/googleapis/go-genproto \
+                        lock    09e21b237f2c \
+                        rmd160  41bd6869a6613e17ab8181ed7af4f334fc0d47c2 \
+                        sha256  41504804a4bd5409e119d86e21021955c43404d7b3a2bc4eefec37254207e6c1 \
+                        size    5052968 \
+                    google.golang.org/genproto \
+                        repo    github.com/googleapis/go-genproto \
+                        lock    4341edf3f941 \
+                        rmd160  1c09d542ba4da40293eebc96ab798870ec8720a3 \
+                        sha256  a6dcf8c47f3bec74d1e59e3332e65a2445b803e29569947cc42cfc09817aa6a5 \
+                        size    5056862 \
+                    google.golang.org/api \
+                        repo    github.com/googleapis/google-api-go-client \
+                        lock    v0.312.0 \
+                        rmd160  072c6754b81476f1c8c3d38138959f166c42d547 \
+                        sha256  7c6b492f3ed56c8809378e471c9fcfd39cceb3f494cdc63e6a2d43f33166e6bf \
+                        size    48006812 \
+                    golang.org/x/time \
+                        lock    v0.16.0 \
+                        rmd160  c1864cb93013bd47de19daab93895cb19357ad1b \
+                        sha256  68c12d308fad52a71b54285dc6f8f1149c5b575847b67544b94f092f9f0de673 \
+                        size    12527 \
+                    golang.org/x/text \
+                        lock    v0.43.0 \
+                        rmd160  c41d464475010b28049f857a1835cfc11659d489 \
+                        sha256  9c0870bb9fcf5822f6ca770669ba5f1095f82b37dc0e4ce731bea533cdfda54b \
+                        size    6768792 \
+                    golang.org/x/sys \
+                        lock    v0.49.0 \
+                        rmd160  6ed878be1d13d77e0d3edddde72f331e07838490 \
+                        sha256  a3b736fb807cc342af8da79303e000c845e6d7a3acda8b6404de1477dad0d580 \
+                        size    1574657 \
+                    golang.org/x/sync \
+                        lock    v0.25.0 \
+                        rmd160  15da9dc9632e8870108f17d4aade98d004a95cc9 \
+                        sha256  b0bc7056d33250785e0de8ab6055ad0099ea97e074ebfcc669f3509411509561 \
+                        size    18309 \
+                    golang.org/x/oauth2 \
+                        lock    v0.38.0 \
+                        rmd160  9804eb6e1e6fdf7f0e5fd02f436cf11a1b90a76b \
+                        sha256  9f31e1d7dac82f5c25c40ed298844b31aa063e28385f2feb22f5a39fd01d9ef3 \
+                        size    103058 \
+                    golang.org/x/net \
+                        lock    v0.62.0 \
+                        rmd160  13f9bc6560d6795f99ad79586796f474c6fb916d \
+                        sha256  0ea78263404d044cce6ab2ab1d0421e298c0d8a2723cd682e59dfdb809a5bcea \
+                        size    1414886 \
+                    golang.org/x/exp \
+                        lock    c1d0aacb2297 \
+                        rmd160  63b3399cf904bf34cea89cbb0598dce83359bd5d \
+                        sha256  43cfdfde6d492cbf396b58ad07c9d92ae498c44a9e137e428b7136035f54021a \
+                        size    1788057 \
+                    golang.org/x/crypto \
+                        lock    v0.58.0 \
+                        rmd160  d28a3b1db2bae18ae35d0360cfc88a219e208cdc \
+                        sha256  ff0fd89fb74658f3648ad504dd7c09225742f53dc3476cf9123b44419349ea51 \
+                        size    2192966 \
+                    go.yaml.in/yaml/v3 \
+                        repo    github.com/yaml/go-yaml \
+                        lock    v3.0.6 \
+                        rmd160  fc6054cdbb6b4a635bef98e028aed4dffe17dda2 \
+                        sha256  5d31ef0d2fdc524f16467b80539288fb4cec9d91a0cc92b0e3fd1d1e381f8410 \
+                        size    94746 \
+                    go.opentelemetry.io/otel/trace \
+                        repo    github.com/open-telemetry/opentelemetry-go \
+                        lock    trace/v1.47.0 \
+                        rmd160  32d41444cfa6178d0a9a514e3f39816cb5c4ba8d \
+                        sha256  e9603c6aff7ed63586e6cab3249c02c2f80665a3dcdde7dba798c269d15cf547 \
+                        size    4654073 \
+                    go.opentelemetry.io/otel/sdk/metric \
+                        repo    github.com/open-telemetry/opentelemetry-go \
+                        lock    sdk/metric/v1.47.0 \
+                        rmd160  8017f61febe33263b05a9a0fc8474041b406ee46 \
+                        sha256  b4e8742fa3ca34d80eaa4db31230a490346ba3d5e67a967db3d8119227026689 \
+                        size    4654192 \
+                    go.opentelemetry.io/otel/sdk \
+                        repo    github.com/open-telemetry/opentelemetry-go \
+                        lock    sdk/v1.47.0 \
+                        rmd160  18aa8d7a1c4798f6f8264398e47c5e17840b55a7 \
+                        sha256  deb15256499750b901562490428097d0c5a78a7de152a5584a78794b2599d42c \
+                        size    4654231 \
+                    go.opentelemetry.io/otel/metric \
+                        repo    github.com/open-telemetry/opentelemetry-go \
+                        lock    metric/v1.47.0 \
+                        rmd160  a98a0b73b1810636accad503d80e9908ded049a3 \
+                        sha256  dd76a8658bc6497f0baccffed2ee79dbe51e621c0a5c9a4f6def8968be3d54c9 \
+                        size    4654224 \
+                    go.opentelemetry.io/otel/log \
+                        repo    github.com/open-telemetry/opentelemetry-go \
+                        lock    log/v1.47.0 \
+                        rmd160  62525f59d3671393cf595ac061d675a2af262764 \
+                        sha256  afd671d8e1f16cb74eeb589282e973f289b1525b90f77c61a5981868738d11a7 \
+                        size    4654166 \
+                    go.opentelemetry.io/otel \
+                        repo    github.com/open-telemetry/opentelemetry-go \
+                        lock    v1.47.0 \
+                        rmd160  b28dc53d8ae35a2a10c50d8832282ad969a4b592 \
+                        sha256  9e1184a7fe1ce5a422007e4ec1bf71f9a6a6f65974f82bc3cca7ae9246ef5ff8 \
+                        size    4654488 \
+                    go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp \
+                        repo    github.com/open-telemetry/opentelemetry-go-contrib \
+                        lock    instrumentation/net/http/otelhttp/v0.72.0 \
+                        rmd160  b9309f7d9a4f82fc5a9e2998983cf6f7f5038a79 \
+                        sha256  071ecbdde0eb257b4bd0c69225a61c15e616e614906e706b41bdddc62d783bc0 \
+                        size    956900 \
+                    go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc \
+                        repo    github.com/open-telemetry/opentelemetry-go-contrib \
+                        lock    instrumentation/google.golang.org/grpc/otelgrpc/v0.72.0 \
+                        rmd160  ef62f0ae24a951fafaf761b6f1d066f52b21b367 \
+                        sha256  4b441435c4eb5f6ebcb1a90b63882ac8db5c8ec63b2c67c308ebe99b23c2f68b \
+                        size    956577 \
+                    go.opentelemetry.io/contrib/detectors/gcp \
+                        repo    github.com/open-telemetry/opentelemetry-go-contrib \
+                        lock    detectors/gcp/v1.47.0 \
+                        rmd160  4857a4b64d14a25164b285086e9f979f3ee1f2c9 \
+                        sha256  f4c1ac5647196ed8ea2b6f21f349af2a44c38621536e5e47946bcdca39b6e177 \
+                        size    956604 \
+                    go.opentelemetry.io/auto/sdk \
+                        repo    github.com/open-telemetry/opentelemetry-go-instrumentation \
+                        lock    sdk/v1.2.1 \
+                        rmd160  c8c67707286dd4f2dd2b64fa05608d6488895034 \
+                        sha256  6c7ba8689ab5c5431703e173e6a7593cabc653507f099fcec5cb58ab950924e8 \
+                        size    1876795 \
+                    github.com/zeebo/xxh3 \
+                        lock    v1.1.0 \
+                        rmd160  946a9578225415223948dc634a3c9afe38512cb0 \
+                        sha256  6fcb6d39f0c95b334c15f620b2a160473e3cf78264ea822980e95b42449f5c4c \
+                        size    291435 \
+                    github.com/vimeo/go-util \
+                        lock    v1.4.1 \
+                        rmd160  05b74d9e15bd8552a9423f27b6c5a6d878b22dfd \
+                        sha256  462dfaaba8921e8a3f16dd5068ad5e13099480d563ac748663bae465be4e23e4 \
+                        size    24294 \
+                    github.com/tus/lockfile \
+                        lock    v1.2.0 \
+                        rmd160  5f3bacf1a8341c312babf6983f3625eb530dae21 \
+                        sha256  7c88b533e7164cad6a1f5465d9ded3ac675095b0fd8a8ff35b7e22b7cbdd288b \
+                        size    5985 \
+                    github.com/stretchr/testify \
+                        lock    v1.12.1 \
+                        rmd160  8e53be9de808e92d70e61225ab6a0e3af524544f \
+                        sha256  563b83f6f8b0806b66eb41efb314c9057d086c5dc679eb2da6de7561f357d4cd \
+                        size    167021 \
+                    github.com/spiffe/go-spiffe/v2 \
+                        lock    v2.8.1 \
+                        rmd160  cde1ef68520426461abe9cd2006ae1a980a09e23 \
+                        sha256  d06398eaf5255a0595e65d789db074dfd0f68c8df6d79e444cf1c2777dc06a55 \
+                        size    154292 \
+                    github.com/sethgrid/pester \
+                        lock    v1.2.0 \
+                        rmd160  baecad8cc8eff7739bab1fc6de939db7a2a8a729 \
+                        sha256  3fa8d7922db17e169762f3713260ec329825f26910d626bf0808c06aab9f55b6 \
+                        size    15140 \
+                    github.com/rs/zerolog \
+                        lock    v1.35.1 \
+                        rmd160  e58e4486ae87d74bdd2ef92944e10dd83879b509 \
+                        sha256  1935d3b15099bebf1c46a4517ac4d3cc7bf501626abd2df2dbc6b3077782e9d2 \
+                        size    250768 \
+                    github.com/rs/xid \
+                        lock    v1.6.0 \
+                        rmd160  4a17184583a216edcc5e287ef10148a896e3ffcf \
+                        sha256  4b694ef1c0db0e4692b69ecbdab27a788ca502fcb036f3ffc8ad071579ceaf5b \
+                        size    12043 \
+                    github.com/prometheus/procfs \
+                        lock    v0.22.0 \
+                        rmd160  a14f3d37bc672e5c0a0e346c3a496e9477a2361a \
+                        sha256  d766f3cc422846577dc408301bda8eaa0b2a0a835d495f8dbbabfb4456e555ff \
+                        size    299769 \
+                    github.com/prometheus/common \
+                        lock    v0.72.0 \
+                        rmd160  a7e8f9e8498a19741bc58b3d047335971d3af6d2 \
+                        sha256  acbce3dae4fc144273107096574f47eeabfa1b03244924b436b9c124c8b91db5 \
+                        size    188610 \
+                    github.com/prometheus/client_model \
+                        lock    v0.6.3 \
+                        rmd160  b75ca945f21a76f6a9b85eae18d20b98bc6a2857 \
+                        sha256  de595ecaca569ebf11359bc05a52a95999930119a1621dab0b0456659f2347bf \
+                        size    18050 \
+                    github.com/prometheus/client_golang \
+                        lock    v1.25.0 \
+                        rmd160  0317d36dea1e5503596694c5d1cf221dfcfbb5b0 \
+                        sha256  473624a5912703b4303d6f8c2c64b0d8a683391a29fec7ed76ca141577f3cb5e \
+                        size    1179483 \
+                    github.com/planetscale/vtprotobuf \
+                        lock    0393e58bdf10 \
+                        rmd160  6fc67c228ea156b01f6a349c4d731c4c9947410b \
+                        sha256  f07d9cc689829a6b69164d22d988b945112ba4644469ce0c5af0f11477454bcc \
+                        size    223343 \
+                    github.com/pkg/browser \
+                        lock    5ac0b6a4141c \
+                        rmd160  b1563da62e45b67d244fa3ad5b5f9ffb8c4d5cc4 \
+                        sha256  ead73606526115d58f0855c4a15c21f7a2ce2316478a9beacba460b46f7d33d9 \
+                        size    3655 \
+                    github.com/pierrec/lz4/v4 \
+                        lock    v4.1.28 \
+                        rmd160  2d32869ce8f3e8ee2418829db35b02e88e789834 \
+                        sha256  07985b5a2dc905ecc91309a69635a171a6eb7f923f0261327e490f51f5481622 \
+                        size    40731548 \
+                    github.com/oklog/run \
+                        lock    v1.2.0 \
+                        rmd160  0cf69106b12059f7ba936d58e877a5c97e7f648c \
+                        sha256  7dbecee6eeb001cf07a2f1241bbd630e0f3cecfe2741f1c523a9a28ec96c8e89 \
+                        size    9158 \
+                    github.com/munnerz/goautoneg \
+                        lock    a7dc8b61c822 \
+                        rmd160  5d779614a17cd75c1ca4294a004c487ca3d152bf \
+                        sha256  eb0c0a7182feac6df955be4b48525840f491febd3ddb3f1febd0806cc54d5c09 \
+                        size    2817 \
+                    github.com/mattn/go-isatty \
+                        lock    v0.0.22 \
+                        rmd160  17623a5f25dfb8ed55495c059c4d0ca5744624f5 \
+                        sha256  831ddc530128a925738793863e9814ccb148f0fd22b242f6e593f20107b19643 \
+                        size    4804 \
+                    github.com/mattn/go-colorable \
+                        lock    v0.1.15 \
+                        rmd160  2f710eaa17e77e240a7b46c71fcdf985ecaa50de \
+                        sha256  b2656dafad2867eb8a85424824df59e5b0be1b55ec0a074ec404c0a633350a04 \
+                        size    10015 \
+                    github.com/kylelemons/godebug \
+                        lock    v1.1.0 \
+                        rmd160  917ada648e70d2e339b8ff36d2f86882d0d2efa1 \
+                        sha256  6151c487936ab72cffbf804626228083c9b3abfc908a2bb41b1160e1e5780aaf \
+                        size    17641 \
+                    github.com/klauspost/cpuid/v2 \
+                        lock    v2.4.0 \
+                        rmd160  1a9cbec6994c9de3f846ef7d6cb6c57295c6dca6 \
+                        sha256  802cb422acfbd778125133d9b6efa650cff93e7c9dc2afc2014651020b06623d \
+                        size    812652 \
+                    github.com/klauspost/compress \
+                        lock    v1.20.2 \
+                        rmd160  86485557b5089557fd8b29bde09ba7d105f30740 \
+                        sha256  e23d72dc1f970c5b5023cf153a1e9e3fedaf3353ddc481d2b4670a0f6e6ff232 \
+                        size    39492120 \
+                    github.com/hashicorp/yamux \
+                        lock    v0.1.2 \
+                        rmd160  1f0d1dce84d5462591b2222093220ed7866a24f3 \
+                        sha256  5fdc31a4615c7a2e29db99015ede5b8456f4dfd3d1a6be4adf40d6afe8388aea \
+                        size    31626 \
+                    github.com/hashicorp/go-plugin \
+                        lock    v1.8.0 \
+                        rmd160  1853ad81631cfa0db2a8e98c6cd5182fca6bc912 \
+                        sha256  35f63f8c000c65ba7f87be59edd6395cda24478413c50fe91d707cade3540bf8 \
+                        size    127354 \
+                    github.com/hashicorp/go-hclog \
+                        lock    v1.6.3 \
+                        rmd160  b94d3ed3317759940e0783d2c0ab8f6e50b22bae \
+                        sha256  35591d4ab1710b22bd451eca48e74ab9092b785785698a4ae4934284069b16b0 \
+                        size    32702 \
+                    github.com/h2non/parth \
+                        lock    b4df798d6542 \
+                        rmd160  167d951d1e3ea8ef373bef9c698e712afa70747e \
+                        sha256  4a4cbd4262a4dcc528f56479b8eb7596bcdf670487ae9ac8bf28e7e3fc9d7bfc \
+                        size    9317 \
+                    github.com/grpc-ecosystem/go-grpc-middleware \
+                        lock    v1.4.0 \
+                        rmd160  efa7a342ee8dc4d32a235ad5ca186e1db5df0d61 \
+                        sha256  fd4449349dad4f297b8763961ba172717553e2d716cc145efdc7874ee1a3cd23 \
+                        size    104996 \
+                    github.com/gorilla/mux \
+                        lock    v1.8.1 \
+                        rmd160  7987ea5739b61af51e69127d23644c5760df3def \
+                        sha256  55f5c50f77a44031da4bae5e5725a301a36a6072e42139e55afc606d631848fe \
+                        size    47042 \
+                    github.com/googleapis/gax-go/v2 \
+                        lock    v2.27.0 \
+                        rmd160  2463c9ed6cd7d3e3096f52b2ae497be052d35e5a \
+                        sha256  e6327195cfa2002306332dc68efbe176427b9cf14ccc47d47468d18671e2cc22 \
+                        size    137594 \
+                    github.com/googleapis/enterprise-certificate-proxy \
+                        lock    v0.3.25 \
+                        rmd160  679e441663b564dd07180989611c844a91ac888a \
+                        sha256  09d114f922801314d28489c9bea0f2fc60472039b2e8aa43bd01c147df6c631f \
+                        size    64305 \
+                    github.com/google/uuid \
+                        lock    v1.6.0 \
+                        rmd160  3d4f6f95018c6313f7258805845eb2a7e717850c \
+                        sha256  72700459e75cad2b36586e8a13aa12c2d6248c45db24d1eebf41e18b1ec1c811 \
+                        size    20895 \
+                    github.com/google/s2a-go \
+                        lock    v0.1.11 \
+                        rmd160  99b17a104492ee7a887f2e6aefdcef9ae2549846 \
+                        sha256  dd1fd99b4967fc67b35b2f93422a1743ee291c82cd2e4e1763e459f0e910908a \
+                        size    271117 \
+                    github.com/google/pprof \
+                        lock    7023385849c0 \
+                        rmd160  45a9004ca9c6f3a1749400018db095bf7be73917 \
+                        sha256  9544aab93a9586088174541fd83169a2ffa8e8ac2e981c4ac3928a5dfff51b3c \
+                        size    4759075 \
+                    github.com/google/flatbuffers \
+                        lock    v25.12.19 \
+                        rmd160  0e0b4438600d2b76685fd620e33a64c6629c6b20 \
+                        sha256  655ba9913bb61b912389f142e3e68c632521b591c32df58283cc402cd8b75fae \
+                        size    2355845 \
+                    github.com/golang/protobuf \
+                        lock    v1.5.4 \
+                        rmd160  d69db706fd894bafba23bda9df27167c6ff37e83 \
+                        sha256  25e849ffcfef59114f3a6247d4d4c386449a3d5a347b25d4b5ada1f1a2bf5e5d \
+                        size    173020 \
+                    github.com/golang/mock \
+                        lock    v1.6.0 \
+                        rmd160  ed853462703f04ce365bb17b8c88a92994aa5006 \
+                        sha256  4b107f6d26db03f8a36ae38f7b017399ed56571cdbf7b7ebc7bff0006c7dffb5 \
+                        size    69263 \
+                    github.com/golang-jwt/jwt/v5 \
+                        lock    v5.3.1 \
+                        rmd160  c8c00fd2d50db3f5fffb1a07bf567a06b8a64ade \
+                        sha256  bce2f6ed7e80cdf7db5eb4594f640b05e7e7c3b76572d1cb4df4cbbb91daf85a \
+                        size    63858 \
+                    github.com/goji/httpauth \
+                        lock    2da839ab0f4d \
+                        rmd160  10f54b3ebcdd3f1ec2e1bc7e2a48fc057a6d05f1 \
+                        sha256  e83af02a8b23c8af5b9b0c1d0d2bcd2f31c8bce875c8c2e870ea140fbbb42f9c \
+                        size    5104 \
+                    github.com/goccy/go-json \
+                        lock    v0.10.6 \
+                        rmd160  422deb96f44da7a135e23530c555536683bb53fd \
+                        sha256  59fe6f215137b31a592dbc300a229e9dfb4ef0a5c81a83dd932c37ae9689d5b6 \
+                        size    399117 \
+                    github.com/go-logr/stdr \
+                        lock    v1.2.2 \
+                        rmd160  2f24ba9c61d88475841e65ea6109c189fcb6de3c \
+                        sha256  694ed0928bb3e77d98e90d48e970dd2750b8fee1170a85897a5f256c3f459a1c \
+                        size    9105 \
+                    github.com/go-logr/logr \
+                        lock    v1.4.4 \
+                        rmd160  0267a14f6c79fd2f65feeba6772a795b342876a7 \
+                        sha256  eec76473fc9142e4a7df00bd9d26be9d0578491efa3bef02888ed65f3e526120 \
+                        size    60292 \
+                    github.com/go-jose/go-jose/v4 \
+                        lock    v4.1.6 \
+                        rmd160  19f53fa0982405bc56ab0cc03ae283cfb4315136 \
+                        sha256  abd6641bda791f299c27cf44946e3b77bb1bf6e085b1e8a8bedc6f9ef787756b \
+                        size    342477 \
+                    github.com/felixge/httpsnoop \
+                        lock    v1.1.0 \
+                        rmd160  55386035b0985f544c365f86d8cacf41a5e46694 \
+                        sha256  163677bfcdd12d135cc351e73349aa994024559c032008271cfbb1d117e6b006 \
+                        size    50250 \
+                    github.com/felixge/fgprof \
+                        lock    v0.9.5 \
+                        rmd160  99b9b98e9748bc17e8bc297536b3f161fbd93403 \
+                        sha256  65887efbbc757608177ba0d6cef944c819af4ca114c0076ab78180eb3fc553ae \
+                        size    342065 \
+                    github.com/fatih/color \
+                        lock    v1.19.0 \
+                        rmd160  a64620e5587b3d1eb425e15d7fc1ccc7b0a280f2 \
+                        sha256  1203fa77d5f8d487636a021778e626c37c37e4eeb103c580f722339c400ae039 \
+                        size    13341 \
+                    github.com/envoyproxy/protoc-gen-validate \
+                        lock    v1.3.3 \
+                        rmd160  212290ad812dfd3175daec8719397194fbfd22b3 \
+                        sha256  89d95cf14e62616fdb1f02a97ac7dd5558ff78d2a97b739bd8273bf90aae4ed5 \
+                        size    174761 \
+                    github.com/envoyproxy/go-control-plane/envoy \
+                        lock    e6e3fd93e4be \
+                        rmd160  4281fcc1f81ccfee211796a64e849748ea237bdb \
+                        sha256  78b279493fa5fbd6efa0bfcfb93e4f7c86f7e7c1ecdd18ad17bfb15da5e11e62 \
+                        size    3481981 \
+                    github.com/cncf/xds/go \
+                        lock    dba9d589def2 \
+                        rmd160  ea8fc3b3f8aef6dc04334f3497495851e6829fd4 \
+                        sha256  68d6124ab1b590c98201e02e7f4b0edb7831f92b37bdc2edb10f6cd5e8c5af7e \
+                        size    183127 \
+                    github.com/cespare/xxhash/v2 \
+                        lock    v2.3.0 \
+                        rmd160  dfed275969e04769f613bd08336420dc9009794a \
+                        sha256  79cc788ad30f0d7987fb1f259f21477a74178e30f4a2b2803af2b43c3ebcfa91 \
+                        size    12704 \
+                    github.com/bmizerany/pat \
+                        lock    e4b6760bdd6f \
+                        rmd160  70cec9cb043a0354a8df98b5a9967aef0fb9a061 \
+                        sha256  d3f127b277308797dc7fc10b136bd0efb0be3de2a9e29b7f5de8a99fe9f0376e \
+                        size    6400 \
+                    github.com/beorn7/perks \
+                        lock    v1.0.1 \
+                        rmd160  c6c5c7fd2132f01925c7fccd9d27c9d7a80f2adb \
+                        sha256  78da4421e9f9fa2ee5e3855bdd31cfb04c7e823d9c0ec385cc2c008132d98b96 \
+                        size    10874 \
+                    github.com/aws/smithy-go \
+                        lock    v1.28.9 \
+                        rmd160  010e948e798f26195c09a85583eec20c4e63666e \
+                        sha256  59eec3274e060724f2111d87f1ce8cb0b189f1e9e57302a4d4a0e143839230b3 \
+                        size    675870 \
+                    github.com/aws/aws-sdk-go-v2/service/sts \
+                        lock    service/sts/v1.52.0 \
+                        rmd160  c0fb1439c6fa80ff5ca204ff868e968f32fd901b \
+                        sha256  f9ea6c40e8b1551ead45361fbfa39a0dc42c0ea80298933d399b38d87e6e2a29 \
+                        size    92900411 \
+                    github.com/aws/aws-sdk-go-v2/service/ssooidc \
+                        lock    service/ssooidc/v1.44.5 \
+                        rmd160  807db176202ca92a761dbf24a6ef7ce718949d68 \
+                        sha256  9a3454098e6b23121201572519533f442fb759bd8ad6021e64707fbbbac815d5 \
+                        size    92902325 \
+                    github.com/aws/aws-sdk-go-v2/service/sso \
+                        lock    service/sso/v1.39.5 \
+                        rmd160  66891c893953e2d908ddf16c0d9f1b657bd6f381 \
+                        sha256  56c6d6088dde0f097c441daafa49cca7cc21c30a232340422d36c763f13ecc59 \
+                        size    92908656 \
+                    github.com/aws/aws-sdk-go-v2/service/signin \
+                        lock    service/signin/v1.13.1 \
+                        rmd160  af19d633158755bdc0702fa7e236f06432d7cfd0 \
+                        sha256  47247fd41b92f99628896f7b6025d9775a75c60ce0b8c8167070044e68a451ee \
+                        size    92899611 \
+                    github.com/aws/aws-sdk-go-v2/service/s3 \
+                        lock    service/s3/v1.114.10 \
+                        rmd160  87fd1c07dfac42c2af8295dca89673ef467866e8 \
+                        sha256  8c5e244e54b2566546c70e014c445c3ef65ef63a8abc545c841b25ac58349414 \
+                        size    92901805 \
+                    github.com/aws/aws-sdk-go-v2/service/internal/s3shared \
+                        lock    service/internal/s3shared/v1.20.12 \
+                        rmd160  f7786e01ff5c2c5bf15741825f79e3b4f9de844b \
+                        sha256  3bbcfc9a94e839d6a06c026cb8cd656b3694ff7429eb04282bb72f2d97b0a054 \
+                        size    92907905 \
+                    github.com/aws/aws-sdk-go-v2/service/internal/presigned-url \
+                        lock    service/internal/presigned-url/v1.14.12 \
+                        rmd160  8a68739cbd0e99fae0ec3aafc27b48f5aa3ef8f4 \
+                        sha256  24d72d30436352b1915e9e0768a57e32bd19a94260ce67678822fe83a1bf6a2f \
+                        size    92904703 \
+                    github.com/aws/aws-sdk-go-v2/service/internal/checksum \
+                        lock    service/internal/checksum/v1.11.13 \
+                        rmd160  e74ac31aa0d28462ac970a227b7ffe56bb862d09 \
+                        sha256  2fa886cf6d4762ad113e309fc0972803f1c64ba115df171326b185a6810b9fad \
+                        size    92906151 \
+                    github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding \
+                        lock    service/internal/accept-encoding/v1.13.25 \
+                        rmd160  cc607c30d90db402244469416a574b6a6081df4a \
+                        sha256  47103c719e87c9b85d5ec85424ca6a8dd26b2bbe25f3983a253045b75300d739 \
+                        size    92909227 \
+                    github.com/aws/aws-sdk-go-v2/internal/v4a \
+                        lock    internal/v4a/v1.5.12 \
+                        rmd160  a643432e627bc6ddc1521b3b31d3f940268a63b8 \
+                        sha256  ed1f4c587c66e77727c39d5a7e72bb209e6a9e1b45f033d85307ecff676db7e5 \
+                        size    92905190 \
+                    github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 \
+                        lock    internal/endpoints/v2.8.12 \
+                        rmd160  dc22937b93546ee3ca20079b5b528161d6fa00d1 \
+                        sha256  b2b03022f179006a218e34b4a777e7ac7422f12186c1d1b8b912ba3235735bfc \
+                        size    92905810 \
+                    github.com/aws/aws-sdk-go-v2/internal/configsources \
+                        lock    internal/configsources/v1.5.12 \
+                        rmd160  444c1253f06e7d7f7a480c028dbeeb8d5385cf86 \
+                        sha256  7f37cf486de57f2aedc03e63864e9fddbf2edb31195c06df6d40a29da67a7603 \
+                        size    92903878 \
+                    github.com/aws/aws-sdk-go-v2/feature/ec2/imds \
+                        lock    feature/ec2/imds/v1.20.9 \
+                        rmd160  90a5b99e776958a1feca6a491ec97bf06cfb6e7c \
+                        sha256  f85d3e38dc88eece23a60f2217a83bfe40f23647fd6d1862c63c99dea8ec5325 \
+                        size    92903873 \
+                    github.com/aws/aws-sdk-go-v2/credentials \
+                        lock    credentials/v1.21.1 \
+                        rmd160  b21c5103dc7a106307e4fd3ffa0ec44fe046de83 \
+                        sha256  dc5f90b59897a06f9ff304ce55a76c00c2db9436b2b22fab27aba02cc0a631a0 \
+                        size    93771236 \
+                    github.com/aws/aws-sdk-go-v2/config \
+                        lock    config/v1.33.19 \
+                        rmd160  b07d216883c6a4fe4c6c70f334a6417b32fc9272 \
+                        sha256  80dd884303050c92b5cbb28f3c97d8fd718aa50d0a74c36e995bc189a84afcef \
+                        size    93777312 \
+                    github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream \
+                        lock    aws/protocol/eventstream/v1.7.27 \
+                        rmd160  bc7fc75824952f1b6b10078a65d0f5e601e50599 \
+                        sha256  d477cc1a9620081203d6a59c0ad6adc7105b6f58fcb1d8c14cee8fdbef9c4ba6 \
+                        size    92904503 \
+                    github.com/aws/aws-sdk-go-v2 \
+                        lock    v1.48.0 \
+                        rmd160  db574c9155bcd2a98d2d185dac05c1eba71436ce \
+                        sha256  af471a625b81ceb556676d7508bdd2b4d61f7e0ef0e14e43678c5cd0b6f7e03d \
+                        size    92907895 \
+                    github.com/apache/arrow-go/v18 \
+                        lock    v18.7.0 \
+                        rmd160  051183e6a00e115b23e6ae2782a7a057d3baeae5 \
+                        sha256  979317ad140e3175f2357a1f303d56b37a4ed9bf44acf4884d54760b1db0bc16 \
+                        size    3741845 \
+                    github.com/Shopify/toxiproxy/v2 \
+                        lock    v2.12.0 \
+                        rmd160  ae1fb364e8eaaf870e1a03ebb4735ffb0f38fad8 \
+                        sha256  3b07bfef4fc38bbfe26ce504747143fcbf734bf75a7f85667b1ba8366e911f2b \
+                        size    73029 \
+                    github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping \
+                        lock    internal/resourcemapping/v0.62.0 \
+                        rmd160  1fcf21e45f7b0145c100e8758c03f361a355e4ab \
+                        sha256  92e0636d2a9a3c4c48908a9d6584064e72963d62a59e0f05bcca52cc809d0bea \
+                        size    1177092 \
+                    github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric \
+                        lock    exporter/metric/v0.62.0 \
+                        rmd160  1fcf21e45f7b0145c100e8758c03f361a355e4ab \
+                        sha256  92e0636d2a9a3c4c48908a9d6584064e72963d62a59e0f05bcca52cc809d0bea \
+                        size    1177092 \
+                    github.com/AzureAD/microsoft-authentication-library-for-go \
+                        lock    v1.10.1 \
+                        rmd160  2e7a49fa1b82533c6b159c1028f67db8b5c861cd \
+                        sha256  71d5539a762e38df73e08e04e57138338ed88a9c1bb3397da750923ab948d54e \
+                        size    247854 \
+                    github.com/Azure/azure-sdk-for-go/sdk/storage/internal \
+                        lock    sdk/storage/internal/v0.1.0 \
+                        rmd160  962e5138cb7270c127e6e44bbabe1a28841e0241 \
+                        sha256  a15b553b305ddb1be64a411bef7ff3fe7f45d2d29382e0c7d4b907a951a8535d \
+                        size    28352325 \
+                    github.com/Azure/azure-sdk-for-go/sdk/storage/azblob \
+                        lock    sdk/storage/azblob/v1.8.3 \
+                        rmd160  c77e4d0f25a25d8d2e8d8ab11b3faea407add93e \
+                        sha256  d5349446cbe1039c49241de51f0d680bc1677c143d33755fe6be1951efd9c53f \
+                        size    28485332 \
+                    github.com/Azure/azure-sdk-for-go/sdk/internal \
+                        lock    sdk/internal/v1.13.0 \
+                        rmd160  2aed55f3970bebd2e684648d56b00e4157400bd8 \
+                        sha256  a9bf7fdf7177dfa117b47b584f4ab9f148d5ca70096a3d72ea4c6dd72b0d31ac \
+                        size    28348590 \
+                    github.com/Azure/azure-sdk-for-go/sdk/azidentity \
+                        lock    sdk/azidentity/v1.15.0 \
+                        rmd160  33855bb79f8e2e3ce390c6a5c369560f1f298b46 \
+                        sha256  769887eced2f33aa6631b13339172741150fc590e2c13b8d11a0c0948c6ebcc5 \
+                        size    28500327 \
+                    github.com/Azure/azure-sdk-for-go/sdk/azcore \
+                        lock    sdk/azcore/v1.24.0 \
+                        rmd160  f6ad14cdb318d1513c6e3a23153b16d18f507bf4 \
+                        sha256  6cd84832b44850b97db9093b267da5b35807b1024b06a0e0562537674e653d2f \
+                        size    29053138 \
+                    github.com/Acconut/go-httptest-recorder \
+                        lock    v1.0.0 \
+                        rmd160  9945141c76471d015e0c2b91b1fcf5b61f469a20 \
+                        sha256  664eda233adefe4f59308849f78171fbf73cdcc79a1bf3ffb04703393e72c23f \
+                        size    7032 \
+                    cloud.google.com/go/storage \
+                        repo    github.com/googleapis/google-cloud-go \
+                        lock    storage/v1.71.0 \
+                        rmd160  e39a1ae3ffd6afc36ad22d3254ac3b0b45bfec2e \
+                        sha256  a0e78fc452a126cf1da67f2623f9d6a7ef601af335dd693960254401a6408ed8 \
+                        size    46855768 \
+                    cloud.google.com/go/monitoring \
+                        repo    github.com/googleapis/google-cloud-go \
+                        lock    monitoring/v1.30.0 \
+                        rmd160  30a8dbd5a26a3e5aeaef59b35d7b1b41142ebf17 \
+                        sha256  ed597ffd3fad98a83a862af847da4bd472226853f5f3718d59d27d7ce004360d \
+                        size    40368282 \
+                    cloud.google.com/go/iam \
+                        repo    github.com/googleapis/google-cloud-go \
+                        lock    iam/v1.15.1 \
+                        rmd160  364631bb81975c45834e7d7a6b4c44ca144f164a \
+                        sha256  f6ede02eff0365974e10b8ab82ebbe25148e77e5aa19e5ec755b955d476c60e4 \
+                        size    45822437 \
+                    cloud.google.com/go/compute/metadata \
+                        repo    github.com/googleapis/google-cloud-go \
+                        lock    compute/metadata/v0.10.0 \
+                        rmd160  67f23aac073559b35c737bc78f284fce110fc556 \
+                        sha256  d1ab55d0cf1988819617ad08f9ff11986ae49e7db66e86fd7a31e2a82d6f5c40 \
+                        size    44721831 \
+                    cloud.google.com/go/auth/oauth2adapt \
+                        repo    github.com/googleapis/google-cloud-go \
+                        lock    auth/oauth2adapt/v0.3.1 \
+                        rmd160  364631bb81975c45834e7d7a6b4c44ca144f164a \
+                        sha256  f6ede02eff0365974e10b8ab82ebbe25148e77e5aa19e5ec755b955d476c60e4 \
+                        size    45822437 \
+                    cloud.google.com/go/auth \
+                        repo    github.com/googleapis/google-cloud-go \
+                        lock    auth/v0.24.4 \
+                        rmd160  4f1d60f26ca5b5b9f8b6e20f7fd5add73f5e6cc8 \
+                        sha256  d523035e45a6b6df61d5fdb038ea68abd09e74adb5ed6c1b2ce676fea0055707 \
+                        size    46805444 \
+                    cloud.google.com/go \
+                        repo    github.com/googleapis/google-cloud-go \
+                        lock    v0.123.0 \
+                        rmd160  866913b30fdec764d744d4d96bfd4dee579c64eb \
+                        sha256  b06366f599c951134ab7647b1176d22942cbe1cffd425b44a10281bdaa9dc7c6 \
+                        size    38707581 \
+                    cel.dev/expr \
+                        repo    github.com/cel-expr/cel-spec \
+                        lock    v0.25.3 \
+                        rmd160  9a8690baaa725aab9aa76ea050e5381583dced76 \
+                        sha256  00db98dc2de5bcd1bcf1cb24000097b04b8f40bcca0882374c7f0eab4e4e5bc7 \
+                        size    202155
+
+# In GOPATH mode the cli package may be named with or without the /v2 of its module path, and the
+# linker ignores -X for a symbol that does not exist, so both are set.
+set ldflags         {}
+foreach cli {github.com/tus/tusd/cmd/tusd/cli github.com/tus/tusd/v2/cmd/tusd/cli} {
+    lappend ldflags -X ${cli}.VersionName=v${version} -X ${cli}.GitCommit=v${version}
+}
+build.args          "-ldflags='${ldflags}'" -o ${name} ./cmd/${name}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE.txt README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+test.run            yes
+test.target         ./...
