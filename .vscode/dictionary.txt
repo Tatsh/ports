@@ -25,6 +25,7 @@ adworacz
 adworacz's
 aenum
 afero
+agnivade
 ahash
 aica
 aidl
@@ -350,6 +351,7 @@ cdest
 cdirip
 cdparanoia
 cdpatch
+cdproto
 cdrecord
 cdrom
 cdrtools
@@ -394,6 +396,7 @@ chlayout
 chlumsky
 choco
 chromecast
+chromedp
 chrono
 chsize
 chumsky
@@ -576,6 +579,7 @@ dataclasses
 datafusion
 datagen
 datagrid
+dataloaden
 datanoise
 datarhei
 datasetextensions
@@ -694,6 +698,7 @@ dfmt
 dforce
 dfoster
 dglslang
+dgraph
 dgryski
 dgst
 dgstreamer
@@ -843,6 +848,7 @@ dskip
 dspirv
 dstatic
 dstaticdeps
+dstotijn
 dstrict
 dstroot
 dsupermodel
@@ -946,6 +952,7 @@ entityframeworkcore
 entityx
 enumflags
 enumn
+envconfig
 envoyproxy
 envrc
 eout
@@ -1293,6 +1300,7 @@ gpgme
 gprofng
 gpuinfo
 gqlgen
+gqlparser
 gradlew
 grafov
 grandcat
@@ -1300,6 +1308,7 @@ graphdriver
 graphengine
 graphviz
 greenpy
+grepip
 griffelib
 groupcache
 grumbel
@@ -1350,6 +1359,7 @@ hephaest
 herbygillot
 herumi
 hetelek
+hetty
 hexf
 hextion
 hfsplus
@@ -1385,6 +1395,7 @@ httparse
 httpauth
 httpcompression
 httpdate
+httphead
 httplib
 httprate
 httpserver
@@ -1456,6 +1467,7 @@ indexeddb
 indexmap
 indicatif
 indoc
+infobloxopen
 inih
 iniparser
 inkscape
@@ -1486,6 +1498,7 @@ iosevka
 ipachecker
 ipadiff
 ipatool
+ipinfo
 ipsw
 ipswd's
 ipython
@@ -1598,6 +1611,7 @@ keccak
 keepdirs
 kelf
 kelftool
+kelseyhightower
 kenix
 kernelcaches
 kethsar
@@ -2007,6 +2021,7 @@ matishsiao
 matplotlib
 matrirc
 matrixmultiply
+matryer
 matthewbauer
 mattn
 matttproud
@@ -2238,6 +2253,7 @@ netplay
 netrc
 netrevisiontask
 netstandard
+networksetup
 networkx
 neverpanic
 newlib
@@ -2556,6 +2572,7 @@ prettyplease
 primefield
 primeorder
 printpdf
+prips
 priv
 proc
 processorspec
@@ -2854,6 +2871,7 @@ ridl
 rifflock
 rigelengine
 ripcd
+ristretto
 rivo
 rkyv
 rmcp
@@ -2958,6 +2976,7 @@ scires
 scons
 scopeguard
 screamf
+screego
 screencode
 sctk
 sctp
@@ -2995,6 +3014,7 @@ seregonwar
 sergi
 serialport
 setdir
+setdnsservers
 sethgrid
 sethvargo
 setproctitle
@@ -3123,6 +3143,7 @@ spimdisasm
 spir
 spirv
 spki
+splitcidr
 splitlines
 splitps
 spotbugs
@@ -3229,6 +3250,7 @@ syntect
 sysconf
 sysinfo
 syst
+sysutil
 sysutils
 sysv
 tadglines
@@ -3454,6 +3476,7 @@ vcaesar
 vcrtool
 vdex
 vectorcraft
+vektah
 veldrid
 vello
 vendored
