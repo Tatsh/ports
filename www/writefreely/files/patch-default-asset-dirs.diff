@@ -1,0 +1,13 @@
+--- config/config.go.orig
++++ config/config.go
+@@ -206,6 +206,10 @@
+ 		Server: ServerCfg{
+ 			Port: 8080,
+ 			Bind: "localhost", /* IPV6 support when not using localhost? */
++
++			TemplatesParentDir: "@PREFIX@/share/writefreely",
++			StaticParentDir:    "@PREFIX@/share/writefreely",
++			PagesParentDir:     "@PREFIX@/share/writefreely",
+ 		},
+ 		App: AppCfg{
+ 			Host:           "http://localhost:8080",
