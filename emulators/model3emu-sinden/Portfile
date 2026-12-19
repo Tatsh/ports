@@ -3,10 +3,10 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        DirtBagXon model3emu-code-sinden b26709a2674497d0fa8d39ac6bf50c0b158f31be
+github.setup        DirtBagXon model3emu-code-sinden c36cd05d1b16bd7490348bde6b372b4ecf82d669
 github.tarball_from archive
 name                model3emu-sinden
-version             0.4.20261208
+version             0.4.20261218
 revision            0
 categories          emulators games
 license             GPL-3+
@@ -18,9 +18,9 @@ long_description    This fork of the Supermodel Sega Model 3 arcade emulator add
                     supermodel-sinden so it can be installed alongside supermodel. Game ROMs are \
                     not included.
 
-checksums           rmd160  4ef991625004c4ac4491c48721449656525fc786 \
-                    sha256  7bc99a7b4174582afb097d78818ef41714f72f755f09be1583857e199ccabc1d \
-                    size    80775610
+checksums           rmd160  19d027a8dc96b881d7527d97bbaf9e8c0fb836d1 \
+                    sha256  9427aae586e44cb39e5ab34bfc27fe17c8b180a481466b0469352f5eed865e7f \
+                    size    80940822
 
 depends_lib-append  port:libsdl2 \
                     port:libsdl2_net \
