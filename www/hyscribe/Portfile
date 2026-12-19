@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           cargo 1.0
 PortGroup           github 1.0
 
-github.setup        hyscaler HyScribe 0.2.7 v
+github.setup        hyscaler HyScribe 0.2.8 v
 github.tarball_from archive
 name                hyscribe
 revision            0
@@ -29,9 +29,9 @@ foreach theme ${wp_themes} {
 }
 
 checksums           ${distname}${extract.suffix} \
-                    rmd160  daf4a91800b0ed4c22583627af65eb58a435888a \
-                    sha256  76d85bd222158b2017c8c89815be712e80db6003010623ce3c23fcea94d91dba \
-                    size    88096008 \
+                    rmd160  bfb76a30c4611ce6143a73ec2dc5e579a51f6fd4 \
+                    sha256  bd9c0a370103e6fd095b7164dc1c1699507ad91543a128741ed9ea7a21d69f6d \
+                    size    88095383 \
                     ${wp_distfile} \
                     rmd160  abcabb05a332c2e74d659e2e52e14f3f385fa815 \
                     sha256  acacf7a3a824549863e0815ad0f6b2733af8e57483957d44144bf1ba0fa8fc40 \
@@ -126,19 +126,19 @@ cargo.crates \
     cpp_demangle                     0.5.1  0667304c32ea56cb4cd6d2d7c0cfe9a2f8041229db8c033af7f8d69492429def \
     cpufeatures                     0.2.17  59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280 \
     cpufeatures                      0.3.1  5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566 \
-    cranelift-assembler-x64        0.137.4  f38bf5d4505bbdbb7b5703a5a9fe33479f1de3bfe5784848df0851c1d8e8964a \
-    cranelift-assembler-x64-meta   0.137.4  e2306010ef312ac5b75914520f48f530ec1f9b2e5cde66535c99777e96b3b7ef \
-    cranelift-bforest              0.137.4  a2d5f61872f4d70c6b01c6daba211bdd13868ee0b037303f770d26a8c0f7ad2a \
-    cranelift-bitset               0.137.4  978c27ac4fc70edb3125e93822eeda4ddda09762004f3241d39d919bb4bde1ce \
-    cranelift-codegen              0.137.4  3debb84e4a6d8799134b546cf2f6d7e23dad13e87cd590a8bd583c59bab9677f \
-    cranelift-codegen-meta         0.137.4  9ba5da58e6613818d80a7df8f3db8a4a92660385071a01ecc81a94393132f9ca \
-    cranelift-codegen-shared       0.137.4  d551c69e6c47a3dcf7eb14311b33536cada4d77ada4b5c051f6691ff09f44e9c \
-    cranelift-control              0.137.4  a86cc0d0b3efcbc0b58f32b42e4a62fb7407564c5e73044afae9201670442cbb \
-    cranelift-entity               0.137.4  0198d1cbae8035d2c6b819bfcd76d8b70b48f9c576d8635ab68bbce47cf8015d \
-    cranelift-frontend             0.137.4  a702f06f1c2ca8bf9f2d793a12353232f29c918ef894c053638d3bf096e66b54 \
-    cranelift-isle                 0.137.4  e5f395540ba008ebd90dcee392cf056cc7013af0e83e910a8cdf10efb1f2c70e \
-    cranelift-native               0.137.4  1a210a586bb6acdc3cca81e9b85f1f7fec52644d6b6225ac15eb49f1bb8f0ed0 \
-    cranelift-srcgen               0.137.4  b83f46d2bed8db39aaca16b85570e4da8f1e4b6ecf7df77bd18cf4452b42b014 \
+    cranelift-assembler-x64        0.137.5  20475465ce390e487927632b78f47dd9d6a6a8731dbf5c1e035018ea85eff5a9 \
+    cranelift-assembler-x64-meta   0.137.5  e0524952e1d39721dc2c13804bd0422addfcaab232df4e675030702ce8c589fc \
+    cranelift-bforest              0.137.5  a9818fac8aca48f8dfc1b6703cbe47f194f81d69bf7a6bfcef3350d674fb41c2 \
+    cranelift-bitset               0.137.5  2ac39fce722e58a8070731b64efb6d08ebae2fb09246b6905b9a2d12d5a4bab6 \
+    cranelift-codegen              0.137.5  fa480bdae0d1fd2242db3c28848473c9050a1d288552cf993ee2b10ce9215577 \
+    cranelift-codegen-meta         0.137.5  af90c8c8a4bd40b702aa2a6a8a62a8a49d24e879f0d74df35d4bd3ae75c44900 \
+    cranelift-codegen-shared       0.137.5  6f89939fcd7d8d0049449f77eb0d6346d15f8a395505fc5d60ced4a8bf6077e0 \
+    cranelift-control              0.137.5  7ecba8a21b0195975ecbd0db79de93bbc04237107a84c459997a5ad73fa69353 \
+    cranelift-entity               0.137.5  f734fa1f602f8949e7522ed6581879b945c4993990b3cde0b02bdd9a6caa8e9d \
+    cranelift-frontend             0.137.5  af3fb34f3bb58ceeb737d7359c82f47266c0b457e613950cbe5fb498968e97a9 \
+    cranelift-isle                 0.137.5  90c8e10ae21b731f3c4a6e4c01de4a6b7254136c505bb4d1bac6c7814506d327 \
+    cranelift-native               0.137.5  904cfc5044b8a2ca272e2190f46601ae6ce438c58c04cff868c42a114d6e65c7 \
+    cranelift-srcgen               0.137.5  c5653ff7634b55963190c93f9cf5580810fdae3f59d483e9fcbdcb74dafe9ead \
     crc                              3.4.0  5eb8a2a1cd12ab0d987a5d5e825195d372001a4094a0376319d5a0ad71c1ba0d \
     crc-catalog                      2.5.0  217698eaf96b4a3f0bc4f3662aaa55bdf913cd54d7204591faa790070c6d0853 \
     crc32fast                        1.4.2  a97769d94ddab943e4510d138150169a2758b5ef3eb191a9ee688de3e23ef7b3 \
@@ -247,8 +247,8 @@ cargo.crates \
     proc-macro-crate                 3.5.0  e67ba7e9b2b56446f1d419b1d807906278ffa1a658a8a5d8a39dcb1f5a78614f \
     proc-macro2                    1.0.107  985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9 \
     proptest                        1.12.0  b8530004ccb15eae51c7e40009fbe317f341f804db54dc033eec1c50be28cfa0 \
-    pulley-interpreter              50.0.4  b873aa99d158ccb3dda25ee63f58ecf6eacf9a2aade8a0fca5c19c3bad643e7b \
-    pulley-macros                   50.0.4  6b0286e22b76b83345337f67713ab8e027968405edbb72de2fabfe36a61c6e0a \
+    pulley-interpreter              50.0.5  e9c45a34688c007508394462b981ed77097cc23da6b07bddd33f5d3942f87fc5 \
+    pulley-macros                   50.0.5  95f8b8ffcb4c8e5ef7695698d0ee8a9dc338bd3b024504b0ed8ddb1f9f6867ba \
     quick-error                      1.2.3  a1d01941d82fa2ab50be1e79e6714289dd7cde78eba4c074bc5a4374f650dfe0 \
     quick-error                      2.0.1  a993555f31e5a609f617c12db6250dedcac1b0a85076912c436e6fc9b2c8e6a3 \
     quote                           1.0.47  1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001 \
@@ -339,18 +339,18 @@ cargo.crates \
     wasmparser                     0.247.0  8e6fb4c2bee46c5ea4d40f8cdb5c131725cd976718ec56f1c8e82fbde5fa2a80 \
     wasmparser                     0.261.0  4f20f20e44f7e8aeb6744823ea9d869ede51e51be4fdaedede2852282e54d2d8 \
     wasmprinter                    0.261.0  86a21c9e3325655ba02de3e645bc8357a8b3651a2e3ada25b6dbc37560deb9b7 \
-    wasmtime                        50.0.4  3734a35a03318ab6d39220039e5cc754de6322241efa34247ce23034298e41e7 \
-    wasmtime-environ                50.0.4  b01f0cafa0c74744447476886ca1c0baa99c07d2002369140f5832fbef6fb1a5 \
-    wasmtime-internal-component-macro    50.0.4  6955f9465d6d4847af2b0d73814e1ecf849d4c7cc016ce3aecff613fff428eaa \
-    wasmtime-internal-component-util    50.0.4  37825b5597cb8e708468dcb3529b421e1de90eed8cc2e61448c6df210294bfb3 \
-    wasmtime-internal-core          50.0.4  50c48d3a7d53cd72b149ef54031783c7b66cbdf9fc4bc3b264e63992fb4051d9 \
-    wasmtime-internal-cranelift     50.0.4  a5e555b7c6bcd18267698e51d4e713b2a51c599502f3d1988fbc4dbef8a7dbd1 \
-    wasmtime-internal-fiber         50.0.4  68fd76f217ab62fe7058bf13adb41596662f8dce3020768a86996032ac35b235 \
-    wasmtime-internal-jit-debug     50.0.4  d9d6ff8c3cdd29e7021429bb09a5952d37866a7ed9c1ad0929252c374000c44c \
-    wasmtime-internal-jit-icache-coherence    50.0.4  0d8175e665e809047c26c5cb1b8b077c3f10cc450adcef5d845ed1a6b708885a \
-    wasmtime-internal-unwinder      50.0.4  8990417ef2011a2155be1884af6f5f2f9f2773e2e11be3e88592c85cc74f84a2 \
-    wasmtime-internal-versioned-export-macros    50.0.4  fc87bd20576bd108d1496af1c1f6fdbb3cc6a57a0a98a1c3c54352b93e38362f \
-    wasmtime-internal-wit-bindgen    50.0.4  9df043d344931ab64bacf4c9c8788fce6d8952bbb60f5d3f4a178e361885c1df \
+    wasmtime                        50.0.5  5ec74999077003c094912f100aff22c88848e26675e018bf4774ae731e6f434a \
+    wasmtime-environ                50.0.5  80f818de7264c0c1081b549895ff4032a8ec7b79cec4a2d875e1e6112ba25211 \
+    wasmtime-internal-component-macro  50.0.5  0b9d43c758a55b5460fb7c4503f7c3db0c1911359458b3c7ac5b59c65e2b1c0f \
+    wasmtime-internal-component-util  50.0.5  168affa360bbe6684aae8949c3073d4a1ee52f4704833deb91a4b1c857f8f197 \
+    wasmtime-internal-core          50.0.5  6b688f7a93d20899bef7aa82c4b05eef86ee21b0d43e8a794cb3ca0651f8b5ee \
+    wasmtime-internal-cranelift     50.0.5  eedf02e9222ccfc355be5ad1ef5614d43cfcdd01e267895c793a35c5cd5af255 \
+    wasmtime-internal-fiber         50.0.5  89c8ce1e08a533ecfa0e743703b286a0d285bb9cda5de45fb847f44cb4e655fc \
+    wasmtime-internal-jit-debug     50.0.5  6f51df22fd89c7f2f3258bf99822e42526b79ef69438d9e95b3a91715a355450 \
+    wasmtime-internal-jit-icache-coherence  50.0.5  43f3527350da7d954d6e07cac3f262d84f2adb572f9cc3a06305f4d3e468f115 \
+    wasmtime-internal-unwinder      50.0.5  428e4dfc415913ffcba0f97d1e5dd7a407a08c92c66f600f33ef8ec2e27c3366 \
+    wasmtime-internal-versioned-export-macros  50.0.5  2418bab8d8cc2211c5d980c0ca697878e54868be8be8136f6e914eea4829dd10 \
+    wasmtime-internal-wit-bindgen   50.0.5  370d1c47ea4e9d943391de8a7c73b1df0fd880897ff3fffb30d74fd555edaf9f \
     webpki-roots                    1.0.11  f5f280bbb2b287bc8e7de7e3852945a0ff50d1bbcb5ed42b6c7a568c546df171 \
     weezl                           0.1.12  a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88 \
     winapi-util                     0.1.11  c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22 \
