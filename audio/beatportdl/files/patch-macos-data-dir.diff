@@ -1,0 +1,27 @@
+--- cmd/beatportdl/utils.go.orig
++++ cmd/beatportdl/utils.go
+@@ -164,14 +164,19 @@
+ 	Pause()
+ }
+ 
++// ExecutableDirFilePath returns the path of fileName in the per-user data directory
++// (~/Library/Application Support/beatportdl on macOS), creating the directory if needed. The
++// directory of the executable is not writable when it is installed system-wide.
+ func ExecutableDirFilePath(fileName string) (string, error) {
+-	execPath, err := os.Executable()
++	configDir, err := os.UserConfigDir()
+ 	if err != nil {
+-		return "", fmt.Errorf("failed to get executable path: %v", err)
++		return "", fmt.Errorf("failed to get user configuration directory: %v", err)
+ 	}
+-	execDir := filepath.Dir(execPath)
+-	filePathExec := filepath.Join(execDir, fileName)
+-	return filePathExec, nil
++	dataDir := filepath.Join(configDir, "beatportdl")
++	if err := os.MkdirAll(dataDir, 0700); err != nil {
++		return "", fmt.Errorf("failed to create %s: %v", dataDir, err)
++	}
++	return filepath.Join(dataDir, fileName), nil
+ }
+ 
+ func WorkingDirFilePath(fileName string) (string, error) {

@@ -1,0 +1,90 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/unspok3n/beatportdl 1.0.7 v
+categories          audio net
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             GPL-3 LGPL-2.1
+
+description         Download tracks and their metadata from Beatport and Beatsource.
+
+long_description    beatportdl downloads tracks, releases, playlists and charts from Beatport \
+                    and Beatsource with a subscription account, tags them with TagLib and can \
+                    fetch cover art.
+
+# beatportdl needs the C API of TagLib 2 (complex properties); the taglib port is 1.x, so TagLib 2
+# is built from source and linked statically.
+set taglib_version  2.3.2
+set taglib_distfile taglib-${taglib_version}.tar.gz
+master_sites-append https://github.com/taglib/taglib/releases/download/v${taglib_version}/:taglib
+distfiles-append    ${taglib_distfile}:taglib
+extract.only-delete ${taglib_distfile}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  7d611fc97f77fe15517badd0cd6d74af1ee668ad \
+                    sha256  d506640d58f66a5cb229af4981b42400a493807aaba768da0cd5a47d1462100c \
+                    size    2488762 \
+                    ${taglib_distfile} \
+                    rmd160  070a9f8a9145f949b6c9fe9e0d8b11daa5d10770 \
+                    sha256  3ca2d8afaa7f1cf7f6ed10e511ebc368bfacd6dcaa3dbfa690b89e502e8963dc \
+                    size    1799985
+
+depends_build-append \
+                    port:cmake
+depends_lib-append  port:zlib
+
+# The release tarball vendors its modules, and the module path (unspok3n/beatportdl) is not an
+# import path GOPATH mode can find, so build in module mode from vendor/.
+go.offline_build    no
+
+# Keep the configuration, credentials cache and error log in
+# ~/Library/Application Support/beatportdl instead of next to the executable.
+patchfiles          patch-macos-data-dir.diff
+
+post-extract {
+    system -W ${workpath} "/usr/bin/tar -xzf [shellescape ${distpath}/${taglib_distfile}]"
+}
+
+set taglib_root     ${workpath}/taglib-root
+pre-build {
+    set bld ${workpath}/taglib-build
+    set args [list -S ${workpath}/taglib-${taglib_version} -B ${bld} \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=${taglib_root} \
+        -DCMAKE_C_COMPILER=${configure.cc} \
+        -DCMAKE_CXX_COMPILER=${configure.cxx} \
+        -DCMAKE_OSX_ARCHITECTURES=${configure.build_arch} \
+        -DCMAKE_OSX_DEPLOYMENT_TARGET=${macosx_deployment_target} \
+        -DCMAKE_FIND_FRAMEWORK=LAST \
+        -DBUILD_SHARED_LIBS=OFF \
+        -DBUILD_TESTING=OFF \
+        -DBUILD_EXAMPLES=OFF \
+        -DWITH_ZLIB=ON \
+        -DZLIB_ROOT=${prefix}]
+    if {${configure.sdkroot} ne ""} {
+        lappend args -DCMAKE_OSX_SYSROOT=${configure.sdkroot}
+    }
+    system "${prefix}/bin/cmake [join ${args}]"
+    system "${prefix}/bin/cmake --build ${bld} --parallel ${build.jobs}"
+    system "${prefix}/bin/cmake --install ${bld}"
+}
+
+build.env-append    CGO_ENABLED=1 \
+                    CGO_CPPFLAGS=-I${taglib_root}/include \
+                    CGO_CXXFLAGS=-std=c++17 \
+                    "CGO_LDFLAGS=-L${taglib_root}/lib -L${prefix}/lib"
+build.args          -mod=vendor -o ${name} ./cmd/${name}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+${name} keeps its configuration (beatportdl-config.yml), cached credentials and error log in\
+ ~/Library/Application Support/${name}. A beatportdl-config.yml in the current directory is used\
+ instead when present. The first run asks for the account and creates the configuration.
+"
