@@ -1,0 +1,49 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        kamilburda batcher 1.2.10
+github.tarball_from archive
+name                gimp-batcher
+revision            0
+
+categories          graphics
+platforms           any
+supported_archs     noarch
+license             BSD
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Batch image processing and layer export plug-in for GIMP 3
+long_description    Batcher is a GIMP 3 plug-in that applies procedures such as resizing, \
+                    cropping, filters and colour corrections to many images or layers at \
+                    once, and exports layers to separate files.
+homepage            https://kamilburda.github.io/batcher/
+
+checksums           rmd160  de918484aabcd4840e8c1266d8ee3e19a65e13cb \
+                    sha256  819a0d21dfd88d00b1282d18ca30b25e83bfa12b9075f721237c5a4088643c40 \
+                    size    2837994
+
+depends_build       port:gettext
+# A Python plug-in: GIMP must be built with one of its python variants (the default).
+depends_run         port:gimp3-devel
+
+use_configure       no
+
+build {
+    foreach po [glob ${worksrcpath}/batcher/locale/*/LC_MESSAGES/batcher.po] {
+        system "${prefix}/bin/msgfmt -o [shellescape [file rootname ${po}].mo] [shellescape ${po}]"
+    }
+}
+
+destroot {
+    # Development tools and tests that run inside GIMP.
+    set plugin ${worksrcpath}/batcher
+    delete ${plugin}/dev ${plugin}/src/tests \
+        {*}[glob ${plugin}/locale/*.pot ${plugin}/locale/*.sh ${plugin}/locale/*/LC_MESSAGES/*.po]
+    set dir ${prefix}/lib/gimp/3.0/plug-ins/batcher
+    xinstall -d ${destroot}${dir} ${destroot}${prefix}/share/doc/${name}
+    copy {*}[glob ${plugin}/*] ${destroot}${dir}
+    file attributes ${destroot}${dir}/batcher.py -permissions 0755
+    xinstall -m 0644 -W ${worksrcpath} CHANGELOG.md LICENSE README.md \
+        ${destroot}${prefix}/share/doc/${name}
+}
