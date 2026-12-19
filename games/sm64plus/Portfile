@@ -34,7 +34,9 @@ depends_lib-append  port:libsdl2 \
 # Build with the configured compiler, assemble the sound sequences with clang and extract them
 # without a cross binutils.
 patchfiles          patch-macos-build.diff \
-                    patch-skyconv-snprintf.diff
+                    patch-skyconv-snprintf.diff \
+                    patch-os-libc-strings.diff \
+                    patch-gfx-opengl-macos.diff
 
 fetch_restrict.files {sm64.us.z64 sha1 9bef1128717f958171a4afac3ed78ee2bb4e86ce}
 fetch_restrict.instructions {

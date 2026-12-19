@@ -1,0 +1,12 @@
+Declare bcopy and bzero on macOS too, where they come from <strings.h>.
+--- include/PR/os_libc.h.orig
++++ include/PR/os_libc.h
+@@ -7,6 +7,8 @@
+ // Old deprecated functions from strings.h, replaced by memcpy/memset.
+ extern void bcopy(const void *, void *, size_t);
+ extern void bzero(void *, size_t);
++#else
++#include <strings.h>
+ #endif
+ 
+ #endif /* !_OS_LIBC_H_ */
