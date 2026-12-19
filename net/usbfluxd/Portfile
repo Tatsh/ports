@@ -1,0 +1,58 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        corellium usbfluxd 1.0 v
+github.tarball_from archive
+revision            0
+categories          net devel
+license             {GPL-2 GPL-3}
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Daemon to share and remotely access usbmuxd devices over a network.
+long_description    usbfluxd redirects the standard usbmuxd socket so that connections reach \
+                    both the local usbmuxd and remote usbmuxd instances, making iOS devices \
+                    attached to other machines appear connected locally. Remote instances are \
+                    found with Bonjour or added with usbfluxctl.
+
+checksums           rmd160  6384e0f1ae87536f9f9ae9628454f1fe11e5cc76 \
+                    sha256  ee76f81a30247288f3880f1d54815447dc43cc667a3db10c0ae677d700ff89bb \
+                    size    1483501
+
+depends_build-append \
+                    port:autoconf \
+                    port:automake \
+                    port:libtool \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:libplist
+
+# libplist 2.3 and later define their own plist_format_t and PLIST_FORMAT_* enum, which collides
+# with the local copy in utils.{c,h} (only used by usbfluxd's own plist_write_to_filename).
+patchfiles          patch-plist-format.diff
+
+use_autoreconf      yes
+autoreconf.args     -fvi
+
+# Link the shared libplist rather than a static libplist-2.0.a, which libplist does not install.
+configure.args-append \
+                    --without-static-libplist
+
+post-destroot {
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} AUTHORS COPYING.GPLv2 COPYING.GPLv3 NEWS README.md ${docdir}
+}
+
+# usbfluxd needs root: it renames /var/run/usbmuxd to /var/run/usbmuxx and serves the socket
+# itself, restoring it on exit. -f keeps it in the foreground for launchd.
+startupitem.create  yes
+startupitem.name    ${name}
+startupitem.logfile ${prefix}/var/log/${name}.log
+startupitem.executable \
+                    ${prefix}/sbin/usbfluxd -f
+
+notes "
+usbfluxd takes over the usbmuxd socket (/var/run/usbmuxd) and so must run as root. Start it with\
+ sudo port load ${name} (or sudo usbfluxd), add remote instances with usbfluxctl, and restart\
+ usbmuxd clients such as Xcode afterwards so they connect through it.
+"
