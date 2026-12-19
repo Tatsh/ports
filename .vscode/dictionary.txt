@@ -36,6 +36,7 @@ alegreya
 aleks
 alessio
 alexedwards
+alexheretic
 aliftype
 alitto
 aliyun
@@ -60,6 +61,7 @@ angrylion's
 ansilogs
 anstream
 anstyle
+antithesishq
 antlr
 antoniovazquezblanco
 anyio
@@ -75,6 +77,7 @@ appengine
 appicon
 appiconset
 appium
+appkit
 appl
 appleframeworks
 applysig
@@ -95,6 +98,7 @@ arraydeque
 arrayref
 arrayvec
 arrowvortex
+artcraft
 artifex
 asar
 asaskevich
@@ -252,6 +256,7 @@ btzy
 bucanero
 buger
 buildfromsource
+buildinfo
 buildmakejobs
 buildservices
 bumpalo
@@ -269,6 +274,7 @@ byteswap
 byuu's
 cacheprovider
 caitsith
+callfs
 calloop
 cambi
 capa
@@ -329,6 +335,7 @@ chiapos
 chlayout
 chlumsky
 choco
+chromecast
 chrono
 chsize
 chumsky
@@ -395,6 +402,7 @@ condtype
 confdir
 configobj
 configor
+configsources
 configurator
 conftest
 connectionpool
@@ -406,6 +414,7 @@ coopdx
 cooperspencer
 coopnet
 copypasta
+copystructure
 copytime
 corasick
 coreanalyzers
@@ -536,6 +545,7 @@ deat
 deathkiller
 deband
 debouncer
+debpalash
 debugid
 debuginfod
 debugserver
@@ -671,6 +681,7 @@ dnspython
 docdir
 dockutil
 docopt
+docpath
 docstrfmt
 docstrings
 donfs
@@ -734,6 +745,7 @@ dubhater
 dubhater's
 dubhatervapoursynth
 dummyserver
+dumpgenerator
 dunamai
 dunix
 dunleashed
@@ -773,7 +785,9 @@ dzlib
 dzstd
 ealayer
 earcut
+easyjson
 ebitengine
+ebogdum
 eclass
 ecolor
 eedi
@@ -818,6 +832,7 @@ epub
 errlist
 errno
 errorprone
+errwrap
 esac
 esaxx
 esbuild
@@ -872,6 +887,7 @@ femtovg
 fenc
 fetchcontent
 fexperimental
+ffprobe
 fftsharp
 fftsignalprovider
 fftw
@@ -1079,6 +1095,7 @@ goautoneg
 gobject
 gocache
 goccy
+gocui
 godebug
 godot
 godot's
@@ -1087,6 +1104,7 @@ gofeed
 goflags
 gofrs
 gogextract
+gogo
 gogs
 gohugoio
 goja
@@ -1172,9 +1190,11 @@ hicolorgb
 hidpi
 hifijson
 highperformance
+highwayhash
 hinnant
 hinterwaeldlers
 hkdf
+hkmodd
 hlsl
 hlslpp
 hmac
@@ -1267,6 +1287,7 @@ installdir
 instanceconnectcli
 intellivision
 interner
+internetarchive
 interopservices
 interp
 interprocedural
@@ -1341,7 +1362,9 @@ jobserver
 joho
 jonasmr
 joserfc
+josharian
 jpype
+jroimartin
 jrpc
 jsoncpp
 jsonnet
@@ -1353,6 +1376,7 @@ jsonreference
 jsonschema
 jsonutils
 jsonwebtoken
+jsonxf
 jstyleson
 jthread
 jtool
@@ -1384,6 +1408,7 @@ kevinburke
 kevinpollet
 keycodemapdb
 keyfind
+keymap
 keysounds
 keysources
 keyutils
@@ -1397,9 +1422,12 @@ kittest
 kiyamou
 kkdai
 klauspost
+knadh
 knightynite
 knownhosts
+koanf
 kokke
+kolor
 konovalov
 konst
 kosinski
@@ -1408,6 +1436,7 @@ koun
 kqueue
 krecomp
 krig
+ksni
 kstring
 ktool
 ktrysmt
@@ -1453,6 +1482,7 @@ libbass
 libbotan
 libbz
 libc
+libcambi
 libcapstone
 libcc
 libcdio
@@ -1589,6 +1619,7 @@ libuv
 libvaqua
 libvideo
 libvips
+libvmaf
 libvorbis
 libvs
 libvsw
@@ -1620,6 +1651,7 @@ lindera
 lindex
 linebender
 linecast
+linesweeper
 linkflags
 linktime
 linuxkms
@@ -1640,13 +1672,16 @@ loaderwv
 loadspec
 lobjc
 locafero
+localfs
 localsend
 locid
 lodepng
 logiqx
 logr
+logrus
 logrusorgru
 loguru
+longrunning
 lonnxruntime
 lora
 loveemu
@@ -1698,6 +1733,7 @@ madelynnblue
 madler
 magiconair
 magika
+mailru
 makebin
 makecart
 makecom
@@ -1854,10 +1890,12 @@ msdfgen
 msftp
 msgp
 msgspec
+mslnk
 msmoosh
 msplit
 mssh
 msvc
+mtolly
 mtree
 muda
 muennich
@@ -1866,8 +1904,10 @@ muffet
 muldiv
 multer
 multierr
+multierror
 multilib
 multimap
+multiscale
 multiversion
 munnerz
 mupdf
@@ -1955,6 +1995,7 @@ nihui's
 nintendont
 niquests
 njpgdsp
+nkeys
 nlibvszip
 nlohmann
 nlzy
@@ -2006,6 +2047,7 @@ ntlmssp
 nuanceur
 nucleo
 nugets
+nuid
 nukem
 nullptr
 numba
@@ -2083,6 +2125,7 @@ osascript
 osbgui
 oscrypt
 osxfuse
+otelgrpc
 otelhttp
 otool
 ouncecake
@@ -2111,6 +2154,7 @@ patchfiles
 patchps
 pathable
 pathdiff
+pathops
 pathspec
 pathtype
 patrickmn
@@ -2326,6 +2370,7 @@ pyximport
 qcng
 qcoro
 qlutgemm
+qpack
 qpxtool
 qscan
 qscand
@@ -2429,8 +2474,10 @@ redream
 redump
 redumper
 redux
+reedsolomon
 reent
 refcell
+reflectwalk
 refspec
 regalloc
 regdump
@@ -2487,6 +2534,7 @@ richgel
 ridl
 rigelengine
 ripcd
+rivo
 rkyv
 rmcp
 rmull
@@ -2496,9 +2544,11 @@ robfig
 roboto
 robotstxt
 robpike
+rocksmith
 rockstar
 rocm
 rodio
+rogpeppe
 rollup
 romid
 romman
@@ -2580,6 +2630,7 @@ sdkroot
 sdldir
 sdlmain
 sdlpop
+seancfoley
 sebastianbiallas
 seccompiler
 secretbox
@@ -2651,6 +2702,7 @@ sinden
 sindresorhus
 siphasher
 sirit
+sirupsen
 sixlabors
 sjasmplus
 skbuild
@@ -2840,6 +2892,7 @@ teletextintegration
 teletextviewerdialog
 temoto
 temurin
+termbox
 termcolor
 termi
 termina
@@ -2857,6 +2910,7 @@ tetris
 texinfo
 textlint
 textproc
+texttospeech
 textwrap
 themida
 themida's
@@ -2962,6 +3016,7 @@ unic
 unicase
 unidecode
 unigram
+uniseg
 unistd
 unleashedrecomp
 unlzexe
@@ -3003,6 +3058,7 @@ vbam
 vcaesar
 vcrtool
 vdex
+vectorcraft
 veldrid
 vello
 vendored
@@ -3015,10 +3071,12 @@ versioningit
 vgmtrans
 vhsdecode
 vimfiles
+vimg
 vimrc
 vinniefalco
 virtualjaguar
 virtualwebauthn
+vishen
 vishvananda
 vitasdk
 vitc
@@ -3026,6 +3084,7 @@ vite
 vivserver
 vladikcomper
 vobreflection
+voicestudio
 volk
 vortice
 vpinball
@@ -3104,6 +3163,7 @@ whitestar
 widestring
 wiimm
 wiimms
+wikiteam
 wildmatch
 willems
 williballenthin
@@ -3129,6 +3189,7 @@ wiswa
 wkclt
 wkmpt
 wlect
+wllfaria
 wmdlt
 wnaf
 wolfpld
@@ -3146,6 +3207,7 @@ wsproto
 wstrt
 wszst
 wtforms
+wuff
 wwylele
 wxconfig
 wxwidgets
@@ -3218,6 +3280,7 @@ xunit
 xvdtool
 xxhash
 xxhashlib
+xyproto
 yabause
 yada
 yadpcm
@@ -3226,6 +3289,7 @@ yamlutils
 yansi
 yapf
 yapfignore
+yarg
 yasm
 yasna
 yawk
