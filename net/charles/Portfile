@@ -3,7 +3,7 @@
 PortSystem          1.0
 
 name                charles
-version             5.2.3
+version             5.2.4
 
 categories          net devel aqua
 license             Restrictive
@@ -18,9 +18,9 @@ set special_dmg     ${name}-proxy-${version}.dmg
 distfiles           ${special_dmg}
 master_sites        https://www.charlesproxy.com/assets/release/${version}/
 
-checksums           rmd160  084568108aed542eb62cbb63bf5236fd67e62719 \
-                    sha256  c6f08d40d39fc865b0d4e4989f89c428f43ba25b0e5404c7943bd981317ff0d2 \
-                    size    83212317
+checksums           rmd160  be61ec0254911ed1ef0d0cb51c4106465268cbc6 \
+                    sha256  e8a6a54b60fdd9fd8b60adae8007487edd98bcdb51c90e97d07694ff84a29e8d \
+                    size    83153486
 
 livecheck.type      regex
 livecheck.url       https://www.charlesproxy.com/download/latest-release/
