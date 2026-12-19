@@ -1,0 +1,75 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+PortGroup           qt6 1.0
+
+github.setup        horsicq DIE-engine 4.0.0
+github.tarball_from releases
+name                detect-it-easy
+revision            0
+categories          security aqua
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         File type identifier and packer/protector detector (DiE).
+long_description    Detect It Easy determines file types and detects the compilers, linkers, \
+                    packers, protectors and installers used to build executables for Windows, \
+                    Linux, macOS, Android and other platforms, using a scriptable signature \
+                    database. It has a Qt interface (die), a lightweight interface (diel) and a \
+                    command-line scanner (diec).
+homepage            https://github.com/horsicq/Detect-It-Easy
+
+# The release archive bundles all the git submodules.
+distname            die_sourcecode_${version}
+
+checksums           rmd160  81ab6f7f4835437c70d3396c023cbbbf5322ffc9 \
+                    sha256  3bd3cf72d6cccb1525841bd1a22d0e3e3623915c7cc29ab7491024a75595ce2f \
+                    size    48322347
+
+qt6.depends_lib-append \
+                    qtdeclarative \
+                    qtsvg
+qt6.depends_build-append \
+                    qttools
+
+post-patch {
+    # macdeployqt would copy the Qt frameworks into the bundles.
+    foreach d {gui lite} {
+        reinplace {/macdeployqt.cmake)$/d} ${worksrcpath}/src/${d}/CMakeLists.txt
+    }
+}
+
+# The database comes with the package; the updater would write into the installed resources.
+configure.args-append \
+                    -DDIE_BUILD_UPDATER=OFF
+
+# On macOS upstream installs the portable layout: the bundles (with the database and translations
+# in die.app/Contents/Resources) and diec at the top of the prefix. diec finds the data through
+# its own directory, so it goes into die.app/Contents/MacOS and ${prefix}/bin gets a wrapper.
+post-destroot {
+    set apps ${destroot}${applications_dir}
+    xinstall -d ${apps}
+    foreach app {die.app diel.app} {
+        file rename ${destroot}${prefix}/${app} ${apps}/${app}
+    }
+    file rename ${destroot}${prefix}/diec ${apps}/die.app/Contents/MacOS/diec
+    # diel looks for the database in its own bundle's Resources, where nothing installs it.
+    foreach d {db db_custom} {
+        ln -s ../../../die.app/Contents/Resources/${d} ${apps}/diel.app/Contents/Resources/${d}
+    }
+    set bin ${destroot}${prefix}/bin/diec
+    set fd [open ${bin} w]
+    puts ${fd} "#!/bin/sh\nexec \"${applications_dir}/die.app/Contents/MacOS/diec\" \"\$@\""
+    close ${fd}
+    file attributes ${bin} -permissions 0755
+
+    foreach f {LICENSE.txt README.md main.ico portable} {
+        delete ${destroot}${prefix}/${f}
+    }
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md THANKS.md ${docdir}
+}
+
+github.livecheck.regex  {([0-9.]+)}
