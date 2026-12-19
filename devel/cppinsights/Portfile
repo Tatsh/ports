@@ -4,9 +4,8 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 
-# 23.1 needs LLVM 23 and 21.1 does not build against LLVM 22; 20.1 is the newest release that
-# builds with an LLVM that MacPorts has.
-github.setup        andreasfertig cppinsights 20.1 v_
+# Each release needs the LLVM of the same major version (23.1 needs LLVM 23).
+github.setup        andreasfertig cppinsights 23.1 v_
 github.tarball_from archive
 revision            0
 categories          devel lang
@@ -19,11 +18,11 @@ long_description    C++ Insights is a source-to-source transformation tool built
                     into the code the compiler effectively sees.
 homepage            https://cppinsights.io
 
-checksums           rmd160  218d2fa6a5ee8e95fb2a26263cb2bee1a3d8f57f \
-                    sha256  672ecc237bc0231510025c9662c0f4880feebb076af46d16840adfb16e8fc4e8 \
-                    size    354064
+checksums           rmd160  3de2a9a84541723bd046b49641d1655e0e993bcc \
+                    sha256  2c2ac2f96612e8e789c96305031dd55af3d399a572989827d1657c388cdbdbb6 \
+                    size    365014
 
-set llvm_version    20
+set llvm_version    23
 # C++20 (<source_location>) and the LLVM headers want a recent clang.
 compiler.whitelist  macports-clang-${llvm_version}
 depends_lib-append  port:clang-${llvm_version} \
