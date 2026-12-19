@@ -3,7 +3,7 @@
 PortSystem          1.0
 
 name                altserver
-version             1.8.6
+version             1.8.7
 
 categories          aqua
 license             AGPL-3
@@ -14,9 +14,9 @@ long_description    {*}${description}
 homepage            https://altstore.io/
 master_sites        https://cdn.altstore.io/file/altstore/${name}/
 
-checksums           rmd160  fbe79b2a9e94bcf90b3489fd3e44595b2fdba964 \
-                    sha256  eafecbb73073a0178c5069b5a59e193a2891b311b08e50acbd3358792dd87927 \
-                    size    13912535
+checksums           rmd160  85c5796636ee5b289fa0ad22e8ee6226a5263559 \
+                    sha256  6de92c06e30c499f812a149909080944dfd36b25f63827894164ab4c2f886fad \
+                    size    13910687
 
 livecheck.type      regex
 livecheck.url       https://altstore.io/altserver/sparkle-macos.xml
