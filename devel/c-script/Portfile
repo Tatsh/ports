@@ -1,0 +1,32 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        ryanmjacobs c 0.15.1 v
+github.tarball_from archive
+name                c-script
+revision            0
+
+categories          devel
+platforms           any
+supported_archs     noarch
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Compile and execute C programs from the command line like a script
+long_description    c compiles and runs C source files in one step, so they can be used as \
+                    scripts with a #!/usr/bin/env c shebang (macOS does not run a script \
+                    named directly as an interpreter). Compiled binaries are cached.
+
+checksums           rmd160  daa1d66ab14538e0cbeae838cc80d899698ef0ba \
+                    sha256  ecfad78cb0ab56da44dcfed805f5c261ddefd6dc4a4e57eb2dcfcffa85330605 \
+                    size    21271
+
+use_configure       no
+build {}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/c ${destroot}${prefix}/bin/c
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}
+}
