@@ -42,3 +42,8 @@ destroot {
     xinstall -d ${destroot}${prefix}/share/doc/${name}
     xinstall -m 0644 ${build.dir}/README.md ${destroot}${prefix}/share/doc/${name}/
 }
+
+# The older v2.11 tag sorts above the latest release, v2.2.
+livecheck.type      regex
+livecheck.url       ${github.homepage}/releases/latest
+livecheck.regex     {releases/tag/v([0-9.]+)\"}
