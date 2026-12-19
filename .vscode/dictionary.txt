@@ -951,6 +951,7 @@ fastapi
 fastcgi
 fastdmg
 fasthttp
+fastjsonschema
 fastmcp
 fastrand
 fatfs
@@ -2010,6 +2011,7 @@ mitchellh
 mixtrics
 mizo
 mjibson
+mkdocs
 mkisofs
 mklvers
 mksprite
