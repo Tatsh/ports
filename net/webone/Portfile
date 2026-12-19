@@ -1,0 +1,157 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        atauenis webone 0.19.1 v
+github.tarball_from archive
+revision            0
+categories          net www
+# BSD-3-Clause with an added clause that users of a service built on it be told about traffic
+# changes and possible security problems.
+license             Restrictive/Distributable
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         HTTP proxy that lets old web browsers open modern websites.
+long_description    WebOne is an HTTP 1.x proxy that makes old web browsers, media players and \
+                    messengers usable on today's Web. It handles HTTPS on their behalf, rewrites \
+                    pages, converts images and video for old formats and can serve pages from \
+                    web archives.
+supported_archs     x86_64 arm64
+platforms           {darwin >= 21}
+
+# The NuGet packages the build restores, as {id version}.
+set nugets          {packaging.targets 0.1.249 \
+                     system.configuration.configurationmanager 10.0.15 \
+                     system.diagnostics.eventlog 10.0.15 \
+                     system.diagnostics.performancecounter 10.0.15 \
+                     system.security.cryptography.protecteddata 10.0.15}
+
+master_sites        ${github.master_sites}:source
+distfiles           ${distname}${extract.suffix}:source
+set n 0
+foreach {pkg ver} ${nugets} {
+    master_sites-append https://api.nuget.org/v3-flatcontainer/${pkg}/${ver}/:nuget${n}
+    distfiles-append    ${pkg}.${ver}.nupkg:nuget${n}
+    incr n
+}
+extract.only        ${distname}${extract.suffix}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  dc3c30ea2d6b9112db0146b3c62d9ef561183931 \
+                    sha256  dde43864bed61db286610307861fb1a5b1c3924a7f0f6bc776d8c19a3b06fb2b \
+                    size    79233672 \
+                    packaging.targets.0.1.249.nupkg \
+                    rmd160  e1f51d264bb77b28d2e44273b33450570532e7b0 \
+                    sha256  7ce20f161cb287186a0bd93e77b7a43d9ac13aea431603bbea0cb429ae424466 \
+                    size    2794228 \
+                    system.configuration.configurationmanager.10.0.15.nupkg \
+                    rmd160  702fec6342380f87bc43db69f75bfef5db9ba753 \
+                    sha256  d21bd3055a3b2172b913c89292c9896f157a3b969a4a7962439552c9ff81594b \
+                    size    986782 \
+                    system.diagnostics.eventlog.10.0.15.nupkg \
+                    rmd160  44046d790f7ed3e48357ad1bad9b077f82e7f172 \
+                    sha256  86650a4e4e9369c523ca5670fef6ba76b4a7f25cc9afe8291fce50e4a22a0651 \
+                    size    546827 \
+                    system.diagnostics.performancecounter.10.0.15.nupkg \
+                    rmd160  5694179c377fded3106190297069a223e0e42d19 \
+                    sha256  898b6a2940279c299698c7139a5c1389871e3ab82f6dc1665f29785c31da872c \
+                    size    437926 \
+                    system.security.cryptography.protecteddata.10.0.15.nupkg \
+                    rmd160  7149d9123b1577be91a8ef066ad611c2e603b005 \
+                    sha256  2a1df4f4ea40a3b2baa55d1108923153605d8b8652835d54855af9193dc5bd74 \
+                    size    154142
+
+depends_build-append \
+                    port:dotnet-sdk-10
+depends_run-append  port:dotnet-cli \
+                    port:dotnet-runtime-10
+
+set confdir         ${prefix}/etc/webone.conf.d
+
+post-patch {
+    # Look for the system-wide configuration under ${prefix}/etc rather than /etc.
+    reinplace "s|\"/etc/webone.conf\"|\"${prefix}/etc/webone.conf\"|" ${worksrcpath}/Program.cs
+    reinplace "s|\"/etc/webone.conf.d/\"|\"${confdir}/\"|" ${worksrcpath}/ConfigFileLoader.cs
+    # Restore from the bundled packages only, never from nuget.org.
+    file mkdir ${workpath}/nuget-feed
+    foreach {pkg ver} ${nugets} {
+        file copy ${distpath}/${pkg}.${ver}.nupkg ${workpath}/nuget-feed/
+    }
+    set fd [open ${worksrcpath}/NuGet.config w]
+    puts ${fd} "<?xml version=\"1.0\" encoding=\"utf-8\"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key=\"local\" value=\"${workpath}/nuget-feed\" />
+  </packageSources>
+</configuration>"
+    close ${fd}
+}
+
+use_configure       no
+
+set dotnet_env      [list HOME=${workpath}/dotnet-home \
+                         DOTNET_CLI_HOME=${workpath}/dotnet-home \
+                         NUGET_PACKAGES=${workpath}/nuget-packages \
+                         DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+                         DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \
+                         DOTNET_NOLOGO=1]
+
+# A framework-dependent, portable build: upstream's single-file publish needs a runtime identifier.
+# No build servers: a compiler server left running holds the build's output open.
+build {
+    system -W ${worksrcpath} "env [join ${dotnet_env}] ${prefix}/bin/dotnet publish WebOne.csproj\
+        -c Release --no-self-contained -p:PublishSingleFile=false -p:UseAppHost=false\
+        -p:UseSharedCompilation=false --disable-build-servers -o ${workpath}/out"
+}
+
+destroot {
+    set dest ${prefix}/libexec/${name}
+    xinstall -d ${destroot}${dest}
+    # The configuration goes to ${prefix}/etc (a webone.conf next to the program would take
+    # precedence over it), the documents go to the doc directory, and the Windows converters, Linux
+    # service files and other platforms' native assets are not used.
+    foreach f [glob -directory ${workpath}/out *] {
+        if {[file extension ${f}] in {.conf .cnf .exe .md .pdb .service .logrotate .txt}} {
+            continue
+        }
+        copy ${f} ${destroot}${dest}/
+    }
+    foreach d [glob -nocomplain -directory ${destroot}${dest}/runtimes *] {
+        if {![string match osx* [file tail ${d}]]} {
+            delete ${d}
+        }
+    }
+    set bin ${destroot}${prefix}/bin/${name}
+    set fd [open ${bin} w]
+    puts ${fd} "#!/bin/sh\nexec ${prefix}/bin/dotnet ${dest}/webone.dll \"\$@\""
+    close ${fd}
+    file attributes ${bin} -permissions 0755
+
+    xinstall -m 0644 ${worksrcpath}/webone.conf ${destroot}${prefix}/etc/webone.conf.sample
+    xinstall -d ${destroot}${confdir}
+    foreach f {codepage.conf escargot.conf openssl_webone.cnf} {
+        xinstall -m 0644 ${worksrcpath}/${f} ${destroot}${confdir}/${f}.sample
+    }
+
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} CONTRIBUTING.md LICENSE.txt README.md ${docdir}
+}
+
+post-activate {
+    foreach f [list ${prefix}/etc/webone.conf ${confdir}/codepage.conf ${confdir}/escargot.conf \
+               ${confdir}/openssl_webone.cnf] {
+        if {![file exists ${f}]} {
+            file copy ${f}.sample ${f}
+        }
+    }
+}
+
+notes "
+WebOne reads ${prefix}/etc/webone.conf and the *.conf files in ${confdir}, and on first run creates\
+ its root certificate (ssl.crt and ssl.key) there, so run it once as a user who can write to that\
+ directory. It listens on port 8080 by default. Image and video conversion use ImageMagick\
+ (port:ImageMagick) and FFmpeg (port:ffmpeg), and online video playback uses yt-dlp\
+ (port:yt-dlp), when installed.
+"
