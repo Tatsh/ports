@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 
 name                opengothic
-version             0.94
+version             0.99
 revision            0
 categories          games
 license             MIT Apache-2 BSD LGPL-2 zlib libpng
@@ -15,33 +15,73 @@ long_description    OpenGothic is an open source reimplementation of Gothic 2: N
                     Gothic 2: Night of the Raven installation.
 homepage            https://github.com/Try/OpenGothic
 
-set bullet_commit   d1a4256b3a019117f2bb6cb8c63d6367aaf512e2
+# Upstream's tag and its git submodules (with ZenKit's own doctest and libsquish submodules).
+set submodules {
+    lib/Tempest             Try/Tempest                 2f5144ff7188b0b33da9aeb16206a23907836f7a
+    lib/TinySoundFont       schellingb/TinySoundFont    92a8f0e9fe3c98358be7d8564db21fc4b1142d04
+    lib/ZenKit              GothicKit/ZenKit            ddf27decd5eeb48ec715e6e66e5f5072c51d88ee
+    lib/ZenKit/vendor/doctest \
+                            doctest/doctest             1da23a3e8119ec5cce4f9388e91b065e20bf06f5
+    lib/ZenKit/vendor/libsquish \
+                            lmichaelis/phoenix-libsquish \
+                                                        53167b39beee3c7ff441c4ee6ba522c2db27dad4
+    lib/bullet3             bulletphysics/bullet3       d1a4256b3a019117f2bb6cb8c63d6367aaf512e2
+    lib/dmusic              GothicKit/dmusic            975c9c40bf43017c4c39fc0d7b4aac52ec3ce755
+    lib/rapidjson           Tencent/rapidjson           f54b0e47a08782a6131cc3d60f94d038fa6e0a51
+}
 
-# Upstream's tag with its git submodules, from tatsh-overlay; that archive leaves out the Bullet
-# submodule, which is fetched separately.
-master_sites        https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/:main \
-                    https://github.com/bulletphysics/bullet3/archive/:bullet
-distname            ${name}-${version}-full
-use_xz              yes
-distfiles           ${distname}${extract.suffix}:main \
-                    ${bullet_commit}.tar.gz:bullet
+master_sites        https://github.com/Try/OpenGothic/archive/refs/tags/v${version}.tar.gz?dummy=:main
+distfiles           OpenGothic-${version}.tar.gz:main
+foreach {path repository commit} ${submodules} {
+    set tag         [string map {/ _ - _} ${repository}]
+    master_sites-append https://github.com/${repository}/archive/${commit}.tar.gz?dummy=:${tag}
+    distfiles-append    [file tail ${repository}]-${commit}.tar.gz:${tag}
+}
 dist_subdir         ${name}/${version}
-worksrcdir          ${name}-${version}
+worksrcdir          OpenGothic-${version}
 
-checksums           ${distname}${extract.suffix} \
-                    rmd160  9556badecd9cae5134dcf15add83933638bc7611 \
-                    sha256  3d05438daec61cd6256687cd673fb1397fe0b660d584f93e179f5622c896d739 \
-                    size    23779816 \
-                    ${bullet_commit}.tar.gz \
+checksums           OpenGothic-${version}.tar.gz \
+                    rmd160  789a45bc1b73eec439e57c694e78ab20b0507a33 \
+                    sha256  15a64dd1169b0ae68932c9c11e54f5977acf0df83aa24475b0c73c72c35f73c4 \
+                    size    14609907 \
+                    Tempest-2f5144ff7188b0b33da9aeb16206a23907836f7a.tar.gz \
+                    rmd160  b5e245e6ed27d70accaf31941c8f01bbf71b5d1f \
+                    sha256  8eeb3c45994b57176f345020b662247c30880eca32ab45876fab3cf6ed7e741a \
+                    size    16220514 \
+                    TinySoundFont-92a8f0e9fe3c98358be7d8564db21fc4b1142d04.tar.gz \
+                    rmd160  534d3623a6000786e23ae3773db8a7801d6a4933 \
+                    sha256  c50ba809cd8928e86c66a283b9c979580ce4be9cfb4f96d71de02c1faa737955 \
+                    size    654035 \
+                    ZenKit-ddf27decd5eeb48ec715e6e66e5f5072c51d88ee.tar.gz \
+                    rmd160  41a0dd664bfc8767e7917cd4521d6276b9c95261 \
+                    sha256  2ae1a21ca80613a326dfa4238036b73bc8a03295b78d2c94c312c1419b2baed0 \
+                    size    12171185 \
+                    doctest-1da23a3e8119ec5cce4f9388e91b065e20bf06f5.tar.gz \
+                    rmd160  c1d7d257c8ea245c2a2b9f9777570e08c607bdd7 \
+                    sha256  3ffeeefdd63fa4978a9a835b6007dcbe8d28de45411665285516b3490ca253df \
+                    size    2189897 \
+                    phoenix-libsquish-53167b39beee3c7ff441c4ee6ba522c2db27dad4.tar.gz \
+                    rmd160  3350b78f95bb495bfd91b6426986981fd1e6bf5e \
+                    sha256  436e307cf0f22e766492863cb891a0a630de7c02f006e991df5da7ac42fd845f \
+                    size    59292 \
+                    bullet3-d1a4256b3a019117f2bb6cb8c63d6367aaf512e2.tar.gz \
                     rmd160  2bb088fed186e1660f1f8e1e83f453aa5b9aff14 \
                     sha256  1b5cb4e40eed0c8d4cdc6c440d365664d18beba6497ab1fe889f565c203cf64a \
-                    size    139820154
+                    size    139820154 \
+                    dmusic-975c9c40bf43017c4c39fc0d7b4aac52ec3ce755.tar.gz \
+                    rmd160  f97d72ba28998357276a7098823c546bdcfd8306 \
+                    sha256  0d0017b5167bb7c0d29744c54d34f6a3ae0ec553b8b33cbfaf91cf418259a189 \
+                    size    2025474 \
+                    rapidjson-f54b0e47a08782a6131cc3d60f94d038fa6e0a51.tar.gz \
+                    rmd160  3ec6a5bff9846428110e3e229a7dff29ee6303c3 \
+                    sha256  4a76453d36770c9628d7d175a2e9baccbfbd2169ced44f0cb72e86c5f5f2f7cd \
+                    size    1020103
 
-extract.only        ${distname}${extract.suffix}
 post-extract {
-    file delete ${worksrcpath}/lib/bullet3
-    system -W ${workpath} "/usr/bin/gzip -dc ${distpath}/${bullet_commit}.tar.gz | /usr/bin/tar -xf -"
-    move ${workpath}/bullet3-${bullet_commit} ${worksrcpath}/lib/bullet3
+    foreach {path repository commit} ${submodules} {
+        delete ${worksrcpath}/${path}
+        move ${workpath}/[file tail ${repository}]-${commit} ${worksrcpath}/${path}
+    }
 }
 
 depends_build-append \
