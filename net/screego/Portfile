@@ -1,0 +1,343 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/screego/server 1.12.6 v
+name                screego
+categories          net multimedia www
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             GPL-3
+
+description         Self-hosted screen sharing over WebRTC.
+
+long_description    Screego is a server for sharing your screen with others in the browser, \
+                    built for developers: streams go peer to peer over WebRTC, with an \
+                    integrated TURN server for clients behind NAT. The React interface is built \
+                    into the screego binary.
+homepage            https://screego.net
+supported_archs     x86_64 arm64
+
+set npm_arch        [expr {${configure.build_arch} eq "arm64" ? "arm64" : "x64"}]
+set rolldown_version 1.0.0-rc.17
+set lightningcss_version 1.32.0
+
+# The interface's node_modules, as tatsh-overlay publishes it, so nothing is downloaded while
+# building. It was resolved on Linux, so its native packages are replaced with the macOS builds of
+# the same versions from npm.
+master_sites-append https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/:overlay \
+                    https://registry.npmjs.org/@rolldown/binding-darwin-${npm_arch}/-/:rolldown \
+                    https://registry.npmjs.org/lightningcss-darwin-${npm_arch}/-/:lightningcss
+distfiles-append    ${name}-${version}-node_modules.tar.xz:overlay \
+                    binding-darwin-${npm_arch}-${rolldown_version}.tgz:rolldown \
+                    lightningcss-darwin-${npm_arch}-${lightningcss_version}.tgz:lightningcss
+
+checksums           ${distname}${extract.suffix} \
+                        rmd160  0013847bdb3e685e5b93c6f4750fabc0b3a61f3c \
+                        sha256  a0779d9202f6e0cf01629e5963aa40935dff9b5f506030129164cbd023c82398 \
+                        size    699247
+
+go.vendors          gopkg.in/yaml.v3 \
+                        lock    v3.0.1 \
+                        rmd160  e85ac1368fb7f9ef945b7fd7bd608a1f0d261c12 \
+                        sha256  f3ea6be3f405ec25f8799773355aba54f8831d11f5315a01155bdc69b92eca7b \
+                        size    91208 \
+                    google.golang.org/protobuf \
+                        repo    github.com/protocolbuffers/protobuf-go \
+                        lock    v1.36.8 \
+                        rmd160  6af48fd45a40b9fcc6c7fb35730d3cf9f4c728df \
+                        sha256  034f623d0db3977202545f740aba56eb642c2f9d5baabe9162c8fb5c19fb3850 \
+                        size    1807280 \
+                    golang.org/x/text \
+                        lock    v0.36.0 \
+                        rmd160  325fe84e6bf70855753e95038d02a9edfa3a2802 \
+                        sha256  2be6c363ff2f04d3027de611b61386a7c06cfef42abc4ba51cba526f8a3b7362 \
+                        size    6774091 \
+                    golang.org/x/term \
+                        lock    v0.42.0 \
+                        rmd160  7250cbdf2346d716b1fc4f2c2dc62e726400d412 \
+                        sha256  3f83527d53e9bc7c8528813f97df0490a68eff234e99787f95ae4a175d075d89 \
+                        size    16441 \
+                    golang.org/x/sys \
+                        lock    v0.43.0 \
+                        rmd160  381d776eae39a58841b2f1c6596efa31b07bac79 \
+                        sha256  55941470e9dfecd02670a12051e931e072ee5a5e5d1d8968ef147c2a395938d7 \
+                        size    1539275 \
+                    golang.org/x/crypto \
+                        lock    v0.50.0 \
+                        rmd160  9518fc3954928f643f732ace7a0542d52f97be75 \
+                        sha256  a2921be161dd08e0912ec83e3ea9db27252e5f1cbec2f78ee7b30f7a1a77c185 \
+                        size    2150511 \
+                    go.yaml.in/yaml/v2 \
+                        repo    github.com/yaml/go-yaml \
+                        lock    v2.4.2 \
+                        rmd160  ade361d2d3e27107d37387ab7a28bca32f6bc59f \
+                        sha256  350742d500edb17ca6e9372acc21fd61585747b51db628ff24bdaa9338c4212f \
+                        size    73233 \
+                    github.com/wlynxg/anet \
+                        lock    v0.0.5 \
+                        rmd160  55b4338a1aa803d53f17f4759a529e5f20443084 \
+                        sha256  6adff29ef61417480125cedffef6137d4e190781af576ebe08d659f287fb7d1f \
+                        size    5475920 \
+                    github.com/urfave/cli \
+                        lock    v1.22.17 \
+                        rmd160  f1ae035cf77b3762b3569166ab463a15ce958dad \
+                        sha256  af9c4f3ff595b63dfb0e2becbd5fc1c2bba78f139f8510c1263590ab0d383c81 \
+                        size    80529 \
+                    github.com/stretchr/testify \
+                        lock    v1.11.1 \
+                        rmd160  d6dec631a506398b8b731a0476b9e44c206243ac \
+                        sha256  759279b90772bfc79db1620874f45eb008aceab35b14f007cb4ab8316a2398db \
+                        size    116867 \
+                    github.com/russross/blackfriday/v2 \
+                        lock    v2.1.0 \
+                        rmd160  c42a9332a2c2f3074c6f7e8d37a58d6148d2af08 \
+                        sha256  c4df56f2012a7d16471418245e78b5790569e27bbe8d72a860d7117a801a7fae \
+                        size    92950 \
+                    github.com/rs/zerolog \
+                        lock    v1.35.1 \
+                        rmd160  e58e4486ae87d74bdd2ef92944e10dd83879b509 \
+                        sha256  1935d3b15099bebf1c46a4517ac4d3cc7bf501626abd2df2dbc6b3077782e9d2 \
+                        size    250768 \
+                    github.com/rs/xid \
+                        lock    v1.6.0 \
+                        rmd160  4a17184583a216edcc5e287ef10148a896e3ffcf \
+                        sha256  4b694ef1c0db0e4692b69ecbdab27a788ca502fcb036f3ffc8ad071579ceaf5b \
+                        size    12043 \
+                    github.com/prometheus/procfs \
+                        lock    v0.16.1 \
+                        rmd160  14cc62e172a40a658122c64bf37e9b74d1375b8c \
+                        sha256  7bf1bda32bbd9d7325061b5af80b4e2ced2d9622b242659b38970ffdbb8e7454 \
+                        size    253369 \
+                    github.com/prometheus/common \
+                        lock    v0.66.1 \
+                        rmd160  4b223055b0444d33aed116b766160f6ec4919237 \
+                        sha256  a06f2b7bf15559d50e6daaa0ff0c24f803b4e3f603036228ff2576da74c50024 \
+                        size    152317 \
+                    github.com/prometheus/client_model \
+                        lock    v0.6.2 \
+                        rmd160  dbae1200da24697890683fb2a812a9afa491581d \
+                        sha256  4ddb77b5681a0dd4892d7e4ee8846d278e52251322e25fd01a71dea8114a5c22 \
+                        size    17529 \
+                    github.com/prometheus/client_golang \
+                        lock    v1.23.2 \
+                        rmd160  dd95ff3417da1e4c1b3ff24dac40cf58f9ae57fe \
+                        sha256  2f5cacea465cecae20568e9123da6afb520a1c4c9351153fbeb8395a6a9e0a14 \
+                        size    1130401 \
+                    github.com/pmezard/go-difflib \
+                        lock    v1.0.0 \
+                        rmd160  fc879bfbdef9e3ff50844def58404e2b5a613ab8 \
+                        sha256  7cd492737641847266115f3060489a67f63581e521a8ec51efbc280c33fc991f \
+                        size    11409 \
+                    github.com/pion/turn/v4 \
+                        lock    v4.1.4 \
+                        rmd160  52d84404cfcb3a2ec707b1082e1b29d58f265122 \
+                        sha256  1042e8c8ec96a9a12fd96a2a0677dee2e86853a3ca8adb97532b386c7a7ba921 \
+                        size    139576 \
+                    github.com/pion/transport/v4 \
+                        lock    v4.0.1 \
+                        rmd160  ff9659666b0a72b7d78985edcb37b2cfab1354d6 \
+                        sha256  78148f9d4d9812125a6421731695fb5953d5a438cb789af2ae1408a87401d429 \
+                        size    101735 \
+                    github.com/pion/transport/v3 \
+                        lock    v3.1.1 \
+                        rmd160  22f799bb6c99aaa7f7cd8987791d6d7e47641b0d \
+                        sha256  7d75d6506d3bc0478d6e206666b5888c469bacc90f328e6635b72e633f62778e \
+                        size    101708 \
+                    github.com/pion/stun/v3 \
+                        lock    v3.0.1 \
+                        rmd160  f226a0536e84ccd81fc1cdf6cab57b75d5c16074 \
+                        sha256  eff0d49b90cfdd5b61d64f35c32569c9b704d846d81fa13066d6d0b9d06ff76a \
+                        size    84873 \
+                    github.com/pion/randutil \
+                        lock    v0.1.0 \
+                        rmd160  21cb9a26b493e73bc12a368981e36652c366c06b \
+                        sha256  dc6e48a6df14e670edb0bbe1f7b5a41cbdbc64757756ac0a0ff9da876d9e5c03 \
+                        size    7522 \
+                    github.com/pion/logging \
+                        lock    v0.2.4 \
+                        rmd160  87d49ddb3c1d07ff8fa4d900843b94ac9444faab \
+                        sha256  99f0600540d01ee2961753c2e1701471c20d51cc1f08b9ee50c8cef4bf8287ce \
+                        size    11402 \
+                    github.com/pion/dtls/v3 \
+                        lock    v3.0.7 \
+                        rmd160  7bf47dc39fcb5735d5bf4d825e3d4414a78e737d \
+                        sha256  5693e5d758a20536cff789067c68c4cf5387a31d3d7c597c0f25b260478fb537 \
+                        size    179778 \
+                    github.com/munnerz/goautoneg \
+                        lock    a7dc8b61c822 \
+                        rmd160  5d779614a17cd75c1ca4294a004c487ca3d152bf \
+                        sha256  eb0c0a7182feac6df955be4b48525840f491febd3ddb3f1febd0806cc54d5c09 \
+                        size    2817 \
+                    github.com/mattn/go-isatty \
+                        lock    v0.0.20 \
+                        rmd160  ef20ccdf87de8b704c0c7118625b2beb31d8f1b4 \
+                        sha256  397549e98cf5d40df585f31dc7902f017c37be88c64311dd2b4aeccab4009949 \
+                        size    4717 \
+                    github.com/mattn/go-colorable \
+                        lock    v0.1.14 \
+                        rmd160  5b6117d2728f6478faf0be5b8790425fed6c4ad8 \
+                        sha256  6661917405b168f0c8b92a2be524e668ee1c29b393353639453cb8f9c2f7eff8 \
+                        size    9806 \
+                    github.com/kr/text \
+                        lock    v0.2.0 \
+                        rmd160  48558c7e8ff67d510f83c66883907e95f4783163 \
+                        sha256  2f2e21ac8a9d523e88cbba4039441defc4a66bfaa78811c900a88fcf28729c4c \
+                        size    8702 \
+                    github.com/kelseyhightower/envconfig \
+                        lock    v1.4.0 \
+                        rmd160  3045036fa33fdff530677ae4a989089af841ed40 \
+                        sha256  4d5ba70026d7875624510f14e38c34305192cbe73726beed28e4e4b597388638 \
+                        size    14360 \
+                    github.com/joho/godotenv \
+                        lock    v1.5.1 \
+                        rmd160  be2375fb2edf2c76115eb64dc43ddcf03d8c5c4c \
+                        sha256  4265071c8906f85467d30f0371978ba703734fad9126d74d7b09e18d8b506df7 \
+                        size    14234 \
+                    github.com/gorilla/websocket \
+                        lock    v1.5.3 \
+                        rmd160  3c38c85e08c20fe93c0100bf884feb8fe45fbaed \
+                        sha256  bbdca57ccb9369617abde8372d36f0b2ef7cf6208debdbb9ade97808d2ce42a7 \
+                        size    54891 \
+                    github.com/gorilla/sessions \
+                        lock    v1.4.0 \
+                        rmd160  3c223f66c4b6a5599701d5aae8219c162a684edc \
+                        sha256  e249bbde8934f5c45edb028a72663ade833ded57b124be489be0507a940efce6 \
+                        size    13467 \
+                    github.com/gorilla/securecookie \
+                        lock    v1.1.2 \
+                        rmd160  04c5f7f0e669abf64482e61ba98ec5600a746ddd \
+                        sha256  9d648d93237a8b967beddd79916073d14c6e752fc4a5d9dadac38f1576a25f91 \
+                        size    12174 \
+                    github.com/gorilla/mux \
+                        lock    v1.8.1 \
+                        rmd160  7987ea5739b61af51e69127d23644c5760df3def \
+                        sha256  55f5c50f77a44031da4bae5e5725a301a36a6072e42139e55afc606d631848fe \
+                        size    47042 \
+                    github.com/gorilla/handlers \
+                        lock    v1.5.2 \
+                        rmd160  c9a876cd31ac04ba520a62fd264b100a3c52c71d \
+                        sha256  7f980edf748b80309344ea73c43d0d516bc673ede5a3dd960969318caf1035aa \
+                        size    21636 \
+                    github.com/felixge/httpsnoop \
+                        lock    v1.0.3 \
+                        rmd160  909ff38f048a85840543a0f9e645908ce2dd9ced \
+                        sha256  cdd557fe7e45ce86f6c22c0030884e43c16f85daf2bb6e31b8bc00d03e5b8362 \
+                        size    11657 \
+                    github.com/davecgh/go-spew \
+                        lock    v1.1.1 \
+                        rmd160  7c02883aa81f81aca14e13a27fdca9e7fbc136f7 \
+                        sha256  e85d6afa83e64962e0d63dd4812971eccf2b9b5445eda93f46a4406f0c177d5f \
+                        size    42171 \
+                    github.com/cpuguy83/go-md2man/v2 \
+                        lock    v2.0.7 \
+                        rmd160  823bc7b17c4d9fb7a9a2b955522fdb1defbfd4d3 \
+                        sha256  397b066e0e349873b80cb888ebc2e1b7d7436ba54a63ef5a990933df68b301c5 \
+                        size    11353 \
+                    github.com/cespare/xxhash/v2 \
+                        lock    v2.3.0 \
+                        rmd160  dfed275969e04769f613bd08336420dc9009794a \
+                        sha256  79cc788ad30f0d7987fb1f259f21477a74178e30f4a2b2803af2b43c3ebcfa91 \
+                        size    12704 \
+                    github.com/beorn7/perks \
+                        lock    v1.0.1 \
+                        rmd160  c6c5c7fd2132f01925c7fccd9d27c9d7a80f2adb \
+                        sha256  78da4421e9f9fa2ee5e3855bdd31cfb04c7e823d9c0ec385cc2c008132d98b96 \
+                        size    10874
+
+checksums-append    ${name}-${version}-node_modules.tar.xz \
+                    rmd160  ade35ad200eb203a8cf9c39a658631d9531a2210 \
+                    sha256  b4c7ea15c5bc51daf0031d7125d08540acd464810bb364f219016dd2da330a6c \
+                    size    25762180
+if {${npm_arch} eq "arm64"} {
+    checksums-append \
+                    binding-darwin-arm64-${rolldown_version}.tgz \
+                    rmd160  993668b6d18645beca9963bc7c3950905138ce55 \
+                    sha256  2fe7f55204f966abc917a20caca4415071585e2bbecf2af0ae29574b8858a448 \
+                    size    8497612 \
+                    lightningcss-darwin-arm64-${lightningcss_version}.tgz \
+                    rmd160  e7ac7bd5b3581551f15badc663b6307552457b00 \
+                    sha256  7b516b43a62f70fc041310b54ad004e916fe73190662ca56a683afbfb8f99ee7 \
+                    size    3452138
+} else {
+    checksums-append \
+                    binding-darwin-x64-${rolldown_version}.tgz \
+                    rmd160  000d47c16a597ec9c31a29253ddd975163568419 \
+                    sha256  00be74f3946cc8496e676a77abdbca0ff3ec57a0766721b5aeb2b736f9a1d55f \
+                    size    8890388 \
+                    lightningcss-darwin-x64-${lightningcss_version}.tgz \
+                    rmd160  b376bb34f704a7080f12433b3b6c7a6938aabc9c \
+                    sha256  5f1782a48958e03a0962b1712958df45b1a3e8129639db7231b79628163da11d \
+                    size    3860279
+}
+
+extract.only-delete ${name}-${version}-node_modules.tar.xz \
+                    binding-darwin-${npm_arch}-${rolldown_version}.tgz \
+                    lightningcss-darwin-${npm_arch}-${lightningcss_version}.tgz
+
+depends_build-append \
+                    path:bin/node:nodejs22
+
+set conf_dir        ${prefix}/etc/${name}
+
+post-extract {
+    system -W ${workpath} "/usr/bin/tar -xJf [shellescape ${distpath}/${name}-${version}-node_modules.tar.xz]"
+    set nm ${worksrcpath}/ui/node_modules
+    file rename ${workpath}/server-${version}/ui/node_modules ${nm}
+    delete ${workpath}/server-${version}
+    foreach {pkg ver} [list @rolldown/binding-darwin-${npm_arch} ${rolldown_version} \
+                            lightningcss-darwin-${npm_arch} ${lightningcss_version}] {
+        set dir ${nm}/${pkg}
+        set linux [string map [list darwin-${npm_arch} linux-*] [file tail ${pkg}]]
+        delete {*}[glob -nocomplain -type d [file dirname ${dir}]/${linux}]
+        file mkdir ${dir}
+        system -W ${dir} "/usr/bin/tar -xzf [shellescape ${distpath}/[file tail ${pkg}]-${ver}.tgz]\
+            --strip-components 1"
+    }
+}
+
+# Read the system-wide configuration from ${conf_dir} rather than /etc/screego.
+post-patch {
+    reinplace "s|/etc/screego/server.config|${conf_dir}/server.config|" \
+        ${worksrcpath}/config/config.go
+}
+
+# The React interface is embedded into the binary from ui/build. mode=prod turns off the
+# development proxy to the Vite server.
+pre-build {
+    set ui ${worksrcpath}/ui
+    file mkdir ${workpath}/home
+    system -W ${ui} "env HOME=${workpath}/home ${prefix}/bin/node node_modules/typescript/bin/tsc"
+    system -W ${ui} "env HOME=${workpath}/home ${prefix}/bin/node node_modules/vite/bin/vite.js build"
+}
+
+build.args          -trimpath "-ldflags='-X main.version=v${version} -X main.mode=prod'" -o ${name} .
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${conf_dir} ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/screego.config.example ${destroot}${conf_dir}/server.config.sample
+    xinstall -m 0644 ${worksrcpath}/README.md {*}[glob ${worksrcpath}/docs/*.md] \
+        ${destroot}${prefix}/share/doc/${name}/
+}
+
+test.run            yes
+test.target         ./...
+
+add_users           _screego group=_screego realname=Screego
+
+startupitem.create  yes
+startupitem.user    _screego
+startupitem.group   _screego
+startupitem.logfile ${prefix}/var/log/${name}.log
+startupitem.executable \
+                    ${prefix}/bin/${name} serve
+
+notes "
+Copy ${conf_dir}/server.config.sample to ${conf_dir}/server.config and set at least\
+ SCREEGO_EXTERNAL_IP and SCREEGO_SECRET in it (any SCREEGO_* environment variable overrides it,\
+ and a screego.config in the current directory is read too). Screego needs HTTPS, either with\
+ SCREEGO_SERVER_TLS or behind a reverse proxy, and clients must reach the TURN port (3478). Then\
+ run screego serve, or start it as a service with:
+  sudo port load ${name}
+"
