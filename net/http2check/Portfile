@@ -1,0 +1,28 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/xyproto/http2check 0.7.2 v
+revision            0
+categories          net www
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             BSD
+
+description         Utility for checking if a web server supports HTTP/2.
+
+long_description    http2check connects to a web server over HTTPS and reports whether it \
+                    speaks HTTP/2, with the negotiated protocol and the response status.
+
+# The dependencies are vendored in the source tarball.
+checksums           rmd160  9344bda4d0901a4928e3f4967751ac8f46da2753 \
+                    sha256  9625edaefe2fd4124b7373cf319b9416f5d8461e512a24349f9224ca16ad4294 \
+                    size    2524126
+
+build.args          -o ${name} .
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
