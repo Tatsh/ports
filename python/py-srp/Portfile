@@ -1,0 +1,27 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-srp
+version             1.0.22
+revision            0
+license             MIT
+supported_archs     noarch
+platforms           {darwin any}
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Secure Remote Password protocol implementation.
+long_description    Python implementation of the Secure Remote Password protocol (SRP version 6a), \
+                    as used for example by Apple's authentication services.
+homepage            https://github.com/cocagne/pysrp
+
+checksums           rmd160  9d9935e9a4183896ebfdc9bca9c80d6870e98ff9 \
+                    sha256  f330d0ec7387e2ac8577487b164963155d4a031bca6e2024f1b0930eb92baa5d \
+                    size    22472
+
+python.versions         313 314
+python.pep517_backend   setuptools
+
+if {$subport ne $name} {
+    depends_lib-append  port:py${python.version}-six
+}
