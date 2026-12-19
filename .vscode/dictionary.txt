@@ -104,6 +104,7 @@ argp
 argparse
 arieleg
 arith
+armips
 armmac
 arraydeque
 arrayref
@@ -451,6 +452,7 @@ conftest
 connectionpool
 constexpr
 containerregistry
+contrarecomp
 contrib
 conv
 cooldown
@@ -577,6 +579,7 @@ dcmd
 dcoastline
 dcompiler
 dconfig
+dcontra
 dcpmutil
 dcpu
 dcrc
@@ -2043,6 +2046,7 @@ moltenvk
 monostate
 montanaflynn
 mooncat
+mors
 moschip
 mosen
 mothcdc
@@ -2050,6 +2054,7 @@ motionmask
 mountinfo
 mountpoint
 mountroot
+moveset
 moviepy
 moxcms
 mpbgui
@@ -2146,6 +2151,7 @@ nescartdb
 nescom
 nesdev
 neslink
+nesrecomp
 netcore
 netcoreapp
 netfs
@@ -2201,6 +2207,7 @@ noisereduce
 nologo
 nolto
 nomaintainer
+noncommercial
 nonempty
 nonewline
 nonmax
@@ -2958,6 +2965,7 @@ skiasharp
 skiplist
 skrifa
 skrooge
+skyconv
 skypjack
 slafile
 slaspec
