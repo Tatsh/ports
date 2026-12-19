@@ -59,4 +59,3 @@ OpenDUNE needs the original Dune II 1.07 data files (including dune2.exe). Put t
  directory under the current directory, or set datadir in\
  ~/Library/Application Support/OpenDUNE/opendune.ini (sample in ${prefix}/share/${name}).
 "
-
