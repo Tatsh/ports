@@ -1,0 +1,34 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        storytold artcraft 0.41.1 artcraft-v
+github.tarball_from releases
+revision            0
+categories          graphics multimedia
+license             Apache-2
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Intentional crafting engine for artists, designers and filmmakers.
+long_description    ArtCraft is an AI-assisted canvas and 3D staging tool for making images and \
+                    videos: compose scenes and characters, then generate and edit frames with \
+                    local or hosted models. This installs upstream's prebuilt universal \
+                    ArtCraft.app.
+homepage            https://getartcraft.com
+supported_archs     x86_64 arm64
+platforms           {darwin >= 17}
+
+distname            ArtCraft_${version}_universal
+use_dmg             yes
+dist_subdir         ${name}/${version}
+
+checksums           rmd160  afb5d0085be6c10c08752c343cbebd43f5fd666d \
+                    sha256  89009b8983d88919481ac936e2ada0409dff0e0fc73f487cce3e7324699866a6 \
+                    size    94884865
+
+use_configure       no
+build {}
+
+destroot {
+    copy ${worksrcpath}/ArtCraft.app ${destroot}${applications_dir}/ArtCraft.app
+}
