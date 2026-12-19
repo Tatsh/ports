@@ -4,13 +4,15 @@ PortSystem          1.0
 
 name                send2trash
 version             1.0
+revision            1
 categories          python devel
 platforms           any
 supported_archs     noarch
 license             BSD
 maintainers         {gmail.com:audvare @Tatsh} openmaintainer
 description         send2trash commands for the newest supported Python
-long_description    Installs the commands from py315-send2trash without a Python version suffix.
+long_description    Installs the commands from py315-send2trash without a Python version suffix, \
+                    plus trash as an alias of send2trash.
 homepage            https://github.com/arsenetar/send2trash
 
 distfiles
@@ -20,6 +22,9 @@ set py_ver          315
 set py_branch       3.15
 
 depends_lib         port:py${py_ver}-send2trash
+
+# Both install bin/trash.
+conflicts           macos-trash trash
 
 use_configure       no
 
@@ -35,6 +40,7 @@ destroot {
         ln -s ${frameworks_dir}/Python.framework/Versions/${py_branch}/bin/${cmd} \
             ${destroot}${prefix}/bin/${cmd}
     }
+    ln -s send2trash ${destroot}${prefix}/bin/trash
 }
 
 livecheck.type      none
