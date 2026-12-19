@@ -3,7 +3,7 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        drhelius Gearcoleco 1.8.2
+github.setup        drhelius Gearcoleco 1.8.3
 github.tarball_from archive
 name                gearcoleco
 revision            0
@@ -15,9 +15,9 @@ long_description    Gearcoleco is a very accurate cross-platform ColecoVision em
                     debugger, Super Game Module support and save states. The ColecoVision BIOS \
                     is not included.
 
-checksums           rmd160  99d097a290012eb384a6c130529067fd06e755dc \
-                    sha256  18a2bd230824e39b9cb094c4cfce894ae9925fd5080354b32821b6687a6090cf \
-                    size    8880512
+checksums           rmd160  47452dd2ae7d0c4618a1bcc76b4668125f11bd54 \
+                    sha256  164eeed0953d0133299363f8bab39934deb684847b67d7d18911f10d55bfc355 \
+                    size    8917612
 
 depends_build-append \
                     path:bin/pkg-config:pkgconfig
