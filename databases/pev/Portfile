@@ -1,0 +1,103 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        AlexTatiyants pev a5f5bfab054b48425d20b477a509ccf7983e4574
+version             20261008
+revision            0
+
+categories          databases www
+platforms           any
+supported_archs     noarch
+# Bundled into the build: highlight.js, lucide-react, React and the fonts.
+license             MIT BSD ISC OFL-1.1
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Postgres EXPLAIN visualiser that runs in the browser
+long_description    pev shows the plan of a PostgreSQL EXPLAIN (ANALYZE, FORMAT JSON) as a \
+                    tree, and highlights the slowest, largest and costliest nodes. The pev \
+                    command serves it on loopback and opens it, or a plan file, in the browser.
+homepage            https://tatiyants.com/pev/
+
+# The node_modules of the build (tatsh-overlay's tarball, made on Linux), plus the macOS
+# builds of the bundler's native modules, which npm only installs for the platform it runs on.
+set nm_distname     pev-1.0.0_p${version}-node_modules
+set npm_arch        [expr {${os.arch} eq "arm" ? "arm64" : "x64"}]
+master_sites-append https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/:nm \
+                    https://registry.npmjs.org/@rolldown/binding-darwin-${npm_arch}/-/:rolldown \
+                    https://registry.npmjs.org/lightningcss-darwin-${npm_arch}/-/:lightningcss
+distfiles-append    ${nm_distname}.tar.xz:nm \
+                    binding-darwin-${npm_arch}-1.2.13.tgz:rolldown \
+                    lightningcss-darwin-${npm_arch}-1.33.0.tgz:lightningcss
+extract.only        ${distname}${extract.suffix}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  9c8fb916dd4b8e227174eeced3e9dd4ba39df202 \
+                    sha256  112880d6b583ec4cf160c5a5b771f23cc10f0a56ea75677584909642b6d9a265 \
+                    size    1914491 \
+                    ${nm_distname}.tar.xz \
+                    rmd160  1c1c52c66d11989d13852c06fd4615da51512c61 \
+                    sha256  19622324a1c384e9c3d89be65d7310c43b7619fd79acfb1bca63c994ea398689 \
+                    size    33160112
+if {${npm_arch} eq "arm64"} {
+    checksums-append \
+                    binding-darwin-arm64-1.2.13.tgz \
+                    rmd160  8523bb4e96569011d2ffce567710c27d8069fc28 \
+                    sha256  1b03e925ffdd1f952fdc76a6aebdb5a79cb64cc3f659644458f002e952443a06 \
+                    size    7427740 \
+                    lightningcss-darwin-arm64-1.33.0.tgz \
+                    rmd160  e3446a2e656f191eb09e16d102b65a65f971bafa \
+                    sha256  06e9d271513d7e3f08e680d5e48bb70543c13161ff41bc5b56934726d9a2e913 \
+                    size    3455710
+} else {
+    checksums-append \
+                    binding-darwin-x64-1.2.13.tgz \
+                    rmd160  3685aa732818e2a99ffcb054ad27b11001023152 \
+                    sha256  1252eeaf942eaa564ff77cd42f3723bdac63a2a170bae7669a3e573e9fa66d2d \
+                    size    7787608 \
+                    lightningcss-darwin-x64-1.33.0.tgz \
+                    rmd160  7112b8b1f17a14926e4c5f121fd4490f6d60f2aa \
+                    sha256  c0b555fe6ec4c5c660503b1e87aad7ac90ba5af1e2cb1742155d485a39d5b973 \
+                    size    3875799
+}
+
+depends_build       path:bin/node:nodejs22
+depends_run         port:python314
+
+post-extract {
+    system -W ${workpath} "${prefix}/bin/xz -dc [shellescape ${distpath}/${nm_distname}.tar.xz] | /usr/bin/tar -xf -"
+    set nm ${worksrcpath}/node_modules
+    foreach {dir tgz} [list @rolldown/binding-darwin-${npm_arch} binding-darwin-${npm_arch}-1.2.13.tgz \
+                           lightningcss-darwin-${npm_arch} lightningcss-darwin-${npm_arch}-1.33.0.tgz] {
+        file mkdir ${nm}/${dir}
+        system -W ${nm}/${dir} "/usr/bin/tar -xzf [shellescape ${distpath}/${tgz}] --strip-components 1"
+    }
+    delete {*}[glob -nocomplain -type d ${nm}/@rolldown/binding-linux-* ${nm}/lightningcss-linux-* \
+                   ${nm}/@typescript/typescript-linux-*]
+}
+
+depends_extract-append port:xz
+
+use_configure       no
+
+# The build script runs tsc -b first, which only type-checks (and needs the native TypeScript
+# compiler, which the tarball has for Linux only); run the bundler alone.
+build.cmd           ${prefix}/bin/node node_modules/vite/bin/vite.js
+build.target        build
+
+destroot {
+    xinstall -d ${destroot}${prefix}/share/${name} ${destroot}${prefix}/share/doc/${name}
+    copy {*}[glob ${worksrcpath}/dist/*] ${destroot}${prefix}/share/${name}
+    xinstall -m 0755 ${filespath}/pev ${destroot}${prefix}/bin/pev
+    reinplace "s|@PYTHON@|${prefix}/bin/python3.14|g; s|@PREFIX@|${prefix}|g" \
+        ${destroot}${prefix}/bin/pev
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${destroot}${prefix}/share/doc/${name}
+}
+
+notes "
+Run pev to open the visualiser in your browser, or pev plan.json to open a plan (the output\
+of EXPLAIN (ANALYZE, FORMAT JSON)). It is served on 127.0.0.1:5185 (set PEV_PORT to change\
+it); saved plans are kept in the browser's storage for that address.
+"
+
+livecheck.type      none
