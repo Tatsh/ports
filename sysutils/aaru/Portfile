@@ -1,0 +1,1083 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        aaru-dps Aaru 5.4.2 v
+github.tarball_from archive
+name                aaru
+revision            0
+categories          sysutils archivers
+license             GPL-3 LGPL-2.1 MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Disc image management and creation for disks, tapes and optical media.
+long_description    Aaru is a data preservation suite that dumps optical discs, floppy and hard \
+                    disks, tapes and flash media to images, and identifies, verifies, converts, \
+                    compares and extracts files from images in many formats, recognising a wide \
+                    range of partition schemes and filesystems.
+homepage            https://www.aaru.app/
+supported_archs     x86_64 arm64
+platforms           {darwin >= 21}
+
+# The cuetools.net git submodule.
+set cuetools_commit e2c5bb3199c66cb2e17fd3a083564759e7dda703
+
+# The NuGet packages the build restores (including other platforms' runtime packages, which the
+# old System.* packages reference), as {id version}.
+set nugets          {castle.core 5.1.1 \
+                     claunia.encoding 1.9.1 \
+                     claunia.rsrcfork 1.1.0 \
+                     dotnetzip 1.13.8 \
+                     humanizer.core 2.14.1 \
+                     jetbrains.annotations 2021.2.0 \
+                     microsoft.bcl.asyncinterfaces 6.0.0 \
+                     microsoft.codeanalysis.analyzers 3.3.3 \
+                     microsoft.codeanalysis.common 4.5.0 \
+                     microsoft.codeanalysis.csharp.workspaces 4.5.0 \
+                     microsoft.codeanalysis.csharp 4.5.0 \
+                     microsoft.codeanalysis.workspaces.common 4.5.0 \
+                     microsoft.csharp 4.4.1 \
+                     microsoft.data.sqlite.core 8.0.19 \
+                     microsoft.entityframeworkcore.abstractions 8.0.19 \
+                     microsoft.entityframeworkcore.analyzers 8.0.19 \
+                     microsoft.entityframeworkcore.design 8.0.19 \
+                     microsoft.entityframeworkcore.proxies 8.0.19 \
+                     microsoft.entityframeworkcore.relational.design 1.1.6 \
+                     microsoft.entityframeworkcore.relational 1.1.6 \
+                     microsoft.entityframeworkcore.relational 8.0.19 \
+                     microsoft.entityframeworkcore.sqlite.core 8.0.19 \
+                     microsoft.entityframeworkcore.sqlite.design 1.1.6 \
+                     microsoft.entityframeworkcore.sqlite 1.1.6 \
+                     microsoft.entityframeworkcore.sqlite 8.0.19 \
+                     microsoft.entityframeworkcore 8.0.19 \
+                     microsoft.extensions.caching.abstractions 8.0.0 \
+                     microsoft.extensions.caching.memory 8.0.1 \
+                     microsoft.extensions.configuration.abstractions 8.0.0 \
+                     microsoft.extensions.dependencyinjection.abstractions 8.0.0 \
+                     microsoft.extensions.dependencyinjection.abstractions 8.0.2 \
+                     microsoft.extensions.dependencyinjection 8.0.1 \
+                     microsoft.extensions.dependencymodel 8.0.2 \
+                     microsoft.extensions.logging.abstractions 8.0.2 \
+                     microsoft.extensions.logging 8.0.1 \
+                     microsoft.extensions.options 8.0.2 \
+                     microsoft.extensions.primitives 8.0.0 \
+                     microsoft.netcore.platforms 1.1.0 \
+                     microsoft.netcore.platforms 1.1.1 \
+                     microsoft.netcore.platforms 2.0.0 \
+                     microsoft.netcore.platforms 3.1.0 \
+                     microsoft.netcore.platforms 3.1.1 \
+                     microsoft.netcore.targets 1.1.0 \
+                     microsoft.netcore.targets 1.1.3 \
+                     microsoft.win32.primitives 4.3.0 \
+                     microsoft.win32.registry 4.7.0 \
+                     mono.texttemplating 2.2.1 \
+                     netstandard.library 1.6.1 \
+                     newtonsoft.json 13.0.2 \
+                     plist-cil 2.2.0 \
+                     runtime.any.system.collections 4.3.0 \
+                     runtime.any.system.diagnostics.tools 4.3.0 \
+                     runtime.any.system.diagnostics.tracing 4.3.0 \
+                     runtime.any.system.globalization.calendars 4.3.0 \
+                     runtime.any.system.globalization 4.3.0 \
+                     runtime.any.system.io 4.3.0 \
+                     runtime.any.system.reflection.extensions 4.3.0 \
+                     runtime.any.system.reflection.primitives 4.3.0 \
+                     runtime.any.system.reflection 4.3.0 \
+                     runtime.any.system.resources.resourcemanager 4.3.0 \
+                     runtime.any.system.runtime.handles 4.3.0 \
+                     runtime.any.system.runtime.interopservices 4.3.0 \
+                     runtime.any.system.runtime 4.3.0 \
+                     runtime.any.system.text.encoding.extensions 4.3.0 \
+                     runtime.any.system.text.encoding 4.3.0 \
+                     runtime.any.system.threading.tasks 4.3.0 \
+                     runtime.any.system.threading.timer 4.3.0 \
+                     runtime.debian.8-x64.runtime.native.system.security.cryptography.openssl 4.3.0 \
+                     runtime.fedora.23-x64.runtime.native.system.security.cryptography.openssl 4.3.0 \
+                     runtime.fedora.24-x64.runtime.native.system.security.cryptography.openssl 4.3.0 \
+                     runtime.native.system.io.compression 4.3.0 \
+                     runtime.native.system.net.http 4.3.0 \
+                     runtime.native.system.security.cryptography.apple 4.3.0 \
+                     runtime.native.system.security.cryptography.openssl 4.3.0 \
+                     runtime.native.system 4.3.0 \
+                     runtime.opensuse.13.2-x64.runtime.native.system.security.cryptography.openssl 4.3.0 \
+                     runtime.opensuse.42.1-x64.runtime.native.system.security.cryptography.openssl 4.3.0 \
+                     runtime.osx.10.10-x64.runtime.native.system.security.cryptography.apple 4.3.0 \
+                     runtime.osx.10.10-x64.runtime.native.system.security.cryptography.openssl 4.3.0 \
+                     runtime.rhel.7-x64.runtime.native.system.security.cryptography.openssl 4.3.0 \
+                     runtime.ubuntu.14.04-x64.runtime.native.system.security.cryptography.openssl 4.3.0 \
+                     runtime.ubuntu.16.04-x64.runtime.native.system.security.cryptography.openssl 4.3.0 \
+                     runtime.ubuntu.16.10-x64.runtime.native.system.security.cryptography.openssl 4.3.0 \
+                     runtime.unix.microsoft.win32.primitives 4.3.0 \
+                     runtime.unix.system.console 4.3.0 \
+                     runtime.unix.system.console 4.3.1 \
+                     runtime.unix.system.diagnostics.debug 4.3.0 \
+                     runtime.unix.system.io.filesystem 4.3.0 \
+                     runtime.unix.system.net.primitives 4.3.0 \
+                     runtime.unix.system.net.sockets 4.3.0 \
+                     runtime.unix.system.private.uri 4.3.0 \
+                     runtime.unix.system.runtime.extensions 4.3.0 \
+                     sharpcompress 0.29.0 \
+                     sqlitepclraw.bundle_e_sqlite3 2.1.6 \
+                     sqlitepclraw.core 2.1.6 \
+                     sqlitepclraw.lib.e_sqlite3 2.1.6 \
+                     sqlitepclraw.provider.e_sqlite3 2.1.6 \
+                     system.appcontext 4.3.0 \
+                     system.buffers 4.3.0 \
+                     system.codedom 4.4.0 \
+                     system.codedom 4.7.0 \
+                     system.collections.concurrent 4.3.0 \
+                     system.collections.immutable 6.0.0 \
+                     system.collections 4.3.0 \
+                     system.commandline 2.0.0-beta1.20104.2 \
+                     system.componentmodel.annotations 4.7.0 \
+                     system.composition.attributedmodel 6.0.0 \
+                     system.composition.convention 6.0.0 \
+                     system.composition.hosting 6.0.0 \
+                     system.composition.runtime 6.0.0 \
+                     system.composition.typedparts 6.0.0 \
+                     system.composition 6.0.0 \
+                     system.console 4.3.0 \
+                     system.diagnostics.debug 4.3.0 \
+                     system.diagnostics.diagnosticsource 4.3.0 \
+                     system.diagnostics.eventlog 6.0.0 \
+                     system.diagnostics.tools 4.3.0 \
+                     system.diagnostics.tracing 4.3.0 \
+                     system.globalization.calendars 4.3.0 \
+                     system.globalization.extensions 4.3.0 \
+                     system.globalization 4.3.0 \
+                     system.io.compression.zipfile 4.3.0 \
+                     system.io.compression 4.3.0 \
+                     system.io.filesystem.primitives 4.3.0 \
+                     system.io.filesystem 4.3.0 \
+                     system.io.pipelines 6.0.3 \
+                     system.io 4.3.0 \
+                     system.linq.expressions 4.3.0 \
+                     system.linq 4.3.0 \
+                     system.management 4.7.0 \
+                     system.memory 4.5.3 \
+                     system.memory 4.5.4 \
+                     system.net.http 4.3.0 \
+                     system.net.nameresolution 4.3.0 \
+                     system.net.primitives 4.3.0 \
+                     system.net.primitives 4.3.1 \
+                     system.net.sockets 4.3.0 \
+                     system.objectmodel 4.3.0 \
+                     system.private.uri 4.3.0 \
+                     system.reflection.emit.ilgeneration 4.3.0 \
+                     system.reflection.emit.lightweight 4.3.0 \
+                     system.reflection.emit 4.3.0 \
+                     system.reflection.extensions 4.3.0 \
+                     system.reflection.metadata 6.0.1 \
+                     system.reflection.primitives 4.3.0 \
+                     system.reflection.typeextensions 4.3.0 \
+                     system.reflection 4.3.0 \
+                     system.resources.extensions 5.0.0 \
+                     system.resources.resourcemanager 4.3.0 \
+                     system.runtime.compilerservices.unsafe 4.5.0 \
+                     system.runtime.compilerservices.unsafe 6.0.0 \
+                     system.runtime.extensions 4.3.0 \
+                     system.runtime.extensions 4.3.1 \
+                     system.runtime.handles 4.3.0 \
+                     system.runtime.interopservices.runtimeinformation 4.3.0 \
+                     system.runtime.interopservices 4.3.0 \
+                     system.runtime.numerics 4.3.0 \
+                     system.runtime 4.3.0 \
+                     system.runtime 4.3.1 \
+                     system.security.accesscontrol 4.5.0 \
+                     system.security.accesscontrol 4.7.0 \
+                     system.security.cryptography.algorithms 4.3.0 \
+                     system.security.cryptography.cng 4.3.0 \
+                     system.security.cryptography.csp 4.3.0 \
+                     system.security.cryptography.encoding 4.3.0 \
+                     system.security.cryptography.openssl 4.3.0 \
+                     system.security.cryptography.primitives 4.3.0 \
+                     system.security.cryptography.x509certificates 4.3.0 \
+                     system.security.permissions 4.5.0 \
+                     system.security.principal.windows 4.3.0 \
+                     system.security.principal.windows 4.5.0 \
+                     system.security.principal.windows 4.7.0 \
+                     system.text.encoding.codepages 4.5.0 \
+                     system.text.encoding.codepages 4.7.1 \
+                     system.text.encoding.codepages 6.0.0 \
+                     system.text.encoding.extensions 4.3.0 \
+                     system.text.encoding 4.3.0 \
+                     system.text.regularexpressions 4.3.0 \
+                     system.threading.channels 6.0.0 \
+                     system.threading.tasks.extensions 4.3.0 \
+                     system.threading.tasks 4.3.0 \
+                     system.threading.threadpool 4.3.0 \
+                     system.threading.timer 4.3.0 \
+                     system.threading 4.3.0 \
+                     system.valuetuple 4.5.0 \
+                     system.xml.readerwriter 4.3.0 \
+                     system.xml.xdocument 4.3.0 \
+                     unclassified.netrevisiontask 0.3.0}
+
+master_sites        ${github.master_sites}:source \
+                    https://github.com/gchudov/cuetools.net/archive/${cuetools_commit}.tar.gz?dummy=:cuetools
+distfiles           ${distname}${extract.suffix}:source \
+                    cuetools.net-${cuetools_commit}.tar.gz:cuetools
+set n 0
+foreach {pkg ver} ${nugets} {
+    master_sites-append https://api.nuget.org/v3-flatcontainer/${pkg}/${ver}/:nuget${n}
+    distfiles-append    ${pkg}.${ver}.nupkg:nuget${n}
+    incr n
+}
+extract.only        ${distname}${extract.suffix} \
+                    cuetools.net-${cuetools_commit}.tar.gz
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  edda40afaba88085b27a88fdbf7c3b551b4d24ba \
+                    sha256  e8b8280e187e8e54636d663dcc1a7b54b71c5d0d1a61b5a5e9d56da326812809 \
+                    size    2876563 \
+                    cuetools.net-${cuetools_commit}.tar.gz \
+                    rmd160  c0cbed75b53580e50a9ed7d4196aec37fd580c2d \
+                    sha256  bac0e0ee0bbccd3690f24ac8767c07132d859c5226d32e0d761ee0062248ba59 \
+                    size    5749707 \
+                    castle.core.5.1.1.nupkg \
+                    rmd160  f831688aba8d6fe338aaa4d5dd4b1780aa1c4146 \
+                    sha256  a1591007e38ded2e90dbb3a15eb4cb6b14cbd24581e7c1d968516e8b0e224eb1 \
+                    size    800128 \
+                    claunia.encoding.1.9.1.nupkg \
+                    rmd160  8a44606fb46e5298ac5f613bef4301ca02741476 \
+                    sha256  79f28fa4ee39f1f7a4539e590e785cd874bfcc61096ac6216608f9f4ba3bd395 \
+                    size    143731 \
+                    claunia.rsrcfork.1.1.0.nupkg \
+                    rmd160  f6da099506d9f6c1ff6d3d241814d90ad021ea4f \
+                    sha256  f7fad74b711041325cdbfc29c1c75deaefb23281bc81cfbd2fd3cdde138b4c74 \
+                    size    128823 \
+                    dotnetzip.1.13.8.nupkg \
+                    rmd160  d750aac2cd82fdf1206693089b302d4a36c41288 \
+                    sha256  668b03e673afc17b47198dd341259e14164e0fd294d009aaa1c602bbf942c1d9 \
+                    size    912116 \
+                    humanizer.core.2.14.1.nupkg \
+                    rmd160  76a180a9b8aa1c7966369f79921575e4d9f28dd4 \
+                    sha256  117be88dd74fbbef492a0386f4d4908144df5aad51a4e630eda7710cf28327aa \
+                    size    538179 \
+                    jetbrains.annotations.2021.2.0.nupkg \
+                    rmd160  d7b70ff651fe58af66883c88f49a6f7729cf7a31 \
+                    sha256  36d4e2a30acc420a138904217a2a2c79bfde1862c7faa47f3570c502c5ab3b4f \
+                    size    127455 \
+                    microsoft.bcl.asyncinterfaces.6.0.0.nupkg \
+                    rmd160  f0bdfc1c60741bfcd7a762d4d8295358949bf8af \
+                    sha256  e3df87fe2170a7e01f0880af59caa8f6eb380b3c40a4f282dfb43912aaf0f895 \
+                    size    76354 \
+                    microsoft.codeanalysis.analyzers.3.3.3.nupkg \
+                    rmd160  d3c23b74293ab6e777811eb02a30b6bc8854d4d6 \
+                    sha256  a64662820c0bc3c93e095497293cec546b13f8ae3d2f15d44b7547e4f365a426 \
+                    size    1111022 \
+                    microsoft.codeanalysis.common.4.5.0.nupkg \
+                    rmd160  451bb6d1e6feed260d27febaa1332600703fa95a \
+                    sha256  aa8d6854d4c1f4920c10fa22219fb4daabc5fcef0fb2143fe604e3b18f625f42 \
+                    size    4738098 \
+                    microsoft.codeanalysis.csharp.workspaces.4.5.0.nupkg \
+                    rmd160  ef1e18a0c9d47861a04c609227764f8ea700a5c2 \
+                    sha256  2a6cadd577dcb34ad2647bcdf4f1fde02280a28a8c4bd69b65063b12912a6f6a \
+                    size    1337444 \
+                    microsoft.codeanalysis.csharp.4.5.0.nupkg \
+                    rmd160  587e1f5236b97c689beb41a07c0abcff56e4059d \
+                    sha256  e5d6534bd3d8b58f37bf255ae5b74d1b75ca57912372799d75f52a5a6204dbd0 \
+                    size    10874098 \
+                    microsoft.codeanalysis.workspaces.common.4.5.0.nupkg \
+                    rmd160  b7300554bd870d7bd93c8ed4f2b1c3d026620434 \
+                    sha256  58cec05c96076a068fc76c1a8f6137da01b4a97aba2b1e19862abb626dd65cf2 \
+                    size    4948883 \
+                    microsoft.csharp.4.4.1.nupkg \
+                    rmd160  a40583a2e7e7046cc29f0323c92b747fc35e536c \
+                    sha256  eff82c407580b855ab715a5585aac049334bf8cbe5e86c3e000c38d64d0ccd7c \
+                    size    654902 \
+                    microsoft.data.sqlite.core.8.0.19.nupkg \
+                    rmd160  d3a367ac5008c24ba261126552c87e11c1fe5e64 \
+                    sha256  6d1460a79f6c8e92286d31b15ffbbf2f89c83fcc89b2364d65c704c14cffaadf \
+                    size    297566 \
+                    microsoft.entityframeworkcore.abstractions.8.0.19.nupkg \
+                    rmd160  1051160ad32c06cfb903370256c0b9b14e218913 \
+                    sha256  afa3185ce473c01d8e392e12c15ac448df7015f57b91b671c613c179195f6fe1 \
+                    size    58502 \
+                    microsoft.entityframeworkcore.analyzers.8.0.19.nupkg \
+                    rmd160  2323470578483cc4360d552574527e1ae9b86c27 \
+                    sha256  98505d6ed14855c449887afadc133fd717a49fc366627b14e69ef63318dbdebb \
+                    size    55883 \
+                    microsoft.entityframeworkcore.design.8.0.19.nupkg \
+                    rmd160  a549331f47fcfc514a860f1c747ef1f756147d35 \
+                    sha256  0a866b06085ff6e64cee76ed25c16b72d1d84aadc99cacd315705451730c6b5e \
+                    size    251516 \
+                    microsoft.entityframeworkcore.proxies.8.0.19.nupkg \
+                    rmd160  f7e741afc4f02788c02981cf7e935e68300ab27b \
+                    sha256  cedc5c9557dbf89f96aa224e38217ce1877d2df62c98e81cb97cc196814024ce \
+                    size    88267 \
+                    microsoft.entityframeworkcore.relational.design.1.1.6.nupkg \
+                    rmd160  4e529c4a640202e9bda3ae1a49977a2b63af7157 \
+                    sha256  90da9a3caaf5f72d4f010e02f89514bad7dcd8223f08ad0521b55c490ab8c3e0 \
+                    size    95077 \
+                    microsoft.entityframeworkcore.relational.1.1.6.nupkg \
+                    rmd160  0d0c9a5efccc12fb8f818bd0f68f7c7c942e0838 \
+                    sha256  7b4d8b49cd459c74c0dae7afbbce58fd344fc86afa64c2af4fcee9910e0ab6ad \
+                    size    508393 \
+                    microsoft.entityframeworkcore.relational.8.0.19.nupkg \
+                    rmd160  20c0e9f668d2d8ec078567d64a7d67986c4d3f61 \
+                    sha256  8ecb153d4b7a2aafad18bfdc49f23b4922ce6fc1b798fb5321090ce7358e4a8a \
+                    size    947107 \
+                    microsoft.entityframeworkcore.sqlite.core.8.0.19.nupkg \
+                    rmd160  46f3d3f26b049d4bca3556b0ce3d353f6b84e924 \
+                    sha256  8333f4ba170532bc32a5cbdf1d30b57f01cafe9c3724bb6c47160f6d1dadc3ed \
+                    size    160992 \
+                    microsoft.entityframeworkcore.sqlite.design.1.1.6.nupkg \
+                    rmd160  144e3c1bb4ed515b913f40a7c87fa3f290623921 \
+                    sha256  378b19011e54b6742b29c34d9fa7fae8ed6d4293a0e5f57f9a7d92ccfdd02d80 \
+                    size    70009 \
+                    microsoft.entityframeworkcore.sqlite.1.1.6.nupkg \
+                    rmd160  eee8aaa35a2216d2e4dbb9bacc2f298c4e576f13 \
+                    sha256  e1c6778478de3eebc40d8fafcc2eef1518b49ede4ad42d3326b9d93577f9ecdc \
+                    size    91183 \
+                    microsoft.entityframeworkcore.sqlite.8.0.19.nupkg \
+                    rmd160  e3e4bc5b85d7ef555f9ab193f49a877ca4c5fcac \
+                    sha256  a393c9869632e884a80822dabe50d28cc1aae5a0bafa8d8dd4e0d61aabb6a561 \
+                    size    34606 \
+                    microsoft.entityframeworkcore.8.0.19.nupkg \
+                    rmd160  064dfb5ceaff18dd6f841bf39135ae098d09f2bf \
+                    sha256  564f4f31642da61f282b452ad7918344310d0302a1853e3b734ff536a3e4e082 \
+                    size    1276027 \
+                    microsoft.extensions.caching.abstractions.8.0.0.nupkg \
+                    rmd160  14322ea32df67d61d102ae9ccf2b1d9ebc3572cd \
+                    sha256  c46a4aaf2c10bd4d569bf5a895823180760415f824346789f8619ce434f7a612 \
+                    size    160393 \
+                    microsoft.extensions.caching.memory.8.0.1.nupkg \
+                    rmd160  72555c98b7d5f99a228c1aec503e7bf1b3977bd2 \
+                    sha256  e50d2fcc7a3766f1ace273c173f5e5045e3003060ef29c6ae8419d6238d7669b \
+                    size    197330 \
+                    microsoft.extensions.configuration.abstractions.8.0.0.nupkg \
+                    rmd160  0431b815372e86eab815fc7b4884876edffda71a \
+                    sha256  e1e0690e47fb309a334d99cec10bf071f81129019c3577b42bf905fa1e5197ca \
+                    size    149230 \
+                    microsoft.extensions.dependencyinjection.abstractions.8.0.0.nupkg \
+                    rmd160  71c25afe955f6fd9924d5a2c0ec9d316abd82337 \
+                    sha256  ef92b31065a36d110b7332690a226e6fe96d35430c6f3e40ff529053ee5d80ff \
+                    size    276886 \
+                    microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg \
+                    rmd160  64eaa0f9de7a87f8a1250b37c801bbb3228f17a6 \
+                    sha256  51f2df1100245f10da54f0bb7e813f277155117777d4fbbab902214e27372606 \
+                    size    278862 \
+                    microsoft.extensions.dependencyinjection.8.0.1.nupkg \
+                    rmd160  76ce6364909d98bc1986dbcbf3455a541224ca4d \
+                    sha256  3bd8348d64be8df1a84f7caa2b06582462fe8c64887926f09afa262830b78535 \
+                    size    344439 \
+                    microsoft.extensions.dependencymodel.8.0.2.nupkg \
+                    rmd160  4dd44a9ee1e7361edb348c1188a80f1683eece10 \
+                    sha256  3f2b8efccc8247d26d62aa40d65fe75c687e58b282ab7e10b805cdf6a3736bd4 \
+                    size    262269 \
+                    microsoft.extensions.logging.abstractions.8.0.2.nupkg \
+                    rmd160  e495df6ab9e6ad01133a7b0be3ea351f5f6569b0 \
+                    sha256  707a5ef17d818186b90f3ba565fab6e2b83c3b62b92e6ab63a22e1a320158097 \
+                    size    801164 \
+                    microsoft.extensions.logging.8.0.1.nupkg \
+                    rmd160  7c9bc5b23802decb08e74ba0c3235bf79250e2f5 \
+                    sha256  be47d5c38b50120f3a5e0d7cbfa40ed106f862ccf4363c79eddd5770dba3e885 \
+                    size    233885 \
+                    microsoft.extensions.options.8.0.2.nupkg \
+                    rmd160  3405ccc2fc2f451f97aa715f9588bd4162429102 \
+                    sha256  02372575d75d76d37ff5a1fda60ec2944672716b451cb8bd20f7b518684d432b \
+                    size    494417 \
+                    microsoft.extensions.primitives.8.0.0.nupkg \
+                    rmd160  4a3965e97490569d1f9dc988d809596fdb0eccb1 \
+                    sha256  154f2a8f70d1f1b0dd73573e59e199c7f3c265eaaa9ddc1e64cf5ea5ca578d2a \
+                    size    209772 \
+                    microsoft.netcore.platforms.1.1.0.nupkg \
+                    rmd160  a333e6098805f91d5cdbcc08d83b7d50aff3010d \
+                    sha256  15e338d24b5c39b4099389cc612841eb51ff13c07bb4829f97d39b27420e7023 \
+                    size    17960 \
+                    microsoft.netcore.platforms.1.1.1.nupkg \
+                    rmd160  6b455e71a726fe3b11d5c54acf24aa46c180ef79 \
+                    sha256  f212e250abf2fd88ab096945c3375e8c3d836f70da5e11f14fb192671ff39c98 \
+                    size    31072 \
+                    microsoft.netcore.platforms.2.0.0.nupkg \
+                    rmd160  2e41e54e13301dfdb3485282d7ca8061baea083a \
+                    sha256  204bc193ac145d27720a7923ead1da84e26fdbdd2d5554fcb727a661c47462ba \
+                    size    19181 \
+                    microsoft.netcore.platforms.3.1.0.nupkg \
+                    rmd160  812b0ed6edab08f3f7d906efa3ddd0a3047ae615 \
+                    sha256  727ca0762b6c11a53ce9b9d8b48b6134cca6007a9a4ffb1ff468f2921cea81bd \
+                    size    29544 \
+                    microsoft.netcore.platforms.3.1.1.nupkg \
+                    rmd160  896d92b7f255403d9d7fb5696aa12962b073edd8 \
+                    sha256  07257b684163191e0be13b9d83829a27dea59f3afb4613b1cd6184d29e571516 \
+                    size    31034 \
+                    microsoft.netcore.targets.1.1.0.nupkg \
+                    rmd160  aa3cb4c1b89fda7386779341e5a53a002a3ba42f \
+                    sha256  d00a90da0312f22365624ac3f81c6d220edc5cc9ebf71647b4a02e3786e37da4 \
+                    size    18162 \
+                    microsoft.netcore.targets.1.1.3.nupkg \
+                    rmd160  2648be84dabd11224bc4e7ccc33a985d706c6c9e \
+                    sha256  58bb1fd4db947d15b2afb0bb465f638ae6bd8f18a69d5bf3cba9e4d83d9b5517 \
+                    size    31152 \
+                    microsoft.win32.primitives.4.3.0.nupkg \
+                    rmd160  a7b2d1185b79ab2dcca513740fbeb251a506b1f7 \
+                    sha256  98134398f5cd4d6e785cb9cf014c0146f90839114ceff8f40f42364b240f0c48 \
+                    size    63333 \
+                    microsoft.win32.registry.4.7.0.nupkg \
+                    rmd160  dcee8b3b7a062ea48b755ef9b95743b63b937208 \
+                    sha256  fa3582c11a94fc9fe32dd40a0c59bddd67c80eb0cc5cc27df3851ebda40ca22f \
+                    size    378359 \
+                    mono.texttemplating.2.2.1.nupkg \
+                    rmd160  a4f99bb9a6b3f4c0b9d63bdfcb39648a951bb505 \
+                    sha256  e1362c7dcf2aef83fc16e0f090858f3be5586349a1e07b3864bf2fd2531a06c6 \
+                    size    108836 \
+                    netstandard.library.1.6.1.nupkg \
+                    rmd160  07b34f7013982c479d2a0636bd227b591ca3fe0f \
+                    sha256  88d6a7d62c7b46d9dc1960bd023019dac93bd03a313ac9843a0435d1f5e6e0fc \
+                    size    17360 \
+                    newtonsoft.json.13.0.2.nupkg \
+                    rmd160  96753f2c4a7dcf04ae142a9f1ee82fdbeae61541 \
+                    sha256  112ca3b7f47bcbd743befcf949fb68ce4f9eff73ad9f7f1b39c2c61a1ebd3add \
+                    size    2441714 \
+                    plist-cil.2.2.0.nupkg \
+                    rmd160  c86093f1904961054e41c9f57eaed896a1b9f259 \
+                    sha256  196aebc5da4ad90b2289c74b2a609f1095671cc72cfec7d2d42359d08ce36b9f \
+                    size    233692 \
+                    runtime.any.system.collections.4.3.0.nupkg \
+                    rmd160  d8dbdad560d6197cc81caba26768738beb0fc940 \
+                    sha256  e0f199ab25a167afc709317629d743b1b9934e3c6cda85bbf587e46deac3652f \
+                    size    107990 \
+                    runtime.any.system.diagnostics.tools.4.3.0.nupkg \
+                    rmd160  0659c3124dc62242bacc6401ca632b30c04c06a9 \
+                    sha256  f322ca16ddb04319047fb7cd7f307e70f5028d89f6a9ba8d810d7e11e63687f2 \
+                    size    43707 \
+                    runtime.any.system.diagnostics.tracing.4.3.0.nupkg \
+                    rmd160  eed8af085a2cfdf6117a91dff6307b58931ffef9 \
+                    sha256  76c9932c6bedf07a9190358ff222955c9092f9a900cc43465ca3d5d7c5b64602 \
+                    size    49844 \
+                    runtime.any.system.globalization.calendars.4.3.0.nupkg \
+                    rmd160  3dc382f957713df66bdbd59a786330adbe4ded73 \
+                    sha256  018877f6d81725516ef1a2e2f58ff8acaf3258c6b36b84b879ac637dcb8410be \
+                    size    43456 \
+                    runtime.any.system.globalization.4.3.0.nupkg \
+                    rmd160  6fc0bd89353e838ae6d655b2011e9df76d845b2c \
+                    sha256  3da8884d3148d857cfca54c493b0f0cdf29e880fe0fdaa28494d690dc77058b5 \
+                    size    43718 \
+                    runtime.any.system.io.4.3.0.nupkg \
+                    rmd160  36e540c8741449cb5c167b27d03f365205301314 \
+                    sha256  bde8fbc92461caf337a5887f21331d0b6e62bd277458b64068841b623ffa1d51 \
+                    size    54553 \
+                    runtime.any.system.reflection.extensions.4.3.0.nupkg \
+                    rmd160  d349f82c21348e3f1094d710d7221a451cd5af8f \
+                    sha256  63602784e709c09558bfb469e89cfa99ad1fa484c5a895bef2bb30d74e8ad97f \
+                    size    44123 \
+                    runtime.any.system.reflection.primitives.4.3.0.nupkg \
+                    rmd160  95d28512aab97a2025dc52a22a306d72cd616286 \
+                    sha256  2e43d7b620d033705c7589009b9b9234e8b3dee178278e6aa719f96818aa3574 \
+                    size    43106 \
+                    runtime.any.system.reflection.4.3.0.nupkg \
+                    rmd160  d9aa3aa2917577114789de14ea3ccd85ea48c6d3 \
+                    sha256  9ece9ffbe95203e6e2d715e0996d4991615bd8d68c0fec3e60d4df32fc808909 \
+                    size    43499 \
+                    runtime.any.system.resources.resourcemanager.4.3.0.nupkg \
+                    rmd160  ca5e391d030459a6c7a060e285d6cd747712fca9 \
+                    sha256  f44be7999b252e02cb849d34a3931668fb894256d415c505f22b4640d564710e \
+                    size    42939 \
+                    runtime.any.system.runtime.handles.4.3.0.nupkg \
+                    rmd160  17a1dba91a0be89f420eba0cca678ef7f5511318 \
+                    sha256  3d04400b09d252ec6057248ed7ce342afa820bd17c888f624f3c4d5b445c052e \
+                    size    30945 \
+                    runtime.any.system.runtime.interopservices.4.3.0.nupkg \
+                    rmd160  2149eecda48bdfd942f85096367c9e1dca8bed04 \
+                    sha256  29ac393e72d8222a966eca05dd5289872ee9929a06b14c27e190c22ac71b6f30 \
+                    size    71496 \
+                    runtime.any.system.runtime.4.3.0.nupkg \
+                    rmd160  4d0d556f0a4a79f35d32be69718e2bca38c2cf2f \
+                    sha256  ab084d5c1689d43b4392e45a7201f09d998e675bbdabb37c8f471638b60e10b3 \
+                    size    55302 \
+                    runtime.any.system.text.encoding.extensions.4.3.0.nupkg \
+                    rmd160  a23f2a0dfb04477d592be3289d6ebd6f09987794 \
+                    sha256  e8c623d1198b878115a8cb4efcc46a062d073a7e621b8c7d2629a008227e1053 \
+                    size    43296 \
+                    runtime.any.system.text.encoding.4.3.0.nupkg \
+                    rmd160  41245afac42108ade63ab63b751eaa9dedfab050 \
+                    sha256  435f01f6adba324599c7af1ec547d04f7d3ed0f1a6a4594381a1744e7688182b \
+                    size    43396 \
+                    runtime.any.system.threading.tasks.4.3.0.nupkg \
+                    rmd160  3232d59d143c480d36b69022c79c3d3d3df1a72e \
+                    sha256  6a074e334357ba97c76ca010cd04fc5e06c8f41f2154487e6bfdafa9e1dcb60e \
+                    size    47940 \
+                    runtime.any.system.threading.timer.4.3.0.nupkg \
+                    rmd160  1b4fa62c29e07157a82be14c4f6346116eafe184 \
+                    sha256  0601f15c221b89c559b6980c8a64978b18450b757ea79383a9e9630e33bc842b \
+                    size    43098 \
+                    runtime.debian.8-x64.runtime.native.system.security.cryptography.openssl.4.3.0.nupkg \
+                    rmd160  55294ca7a36863f1ebc1185c15f7e92fb58e1236 \
+                    sha256  2d750f2d7dc3271b14d4f7775308ced4f3bd34cd9e94d1035debb632efef369b \
+                    size    44390 \
+                    runtime.fedora.23-x64.runtime.native.system.security.cryptography.openssl.4.3.0.nupkg \
+                    rmd160  db3c3bd7f57ea763091adbdf8ede4f2921c5e71c \
+                    sha256  a9e4aa69423cd3e96ac3930ae2f32998ed0265aaab99892dc29e8bfaf4006f42 \
+                    size    42827 \
+                    runtime.fedora.24-x64.runtime.native.system.security.cryptography.openssl.4.3.0.nupkg \
+                    rmd160  79565afb06d530274de38fb6a8a9be4d4b3e087a \
+                    sha256  4ab1ea4fdc2b081b3120b5ad68980629de8e766c66f3f321eca8740949195730 \
+                    size    42833 \
+                    runtime.native.system.io.compression.4.3.0.nupkg \
+                    rmd160  348fbffb516a108c9c4e36af5427a6973f6a628b \
+                    sha256  0d69d7b38be52a853a5b1c6f080ad326ea55eac5f78816d987c49ba9f1da71ef \
+                    size    16918 \
+                    runtime.native.system.net.http.4.3.0.nupkg \
+                    rmd160  6b15df9999b05af94c90bc3c5c1886db8b451939 \
+                    sha256  739e7a3f285e470a588707818d27c8c04c991e701407c8d68a8c8a11ca7fd9d8 \
+                    size    16894 \
+                    runtime.native.system.security.cryptography.apple.4.3.0.nupkg \
+                    rmd160  3b1b1c60e34b50ca6f27852f57ae3953c93a5bb1 \
+                    sha256  d88841bf48baa5370ecabf05148c9f3c469a087526259f036302d4c09fb9c1ac \
+                    size    16967 \
+                    runtime.native.system.security.cryptography.openssl.4.3.0.nupkg \
+                    rmd160  20d721d5e6334f676cff65f687e75fb05a622e6c \
+                    sha256  272d352a1b5c0a5db08cca59587f97ddf8477159fe4b296558563ccd6973ffa2 \
+                    size    17048 \
+                    runtime.native.system.4.3.0.nupkg \
+                    rmd160  c34feeb41149f892c9012156570a05275fc3adb0 \
+                    sha256  64165aa1d9e3bcb5c04d6a575da90581ccba3fe82386c8455e6825acbe710f96 \
+                    size    16854 \
+                    runtime.opensuse.13.2-x64.runtime.native.system.security.cryptography.openssl.4.3.0.nupkg \
+                    rmd160  bbc448a65bc2f1037bf54e645920692370d4a4b4 \
+                    sha256  c32bf4d20765a9ff1c93111d57b13e425f61248a0f726604bb27966f93b3de63 \
+                    size    44200 \
+                    runtime.opensuse.42.1-x64.runtime.native.system.security.cryptography.openssl.4.3.0.nupkg \
+                    rmd160  b106b807a9e761aaa7e549c18dff6fb820123875 \
+                    sha256  ce2f9be2c085ac0f500624860c3ef13d5dbbaf78871a557df60a725548d199ce \
+                    size    44118 \
+                    runtime.osx.10.10-x64.runtime.native.system.security.cryptography.apple.4.3.0.nupkg \
+                    rmd160  8b5c98be13224c6df8558d3829805f18801e3d5f \
+                    sha256  b1eae477803b17a79c88f88f26d532272c73740b6ea4471621943d9e9b44cc83 \
+                    size    19581 \
+                    runtime.osx.10.10-x64.runtime.native.system.security.cryptography.openssl.4.3.0.nupkg \
+                    rmd160  27c7e99f2a2fe1e2f5b69caf51a3131affb771c6 \
+                    sha256  8326d053a98f81a595deb046d9d6c7ead4f7b41abc9a0cdedcf44e76cb969d7d \
+                    size    37682 \
+                    runtime.rhel.7-x64.runtime.native.system.security.cryptography.openssl.4.3.0.nupkg \
+                    rmd160  168338bceec6dc9e6332377e032a0a8d8b5bfa70 \
+                    sha256  56c3fbd8656f7969c652f4bfbe33902efd54f341f62bc9d9e1f0c0988eb51e6e \
+                    size    42668 \
+                    runtime.ubuntu.14.04-x64.runtime.native.system.security.cryptography.openssl.4.3.0.nupkg \
+                    rmd160  28961c98288328e69706a217a4f98eda4c07a151 \
+                    sha256  e322866bf22b3422ae437cda0f320b74d3c3df66cd772eb1af981d2628321798 \
+                    size    43118 \
+                    runtime.ubuntu.16.04-x64.runtime.native.system.security.cryptography.openssl.4.3.0.nupkg \
+                    rmd160  20cb9bb56cafd7404566cf888949ec09bcfacca7 \
+                    sha256  1e674986146c895a0e382714bc0c1d8e93118b2b92c1d72012fda3f61c62f997 \
+                    size    42901 \
+                    runtime.ubuntu.16.10-x64.runtime.native.system.security.cryptography.openssl.4.3.0.nupkg \
+                    rmd160  8a13540382ce3b2be3c4e28b91e970983adf5edd \
+                    sha256  a551542ae3cf231d1e7502a3cd1a27df32aaf338731c4ce4a3f95cd3557f8ddc \
+                    size    42939 \
+                    runtime.unix.microsoft.win32.primitives.4.3.0.nupkg \
+                    rmd160  54c8bac44d82d8c0c0b781e27a8e4e0749b80445 \
+                    sha256  2d96f6de5457cebdbab514b9680d31c81d3c27189b94f0e803b1c1be7e9ac178 \
+                    size    31929 \
+                    runtime.unix.system.console.4.3.0.nupkg \
+                    rmd160  bbeb7bbb30d5844ff3c7c267d311c493f245c71c \
+                    sha256  00791d292853447b6da9f3239a2fa53e94ee0ab339bddfd6472e8a6ed89ed7dd \
+                    size    62174 \
+                    runtime.unix.system.console.4.3.1.nupkg \
+                    rmd160  9c19e7f9e23b8cb11aa8402338663ff6a6cda59e \
+                    sha256  771ca7ff53f1e0528b67640c52b905a56eb5f58d6584f7938862d660ce886e96 \
+                    size    62430 \
+                    runtime.unix.system.diagnostics.debug.4.3.0.nupkg \
+                    rmd160  5a5ef5abf45c939a9e07fda1e4d3ba8c4768515d \
+                    sha256  45ea1acec71f6c61fe47ab3a8e4839b0810758d12f8c4a07b48b0c6e973bfad2 \
+                    size    38808 \
+                    runtime.unix.system.io.filesystem.4.3.0.nupkg \
+                    rmd160  36d06daccb92954b1424ecb0bb15677dc6999e92 \
+                    sha256  3dfe26465e980cadb1d8a321d16772360bf455435d48a5432e51eaa3379ccb92 \
+                    size    62460 \
+                    runtime.unix.system.net.primitives.4.3.0.nupkg \
+                    rmd160  65c148bf735a974f3ed94979384e9d33d2fba0cd \
+                    sha256  a4727e23a8b5e8c57a9bbeee8530ba18f63a8d6191784dd248fddf541e7db62d \
+                    size    125060 \
+                    runtime.unix.system.net.sockets.4.3.0.nupkg \
+                    rmd160  6bccfae22df62d0ec5adc80620e8ec81ca166c9b \
+                    sha256  22f80e780d89b818ca979c805468cf60c3c3cecf6985bdca00db3de47f6fd70e \
+                    size    105673 \
+                    runtime.unix.system.private.uri.4.3.0.nupkg \
+                    rmd160  f83e2aa3c32f7b15aa47fb4342a30b09c2d28333 \
+                    sha256  739b575a113f7d86c9565f6b5ecd2e1e1de94ec838e180f5749bf2380d16a0cb \
+                    size    75969 \
+                    runtime.unix.system.runtime.extensions.4.3.0.nupkg \
+                    rmd160  ff4f16e52fe117fa32febcaaed4c0eb6f023ea30 \
+                    sha256  97c4bd82de9d937a981ba1d8a271ed76562d04ac8f6f6f6e43a3438e6aeddd5e \
+                    size    54075 \
+                    sharpcompress.0.29.0.nupkg \
+                    rmd160  0c3c5f50a742ce09134ad5bb9a577ecc16042b14 \
+                    sha256  1f9d3ca3a50b0c0eb53b8a8e2a333feb5d88909db1ed43616cdd654d1c455869 \
+                    size    917938 \
+                    sqlitepclraw.bundle_e_sqlite3.2.1.6.nupkg \
+                    rmd160  0553e95fc341cdf88aa98fb5a7515f5009417249 \
+                    sha256  7590ff6d9b185e33aee3a647e58ff0821d2e8473aa2310be4bed1e70a86bef5f \
+                    size    37656 \
+                    sqlitepclraw.core.2.1.6.nupkg \
+                    rmd160  460a47810fce84ef0051bd8bbc83a0f5a6ec273b \
+                    sha256  4715a39b9d8f766315f7c7600f2d010a917df3cf81b2c45952000b2efed31ff1 \
+                    size    34519 \
+                    sqlitepclraw.lib.e_sqlite3.2.1.6.nupkg \
+                    rmd160  09d48aa220e47013b2154c479f3306c98601b979 \
+                    sha256  b87b7977e48552449de960fb4e0d09ddef1e568c72fc533fb783c091cf4f253d \
+                    size    16588105 \
+                    sqlitepclraw.provider.e_sqlite3.2.1.6.nupkg \
+                    rmd160  81d988b9b645592badc2cb1baf418fb6bc708623 \
+                    sha256  cc773f619b1def6797948f1b6b5b6fe7c1d9594222ca325ac6ad8208fd6141ef \
+                    size    58749 \
+                    system.appcontext.4.3.0.nupkg \
+                    rmd160  2a430b90fbf07725abe58c1dc4dfe816f4a5a4fa \
+                    sha256  ca0f792cd40ec05940d6d5b15dd42457226a4f8027a0373e0029ab36fcc68998 \
+                    size    147030 \
+                    system.buffers.4.3.0.nupkg \
+                    rmd160  9214198874ae24e2c3c118dc94d832bea3df4cd1 \
+                    sha256  5ea6566f829dd38f7ad21e14f6c7a2be32ac78603f60422976995f1d81d0f639 \
+                    size    35171 \
+                    system.codedom.4.4.0.nupkg \
+                    rmd160  8efb80ba318e923899762c8c8f6169f69f46c703 \
+                    sha256  2f5c72b2927ca4324d54f60a97e14c19fe19c26d2d96ab40c9008d5baa53ebfd \
+                    size    213263 \
+                    system.codedom.4.7.0.nupkg \
+                    rmd160  cdd4be56be349907205b325d59fb0bb99d3a1af5 \
+                    sha256  e253b8090cb2aafc121bf12d36c45342c6f0ca2639a6bdb6e640105ef94390d1 \
+                    size    271754 \
+                    system.collections.concurrent.4.3.0.nupkg \
+                    rmd160  3e80bebff019cab5e4f227ab6a97fd3c6499cdeb \
+                    sha256  28c6390df2670de22c6b5dc3a6abf237c36445e644300167966360955a052172 \
+                    size    502676 \
+                    system.collections.immutable.6.0.0.nupkg \
+                    rmd160  c121e58bf9c44342ac2a897e19d145a8a7af7c84 \
+                    sha256  0ca11ba45a9708811faa9f69ddecea69d9f96ff4b5613937dbf1102beb4449cb \
+                    size    393026 \
+                    system.collections.4.3.0.nupkg \
+                    rmd160  d1d036177d9dd5f8edacf458d9eaf4e702119e41 \
+                    sha256  69f63b554b43eb0ff9998aab71ef2442bbc321f4b61970c834387bdc88f124a7 \
+                    size    810001 \
+                    system.commandline.2.0.0-beta1.20104.2.nupkg \
+                    rmd160  6d71f2c9cbec38c448c07cfe38a8f5da4fc782c8 \
+                    sha256  e69b0ef3b8d336464a034374aff8c240a39223f03b09607d58c9326070d5d3da \
+                    size    135186 \
+                    system.componentmodel.annotations.4.7.0.nupkg \
+                    rmd160  b3f3c40e465cbda9c9fb634a615fa4fb1d5135a5 \
+                    sha256  3f11bd96f7f6bff20022cecb84ee14afe1295ff2f99d86c4b340f6d60ca9a11b \
+                    size    758451 \
+                    system.composition.attributedmodel.6.0.0.nupkg \
+                    rmd160  49d49eb26ae2196212bc4e5b08079dbd9288d96a \
+                    sha256  d370d1f1e7041d229f833c2e4eec6db115b419beda42d0d2e0b0180a165d19d7 \
+                    size    74280 \
+                    system.composition.convention.6.0.0.nupkg \
+                    rmd160  1f0e9ca4f5b407fbe6355d9c7c40265386056cd8 \
+                    sha256  6b70d94bc093da457c755a46c472a83f9c0754ab13fa488f262c5c92961f750a \
+                    size    118447 \
+                    system.composition.hosting.6.0.0.nupkg \
+                    rmd160  d88cb4bc4bf36a171d7fefcaf3f573b4079c1e04 \
+                    sha256  7e9a21e9604d99a1c41eccf094147f4cd8ddf399707ac7cced991086a62d2f2e \
+                    size    131638 \
+                    system.composition.runtime.6.0.0.nupkg \
+                    rmd160  c94eefc00281f28e436c1d79347c62397c4a76a0 \
+                    sha256  9c666f836c588616b30233a3856aa5b41b9efa144e28fd083a21463fcc8c056f \
+                    size    84119 \
+                    system.composition.typedparts.6.0.0.nupkg \
+                    rmd160  46601b2fcfc761fed24d6e61bd8f1975fce9257e \
+                    sha256  e2e0044df98bd42bc68c76a3cd6a30b049898132a7b850bcbbd95b60fcc03779 \
+                    size    131026 \
+                    system.composition.6.0.0.nupkg \
+                    rmd160  9d7de0eecd0af0342775322bbcb8b4128e53d55c \
+                    sha256  1f94e79f13b08a123457246eca46ce5ae28548258d37e314118ca5a1adf6f0dc \
+                    size    36690 \
+                    system.console.4.3.0.nupkg \
+                    rmd160  c1d7145c937b8f9a37bed221f5aa7935e3bbe3cc \
+                    sha256  5e1dcf3c166bd290db0da2bc0041db746cfb78f2ba622d59c91588d4933a99ba \
+                    size    102397 \
+                    system.diagnostics.debug.4.3.0.nupkg \
+                    rmd160  c800d221629c6daa7d4e71799a440f4ae72efa94 \
+                    sha256  7e403bf528cf6d27a211cadb6d4b1bef4bbd07bc2a6ec74cf6cd4b9e82a3d203 \
+                    size    149774 \
+                    system.diagnostics.diagnosticsource.4.3.0.nupkg \
+                    rmd160  42428fed42c7e9987854e3456a958a8ad7e12335 \
+                    sha256  3852516f4ca07a9d19df20c12f002033f4e47ece09083b6c361c031fd71dd57c \
+                    size    120125 \
+                    system.diagnostics.eventlog.6.0.0.nupkg \
+                    rmd160  24fab01d8de908bb5885cec921213fe121397355 \
+                    sha256  cd45c842d00529b89430a0ab5f33b898e4c3e44529859ce084160a5e9ae8c123 \
+                    size    296510 \
+                    system.diagnostics.tools.4.3.0.nupkg \
+                    rmd160  4011f241e492ba3c5f6884e1c43e26db16b1ae98 \
+                    sha256  8153afd522ba0297b415084256534e77d72f40a06f331457f4ad093d58bcc346 \
+                    size    67227 \
+                    system.diagnostics.tracing.4.3.0.nupkg \
+                    rmd160  90d8a55023f040b072fdab365df370483f3150d9 \
+                    sha256  8421136691c719584f62f6f80b47e1e33b3ef33bf818fa22c5a8242d98e96bd4 \
+                    size    581864 \
+                    system.globalization.calendars.4.3.0.nupkg \
+                    rmd160  cac9bdd66393964bb49b62b0a8e9bc4bd2759dbe \
+                    sha256  b8d383d043951609d2d9f30abcc884b48f5a3b0d34f8f7f2fc7faab9c01094f7 \
+                    size    177689 \
+                    system.globalization.extensions.4.3.0.nupkg \
+                    rmd160  e845fc3a7b0b96c02ebf63a5ada23ba6c2596287 \
+                    sha256  9a6256036ed3d06455b853fdfec8fee13ad1e06256af33489363c3adbafb4509 \
+                    size    142949 \
+                    system.globalization.4.3.0.nupkg \
+                    rmd160  259dfb092f80645ae4d0444bd9acdcbe50704869 \
+                    sha256  71a2f4a51985484b1aa1e65e58de414d0b46ac0b5a40fc058bc60e64f646e6b2 \
+                    size    589136 \
+                    system.io.compression.zipfile.4.3.0.nupkg \
+                    rmd160  625862e751f61d552b597882e1400a4b5eefb974 \
+                    sha256  59097e2605acf8669131e89a8531546eb8655c81daa737294c55db46f02dbefb \
+                    size    113746 \
+                    system.io.compression.4.3.0.nupkg \
+                    rmd160  adb1ca52be7b3da4cba93c76ca7dc973335588b0 \
+                    sha256  7f93eb4254208f95e3d999c7c575bc5e23a2bda06f7ea0daa3d49be805629f20 \
+                    size    485197 \
+                    system.io.filesystem.primitives.4.3.0.nupkg \
+                    rmd160  56cbcdf81b70a722912ac182e23848c7efcbab6f \
+                    sha256  2cc9df83c5706afb3d70c9eaf67347f085ad02d49f934fc5cb8b3846df6bd648 \
+                    size    94996 \
+                    system.io.filesystem.4.3.0.nupkg \
+                    rmd160  39de3dacefcbae21f7a110e5ecc0a25f421c6331 \
+                    sha256  bcd2189ef95acae563d167d17d82a90eb843a6d961a75a4df026269557764d7c \
+                    size    274316 \
+                    system.io.pipelines.6.0.3.nupkg \
+                    rmd160  352c06d176285ebb280a39d79f8254a51715e49f \
+                    sha256  bfe14e9a34512a50ed0d6ebe4df9b23228a48b4d746065536b41305eef57edc9 \
+                    size    226212 \
+                    system.io.4.3.0.nupkg \
+                    rmd160  697dc9950e1fceef74d9381a385cb1a7e535b354 \
+                    sha256  aeeca74077a414fe703eb0e257284d891217799fc8f4da632b9a54f873c38916 \
+                    size    703652 \
+                    system.linq.expressions.4.3.0.nupkg \
+                    rmd160  87de810f95577c273b7f8594ebf8bd3eee72d070 \
+                    sha256  fb7a6f85963bae2a7c1c26df7542f38e50bd14f645a58a10c6191cb859b6c24f \
+                    size    1928029 \
+                    system.linq.4.3.0.nupkg \
+                    rmd160  6b12f22bab5a3ac9ff7bb37f2c12a20f6ffcc405 \
+                    sha256  479ba248bde5e9add7ad74922fa8f3faafcf732550cc4001ca2b9764d4aa0ff0 \
+                    size    512550 \
+                    system.management.4.7.0.nupkg \
+                    rmd160  b9372050469e4543ce8a9b4b614f91a0d26d6361 \
+                    sha256  c6585416e467674b3356d2d76d9e5fb834053ebddd2902708c141d6aa80c862b \
+                    size    256518 \
+                    system.memory.4.5.3.nupkg \
+                    rmd160  696407b46770d5029ea736373aa6b4d4656232b2 \
+                    sha256  0af97b45b45b46ef6a2b37910568dabd492c793da3859054595d523e2a545859 \
+                    size    154054 \
+                    system.memory.4.5.4.nupkg \
+                    rmd160  3b5b9ca2ed542fc5243118bcd1573781bdf4ee06 \
+                    sha256  dec0847f33b8823e4260672d97d657411461c00ada3107ec7bbcb32a845eeb91 \
+                    size    205467 \
+                    system.net.http.4.3.0.nupkg \
+                    rmd160  76fc8fd653c0503651b49840bc31a644708ccec1 \
+                    sha256  528041ed63c3a760677bf7f0c4a1749c4f20ac9e85cd3317753fe37eca618fc4 \
+                    size    1371903 \
+                    system.net.nameresolution.4.3.0.nupkg \
+                    rmd160  5176353dcf53e4fdc55b3ba34ec707e225a31927 \
+                    sha256  7866700811315ac9e2ad6047ca9dac492497a7a83b23abf9dea366c0f82d2797 \
+                    size    177639 \
+                    system.net.primitives.4.3.0.nupkg \
+                    rmd160  11471b35b77a0c4f28a8a928eb3a69b346a07c58 \
+                    sha256  318ed9eaf3ad14c6c429a2d6f6739265e023716a700ad74eeff5b59a41990731 \
+                    size    769347 \
+                    system.net.primitives.4.3.1.nupkg \
+                    rmd160  b3f2a4c9860eb2cf30148d0449639d6e81ea6810 \
+                    sha256  a880858d0a3915c49f35279bf1738cc00e5a5203fe3ced227653b91d5a60bac3 \
+                    size    778577 \
+                    system.net.sockets.4.3.0.nupkg \
+                    rmd160  1f5d163660355dca65dc57be46459e580a1f0741 \
+                    sha256  8a5eddaf9553fd058383fd1cba1fb812cdaef0b63fffeaaa898f416666314aeb \
+                    size    135695 \
+                    system.objectmodel.4.3.0.nupkg \
+                    rmd160  db7f38c4901d196b10e3c7004d15fbeaf7b9d978 \
+                    sha256  82d9919163f62b0af79c7b43874c98b5c7b7f33d70ac6cdbe9f8e6e2ff3037a4 \
+                    size    321655 \
+                    system.private.uri.4.3.0.nupkg \
+                    rmd160  272ee4d2e158318c3b9d2c564f9b3cf834a72ec6 \
+                    sha256  7d57e07283f8015375139c0765b28120e3d867fc4179221db0d17e6ddba42113 \
+                    size    16869 \
+                    system.reflection.emit.ilgeneration.4.3.0.nupkg \
+                    rmd160  409de1956aac693d4a0ac9b999a036b287a603c4 \
+                    sha256  98a4649c41cd96ce20911c2b1208b7f41faf49a033fc6b772002ed4bdf313670 \
+                    size    124567 \
+                    system.reflection.emit.lightweight.4.3.0.nupkg \
+                    rmd160  152c3da744d85bd849787824f496e994e771c0f1 \
+                    sha256  acac786bdc9929c6a39684991ebe02293549e958e1f799e2fb3b333f15a38762 \
+                    size    84426 \
+                    system.reflection.emit.4.3.0.nupkg \
+                    rmd160  c6ff29dbd77284e4f191725eaa7ba0f1bba9ecd7 \
+                    sha256  e4b8640e6872d85912c6e95747e6ec4ed333754dd5cb2b99cecc69eff0f0c885 \
+                    size    219534 \
+                    system.reflection.extensions.4.3.0.nupkg \
+                    rmd160  a2dcc0784d5e59ccd5e958502218a4ed95c5af7d \
+                    sha256  98c38263351e9e3778ad621fabbcc85fd3c5624fdd694c85d00f25d616f27409 \
+                    size    99740 \
+                    system.reflection.metadata.6.0.1.nupkg \
+                    rmd160  acf2d001414551a09d67ed4ba6e229dd513416fd \
+                    sha256  89ddbbb14e2a20422980a7a73b96f8207b7a2f55ee36c55ee1347d4ca68b583a \
+                    size    767969 \
+                    system.reflection.primitives.4.3.0.nupkg \
+                    rmd160  b86dead119d94a37cdb425cc6fb8d7bb2b416dec \
+                    sha256  e68830581e2f9504e5de38e4d718e7886da8cdb1488d94cbf6e834bac650b813 \
+                    size    281679 \
+                    system.reflection.typeextensions.4.3.0.nupkg \
+                    rmd160  1a83fab1c77ab652df43654d29421668fb756ee2 \
+                    sha256  e14e3f5cd4009dd7604081c826adcfd93f3484dd283dd536b827a086c0d35a78 \
+                    size    187842 \
+                    system.reflection.4.3.0.nupkg \
+                    rmd160  27db196eec73de2c9ee1fe0ba28f94affcaeafc9 \
+                    sha256  35049946964bbed3d60e5be6308746c5c56ec949f0f76654468d215ec12c8576 \
+                    size    700821 \
+                    system.resources.extensions.5.0.0.nupkg \
+                    rmd160  c9fe90d79127d90b89f49d7189ac9468e02f0990 \
+                    sha256  d2766cfee9b78efbc1f93a5198b9bbc40a70d5e24db42ce11fc44f6c2f6f5f6c \
+                    size    91436 \
+                    system.resources.resourcemanager.4.3.0.nupkg \
+                    rmd160  a38f80eba11352756f9b1db25a404f51381684fa \
+                    sha256  89d88e0fddf16dbadbc304a70f898e440f51622fc3fd4e3c79152c9ff5a7586a \
+                    size    85908 \
+                    system.runtime.compilerservices.unsafe.4.5.0.nupkg \
+                    rmd160  3e65100248e7036f8be7cf192e027965300a945a \
+                    sha256  83d8c8750b57480858f9ecd0b583601c4528411dc7cf39c7b3724ccc3f5b8a9e \
+                    size    103605 \
+                    system.runtime.compilerservices.unsafe.6.0.0.nupkg \
+                    rmd160  26398e77c35bce4ae1aa9d589a51081b739df08e \
+                    sha256  6c41b53e70e9eee298cff3a02ce5acdd15b04125589be0273f0566026720a762 \
+                    size    84343 \
+                    system.runtime.extensions.4.3.0.nupkg \
+                    rmd160  31d8eb049b423af2211c0a2225ed893c8bf6eca7 \
+                    sha256  c0b0c79a8cebf38bf55b6cd8096631c63d0547424360749545a46e0e6d1b77fa \
+                    size    1060357 \
+                    system.runtime.extensions.4.3.1.nupkg \
+                    rmd160  ad6c0fa16487760928c7acd8515d75e77aeea535 \
+                    sha256  c6597f005eac175b28435e69ac03c8547487ebd0a22f813d3875431f2ae6f3af \
+                    size    1069513 \
+                    system.runtime.handles.4.3.0.nupkg \
+                    rmd160  b5bc9d62e413c3e7d647da03f214948f5ace1ba3 \
+                    sha256  289e5a5e81a9079e98ebe89ea4191da71fc07da243022b71e2fae42ea47b826b \
+                    size    54854 \
+                    system.runtime.interopservices.runtimeinformation.4.3.0.nupkg \
+                    rmd160  450df2233ef7ca6d945717d73bb13e35f13623e2 \
+                    sha256  318a65ebf6720ba8639b359121efa20e895d38c5b599f6f05ec76e0275c82860 \
+                    size    179546 \
+                    system.runtime.interopservices.4.3.0.nupkg \
+                    rmd160  d061c321b1b335a06f8e00ceffeaba0cd1ed797b \
+                    sha256  f2c0c7f965097c247eedee277e97ed8fffa5b2d122662c56501b9e476ce61e02 \
+                    size    2597020 \
+                    system.runtime.numerics.4.3.0.nupkg \
+                    rmd160  7973a505d0b0f283c2a0ce166574a0d144efbc57 \
+                    sha256  3f98c70a031b80531888e36fce668a15e3aa7002033eefd4f1b395acd3d82aa7 \
+                    size    283763 \
+                    system.runtime.4.3.0.nupkg \
+                    rmd160  7b11f54f903b72c530ba7cbcf3667914383ba15b \
+                    sha256  e75f35dd65e9048b2e03a7d4b44e57691423716750dbf966128909b7deeed118 \
+                    size    7263712 \
+                    system.runtime.4.3.1.nupkg \
+                    rmd160  e18abd3fc96367cbcbdb0387a7b7c6b9cc12ac7a \
+                    sha256  47d4faf00cd2d4f249eefe80473f6fa3cf2928bd5d5aa2ce00d838a64423900d \
+                    size    7272877 \
+                    system.security.accesscontrol.4.5.0.nupkg \
+                    rmd160  5509e84f5c0584456a739efff4c3b8a8b70abbf2 \
+                    sha256  005b0a3dbfe74e4dbf9aa1ff3d8a5aa08f0f2ec88a2a299a5dffbb31be557cf3 \
+                    size    551848 \
+                    system.security.accesscontrol.4.7.0.nupkg \
+                    rmd160  a17abf6b2682c808a82f7577771198b532e568d2 \
+                    sha256  ffd6423c81cb761ceaece5b850aa93b11d0ef778e31dde81446d524708071358 \
+                    size    604403 \
+                    system.security.cryptography.algorithms.4.3.0.nupkg \
+                    rmd160  7f51bbc7f1f7714b50a5491475506cbce2af5894 \
+                    sha256  b4026f35295ccd8049dc4776e007b6edae79b6afe7e03ddfb9b35077070a580f \
+                    size    402204 \
+                    system.security.cryptography.cng.4.3.0.nupkg \
+                    rmd160  733bd2935221a719c6af212837a2202330f086a7 \
+                    sha256  bb5eefcbac0d86aa24f754ab54b9e8d8cd44ccb1d99ba54c71af39c5b54286cc \
+                    size    290620 \
+                    system.security.cryptography.csp.4.3.0.nupkg \
+                    rmd160  cd6f59def2ef1732d63fa5b2fbdb5d9ff38e590e \
+                    sha256  a1e7dd4d4fd9d8f594f6795ab7cba24431aafcf199a123d182430bd75a66bcf4 \
+                    size    117553 \
+                    system.security.cryptography.encoding.4.3.0.nupkg \
+                    rmd160  3916c0db4775c93b83a4f3fba85d6533e92e214f \
+                    sha256  62e81ef3d37a33e35c6e572f5cc7b21d9ea46437f006fdcb3cc0e217c1e126cb \
+                    size    144382 \
+                    system.security.cryptography.openssl.4.3.0.nupkg \
+                    rmd160  1254b9b2969555cfb7c11018afd578f58860a993 \
+                    sha256  0cbf83dac73626b422078a007148204c5c83f30dda2c48c97e877924f7be3b3e \
+                    size    71949 \
+                    system.security.cryptography.primitives.4.3.0.nupkg \
+                    rmd160  bc803524da4ac32231d17c954ad73e0a60c94408 \
+                    sha256  7e7162ec1dd29d58f96be05b8179db8e718dbd6ac2114e87a7fc23b235b3df5f \
+                    size    81382 \
+                    system.security.cryptography.x509certificates.4.3.0.nupkg \
+                    rmd160  c9a57cd39cc76636f6fe14f8b940790f23f55873 \
+                    sha256  306dd5fe8c03876ef718250fb061ab68dc1a56973276ea65dc4b4f5e3e93546d \
+                    size    706727 \
+                    system.security.permissions.4.5.0.nupkg \
+                    rmd160  6630ddd830f3d457635482c0215b2b43293ccf21 \
+                    sha256  15ae9d5fa1b2b1ed40fd10688a7f1c55a1d078f6df06fa7a8e35b15173e15ca4 \
+                    size    245985 \
+                    system.security.principal.windows.4.3.0.nupkg \
+                    rmd160  31529a7d27c6f8ab8b4d02d91b80c47e13faff9e \
+                    sha256  99b74b554704c1eefca7766707a8d8b22ccd12ac4c682016237b4440d8514001 \
+                    size    220931 \
+                    system.security.principal.windows.4.5.0.nupkg \
+                    rmd160  83beb98ee1aedfbb701469f704168b7b33b13344 \
+                    sha256  064518360bb3d1ee0d269d64916eda2419f77721fd493c01e4df17aa7942b266 \
+                    size    390138 \
+                    system.security.principal.windows.4.7.0.nupkg \
+                    rmd160  3a8c0e46bc44fb5c990a634feecd1ae12f8d74a8 \
+                    sha256  ad604cd94f0aab7ac475a6b530f65260e3a46ed306816c81f223eba48aa6a6a8 \
+                    size    511086 \
+                    system.text.encoding.codepages.4.5.0.nupkg \
+                    rmd160  77b5418e1307ecbf201c5bca3586915e2fa6e3e7 \
+                    sha256  43eed1ec45523adb172332a38df0a7bdf36e97a004d4dc732598ab1b4242a3a7 \
+                    size    4270497 \
+                    system.text.encoding.codepages.4.7.1.nupkg \
+                    rmd160  88ba0273d4d570e4f735f0dc24ee68fb9f7c1679 \
+                    sha256  39403cb6d00a1a0a83e4a530b673b639ec0117fb492349cedd872e9cae6a30f8 \
+                    size    4230898 \
+                    system.text.encoding.codepages.6.0.0.nupkg \
+                    rmd160  62b1d86c71d251a1c2cec005f30625b4330d7dcf \
+                    sha256  9c673603a5d89f0a8672af2b7e04d18c6afebe8212c4d7bfefa9362b7e9ca23e \
+                    size    4242377 \
+                    system.text.encoding.extensions.4.3.0.nupkg \
+                    rmd160  7e031befdc5955446e37d0288101301fecf55d7e \
+                    sha256  bee7c75e0f1000ac4796e8cf1c772bb46c00a859ac083e872a37c30221f20187 \
+                    size    244195 \
+                    system.text.encoding.4.3.0.nupkg \
+                    rmd160  fd1e5dc5161e0b87cb6070bb57177cbe0b7cc248 \
+                    sha256  19cb475462d901afebaa404d86c0469ec89674acafe950ee6d8a4692e3a404b8 \
+                    size    327281 \
+                    system.text.regularexpressions.4.3.0.nupkg \
+                    rmd160  5c5c28eefaf75275f6af3cbbd6e6d89bb51ea34d \
+                    sha256  54b0a4d43d6470ddb06c07b777461033f3ea0ac3c73aeaa5058d72776628f8ad \
+                    size    530523 \
+                    system.threading.channels.6.0.0.nupkg \
+                    rmd160  624178fd69f0af96d345d98b83388c3fb7e2929c \
+                    sha256  9251989eccab8ef5da19eaa07e731ffdd4c030db5c1d8fb33385e1eafd897ee1 \
+                    size    181030 \
+                    system.threading.tasks.extensions.4.3.0.nupkg \
+                    rmd160  49a086489f49ad59ff07ec7c710ca2c7b63be97d \
+                    sha256  5f6850e63f9fc5c9a79bcf0b7bf9126af8e218e9a472e98119364a04bbe8acf7 \
+                    size    52499 \
+                    system.threading.tasks.4.3.0.nupkg \
+                    rmd160  dc5b7aa8420b302298afb5ea974951fd2511c657 \
+                    sha256  679ad77c9d445e9dc6df620a646899ea4a0c8d1bb49fc0b5346af0a5d21e9f8c \
+                    size    840017 \
+                    system.threading.threadpool.4.3.0.nupkg \
+                    rmd160  b8594abfcc5e248e91e698cdf1c4a88c31f539bd \
+                    sha256  c16d1076fb2c46868e7d02dacd31929f0613bab13847c1710f1ef4a5890bfa08 \
+                    size    89926 \
+                    system.threading.timer.4.3.0.nupkg \
+                    rmd160  2f6c0e770871cdb04eab2c7dd7af1ebda3198d3e \
+                    sha256  a6686c96685084fdf64d66c1ce82132d9e01a0e441a98936e4e59baeed38a7db \
+                    size    77054 \
+                    system.threading.4.3.0.nupkg \
+                    rmd160  96213c4cc6c8a6bdbd787d6f00ffd5b0c8f438fa \
+                    sha256  643437751e29cd5c266aa060e2169c65a55e9d0ff7c8017fb95ec15d95e38967 \
+                    size    708088 \
+                    system.valuetuple.4.5.0.nupkg \
+                    rmd160  6e9f5e5cd23e52647a372b228799c28f9edc2aa5 \
+                    sha256  9e21fa9767d4e76bc0cee065c1d40cc34384a114bfec4d70e6c981168a926802 \
+                    size    204904 \
+                    system.xml.readerwriter.4.3.0.nupkg \
+                    rmd160  1b5c86fd7653f514202ff0346a605554f586b3ca \
+                    sha256  410f0a814d25bb817952787e4db79c84efffcda00667831f82f5bbd829f58730 \
+                    size    1388897 \
+                    system.xml.xdocument.4.3.0.nupkg \
+                    rmd160  0fa844bd70b42cf3ce9326a0fc3fc536150b33d2 \
+                    sha256  ad6b5d72672e12534e4b309e85f9722b01e40d1a623a1249b3c09e4349750822 \
+                    size    591350 \
+                    unclassified.netrevisiontask.0.3.0.nupkg \
+                    rmd160  64182962a0ab883f160902eaa3330c5e058d5326 \
+                    sha256  2fb86c84c1c4fe1eabf7b0a52281c0392662b510fa928ceebbf21de6494751ee \
+                    size    116045
+
+depends_build-append \
+                    port:dotnet-sdk-10
+depends_run-append  port:dotnet-cli \
+                    port:dotnet-runtime-10
+
+post-extract {
+    file delete ${worksrcpath}/Aaru.Compression/cuetools.net
+    file rename ${workpath}/cuetools.net-${cuetools_commit} ${worksrcpath}/Aaru.Compression/cuetools.net
+}
+
+post-patch {
+    # Upstream pins the .NET 8 SDK and targets net8.0, which is end of life; build for the runtime
+    # this installs. A developer-only solution refers to a project the release does not include.
+    delete ${worksrcpath}/global.json ${worksrcpath}/Aaru.EntityFramework.sln
+    fs-traverse f [list ${worksrcpath}] {
+        if {[string match ${worksrcpath}/CICMMetadata* ${f}]
+                || [string match ${worksrcpath}/Aaru.Compression/cuetools.net* ${f}]} {
+            continue
+        }
+        if {[file extension ${f}] eq ".csproj"} {
+            reinplace -q {s|<TargetFramework>net8.0</TargetFramework>|<TargetFramework>net10.0</TargetFramework>|} \
+                ${f}
+        }
+    }
+    # A portable, framework-dependent build: no per-platform restore for the release runtime
+    # identifiers and no single-file or self-contained publish. Upstream's default x86 platform
+    # would mark the program 32-bit only.
+    reinplace {/<RuntimeIdentifiers>/d; /<PublishSelfContained>/d; /<PublishSingleFile>/d} \
+        ${worksrcpath}/Aaru/Aaru.csproj
+    reinplace {s|== '' ">x86</Platform>|== '' ">AnyCPU</Platform>|} ${worksrcpath}/Aaru/Aaru.csproj
+    # Restore from the bundled packages only, never from nuget.org.
+    file mkdir ${workpath}/nuget-feed
+    foreach {pkg ver} ${nugets} {
+        file copy ${distpath}/${pkg}.${ver}.nupkg ${workpath}/nuget-feed/
+    }
+    set fd [open ${worksrcpath}/NuGet.config w]
+    puts ${fd} "<?xml version=\"1.0\" encoding=\"utf-8\"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key=\"local\" value=\"${workpath}/nuget-feed\" />
+  </packageSources>
+</configuration>"
+    close ${fd}
+}
+
+use_configure       no
+
+set dotnet_env      [list HOME=${workpath}/dotnet-home \
+                         DOTNET_CLI_HOME=${workpath}/dotnet-home \
+                         NUGET_PACKAGES=${workpath}/nuget-packages \
+                         DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+                         DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \
+                         DOTNET_NOLOGO=1]
+
+# The test projects are not built. No build servers: a compiler server left running holds the
+# build's output open.
+build {
+    system -W ${worksrcpath} "env [join ${dotnet_env}] ${prefix}/bin/dotnet publish\
+        Aaru/Aaru.csproj -c Release --no-self-contained -p:UseAppHost=false\
+        -p:UseSharedCompilation=false --disable-build-servers -o ${workpath}/out"
+}
+
+destroot {
+    set dest ${prefix}/libexec/${name}
+    xinstall -d ${destroot}${dest}
+    # Only the program: the documents go to the doc directory, and the debug symbols and API
+    # documentation are not installed.
+    foreach f [glob -directory ${workpath}/out *.dll *.json runtimes] {
+        copy ${f} ${destroot}${dest}/
+    }
+    # Only the macOS SQLite libraries are used; their install names are paths in upstream's build
+    # tree. Changing them breaks the signature, so sign them again (ad hoc) for arm64.
+    foreach d [glob -directory ${destroot}${dest}/runtimes *] {
+        if {[file tail ${d}] ni {osx-arm64 osx-x64}} {
+            delete ${d}
+        }
+    }
+    foreach lib [glob ${destroot}${dest}/runtimes/osx-*/native/*.dylib] {
+        set id [string range ${lib} [string length ${destroot}] end]
+        system "install_name_tool -id [shellescape ${id}] [shellescape ${lib}]"
+        system "/usr/bin/codesign -f -s - [shellescape ${lib}]"
+    }
+    set bin ${destroot}${prefix}/bin/${name}
+    set fd [open ${bin} w]
+    puts ${fd} "#!/bin/sh\nexec ${prefix}/bin/dotnet ${dest}/aaru.dll \"\$@\""
+    close ${fd}
+    file attributes ${bin} -permissions 0755
+
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} Changelog.md LICENSE LICENSE.LGPL LICENSE.MIT NEEDED.md \
+        README.md ${docdir}
+}
