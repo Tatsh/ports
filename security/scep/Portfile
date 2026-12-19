@@ -1,0 +1,102 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/micromdm/scep 2.3.0 v
+categories          security net
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             MIT
+
+description         Simple Certificate Enrollment Protocol client and server.
+
+long_description    scepclient requests certificates from a SCEP server, and scepserver is a \
+                    small SCEP certificate authority with a file-based depot, as used for \
+                    device enrolment by MDM servers such as MicroMDM and NanoMDM.
+
+checksums           ${distname}${extract.suffix} \
+                        rmd160  29329aed8a8e7211dbd102ed5c75f045d0a3e686 \
+                        sha256  d93239264aff09a0eb6097f0f5b828d9646a505be454320fca590283f2ca2482 \
+                        size    47338
+
+go.vendors          golang.org/x/crypto \
+                        lock    v0.32.0 \
+                        rmd160  ba4f84ff895fc3dbda9aaa247b938df23266b7f2 \
+                        sha256  06172cfcabed07f5750fdb32b49f12b1d1f23e420163a42c5822f6ccb0562276 \
+                        size    1837949 \
+                    golang.org/x/sys \
+                        lock    v0.29.0 \
+                        rmd160  0e6e5b718d234eea0fe889a67ce06d5ecd1be27d \
+                        sha256  ec9757aa9994bbc9a94472b49e3258eb2384d5c0c1c5e70c0bb945643fcba0f8 \
+                        size    1520458 \
+                    golang.org/x/net \
+                        lock    v0.25.0 \
+                        rmd160  f9afa0b277fff8cc6458e54cf907bc3a8f623cb8 \
+                        sha256  4cc00833236ee934170624089cb8a7964dc120d897fdecdda2a28bb273030c94 \
+                        size    1510776 \
+                    github.com/smallstep/pkcs7 \
+                        lock    v0.1.1 \
+                        rmd160  cf600e1df08b5f7485deeea95d0ae8657884b9f0 \
+                        sha256  f17ec21857a89084d3a391f7c006a15dcb615be57413c4b2919aa80cc18b2f5c \
+                        size    93485 \
+                    github.com/smallstep/scep \
+                        lock    a37a330173bc \
+                        rmd160  5f257ccca0368ba8ddf60ed028e76a5b010ccc84 \
+                        sha256  7ddeded1c0b251fff5f80f52bf9139ef3aa8d7828fe66ef0a82b32473e2cdaf3 \
+                        size    44710 \
+                    github.com/pkg/errors \
+                        lock    v0.8.0 \
+                        rmd160  762fc7077449a4f2467de5398bd50501ea2d7be4 \
+                        sha256  3bb85e407ab7aaf2b1e3f23b7242ded175345000b55642dc286c481e8d32d970 \
+                        size    11350 \
+                    github.com/groob/finalizer \
+                        lock    4c2ed49aabda \
+                        rmd160  98f59a9c35eccbd8f9b262abebfb33b5c8f76b92 \
+                        sha256  e9df14d6bfe26e32ced70bc76f45b3c2b8e6ee4866f20493602afa22dc2b38e0 \
+                        size    2262 \
+                    github.com/gorilla/mux \
+                        lock    v1.4.0 \
+                        rmd160  6113c28c8b7f019c2189991f8d41b0fab3d97b4e \
+                        sha256  018dcadaf884e857075eafaf76a5774364a9ce5b12a5c6093074f08996a1be9f \
+                        size    28795 \
+                    github.com/gorilla/context \
+                        lock    1ea25387ff6f \
+                        rmd160  4360ec02648d6788c656f94c9a568516fe8c56d3 \
+                        sha256  fb46190afd47e03638bc7f684bf4d339e3acb93277d43ed9789a6d593250087f \
+                        size    4371 \
+                    github.com/go-stack/stack \
+                        lock    v1.6.0 \
+                        rmd160  9b23f68ce7d5bd0e87a4687ddb0964ba9b032e3c \
+                        sha256  4024e28e4ef91294fba22d46e3d7834f31c568df9a1ead9ae46a36168fa196b7 \
+                        size    6480 \
+                    github.com/go-logfmt/logfmt \
+                        lock    v0.5.1 \
+                        rmd160  548b5049dbabac1a827163b5e66a06da32c2c64d \
+                        sha256  4ebe8e6e970cc9a18a37e5b102931928c15a48d05849904c6cfb4e41c6db74fb \
+                        size    12118 \
+                    github.com/go-kit/kit \
+                        lock    v0.4.0 \
+                        rmd160  8b3b0cbfd57e8a4679c5a71d3caac0b81ea8a83a \
+                        sha256  bbd3949cab74eeed95b4fef622f6957d945056b43e20cc453211b41ed5ef2deb \
+                        size    158259 \
+                    github.com/boltdb/bolt \
+                        lock    v1.3.1 \
+                        rmd160  c590aaf065eeaa530d91ad28d72f2b0acf596ee2 \
+                        sha256  89ab29521285d31bd70cbe74807638f2e84b649fd7019eb0ce1b2bbe6e05447e \
+                        size    83461
+
+build {
+    foreach cmd {scepclient scepserver} {
+        system -W ${worksrcpath} "env [join ${build.env}] ${go.bin} build -trimpath\
+            -ldflags=-X=main.version=v${version} -o ${cmd} ./cmd/${cmd}"
+    }
+}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/scepclient ${worksrcpath}/scepserver ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+test.run            yes
+test.target         ./...
