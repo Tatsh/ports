@@ -1,0 +1,21 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           nodejs 1.0
+
+name                asarfix
+version             0.3.1
+revision            0
+
+categories          archivers devel
+license             GPL-3 ISC MIT
+description         Fix and decrypt Electron asar archives that refuse to extract
+long_description    asarfix repairs Electron asar archives that were corrupted or encrypted \
+                    by asarmor and asarbreak so that they can be extracted again.
+homepage            https://github.com/j4k0xb/asarfix
+
+checksums           rmd160  1e4f14330552d757946a85146d38d0367c592f85 \
+                    sha256  b0a03cd372c988246f179ac2bc88f526dbbe8f6901e2e92353fb952cb60ead1a \
+                    size    134076
+
+nodejs.bins         {asarfix node_modules/asarfix/dist/cli.js}
