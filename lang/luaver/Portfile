@@ -1,0 +1,48 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        DhavalKapil luaver 1.1.0 v
+github.tarball_from archive
+revision            0
+
+categories          lang
+platforms           any
+supported_archs     noarch
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Manage and switch between versions of Lua, LuaJIT and Luarocks
+long_description    luaver downloads, builds and switches between versions of Lua, LuaJIT \
+                    and Luarocks in ~/.luaver. It is a shell function, so it has to be \
+                    sourced from your shell's startup file.
+
+checksums           rmd160  5017fa5077a5851ecded7b06f30b9aa2031dd68e \
+                    sha256  441b1b72818889593d15a035807c95321118ac34270da49cf8d5d64f5f2e486d \
+                    size    10661
+
+use_configure       no
+build {}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/${name}
+    xinstall -d ${destroot}${prefix}/share/bash-completion/completions \
+        ${destroot}${prefix}/share/zsh/site-functions \
+        ${destroot}${prefix}/share/fish/vendor_functions.d \
+        ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/completions/luaver.bash \
+        ${destroot}${prefix}/share/bash-completion/completions/${name}
+    xinstall -m 0644 ${worksrcpath}/completions/_luaver ${destroot}${prefix}/share/zsh/site-functions
+    xinstall -m 0644 ${worksrcpath}/luaver.fish ${destroot}${prefix}/share/fish/vendor_functions.d
+    xinstall -m 0644 -W ${worksrcpath} CHANGELOG.md LICENSE.md README.md \
+        ${destroot}${prefix}/share/doc/${name}
+}
+
+notes "
+luaver changes the environment of the shell it runs in, so source it from your shell's startup\
+file (~/.bashrc, ~/.zshrc):
+
+    . ${prefix}/bin/${name}
+
+Building Lua needs a compiler and make (Xcode command line tools); builds go into ~/.luaver.
+"
