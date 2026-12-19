@@ -1,0 +1,136 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/occupysaas/salescompel 6707d672b32540079f4946e13fbdd323ef841fa7
+version             20261208
+revision            0
+categories          www databases
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+# Vendored modules and the bundled web UI (Vue, Pinia, vue-i18n, vue-router and the Glacial
+# Indifference font).
+license             Apache-2 BSD MIT OFL-1.1
+
+description         Self-hosted CRM aiming for Salesforce API compatibility.
+
+long_description    SalesCompel is a clean-room recreation of Salesforce: a CRM server on \
+                    PostgreSQL that aims to be a drop-in replacement for the Salesforce REST \
+                    APIs, with a web UI and a metadata worker.
+
+# The web UI (web/dist, built with vite) from tatsh-overlay.
+set web_distfile    ${name}-0_p${version}-web.tar.xz
+master_sites-append https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/:web
+distfiles-append    ${web_distfile}:web
+
+checksums           ${distname}${extract.suffix} \
+                        rmd160  fa138fe0cccdc29dcfc3e944019e6197aacbf6c6 \
+                        sha256  fdf7aa0fb6b026bbd12d2393b9cb1e375072d6cfa642144d20e52b4ee2aa812f \
+                        size    2652763 \
+                    ${web_distfile} \
+                        rmd160  1ccfa1e955ed1385629a73a8185e7581c7b3fa1e \
+                        sha256  db51e0e58b4a4935afb82d88a861798445640584cc9a28cce5f45e6513858eed \
+                        size    158796
+
+post-extract {
+    system -W ${workpath} "xz -dc ${distpath}/${web_distfile} | tar -xf -"
+    file rename ${workpath}/${name}-0_p${version}/web/dist ${worksrcpath}/web/dist
+    delete ${workpath}/${name}-0_p${version}
+    # The module is named salescompel.
+    file mkdir ${gopath}/src
+    ln -s ${worksrcpath} ${gopath}/src/${name}
+}
+
+build.dir           ${gopath}/src/${name}
+build.args          -o ${worksrcpath}/${name} ./cmd/${name}
+
+set sharedir        ${prefix}/share/${name}
+set confdir         ${prefix}/etc/${name}
+
+add_users           _salescompel group=_salescompel realname=SalesCompel
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${sharedir}
+    copy ${worksrcpath}/web/dist ${destroot}${sharedir}/web
+
+    xinstall -d ${destroot}${confdir}
+    xinstall -m 0640 -g _salescompel ${filespath}/${name}.env ${destroot}${confdir}/${name}.env.sample
+    xinstall -d ${destroot}${prefix}/libexec/${name}
+    xinstall -m 0755 ${filespath}/${name}-service.sh ${destroot}${prefix}/libexec/${name}/service
+    reinplace "s|@PREFIX@|${prefix}|g" ${destroot}${prefix}/libexec/${name}/service
+
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE NOTICE README.md THIRD_PARTY_NOTICES.md ${docdir}
+}
+
+post-activate {
+    set conf ${confdir}/${name}.env
+    if {![file exists ${conf}]} {
+        file copy ${conf}.sample ${conf}
+        file attributes ${conf} -group _salescompel -permissions 0640
+    }
+}
+
+startupitem.create  yes
+startupitem.user    _salescompel
+startupitem.group   _salescompel
+startupitems        name        ${name} \
+                    logfile     ${prefix}/var/log/${name}.log \
+                    executable  [list ${prefix}/libexec/${name}/service serve \
+                                     --assets ${sharedir}/web] \
+                    name        ${name}-metadata-worker \
+                    logfile     ${prefix}/var/log/${name}-metadata-worker.log \
+                    executable  [list ${prefix}/libexec/${name}/service metadata worker]
+
+notes "
+SalesCompel is tested against PostgreSQL 17 (migration 1 refuses PostgreSQL 18 and later). Create\
+ the roles and grants described in\
+ https://github.com/occupysaas/salescompel/blob/main/docs/compat/plan-27-dynamic-schema.md#operator-setup-and-upgrade\
+ then set the URLs in ${confdir}/${name}.env and run:
+  (set -a; . ${confdir}/${name}.env; ${name} migrate up)
+Load both services (${name} and ${name}-metadata-worker) with: sudo port load ${name}. Listeners\
+ other than loopback need --addr, --tls-cert and --tls-key.
+"
+
+go.vendors          golang.org/x/text \
+                        lock    v0.29.0 \
+                        rmd160  5f9ac2f866ae9a0e481eecc66f4a4a2cc4447ab6 \
+                        sha256  05d0a260c209629337dc6db8e49fb4fe57a6e20e21925007b60f183655d27174 \
+                        size    8974653 \
+                    golang.org/x/sys \
+                        lock    v0.36.0 \
+                        rmd160  18ece4b7714a45cdbafc7dd417fb231701a7e88a \
+                        sha256  9bc90378aee8ab5b6fad90a9372caac1a452f6b7093b1ed88de67dd390a63643 \
+                        size    1531098 \
+                    golang.org/x/sync \
+                        lock    v0.17.0 \
+                        rmd160  a00dd5b2e9d83097a0edf5cfd66eed7531542c28 \
+                        sha256  9c955ca0cbae984640296cc3c0b01af9ee5a0ad21704e8022436db147b3db955 \
+                        size    18199 \
+                    golang.org/x/crypto \
+                        lock    v0.42.0 \
+                        rmd160  43198f39ece3f9c903bc032ebe1157a23eb89739 \
+                        sha256  a2e8b94060c65375a7fc89616db01efc6345e3e47e17a613b967e2e277c87391 \
+                        size    2156692 \
+                    github.com/jackc/puddle/v2 \
+                        lock    v2.2.2 \
+                        rmd160  bc8e736ce0bc471c795e1bc60f47aacd8a0b516b \
+                        sha256  391074f8f21b7fac3f16ed51d5f20761cf9490cba4793d630de98b3104047ca2 \
+                        size    18967 \
+                    github.com/jackc/pgx/v5 \
+                        lock    v5.11.0 \
+                        rmd160  48a9313be480de661f5aeb63de8a62c56bafefcf \
+                        sha256  efee92ae925b510ea9088ae12e7aaff98e0fff3f3334222656c5834965354f42 \
+                        size    554974 \
+                    github.com/jackc/pgservicefile \
+                        lock    5a60cdf6a761 \
+                        rmd160  04c7d753546cd5b4445c9482afe9fe58e723507f \
+                        sha256  483ea1c277e4930f5a61e1ec1cefc5f23924b1813855bbafb98226e1e8625798 \
+                        size    3295 \
+                    github.com/jackc/pgpassfile \
+                        lock    v1.0.0 \
+                        rmd160  7054f5083a15e2d97da032fa1844b75f9a11c9de \
+                        sha256  1793f9fc162dfc416bef7be85e3cbc1c28610eb39cef051ac8e249eb90099ece \
+                        size    3259
