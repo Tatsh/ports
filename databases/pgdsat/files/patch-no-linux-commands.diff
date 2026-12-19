@@ -1,0 +1,14 @@
+--- pgdsat.orig
++++ pgdsat
+@@ -95,8 +95,9 @@
+ # Set default title
+ $cfg{title} ||= 'on ' . &get_hostname();
+ 
+-# Verify that psql, systemctl, curl and lsblk are available from PATH
+-foreach my $c (qw/psql systemctl curl lsblk/)
++# Verify that psql and curl are available from PATH. macOS has no systemctl or lsblk; the
++# checks that use them report that the service or disk encryption could not be verified.
++foreach my $c (qw/psql curl/)
+ {
+ 	next if ($cfg{'no-pg-version-check'} && $c eq 'curl');
+ 	`which $c 2>/dev/null`;

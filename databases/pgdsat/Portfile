@@ -1,0 +1,64 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           perl5 1.0
+
+perl5.require_variant   yes
+perl5.conflict_variants yes
+perl5.branches          5.28 5.30 5.32 5.34 5.36 5.38
+perl5.default_branch    5.34
+perl5.create_variants   ${perl5.branches}
+# The perl5 variants conflict, so the command can keep its own name.
+perl5.link_binaries_suffix
+
+name                pgdsat
+perl5.setup         pgdsat 2.0
+version             2.0
+revision            0
+
+# Not on CPAN; perl5.setup is used for its build and install steps.
+homepage            https://github.com/HexaCluster/pgdsat
+master_sites        ${homepage}/archive/refs/tags/
+distfiles           v${version}${extract.suffix}
+dist_subdir         ${name}
+
+categories          databases security
+platforms           any
+supported_archs     noarch
+license             GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         PostgreSQL Database Security Assessment Tool
+long_description    pgdsat runs about 80 security checks on a PostgreSQL cluster, following the \
+                    CIS PostgreSQL benchmark, and writes a text or HTML report.
+
+checksums           rmd160  6e7c94442d4a47c5748914812b90d87ef72c137c \
+                    sha256  612dac3fd770fe47def872d5e0beee48405cb7633d58475ef6af7985ed8c99c9 \
+                    size    218183
+
+# Only psql (and curl, for the version check) are needed; systemctl and lsblk are Linux only.
+patchfiles          patch-no-linux-commands.diff
+
+depends_run-append  port:curl
+
+post-destroot {
+    xinstall -d ${destroot}${prefix}/share/man/man1
+    ln -s ${prefix}/share/perl${perl5.major}/man/man1/${name}.1p \
+        ${destroot}${prefix}/share/man/man1/${name}.1p
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} ChangeLog LICENSE README.md \
+        ${destroot}${prefix}/share/doc/${name}
+}
+
+notes "
+pgdsat runs psql and pg_config from PATH. Select a MacPorts PostgreSQL with\
+'port select postgresql postgresql18', or pass --psql and --pgconfig, and run it as\
+the PostgreSQL superuser with --pgdata and --cluster (the version) set, for example:
+
+    pgdsat -U postgres -D ${prefix}/var/db/postgresql18/defaultdb -V 18 -f text -o report.txt
+
+The checks for systemd services, Linux packages and disk encryption do not apply to macOS.
+"
+
+livecheck.type      regex
+livecheck.url       ${homepage}/tags
+livecheck.regex     {archive/refs/tags/v([0-9.]+)\.tar\.gz}
