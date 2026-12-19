@@ -5,11 +5,11 @@ PortGroup           app 1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 
-github.setup        DaedalusX64 daedalus 4f5c6fb045358044b64173fac619db5496cc2328
+github.setup        DaedalusX64 daedalus 580c0c409358db332149fc2903c610449434f8fc
 github.tarball_from archive
 name                daedalusx64
 version             20261010
-revision            2
+revision            3
 categories          emulators games
 platforms           darwin linux freebsd
 license             GPL-2+
@@ -18,9 +18,9 @@ description         Nintendo 64 emulator.
 long_description    ${description}
 dist_subdir         ${name}/${version}
 
-checksums           rmd160  06ac383e25053d433884df50c115bf332a8b26ff \
-                    sha256  a9894936b7f7619a785be727cd3a6d409b694b54a64967e14dde3430b2be8f1d \
-                    size    1630386
+checksums           rmd160  8b6e53df8d76e5b120a7d3e47ced4cb8e72f395b \
+                    sha256  742db277a7baa017c8ca29712678284081b79ff923496dd17d97b9a0b6067c70 \
+                    size    1630443
 
 depends_lib-append  port:glew \
                     port:libfmt12 \
