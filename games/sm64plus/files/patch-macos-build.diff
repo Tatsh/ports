@@ -1,0 +1,94 @@
+Build on macOS with the configured compiler, assemble the sound sequences with clang and extract
+them without a cross binutils, and declare _NSGetExecutablePath.
+--- Makefile.orig
++++ Makefile
+@@ -43,18 +43,8 @@
+   TARGET_WINDOWS := 0
+   ifeq ($(TARGET_WEB),0)
+     ifeq ($(shell uname -s),Darwin)
++      # CC and CXX come from the environment.
+       TARGET_MACOS := 1
+-      # Using Homebrew?
+-      ifeq ($(shell which brew >/dev/null 2>&1 && echo y),y)
+-        OSX_GCC_VER = $(shell find `brew --prefix`/bin/gcc* | grep -oE '[[:digit:]]+' | sort -n | uniq | tail -1)
+-        CC := gcc-$(OSX_GCC_VER)
+-	CXX := g++-$(OSX_GCC_VER)
+-      # Using MacPorts?
+-      else ifeq ($(shell test -d /opt/local/lib && echo y),y)
+-        OSX_GCC_VER = $(shell find /opt/local/bin/gcc* | grep -oE '[[:digit:]]+' | sort -n | uniq | tail -1)
+-	CC := gcc-mp-$(OSX_GCC_VER)
+-	CXX := g++-mp-$(OSX_GCC_VER)
+-      endif
+     else
+       ifeq ($(OS),Windows_NT)
+         TARGET_WINDOWS := 1
+@@ -456,10 +446,10 @@
+ OBJCOPY := objcopy
+ PYTHON := python3
+ 
++# The sound sequences only need a GNU syntax assembler that writes ELF; clang's built-in one does.
++# The only use of objcopy, extracting the assembled sequences, is done by tools/elf_section.py.
+ ifeq ($(TARGET_MACOS),1)
+-  AS := i686-w64-mingw32-as
+-  OBJDUMP := i686-w64-mingw32-objdump
+-  OBJCOPY := i686-w64-mingw32-objcopy
++  AS = $(CC) --target=x86_64-unknown-elf -c -x assembler
+ endif
+ 
+ # Platform-specific compiler and linker flags, including SDL stuff
+@@ -509,7 +499,7 @@
+ GFX_CFLAGS += -DWIDESCREEN
+ 
+ CC_CHECK := $(CC) -fsyntax-only -fsigned-char -Wall -Wextra -Wno-format-security -D_LANGUAGE_C $(DEF_INC_CFLAGS) $(PLATFORM_CFLAGS) $(GFX_CFLAGS)
+-CFLAGS := $(OPT_FLAGS) -D_LANGUAGE_C $(DEF_INC_CFLAGS) $(PLATFORM_CFLAGS) $(GFX_CFLAGS) -fno-strict-aliasing -fwrapv -march=native
++CFLAGS := $(OPT_FLAGS) -D_LANGUAGE_C $(DEF_INC_CFLAGS) $(PLATFORM_CFLAGS) $(GFX_CFLAGS) -fno-strict-aliasing -fwrapv
+ 
+ ifeq ($(CUSTOM_TEXTURES),1)
+   SKYCONV_ARGS := --store-names --write-tiles "$(BUILD_DIR)/textures/skybox_tiles"
+@@ -519,6 +509,10 @@
+ endif
+ 
+ ASFLAGS := -I include -I $(BUILD_DIR) $(foreach d,$(DEFINES),--defsym $(d))
++ifeq ($(TARGET_MACOS),1)
++  COMMA := ,
++  ASFLAGS := $(subst --defsym ,-Wa$(COMMA)-defsym$(COMMA),$(ASFLAGS))
++endif
+ 
+ LDFLAGS := $(PLATFORM_LDFLAGS) $(GFX_LDFLAGS)
+ 
+@@ -800,7 +794,11 @@
+ 
+ $(SOUND_BIN_DIR)/%.m64: $(SOUND_BIN_DIR)/%.o
+ 	$(call print,Converting to M64:,$<,$@)
++ifeq ($(TARGET_MACOS),1)
++	$(V)$(PYTHON) $(TOOLS_DIR)/elf_section.py .rodata $< $@
++else
+ 	$(V)$(OBJCOPY) -j .rodata $< -O binary $@
++endif
+ 
+ 
+ #==============================================================================#
+@@ -930,7 +928,11 @@
+ # Assemble assembly code
+ $(BUILD_DIR)/%.o: %.s
+ 	$(call print,Assembling:,$<,$@)
++ifeq ($(TARGET_MACOS),1)
++	$(V)$(CPP) $(CPPFLAGS) $< | $(AS) $(ASFLAGS) -o $@ -
++else
+ 	$(V)$(CPP) $(CPPFLAGS) $< | $(AS) $(ASFLAGS) -MD $(BUILD_DIR)/$*.d -o $@
++endif
+ 
+ # Assemble RSP assembly code
+ $(BUILD_DIR)/rsp/%.bin $(BUILD_DIR)/rsp/%_data.bin: rsp/%.s
+--- src/pc/gfx/gfx_pc.c.orig
++++ src/pc/gfx/gfx_pc.c
+@@ -8,6 +8,9 @@
+ #if defined(TARGET_MACOS) || defined(TARGET_LINUX)
+ #include <libgen.h>
+ #endif
++#ifdef TARGET_MACOS
++#include <mach-o/dyld.h>
++#endif
+ #ifdef TARGET_LINUX
+ #include <unistd.h>
+ #endif

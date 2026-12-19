@@ -1,0 +1,97 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           app 1.0
+PortGroup           fetch_restrict 1.0
+PortGroup           github 1.0
+
+github.setup        MorsGames sm64plus 44fccee2fc4bd4768ae4eff1e5c47b21abe5d85d
+github.tarball_from archive
+version             20260311
+revision            0
+categories          games
+license             Restrictive
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         PC port of Super Mario 64 with quality-of-life and gameplay tweaks.
+long_description    SM64Plus is a fork of sm64-port with more responsive controls, an improved \
+                    camera, an extended moveset, 60 FPS interpolation, optional extra modes and \
+                    bug fixes. The game is built from your own copy of the US ROM.
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  0fd14dc074b5685f0ef551886af9f3f14432fa38 \
+                    sha256  8e2380fe6675bde0afc198f588405c9c2ba006acf968052558c6fa4603f54e3c \
+                    size    9665550
+
+depends_build-append \
+                    port:gmake \
+                    port:pkgconfig \
+                    port:python313
+depends_lib-append  port:libsdl2 \
+                    port:libusb
+
+# The build links the system OpenGL framework, as upstream's macOS build does.
+
+# Build with the configured compiler, assemble the sound sequences with clang and extract them
+# without a cross binutils.
+patchfiles          patch-macos-build.diff \
+                    patch-skyconv-snprintf.diff
+
+fetch_restrict.files {sm64.us.z64 sha1 9bef1128717f958171a4afac3ed78ee2bb4e86ce}
+fetch_restrict.instructions {
+    SM64Plus is built from an unmodified Super Mario 64 (US) ROM in Z64 (big-endian) format. Copy
+    it into the directory below, named sm64.us.z64. A ROM with the wrong checksum may be in V64
+    (byte-swapped) format.
+}
+
+post-patch {
+    # Takes the place of objcopy for the assembled sound sequences.
+    xinstall -m 0644 ${filespath}/elf_section.py ${worksrcpath}/tools/
+}
+
+use_configure       no
+
+pre-build {
+    file copy [fetch_restrict::path sm64.us.z64] ${worksrcpath}/baserom.us.z64
+    system -W ${worksrcpath} "${prefix}/bin/python3.13 ./extract_assets.py us"
+}
+
+# The Makefile needs GNU make 4 (it creates the build directories with !=).
+build.cmd           ${prefix}/bin/gmake
+# CC and CXX in the environment: on the command line CC would also replace the tools Makefile's
+# armips: CC := $(CXX), which links the C++ assembler with the C driver.
+build.env-append    CC=${configure.cc} \
+                    CXX=${configure.cxx}
+build.args          OPT_FLAGS="${configure.cflags} [get_canonical_archflags cc]" \
+                    PYTHON=${prefix}/bin/python3.13 \
+                    VERSION=us \
+                    NOEXTRACT=1
+
+destroot {
+    set out ${worksrcpath}/build/us_pc
+    set share ${destroot}${prefix}/share/${name}
+    xinstall -d ${share}
+    # The game finds gfx/ and gamecontrollerdb.txt in the directory of the executable.
+    xinstall -m 0755 ${out}/sm64.us ${share}/
+    xinstall -m 0644 ${out}/gamecontrollerdb.txt ${share}/
+    copy ${out}/gfx ${share}/
+    # Settings and saves are written to the working directory.
+    set fd [open ${destroot}${prefix}/bin/${name} w]
+    puts ${fd} "#!/bin/sh
+d=\"\${HOME}/Library/Application Support/sm64plus\"
+mkdir -p \"\${d}\" || exit 1
+cd \"\${d}\" && exec ${prefix}/share/${name}/sm64.us \"\$@\""
+    close ${fd}
+    file attributes ${destroot}${prefix}/bin/${name} -permissions 0755
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${worksrcpath}/FAQ.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+app.name            SM64Plus
+app.executable      ${prefix}/bin/${name}
+app.icon            ${worksrcpath}/star.ico
+
+notes "
+Settings (settings.ini) and saves are kept in ~/Library/Application Support/sm64plus.
+"
+
+livecheck.type      none
