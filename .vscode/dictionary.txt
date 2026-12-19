@@ -177,6 +177,7 @@ avaloniaedit
 avcodec
 avformat
 avutil
+awdl
 awscli
 awslabs
 axiomhq
@@ -192,6 +193,7 @@ babelfish
 backgroundremover
 backon
 backupdir
+bandersnatch
 bankpack
 barebones
 bascom
@@ -287,6 +289,7 @@ breml
 briaguya
 brofield
 brona
+brotlicffi
 browserchooser
 browserify
 browserslist
@@ -627,6 +630,8 @@ deadpool
 deat
 deathkiller
 deband
+debicubic
+debilinear
 debouncer
 debpalash
 debugid
@@ -638,8 +643,10 @@ declang
 decli
 decomp
 decompollaborate
+deconvolvers
 decross
 decrunch
+decustom
 dedot
 deen
 deepsize
@@ -649,6 +656,7 @@ defusedxml
 degrain
 deinterlacer
 deka
+delanczos
 deltae
 demangle
 demucs
@@ -667,6 +675,7 @@ derainbow
 derkoun
 descope
 desed
+despline
 destdir
 destroot
 destrooted
@@ -1120,6 +1129,7 @@ funty
 fusepy
 fuser
 fuwh
+fvsfunc
 fvwrite
 fxamacker
 fxhash
@@ -1160,6 +1170,7 @@ geodatafusion
 geographiclib
 geohash
 geoip
+geoipsets
 getattr
 getenv
 gethostname
@@ -1384,6 +1395,7 @@ httpx
 huandu
 hueristiq
 huggingface
+humanfriendly
 humanify
 humansize
 humantime
@@ -1562,6 +1574,8 @@ jtool
 juju
 julesverne
 justfile
+kagefunc
+kageru
 kaitai
 kalmanfilt
 kamadak
@@ -1632,6 +1646,7 @@ kytyps
 ladislav
 lameguy
 lancedb
+lanczos
 landlock
 langid
 langneg
@@ -2231,6 +2246,7 @@ newtype
 nextgeniuspro
 nfde
 nfsw
+nftables
 nicklockwood
 nihongo
 nihstro
@@ -2356,6 +2372,7 @@ opencensus
 opencontainers
 opencore
 opendal
+opendrop
 opendune
 openglbindings
 opengothic
@@ -2818,6 +2835,7 @@ restringer
 resumable
 resvg
 retargetable
+retinex
 retroachievements
 retroarch
 retromachines
