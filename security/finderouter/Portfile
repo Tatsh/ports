@@ -1,0 +1,302 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        Coding-Enthusiast FinderOuter 0.21.0.0 v
+github.tarball_from archive
+name                finderouter
+revision            0
+categories          security finance
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Recover lost parts of Bitcoin private keys, mnemonics and passwords.
+long_description    The FinderOuter is a Bitcoin recovery tool with a graphical interface. It \
+                    recovers missing characters of private keys, mini private keys, addresses, \
+                    BIP38 encrypted keys and mnemonics (BIP39 and Electrum), and missing \
+                    passwords, each from a form with explanations and examples.
+supported_archs     x86_64 arm64
+platforms           {darwin >= 21}
+
+# The NuGet packages the build restores (including other platforms' native assets, which the
+# Avalonia and SkiaSharp packages reference), as {id version}.
+set nugets          {autarkysoft.bitcoin 0.28.0 \
+                     avalonia.angle.windows.natives 2.1.27548.20260419 \
+                     avalonia.buildservices 11.3.2 \
+                     avalonia.desktop 12.1.1 \
+                     avalonia.freedesktop.atspi 12.1.1 \
+                     avalonia.freedesktop 12.1.1 \
+                     avalonia.harfbuzz 12.1.1 \
+                     avalonia.native 12.1.1 \
+                     avalonia.remote.protocol 12.1.1 \
+                     avalonia.skia 12.1.1 \
+                     avalonia.themes.simple 12.1.1 \
+                     avalonia.win32 12.1.1 \
+                     avalonia.x11 12.1.1 \
+                     avalonia 12.1.1 \
+                     harfbuzzsharp.nativeassets.linux 8.3.1.3 \
+                     harfbuzzsharp.nativeassets.macos 8.3.1.3 \
+                     harfbuzzsharp.nativeassets.webassembly 8.3.1.3 \
+                     harfbuzzsharp.nativeassets.win32 8.3.1.3 \
+                     harfbuzzsharp 8.3.1.3 \
+                     microcom.runtime 0.11.6 \
+                     reactiveui.avalonia 12.1.1 \
+                     reactiveui.core 24.1.0 \
+                     reactiveui.disposables 7.0.0 \
+                     reactiveui.disposables 7.1.0 \
+                     reactiveui.primitives.avalonia 7.1.0 \
+                     reactiveui.primitives.core 7.1.0 \
+                     reactiveui.primitives 7.1.0 \
+                     reactiveui 24.1.0 \
+                     skiasharp.nativeassets.linux 3.119.4 \
+                     skiasharp.nativeassets.macos 3.119.4 \
+                     skiasharp.nativeassets.webassembly 3.119.4 \
+                     skiasharp.nativeassets.win32 3.119.4 \
+                     skiasharp 3.119.4 \
+                     splat.builder 20.2.0 \
+                     splat.core 20.2.0 \
+                     splat.logging 20.2.0 \
+                     splat 20.2.0 \
+                     tmds.dbus.protocol 0.94.1}
+
+master_sites        ${github.master_sites}:source
+distfiles           ${distname}${extract.suffix}:source
+set n 0
+foreach {pkg ver} ${nugets} {
+    master_sites-append https://api.nuget.org/v3-flatcontainer/${pkg}/${ver}/:nuget${n}
+    distfiles-append    ${pkg}.${ver}.nupkg:nuget${n}
+    incr n
+}
+extract.only        ${distname}${extract.suffix}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  68f9a7509bd08a0856b29329604679681807e09e \
+                    sha256  e5fd4a8e224dd554e75d8088c3f4cbb4dc0f21726db7b2425f5321fc50d0b141 \
+                    size    1931449 \
+                    autarkysoft.bitcoin.0.28.0.nupkg \
+                    rmd160  7647d66f48b16b641120752377bfdaae750291a9 \
+                    sha256  de51565ec85ce7ff6964982c37b946b629af501fa0c56c42582102869d16eb19 \
+                    size    736999 \
+                    avalonia.angle.windows.natives.2.1.27548.20260419.nupkg \
+                    rmd160  f72e4c59be5fc36af308fbdf6009b63597ef1e93 \
+                    sha256  76d67901097e9173d155efc4c2b7d2c8e3122f2c2e0415028eb0c88478a386f9 \
+                    size    6123766 \
+                    avalonia.buildservices.11.3.2.nupkg \
+                    rmd160  91eacfc22ab5ec72901bfbd87e588a7af0d19a33 \
+                    sha256  eb0c74ead8d229640e957d9ccdda7a5a1d27bb055aa71e6a7ffb3c423e707b8d \
+                    size    68329 \
+                    avalonia.desktop.12.1.1.nupkg \
+                    rmd160  6990525f6a65b29480caf7ce5b869a8e569879c8 \
+                    sha256  6fbcae9f07d3efe8413f35b7861f8f5fab3cb18a557c8a6e9bb4313e250d4000 \
+                    size    41808 \
+                    avalonia.freedesktop.atspi.12.1.1.nupkg \
+                    rmd160  c9e4d93a7f81fc853ec6b322b06c4302e06d0f2d \
+                    sha256  73e076795e6ffe0660059aa3e19d507896c78323c911e9f2142bad890054c115 \
+                    size    422058 \
+                    avalonia.freedesktop.12.1.1.nupkg \
+                    rmd160  9285ca9719b99695debe014aeb850bad3d8e6595 \
+                    sha256  c3ad45d5f03f459753db9c6d25645eb36484612d62c5cefdedc50e7d1bb8b663 \
+                    size    216813 \
+                    avalonia.harfbuzz.12.1.1.nupkg \
+                    rmd160  2f0d6c0917c444e4c04b5200d644b1c3664ddea8 \
+                    sha256  ee50a1a9c8a6b042d62e5c772755611c9ab75740286798921ecb59ad3ec8b410 \
+                    size    48934 \
+                    avalonia.native.12.1.1.nupkg \
+                    rmd160  6847af2104bbf9b27f762af9467d77da2d5c2b24 \
+                    sha256  d557d6177bc589f8018ae3352d5eafeace836e1d2e510f821cbdcfc66b569552 \
+                    size    690223 \
+                    avalonia.remote.protocol.12.1.1.nupkg \
+                    rmd160  8a4faa772b2ae28d299931a2f162f6d8895ad081 \
+                    sha256  130c7dc7b5ec56b9afdd9d9392a5734c04b19684a28cb7edae4601f582b93011 \
+                    size    149413 \
+                    avalonia.skia.12.1.1.nupkg \
+                    rmd160  8c6723fe0a257fc4de3dfb111046bba9c140b366 \
+                    sha256  f683dbe5f5dcdfde62cb8bee0cc75e3b9bec95d9f924796ca3627bda8bfa4f25 \
+                    size    163289 \
+                    avalonia.themes.simple.12.1.1.nupkg \
+                    rmd160  2fb3e778e2e854369768d39774f1ae7868bd4282 \
+                    sha256  d3ccaa2cf61195e08d3a1d40d46b159871a39fc401dc5d3a00cdbb27e643e469 \
+                    size    183047 \
+                    avalonia.win32.12.1.1.nupkg \
+                    rmd160  e33c7412c1f7efb4a1b0ba432a8bbba2a0ffe6a1 \
+                    sha256  e23ceb93fe69dff585ebf672688d3b4cbe0ee0733c3678da1e4ef51fb1fa194c \
+                    size    769128 \
+                    avalonia.x11.12.1.1.nupkg \
+                    rmd160  b7cbd60d2743cf4d5be1081b592add282ee8142c \
+                    sha256  fc3dbe2c6ddf88e78aa6b155f3610cccda0a7f14977e1de90ef6fe333365e0a8 \
+                    size    388532 \
+                    avalonia.12.1.1.nupkg \
+                    rmd160  cb1f22d87a4520679eac78a47b94699cb8b84641 \
+                    sha256  193bf6ae8b90293acb72bca8a1d62e8e46b460a48527f5f1f18f629073d9d77d \
+                    size    10112805 \
+                    harfbuzzsharp.nativeassets.linux.8.3.1.3.nupkg \
+                    rmd160  031218904e1e261159af8b98f86a6c63b267730a \
+                    sha256  7de58e9daffc9dcbe6aeaec2c670dccefd5f69c576a68655e51f8ec82b687295 \
+                    size    13354097 \
+                    harfbuzzsharp.nativeassets.macos.8.3.1.3.nupkg \
+                    rmd160  615dea1c051841b4444f0b8468a9238df735c369 \
+                    sha256  e962ac27f8c5f691e7696710bda7b3739015e9f96edd7b0ec50b3b8b8046609b \
+                    size    1358322 \
+                    harfbuzzsharp.nativeassets.webassembly.8.3.1.3.nupkg \
+                    rmd160  6dba40d20b505c1596bccfffbfe9014939613cbc \
+                    sha256  6ab06223cd9f5cf8c0a9fb6a9c6ed6737051cd9ebebca77b6f9f2f412589564d \
+                    size    13701386 \
+                    harfbuzzsharp.nativeassets.win32.8.3.1.3.nupkg \
+                    rmd160  2d2536844f4420228d09d270b9f1529595540fb9 \
+                    sha256  58d51098b595152c01293f71ed47614b3f53d8503bc226efc23b8f7b0ff7c943 \
+                    size    18498061 \
+                    harfbuzzsharp.8.3.1.3.nupkg \
+                    rmd160  d7693a4b6fb791e611a824bea7d418d9a4e7459a \
+                    sha256  ffe644863a4eb3c078b4c3f0def0f2b90a861991c9116bf2dd668a31a0f09ab5 \
+                    size    1038451 \
+                    microcom.runtime.0.11.6.nupkg \
+                    rmd160  d9c54192817ef520265439f467b2dc911568fca3 \
+                    sha256  453af6d34477b19bb2c62d17436e68c76a75915b7947509b1ff601b36d7e78d8 \
+                    size    39680 \
+                    reactiveui.avalonia.12.1.1.nupkg \
+                    rmd160  251db3df69084b7512002196011bfdab8d88827f \
+                    sha256  f91fb5e89b9b6f356011817c5ff157b2653d81b8b937ddf9f4688011bf9df565 \
+                    size    225939 \
+                    reactiveui.core.24.1.0.nupkg \
+                    rmd160  b96995b62cd2ab36b5ad6702134614f3daa783b1 \
+                    sha256  60bb2a2757881acccee950c328bc9d5d7794f7868e534a3f41406b9edfa270f9 \
+                    size    2648825 \
+                    reactiveui.disposables.7.0.0.nupkg \
+                    rmd160  61697bd2f28ea925678dc4e106880f0a8e24cbd1 \
+                    sha256  d77dcbeeffc76d2c75d58190d885b12d776902bf2a5cb1c94b52f622068b87e7 \
+                    size    1168211 \
+                    reactiveui.disposables.7.1.0.nupkg \
+                    rmd160  f5360991ebdbb2c71b74b86b1d779fbe9e68f220 \
+                    sha256  90909bceb37092b6077d530c943af49a7c6582ce3c2479f128db4ecf1e7cdedf \
+                    size    1168584 \
+                    reactiveui.primitives.avalonia.7.1.0.nupkg \
+                    rmd160  c9ceaf579a36f4fa63b4ed0bf478c99f2a5f8e00 \
+                    sha256  2532b3aac5f92ee63a85d6c5aa69c57e4a2b3a46fb1c32ffd8f01999b3cf2722 \
+                    size    1004287 \
+                    reactiveui.primitives.core.7.1.0.nupkg \
+                    rmd160  0db90012bd6093293104873eaf0896ec4d2dde29 \
+                    sha256  f005d49934b3252a2f5653b30102163374746747d465ba1499adfbb701d8afbb \
+                    size    2277755 \
+                    reactiveui.primitives.7.1.0.nupkg \
+                    rmd160  a287e3fa3aed02487e19342e4fb21897824ec389 \
+                    sha256  ae33ce3afcef3f58fcbfb518e1612630085753af989f04efe6d39dade7b36aea \
+                    size    7460496 \
+                    reactiveui.24.1.0.nupkg \
+                    rmd160  b1c6773b4e0f2c9fe895bef5fd4fb1ae8dfd39bf \
+                    sha256  4558949e7cba6a7aac48a881e1b4f73bd0c2af22ba4049437747f24aed6d50b4 \
+                    size    9107686 \
+                    skiasharp.nativeassets.linux.3.119.4.nupkg \
+                    rmd160  96b9c3a61e6d627548c49e16e2179cb110def362 \
+                    sha256  fae0554059b1107ef7888e46c20bdfb548401ef7a7a6f7391ad4fadc7432d50a \
+                    size    62908845 \
+                    skiasharp.nativeassets.macos.3.119.4.nupkg \
+                    rmd160  a44ff7b99e5a40afa5888c8f02bdd71f18c95a53 \
+                    sha256  f7f2f539ce5bba337aa4a8d6eac25caf58cbdd12edf3f32ddcc98294e730cf2c \
+                    size    7056004 \
+                    skiasharp.nativeassets.webassembly.3.119.4.nupkg \
+                    rmd160  4bd7a8c043a089b9c6f4c7daf42f35808ccd7443 \
+                    sha256  c4b7ec581b05169bf9420efd188322fb908ce980df720fffa32c0d941e58dc9d \
+                    size    70962354 \
+                    skiasharp.nativeassets.win32.3.119.4.nupkg \
+                    rmd160  b6d7ac39875744d5c60bc181a10cf84653b96e36 \
+                    sha256  5a5698b1b4e1fdc9ffe9868df6874db5fa69f21a4de76ba71a01a542e9b43391 \
+                    size    76963437 \
+                    skiasharp.3.119.4.nupkg \
+                    rmd160  2c05a93cd97bca96ffe21d34d5fcf0627a30feff \
+                    sha256  e32a449d31945c0b9d169eb5bc676e1e3f589aab69888e49d703fdc1c384c176 \
+                    size    8743679 \
+                    splat.builder.20.2.0.nupkg \
+                    rmd160  ac39274bd6bbef8562e8bfb26b006ed1e6cb7332 \
+                    sha256  9efd0f3403a14b8f751c7a812cc245cc97b6d85a51240491ea734c0765a148b9 \
+                    size    230554 \
+                    splat.core.20.2.0.nupkg \
+                    rmd160  0d2e397dd7849b967c64972c37ca0ad21dff46ea \
+                    sha256  790f566138453e06700a22f4c5a971a48259ba24ccd631d22c774bca23276020 \
+                    size    704829 \
+                    splat.logging.20.2.0.nupkg \
+                    rmd160  26d840389dded18bd0a455200c09d4d6048c0cbf \
+                    sha256  03b18415ca65f2bbb0080e5839db8eeb74dabe0e488699738a7fe46dc2c3f7ca \
+                    size    486682 \
+                    splat.20.2.0.nupkg \
+                    rmd160  895d9849bc883411e9fb15c88ecf340e483ae9bb \
+                    sha256  e58aa93be70a71c36b8db1c852ef0d8230f82a02c919000687ad218a735abc74 \
+                    size    441915 \
+                    tmds.dbus.protocol.0.94.1.nupkg \
+                    rmd160  4186f4d12b69a6cfb168dc1798e2c49bd81bd3b1 \
+                    sha256  4f71d06ac40e725ffbcf1b79853dd93218695a84f23d36fafc85f477a4c9580f \
+                    size    656347
+
+depends_build-append \
+                    port:dotnet-sdk-10
+depends_run-append  port:dotnet-cli \
+                    port:dotnet-runtime-10
+
+post-patch {
+    # Restore from the bundled packages only, never from nuget.org or the Avalonia CI feed that
+    # the project's own nuget.config adds.
+    file mkdir ${workpath}/nuget-feed
+    foreach {pkg ver} ${nugets} {
+        file copy ${distpath}/${pkg}.${ver}.nupkg ${workpath}/nuget-feed/
+    }
+    foreach conf [list ${worksrcpath}/NuGet.config ${worksrcpath}/Src/FinderOuter/nuget.config] {
+        set fd [open ${conf} w]
+        puts ${fd} "<?xml version=\"1.0\" encoding=\"utf-8\"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key=\"local\" value=\"${workpath}/nuget-feed\" />
+  </packageSources>
+</configuration>"
+        close ${fd}
+    }
+}
+
+use_configure       no
+
+set dotnet_env      [list HOME=${workpath}/dotnet-home \
+                         DOTNET_CLI_HOME=${workpath}/dotnet-home \
+                         AVALONIA_TELEMETRY_OPTOUT=1 \
+                         NUGET_PACKAGES=${workpath}/nuget-packages \
+                         DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+                         DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \
+                         DOTNET_NOLOGO=1]
+
+# A framework-dependent, portable build; the native Avalonia, SkiaSharp and HarfBuzz libraries for
+# macOS go to runtimes/osx. The test project is not built. No build servers: a compiler server
+# left running holds the build's output open.
+build {
+    system -W ${worksrcpath} "env [join ${dotnet_env}] ${prefix}/bin/dotnet publish\
+        Src/FinderOuter/FinderOuter.csproj -c Release --no-self-contained -p:UseAppHost=false\
+        -p:UseSharedCompilation=false --disable-build-servers -o ${workpath}/out"
+}
+
+destroot {
+    set dest ${prefix}/libexec/${name}
+    xinstall -d ${destroot}${dest}
+    foreach f [glob -directory ${workpath}/out *] {
+        if {[file extension ${f}] ne ".pdb"} {
+            copy ${f} ${destroot}${dest}/
+        }
+    }
+    # Only the macOS native libraries are used.
+    foreach d [glob -nocomplain -type d -directory ${destroot}${dest}/runtimes *] {
+        if {![string match osx* [file tail ${d}]]} {
+            delete ${d}
+        }
+    }
+    # The prebuilt Avalonia native library has a /usr/local/lib install name. Changing it breaks the
+    # signature, so sign it again (ad hoc) for arm64.
+    set lib ${destroot}${dest}/runtimes/osx/native/libAvaloniaNative.dylib
+    system "install_name_tool -id [shellescape ${dest}/runtimes/osx/native/libAvaloniaNative.dylib]\
+        [shellescape ${lib}]"
+    system "/usr/bin/codesign -f -s - [shellescape ${lib}]"
+    set bin ${destroot}${prefix}/bin/${name}
+    set fd [open ${bin} w]
+    puts ${fd} "#!/bin/sh\nexec ${prefix}/bin/dotnet ${dest}/FinderOuter.dll \"\$@\""
+    close ${fd}
+    file attributes ${bin} -permissions 0755
+
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} CHANGELOG.md License README.md ${docdir}
+}
