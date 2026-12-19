@@ -1,0 +1,47 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/Pigyon/tanuki 0.3.1 v
+revision            0
+categories          net security llm
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             Apache-2
+
+description         Proxy that keeps real target data out of LLM API logs during security \
+                    testing.
+
+long_description    Tanuki sits between a local Claude Code agent and the Anthropic API and \
+                    rewrites every target-identifying string (domains, hosts, addresses and \
+                    other scoped terms) in real time, so the tools reach the real target while \
+                    the model only ever sees a fictional localhost project.
+
+checksums           ${distname}${extract.suffix} \
+                        rmd160  824b1e3d124def422075e5488e8b4ff39d8b6c45 \
+                        sha256  09c1ab78097629085c3b52bf4dcea9e9892b5811e5738d7f6c94787114b7d4f8 \
+                        size    136815
+
+go.vendors          golang.org/x/sys \
+                        lock    v0.50.0 \
+                        rmd160  f38345c9b21f668844a67b744684cc93797946ee \
+                        sha256  52402b0d9bcfd84a1f2843565865fdc16157e2aa4d1f9d6e0aae91829f3b136f \
+                        size    1578413 \
+                    golang.org/x/net \
+                        lock    v0.62.0 \
+                        rmd160  13f9bc6560d6795f99ad79586796f474c6fb916d \
+                        sha256  0ea78263404d044cce6ab2ab1d0421e298c0d8a2723cd682e59dfdb809a5bcea \
+                        size    1414886
+
+# The top-level tanuki is upstream's Docker wrapper script, so the binary is built elsewhere.
+build.args          -ldflags=-X=github.com/Pigyon/tanuki/internal/tanuki.version=${version} \
+                    -o build/${name} ./cmd/${name}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/build/${name} ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+test.run            yes
+test.target         ./...
