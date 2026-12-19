@@ -5,9 +5,9 @@ PortGroup           cmake 1.1
 PortGroup           github 1.0
 PortGroup           qt6 1.0
 
-github.setup        isledecomp isle-portable a50928315a563c9e0907f0e7bb2ce059d6c8152d
+github.setup        isledecomp isle-portable d81cb767cf713ac3b8f5b7ff161f1a1ffbd79a7d
 github.tarball_from archive
-version             20261217
+version             20261219
 revision            0
 categories          games
 platforms           darwin
@@ -29,10 +29,10 @@ distfiles-append    libsmacker-${libsmacker_commit}.tar.gz:libsmacker \
                     miniaudio-${miniaudio_commit}.tar.gz:miniaudio \
                     SIEdit-${siedit_commit}.tar.gz:siedit
 
-checksums           isle-portable-a50928315a563c9e0907f0e7bb2ce059d6c8152d.tar.gz \
-                    rmd160  09c8568a8047da9ce0cf5a1e841bc3fea88d1036 \
-                    sha256  bcc58174284e384ed7a4b91ed543244e358f070c446770f7759c13ba31dc37e3 \
-                    size    25583920 \
+checksums           isle-portable-d81cb767cf713ac3b8f5b7ff161f1a1ffbd79a7d.tar.gz \
+                    rmd160  4ef488f6ff17ff14161e3b915684ec49b500da9b \
+                    sha256  764e30b6a5529b8ddab27d712dfc26325d521fdba2077f17807a377b6515c2a1 \
+                    size    25584573 \
                     libsmacker-b3d4e97e0c95d5259d858495a5addd2d93bce5f4.tar.gz \
                     rmd160  4be75f5b2c4e405cba4a32c8112ca4bc283f3eb8 \
                     sha256  03864482a4a13ebec4ccae84b9eb72828ebbeaf66fb0fe7d0d1dbbcf107f7e01 \
