@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                rembg
-version             2.0.93
+version             2.0.94
 revision            0
 platforms           darwin linux freebsd
 license             MIT
@@ -20,9 +20,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            ${python.rootname}-${version}
 
-checksums           rmd160  cfd992fabb5504b51dcd28446d87d611f0b64252 \
-                    sha256  582be4358e645f457e2ac599c5355ae0b2540f1e2343c27fade1acfc19fc1bc5 \
-                    size    58235
+checksums           rmd160  17ced282bba303b9245c77bb13df17ab0f772bc4 \
+                    sha256  48acecad5e2812e00b2e55e788e56656c74477c391d469b6e86f9723d46ffd25 \
+                    size    60548
 
 python.default_version  313
 python.pep517_backend   poetry
@@ -30,22 +30,20 @@ python.pep517_backend   poetry
 # Build with poetry-core directly: poetry-dynamic-versioning only derives the version from git
 # tags, and the sdist already carries it.
 patchfiles          patch-poetry-core.diff
-# The s (HTTP server and web UI) command needs gradio, asyncer and fastapi, which are not in
-# MacPorts; without them only that command is left out instead of the whole CLI failing.
+# The s (HTTP server and web UI) command needs gradio, fastapi and uvicorn, which the other
+# commands do not; without them only that command is left out instead of the whole CLI failing.
 patchfiles-append   patch-optional-server.diff
 # Keep models in ~/Library/Application Support/rembg rather than ~/.rembg. REMBG_HOME and
 # U2NET_HOME still override it, and the m command still migrates an old ~/.u2net.
 patchfiles-append   patch-application-support.diff
 
-depends_run-append  port:py${python.version}-click \
-                    port:py${python.version}-filetype \
-                    port:py${python.version}-jsonschema \
+depends_run-append  port:py${python.version}-certifi \
+                    port:py${python.version}-click \
+                    port:py${python.version}-fastjsonschema \
                     port:py${python.version}-numpy \
                     port:py${python.version}-onnxruntime \
                     port:py${python.version}-Pillow \
-                    port:py${python.version}-pooch \
                     port:py${python.version}-pymatting \
-                    port:py${python.version}-scikit-image \
                     port:py${python.version}-scipy \
                     port:py${python.version}-tqdm \
                     port:py${python.version}-watchdog

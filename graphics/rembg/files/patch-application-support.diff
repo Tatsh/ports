@@ -1,6 +1,6 @@
 --- rembg/sessions/base.py
 +++ rembg/sessions/base.py
-@@ -163,8 +163,7 @@ class BaseSession:
+@@ -172,8 +172,7 @@
          if os.getenv("U2NET_HOME"):
              return cls.legacy_home(*args, **kwargs)
  

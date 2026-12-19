@@ -1,6 +1,6 @@
 --- pyproject.toml
 +++ pyproject.toml
-@@ -93,8 +93,8 @@ dev = ["bandit", "black", "flake8", "imagehash", "isort", "mypy", "pytest"]
+@@ -92,8 +92,8 @@
  rembg = "rembg.cli:main"
  
  [build-system]
