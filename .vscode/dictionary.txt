@@ -5,6 +5,7 @@ aaru
 abcabcabc
 absl
 absolutize
+acabey
 accesscontrol
 accesskit
 acconut
@@ -113,6 +114,9 @@ arrowvortex
 artcraft
 artifex
 asar
+asarbreak
+asarfix
+asarmor
 asaskevich
 asciidoctor
 asciinema
@@ -200,6 +204,9 @@ bearcommander
 bearparser
 beartype
 beatmania
+beatport
+beatportdl
+beatsource
 beautifulsoup
 beautysh
 bech
@@ -302,6 +309,7 @@ burnrariso
 bytebufferpool
 bytecheck
 bytecount
+bytedance
 bytemuck
 byteorder
 byteshuf
@@ -350,6 +358,7 @@ cffixed
 cfgv
 cflags
 cfloat
+cget
 cglue
 cgzirim
 chacha
@@ -368,6 +377,7 @@ checkm
 checkra
 cheevos
 cheke
+chenzhuoyu
 cheynewallace
 chgrp
 chiapos
@@ -474,6 +484,7 @@ coreutils
 corlett's
 countme
 cowlib
+cpan
 cpath
 cpio
 cppdumper
@@ -617,6 +628,7 @@ decross
 dedot
 deen
 deepsize
+defaultdb
 defmt
 defusedxml
 degrain
@@ -920,6 +932,7 @@ errorprone
 errwrap
 esac
 esaxx
+esbonio
 esbuild
 esrgan
 estargz
@@ -1214,6 +1227,7 @@ golangci
 goldmark
 gomodule
 gonetz
+gonic
 gonum
 goodwithtech
 googlefonts
@@ -1488,6 +1502,7 @@ jktcp
 jlhonora
 jlip
 jmespath
+jmoiron
 joblib
 jobserver
 joho
@@ -1599,6 +1614,7 @@ ldmakit
 ldopt
 lebe
 leethomason
+leodido
 lestrrat
 lettre
 lexbor
@@ -1859,6 +1875,7 @@ luabridge
 luahelper
 luajit
 luapatch
+lucide
 lufia
 lugaresi
 luma
@@ -1938,6 +1955,7 @@ matrirc
 matrixmultiply
 matthewbauer
 mattn
+matttproud
 mawen
 maxminddb
 maxpayne
@@ -2202,6 +2220,7 @@ nodownload
 noextract
 nofetch
 nohash
+nohup
 noinput
 noisereduce
 nologo
@@ -2365,6 +2384,7 @@ pathspec
 pathtype
 patrickmn
 pawelmalak
+pbkdf
 pbxproj
 pcblist
 pckey
@@ -2390,9 +2410,13 @@ pexpect
 pfim
 pflag
 pfsshell
+pgconfig
+pgdata
+pgdsat
 pgls
 pgpassfile
 pgservicefile
+pgweb
 pgzip
 phasher
 phhusson
@@ -2493,6 +2517,7 @@ pruten
 pseudorand
 psimd
 pspec
+psql
 psutil
 psvimg
 psvimgtools
@@ -2829,6 +2854,7 @@ ruzstd
 rwcore
 rwengine
 rwgame
+ryanmjacobs
 ryml
 sabretools
 safeint
@@ -2883,6 +2909,7 @@ secstr
 sectcreate
 securecookie
 securejoin
+securerandom
 seedbox
 seekable
 seektune
@@ -3006,6 +3033,7 @@ songgao
 sopel
 soptik
 sortedcontainers
+sosedoff
 sottile
 sounddevice
 soundfile
@@ -3044,6 +3072,7 @@ srmd
 srmdnv
 sronsse
 srtp
+sshkeys
 ssim
 ssimulacra
 sslmate
@@ -3138,6 +3167,7 @@ takedown
 tamariba
 tanuki
 targetdeps
+tatiyants
 tatsh
 tauri
 tblib
@@ -3258,8 +3288,10 @@ ttlcache
 ttml
 tukaani
 tungstenite
+tuvistavie
 twentytwentyone
 twentytwentytwo
+twitchyliquid
 twox
 typedparts
 typeextensions
@@ -3277,6 +3309,7 @@ udalov
 udif
 udvare
 uelib
+ugorji
 uhubctl
 uips
 uiso
@@ -3302,6 +3335,7 @@ unminify
 unmutate
 unprototyped
 unshield
+unspok
 unty
 unwinder
 upconv
@@ -3338,6 +3372,7 @@ vapoursynth
 vardefunc
 vardë's
 varinteger
+vasile
 vbam
 vbatts
 vcaesar
@@ -3542,6 +3577,7 @@ xenos
 xenosrecomp
 xenova
 xerrors
+xersa
 xerub
 xexloaderwv
 xexp
