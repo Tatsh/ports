@@ -1,0 +1,275 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/sosedoff/pgweb 0.17.0 v
+categories          databases www
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             MIT
+
+description         Web-based PostgreSQL database browser.
+
+long_description    pgweb is a single-binary web application for browsing PostgreSQL \
+                    databases: it lists schemas, tables and rows, runs queries and exports \
+                    results as CSV, JSON or XML, and can connect over SSH tunnels.
+
+checksums           ${distname}${extract.suffix} \
+                        rmd160  edba54e7f28902b38c6bbca45ab867495822be5d \
+                        sha256  5a79b4a13f313f8b38d63957495bd6ece01ab28cf83e23b288cbb7a1b3dd7cfa \
+                        size    1485568
+
+go.vendors          gopkg.in/yaml.v3 \
+                        lock    v3.0.1 \
+                        rmd160  e85ac1368fb7f9ef945b7fd7bd608a1f0d261c12 \
+                        sha256  f3ea6be3f405ec25f8799773355aba54f8831d11f5315a01155bdc69b92eca7b \
+                        size    91208 \
+                    google.golang.org/protobuf \
+                        repo    github.com/protocolbuffers/protobuf-go \
+                        lock    v1.30.0 \
+                        rmd160  80cc9e6edacb19c225de4f8c07f3c5f79ac9e84a \
+                        sha256  d4ac2c8ff456abc74679f4f37cc8d7aac195684f7698d2030fc5bfe14243b5fa \
+                        size    1299719 \
+                    golang.org/x/text \
+                        lock    v0.31.0 \
+                        rmd160  4739b997f583cd40e344ce91f5882f4bfef04ac3 \
+                        sha256  11465ea85289ec2c719b442b3fba63c92a8fe01aa67ee2ea5e4f2723540b8809 \
+                        size    8971076 \
+                    golang.org/x/sys \
+                        lock    v0.38.0 \
+                        rmd160  116c6683aefacc223a60af4811ab8d97c4d3f6b0 \
+                        sha256  5a63f5eb3814a66b1988ad9ff703c8d54d79463eed52a49f546091e17682cbc7 \
+                        size    1535499 \
+                    golang.org/x/net \
+                        lock    v0.47.0 \
+                        rmd160  cb483619404f77c733aae4a9529fd361c54dfd5b \
+                        sha256  9921f979b5c270685d3728525236060bd55a1d84c7915ea4bda29503f7465497 \
+                        size    1526927 \
+                    golang.org/x/crypto \
+                        lock    v0.45.0 \
+                        rmd160  5e8c5670b4ae9f82c9bc4e41dd2863beab2bd7e0 \
+                        sha256  bd578b01007a7eccb50a26722812150c25361e900f329d961dcb1e52fa121ef0 \
+                        size    2152069 \
+                    golang.org/x/arch \
+                        lock    v0.3.0 \
+                        rmd160  49087f2d7941c7e8b1888ebda737b01309120b80 \
+                        sha256  84a4fbfe7cf2cd73635d4b66d9302a4a49914d38d46a829db70cbe002d5a925d \
+                        size    845825 \
+                    github.com/ugorji/go/codec \
+                        lock    codec/v1.2.11 \
+                        rmd160  a94f0595fe65c283e93e53d1a117bd5e6f6bd839 \
+                        sha256  7f9b33ea62d53cc9b4c86722de2f99732c8a809dd91bd95ce00429e4c7673e53 \
+                        size    365151 \
+                    github.com/twitchyliquid64/golang-asm \
+                        lock    v0.15.1 \
+                        rmd160  a6863c548a5ebf8ac605e2ee418e00393d5d7b03 \
+                        sha256  60196146f7d46cd3fd0059aa236ebbf498fb3557856204773899fcf5b7cd3a52 \
+                        size    423238 \
+                    github.com/tuvistavie/securerandom \
+                        lock    15512123a948 \
+                        rmd160  fb041cbc2012d3b0cd828f3b7250ef1c21ea3ba6 \
+                        sha256  7098bc9de660a4f11e0ba5b2790fc578002fa4aabbd5467bc96748d98a1e5110 \
+                        size    1095 \
+                    github.com/stretchr/testify \
+                        lock    v1.8.3 \
+                        rmd160  c973f1f778c2d4411c273572bbdb719888bf047c \
+                        sha256  09cfa5b82de227e4bec49f905965e4afa5d034761f5c4ff9ef10454b260fb96b \
+                        size    104299 \
+                    github.com/sirupsen/logrus \
+                        lock    v1.9.0 \
+                        rmd160  7298932f511bd852fe27d6227e945256ac512479 \
+                        sha256  559f22c05df7f356b90074d4b19035d9a5a8119fe504882fe413105a4f3b4675 \
+                        size    49102 \
+                    github.com/prometheus/procfs \
+                        lock    v0.8.0 \
+                        rmd160  0cd72a082087a0c3dd922a362316063f79364968 \
+                        sha256  4047304194f7f2cf99f627a1dae661ec0b3037f34aa07cd4d359e82015debc64 \
+                        size    194848 \
+                    github.com/prometheus/common \
+                        lock    v0.39.0 \
+                        rmd160  3462e7dcecffdfce539b9c54f66995f82b24fd7f \
+                        sha256  f28131ab968b2357f4004757f3089a4b91f546750246fb642256307c7091f1a2 \
+                        size    154062 \
+                    github.com/prometheus/client_model \
+                        lock    v0.3.0 \
+                        rmd160  a0b906835c5e39f188c88e71d319eac4a240567d \
+                        sha256  54817b98ddf4cde06a2f122c6d811d37ce25cc4f74d0a32bebf5620389c08c00 \
+                        size    14955 \
+                    github.com/prometheus/client_golang \
+                        lock    v1.14.0 \
+                        rmd160  9f502ae011c53f72a9cba178310ffeed13d67a4a \
+                        sha256  81e046e141f490525685ab27ce96b089ebb48640641da3e64d169611c42e2717 \
+                        size    236365 \
+                    github.com/pmezard/go-difflib \
+                        lock    v1.0.0 \
+                        rmd160  fc879bfbdef9e3ff50844def58404e2b5a613ab8 \
+                        sha256  7cd492737641847266115f3060489a67f63581e521a8ec51efbc280c33fc991f \
+                        size    11409 \
+                    github.com/pelletier/go-toml/v2 \
+                        lock    v2.0.8 \
+                        rmd160  362c50556601463d4eb787061fb92501c2e0bd11 \
+                        sha256  22a954b3c9fa0ddbdb11e1f251825eca53e3f3f33985c7e1a62ccb7bb1880892 \
+                        size    896166 \
+                    github.com/mr-tron/base58 \
+                        lock    v1.2.0 \
+                        rmd160  32319e95ec85f902fae95df319701c6f63424691 \
+                        sha256  86e07c8622bb0357527fbda19913510a3fe1cb1ab9aaf9300ddaf476cadb44dd \
+                        size    7168 \
+                    github.com/modern-go/reflect2 \
+                        lock    v1.0.2 \
+                        rmd160  02f0f5d652cd9d03a27876e11610edb31ed7c8b5 \
+                        sha256  6394630fb95f41f31a329473d221cecda03753fec7ebfca41e4eb70e32a58b89 \
+                        size    14049 \
+                    github.com/modern-go/concurrent \
+                        lock    bacd9c7ef1dd \
+                        rmd160  b039328d6fd40b97513dea8bf5b00adfdd53f14b \
+                        sha256  2f3333805bef60544e64ac9a734522205b513f5c461ba19f3d557510bb205afb \
+                        size    7533 \
+                    github.com/mitchellh/go-homedir \
+                        lock    v1.1.0 \
+                        rmd160  44b3985e40e5bbb22d11f8622c340f9ed727ea91 \
+                        sha256  024c8a57316c7fbc0eb23cdbfd57f72a74b51beb83d714034d67ee9aba48100c \
+                        size    3366 \
+                    github.com/matttproud/golang_protobuf_extensions \
+                        lock    v1.0.4 \
+                        rmd160  5cd0af4220838331f336b1dca99297e11441be69 \
+                        sha256  6c32596468a03ca847e3cc29e74d64e0b7a0bba64166343494696c418415d114 \
+                        size    37528 \
+                    github.com/mattn/go-isatty \
+                        lock    v0.0.19 \
+                        rmd160  8f61f923ba80435627c12d4fca2f6c58b27067ae \
+                        sha256  22af5e131d9b7a23dd6fef5a6bc78b229942583ce2581dade4bada0a65741289 \
+                        size    4686 \
+                    github.com/lib/pq \
+                        lock    v1.10.5 \
+                        rmd160  4752298d4213564b073d74b25601c2598f7a9b51 \
+                        sha256  758344045f26275ebc9a4f05f475d7b2443e0a6eed72b1e4cdbde1b5774fe275 \
+                        size    108336 \
+                    github.com/leodido/go-urn \
+                        lock    v1.2.4 \
+                        rmd160  adde1e8d4d0c58029468f6cd9f09d981c99f704a \
+                        sha256  de5a91c24300af488be5ea314970525856dbd5a0932deb0a92dbd93a2ba1d5ce \
+                        size    1105727 \
+                    github.com/kr/pretty \
+                        lock    v0.3.1 \
+                        rmd160  8c08579b4c56cdc958794e77afe3413e80aa67c3 \
+                        sha256  7fcea475d6280976cf4a838e75d2b3a4105827316e588a80e49e8063d950c999 \
+                        size    10232 \
+                    github.com/klauspost/cpuid/v2 \
+                        lock    v2.2.4 \
+                        rmd160  ebcc79d5c0b11120b3a07677129d54a562927025 \
+                        sha256  57393d91135c3d632bd7ac414ba091d19e0ea1d385032ea933abc6d3ef94d002 \
+                        size    455716 \
+                    github.com/json-iterator/go \
+                        lock    v1.1.12 \
+                        rmd160  7b530ae077fa1fa5db7b7e228e92dd39c79c4a4d \
+                        sha256  e0ec0450ef7ecedf0dfc1b5c430324fd0e8aedc18bddd0bd730e5a6cb35c41a8 \
+                        size    84301 \
+                    github.com/jmoiron/sqlx \
+                        lock    v1.3.5 \
+                        rmd160  4d15e4f95aa7e93ba2dee02d54bcae70ab8622c1 \
+                        sha256  d1768812a976a02f218a55c5cddf034bd794cb49aa1c31922c92d20c6391325a \
+                        size    53633 \
+                    github.com/jessevdk/go-flags \
+                        lock    v1.5.0 \
+                        rmd160  4fb028cf7ed9d989dcb40eb432eacc37314ce5d7 \
+                        sha256  a86ee6384f42f2546db2b70c0bfa80966f02e02199ae5542610f14affc8abc42 \
+                        size    59347 \
+                    github.com/jackc/pgpassfile \
+                        lock    v1.0.0 \
+                        rmd160  7054f5083a15e2d97da032fa1844b75f9a11c9de \
+                        sha256  1793f9fc162dfc416bef7be85e3cbc1c28610eb39cef051ac8e249eb90099ece \
+                        size    3259 \
+                    github.com/golang/protobuf \
+                        lock    v1.5.2 \
+                        rmd160  9924f66e6525b49769f4ef61f7196387185b2f9b \
+                        sha256  d7b5f7c44e324b3f510fec1b79de20bd8d7537229b23ad7236769cf3974ce0c7 \
+                        size    171736 \
+                    github.com/goccy/go-json \
+                        lock    v0.10.2 \
+                        rmd160  4d0deafc49dd3f41ef30214af9654756977d2f3f \
+                        sha256  ded690d40fdfb129a3f8f1e029ecccb4c9622ac9befaf3a336d82dedd456218a \
+                        size    397454 \
+                    github.com/go-playground/validator/v10 \
+                        lock    v10.14.0 \
+                        rmd160  aaaab8841d027ad56d2f2e4f2ab773ac45353f08 \
+                        sha256  9c14f52468cdf1a359171584d571a0bea827bdcdc81b75cb0f64f23c5e7fd376 \
+                        size    246031 \
+                    github.com/go-playground/universal-translator \
+                        lock    v0.18.1 \
+                        rmd160  db17dd09961812609699c2c30016db647c4e18b6 \
+                        sha256  4613483514bc2df0f103c7ddbb32341fcf4335874063e967001ed150d1b05325 \
+                        size    37150 \
+                    github.com/go-playground/locales \
+                        lock    v0.14.1 \
+                        rmd160  762675a94ea6b0bb97d607041d41f9907e961a9e \
+                        sha256  ea9d52236f0db72988de8dccc7cdba8162e7e27ba52d455a2c819d11ddef5a0b \
+                        size    4365413 \
+                    github.com/gin-gonic/gin \
+                        lock    v1.9.1 \
+                        rmd160  2b02551a584f1202e95b52113923e40fb1d812ec \
+                        sha256  0b7f2f2850cc7423d8547999ff3d6545b63118a032d14190c482db0d6e12cac9 \
+                        size    165236 \
+                    github.com/gin-contrib/sse \
+                        lock    v0.1.0 \
+                        rmd160  13fcc4b8d3f6bb01e0c281a8e1abea601e9af809 \
+                        sha256  f021daeb55664e0eb4013e89f95bbcd235c34d39521a32a60d74b906527a5f41 \
+                        size    6121 \
+                    github.com/gabriel-vasile/mimetype \
+                        lock    v1.4.2 \
+                        rmd160  cd1c6e2098a351b444c62e4fd3f426bf8ce26766 \
+                        sha256  47b2c8cf60fab4c2aa7712315d40e5a313c61981035116396c4c7bd0f532d54a \
+                        size    24986451 \
+                    github.com/dchest/bcrypt_pbkdf \
+                        lock    83f37f9c154a \
+                        rmd160  4f3aa2ae1247745729265dcc334aa1229c4c8328 \
+                        sha256  aeec526e326076c18aee757854f04083bcae109077a8ff4e03c8edefae402f02 \
+                        size    3425 \
+                    github.com/davecgh/go-spew \
+                        lock    v1.1.1 \
+                        rmd160  7c02883aa81f81aca14e13a27fdca9e7fbc136f7 \
+                        sha256  e85d6afa83e64962e0d63dd4812971eccf2b9b5445eda93f46a4406f0c177d5f \
+                        size    42171 \
+                    github.com/chenzhuoyu/base64x \
+                        lock    fe3a3abad311 \
+                        rmd160  1a95e48a3637a04ebc0446a5bb183322dc3b0d81 \
+                        sha256  98b975561dccb8a50f55936beae2eeb9322d20c36d37a656ac951eeea1b970a8 \
+                        size    26663 \
+                    github.com/cespare/xxhash/v2 \
+                        lock    v2.2.0 \
+                        rmd160  17d6143308fd7f2ccf9b885b19a2445a612ce013 \
+                        sha256  d491baceb567c1fcc6eae97991816169f798ac2bfc9f62224bd6ad63b1a4e60e \
+                        size    12348 \
+                    github.com/bytedance/sonic \
+                        lock    v1.9.1 \
+                        rmd160  3857c01efce46856da6295ce0a2a0d97de3eb67a \
+                        sha256  f365f818e764deaa6d8fe1419841c49c1c5739e2a2bcf5394d3fa1f86792fd5b \
+                        size    1789262 \
+                    github.com/beorn7/perks \
+                        lock    v1.0.1 \
+                        rmd160  c6c5c7fd2132f01925c7fccd9d27c9d7a80f2adb \
+                        sha256  78da4421e9f9fa2ee5e3855bdd31cfb04c7e823d9c0ec385cc2c008132d98b96 \
+                        size    10874 \
+                    github.com/ScaleFT/sshkeys \
+                        lock    6142f742bca5 \
+                        rmd160  8009fc9a18740d7819ea31d2364f22794d678fb4 \
+                        sha256  baa6f8f71ab741c62ac9158e92cbbcd117853f1cf60628178878885242e2f156 \
+                        size    20470 \
+                    github.com/BurntSushi/toml \
+                        lock    v1.1.0 \
+                        rmd160  e57f2698bc9ef3ce4e207ee5b59196a22b9e1783 \
+                        sha256  3c28e768873191e22aec847c4c2bea6a590ba8b046b2ecd792591bfa830f9987 \
+                        size    91869
+
+build.args          -o ${name} .
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+Run pgweb --url postgres://user@host/db and open http://localhost:8081. Bookmarks are read from\
+ ~/.pgweb/bookmarks and saved queries from ~/.pgweb/queries.
+"
