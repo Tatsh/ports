@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-mupdf
-version             2.2
+version             2.3
 revision            0
 categories          python graphics
 maintainers         nomaintainer
@@ -32,19 +32,19 @@ python.rootname     pymupdf
 
 # PyMuPDF is built with the exact MuPDF release it requires, and with MuPDF's C++ and Python
 # bindings, which port:mupdf does not build.
-set mupdf_version   1.28.6
+set mupdf_version   1.28.7
 set mupdf_distname  mupdf-${mupdf_version}-source
 master_sites-append https://mupdf.com/downloads/archive/:mupdf
 distfiles-append    ${mupdf_distname}.tar.gz:mupdf
 
 checksums           ${distname}${extract.suffix} \
-                    rmd160  5e1a336761244696cf71597d9567d1163fc082bd \
-                    sha256  593ad37f814496e359dea5c4d7532856842988bf35320cb3e25d03e9438ae236 \
-                    size    88978161 \
+                    rmd160  1623ed745754a456c26a94d93ff6b354c54b5e99 \
+                    sha256  607f9569ee023828625fe97fe3e2529a111a9e82841b33f3398acfa742cfca87 \
+                    size    89666630 \
                     ${mupdf_distname}.tar.gz \
-                    rmd160  160bcf0df528843c64dbcba365891adfe5dc049c \
-                    sha256  dc85000640a45d90ca9b77b061f6ca67cce0c4d4fbecf8819647baf573eef101 \
-                    size    68924915
+                    rmd160  717a689215f4ba46e85cb34085cc079a11ddf35f \
+                    sha256  4052527c5064dc15033f8c2d842665afd409be520c9f52945ef703e5dec9d3ea \
+                    size    68932685
 
 # swig 4.4 gives director errors with Python earlier than 3.13 on macOS.
 python.versions     313 314
@@ -53,7 +53,11 @@ if {${name} ne ${subport}} {
     depends_build-append \
                     port:py${python.version}-clang \
                     port:py${python.version}-pipcl \
+                    port:pkgconfig \
                     port:swig-python
+    # MuPDF uses libcrypto when pkg-config finds it.
+    depends_lib-append \
+                    path:lib/libssl.dylib:openssl
 
     # The build asks for the pip packages libclang and swig; their ports are used instead.
     build.args-append \
@@ -100,6 +104,14 @@ if {${name} ne ${subport}} {
         set fp [open ${wrap_dir}/cpp.py w]
         puts -nonewline ${fp} ${cpp}
         close ${fp}
+    }
+
+    post-destroot {
+        # The libraries keep their paths in the build directory as their install names.
+        set pkgdir ${destroot}${python.pkgd}/pymupdf
+        foreach lib [glob -directory ${pkgdir} -tails *.so *.dylib] {
+            system "install_name_tool -id @rpath/${lib} [shellescape ${pkgdir}/${lib}]"
+        }
     }
 }
 
