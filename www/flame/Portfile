@@ -1,0 +1,138 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        pawelmalak flame 2.4.0 v
+github.tarball_from archive
+revision            0
+categories          www
+supported_archs     x86_64 arm64
+# Bundled npm packages.
+license             MIT 0BSD Apache-2 BSD ISC MPL-2 PSF Permissive
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Self-hosted start page for your server
+long_description    Flame is a self-hosted start page with applications and bookmarks, a \
+                    built-in editor, search, weather, themes and Docker and Kubernetes \
+                    integration. It is a Node.js server with a React web interface.
+
+# The node_modules of the server and of the client (tatsh-overlay's tarballs, made on Linux),
+# and Node's headers for the sqlite3 addon (only the major version has to match nodejs22).
+set node_version    22
+set headers_version 22.23.4
+set nm_distfile     ${name}-${version}-node_modules.tar.xz
+set client_distfile ${name}-client-${version}-node_modules.tar.xz
+set headers_distfile node-v${headers_version}-headers.tar.gz
+master_sites-append https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/:nm \
+                    https://nodejs.org/dist/v${headers_version}/:nodeheaders
+distfiles-append    ${nm_distfile}:nm \
+                    ${client_distfile}:nm \
+                    ${headers_distfile}:nodeheaders
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  eebe3160263992baf965de51f8a83cc8d2c4658a \
+                    sha256  3d82b8abbd5d2c3bb3b99c216e1a83d4497abc6cc97ca54a0bc0a7f19bffff56 \
+                    size    1236907 \
+                    ${nm_distfile} \
+                    rmd160  a42980c4a42ffc85f88725194bef9fda143689c7 \
+                    sha256  32c640409e8dff84427135c5a0cdd3ed0a5accc238ed90693e017bda7461c474 \
+                    size    9133544 \
+                    ${client_distfile} \
+                    rmd160  e20eee4b9ca56928fc257b2e7ea6422362d70cfb \
+                    sha256  7302647af58cdfaedb1d1331fa3008ab44972ce40f793bf7e383a0e7bc02f6c3 \
+                    size    28672320 \
+                    ${headers_distfile} \
+                    rmd160  ccca04ffa26af32e30709dd3ce057de52ea225af \
+                    sha256  dc4028dc105e27e5295119dd9da076fca71d5216113e097813f0fb30f59241a5 \
+                    size    9936937
+
+depends_build-append \
+                    path:lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js:npm11 \
+                    port:python313
+depends_lib-append  path:bin/node:nodejs${node_version} \
+                    port:sqlite3
+
+extract.only        ${distname}${extract.suffix}
+
+post-extract {
+    foreach f [list ${nm_distfile} ${client_distfile}] {
+        system -W ${workpath} "/usr/bin/tar -xf [shellescape ${distpath}/${f}]"
+    }
+    system -W ${workpath} "/usr/bin/tar -xzf [shellescape ${distpath}/${headers_distfile}]"
+}
+# buffer.SlowBuffer was removed in Node.js 25.
+patchfiles          patch-buffer-equal-constant-time-node25.diff
+
+use_configure       no
+
+set node            ${prefix}/bin/node
+
+build {
+    # The sqlite3 addon, against MacPorts' SQLite rather than its bundled copy.
+    set gyp ${prefix}/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
+    system -W ${worksrcpath}/node_modules/sqlite3 "env CXXFLAGS=-std=gnu++17 ${node} ${gyp}\
+        rebuild --nodedir=${workpath}/node-v${headers_version} --python=${prefix}/bin/python3.13\
+        --sqlite=${prefix}"
+    # The web interface, served by the server from public/.
+    system -W ${worksrcpath}/client "env CI=false GENERATE_SOURCEMAP=false\
+        DISABLE_ESLINT_PLUGIN=true BROWSERSLIST_IGNORE_OLD_DATA=1 HOME=${workpath}/home\
+        ${node} node_modules/react-scripts/bin/react-scripts.js build"
+}
+
+set appdir          ${prefix}/lib/${name}
+set statedir        ${prefix}/var/${name}
+destroot.keepdirs   ${destroot}${statedir}/data ${destroot}${statedir}/public
+
+destroot {
+    # Only the compiled addon is needed at runtime.
+    set sqlite_mod ${worksrcpath}/node_modules/sqlite3
+    foreach f [glob -directory ${sqlite_mod}/build *] {
+        if {[file tail ${f}] ne "Release"} {
+            delete ${f}
+        }
+    }
+    foreach f [glob -directory ${sqlite_mod}/build/Release *] {
+        if {[file extension ${f}] ne ".node"} {
+            delete ${f}
+        }
+    }
+    delete ${sqlite_mod}/deps
+    # Replaced by a symbolic link into the state directory below.
+    delete ${worksrcpath}/client/build/flame.css
+
+    xinstall -d ${destroot}${appdir}
+    foreach f {api.js server.js Socket.js Sockets.js controllers db middleware models routes \
+               utils node_modules package.json} {
+        copy ${worksrcpath}/${f} ${destroot}${appdir}/
+    }
+    copy ${worksrcpath}/client/build ${destroot}${appdir}/public
+
+    # Flame writes its config, database and uploads to data/, and the custom CSS to
+    # public/flame.css. Startup copies data/flame.css over public/flame.css (and saving copies it
+    # back), so the two must be different files.
+    xinstall -d -m 0750 ${destroot}${statedir}/data ${destroot}${statedir}/public
+    ln -s ${statedir}/data ${destroot}${appdir}/data
+    ln -s ${statedir}/public/flame.css ${destroot}${appdir}/public/flame.css
+
+    # Flame resolves its data and config paths relative to the working directory. VERSION names
+    # the database backups.
+    set fd [open ${destroot}${prefix}/bin/${name} w]
+    puts ${fd} "#!/bin/sh
+cd ${appdir} || exit 1
+NODE_ENV=\${NODE_ENV:-production} PORT=\${PORT:-5005} VERSION=${version} exec ${node} server.js \"\$@\""
+    close ${fd}
+    file attributes ${destroot}${prefix}/bin/${name} -permissions 0755
+
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} CHANGELOG.md LICENSE.md README.md \
+        ${destroot}${prefix}/share/doc/${name}/
+}
+
+startupitem.create      yes
+startupitem.executable  ${prefix}/bin/${name}
+
+notes "
+Flame listens on all interfaces, on port 5005 (set PORT to change it). Set PASSWORD for the\
+ edit mode password. Its state is in ${statedir}, which must be writable by the user running\
+ flame.
+"
