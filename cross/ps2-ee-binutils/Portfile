@@ -5,6 +5,7 @@ PortGroup           github 1.0
 
 github.setup        ps2dev binutils-gdb 616e51fa6ed9d1e8f4bda7d0087fac30c5398aa9
 github.tarball_from archive
+github.livecheck.branch ee-v2.45.1
 name                ps2-ee-binutils
 version             2.45.1.20251130
 dist_subdir         ${name}/${version}
