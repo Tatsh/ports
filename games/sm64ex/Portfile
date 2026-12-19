@@ -33,7 +33,8 @@ depends_lib-append  port:glew \
 # The build links the system OpenGL framework, as upstream's macOS build does.
 
 # Assemble the sound sequences with clang and extract them without a cross binutils.
-patchfiles          patch-macos-build.diff
+patchfiles          patch-macos-build.diff \
+                    patch-aiff-extract-codebook-vsnprintf.diff
 
 variant us conflicts eu jp description {Build from the North American ROM} {
     set rom_version us
