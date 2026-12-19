@@ -1,0 +1,191 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/pseudomuto/protoc-gen-doc 1.5.1 v
+categories          devel
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             MIT
+
+description         Documentation generator plugin for protoc.
+
+long_description    protoc-gen-doc is a protoc plugin that generates documentation for Protocol \
+                    Buffers definitions as HTML, Markdown, DocBook or JSON, or with a custom Go \
+                    template.
+
+checksums           ${distname}${extract.suffix} \
+                        rmd160  1b71ce0ebe270c60caf01619b644b26e9e20f819 \
+                        sha256  75667f5e4f9b4fecf5c38f85a046180745fc73f518d85422d9c71cb845cd3d43 \
+                        size    99169
+
+go.vendors          gopkg.in/yaml.v3 \
+                        lock    9f266ea9e77c \
+                        rmd160  06dca2ede07b2f31c515b4711fbebc1d5359b5e4 \
+                        sha256  e70dd42fb30b7b2d0129c5cdf0e079caaf5602cab24081fdac830ec01204fa59 \
+                        size    86890 \
+                    gopkg.in/yaml.v2 \
+                        lock    v2.4.0 \
+                        rmd160  66e9feb7944b3804efa63155ed9b618717b8955c \
+                        sha256  72812077e7f20278003de6ab0d85053d89131d64c443f39115a022114fd032b6 \
+                        size    73231 \
+                    google.golang.org/protobuf \
+                        repo    github.com/protocolbuffers/protobuf-go \
+                        lock    v1.27.1 \
+                        rmd160  a4ac7b66fd88a34a9ea447476d19ff3c1f2b57dd \
+                        sha256  fe1055b9bf6b8792aed1771f56c31f836c24a18d69eaeb13c88990db3d9da7ce \
+                        size    1278850 \
+                    google.golang.org/grpc \
+                        repo    github.com/grpc/grpc-go \
+                        lock    v1.40.0 \
+                        rmd160  e06abc5afdfb2d634da78e56d3cc76f4f7449cb4 \
+                        sha256  eff6373617787c52d1493c0d00f655f5bc1bfceea68370da5bffd69cfea2c575 \
+                        size    1305290 \
+                    google.golang.org/genproto \
+                        repo    github.com/googleapis/go-genproto \
+                        lock    b395a37504d4 \
+                        rmd160  5b3595c7e19471983812484a460775af13a71a96 \
+                        sha256  c7b3105682c612ea3c16d61d0ec0e10d89579aec0f26df133eadfc731c7384f9 \
+                        size    11539854 \
+                    google.golang.org/appengine \
+                        repo    github.com/golang/appengine \
+                        lock    v1.6.7 \
+                        rmd160  32e6de431630b8126df1d04e36eba2abb57626f1 \
+                        sha256  3669d59598e4bd657ec079f151fab47b3aa130adfec35daeb05e079220970cd2 \
+                        size    333026 \
+                    google.golang.org/api \
+                        repo    github.com/googleapis/google-api-go-client \
+                        lock    v0.58.0 \
+                        rmd160  40d7ff89c5d1f0c37f7ec90139438fcf0bbbe561 \
+                        sha256  f36cc3e8173962f36053ccdcd3ed60e09ad0f8a1a913a9c009c17616d87c6ed3 \
+                        size    22111724 \
+                    golang.org/x/text \
+                        lock    v0.3.6 \
+                        rmd160  e3da48fcc60d98e202458228188bf6dac408e309 \
+                        sha256  6b2d69df22b5ba1634bc6730c3f03404db499536a96c48b8016da80ced804450 \
+                        size    8356058 \
+                    golang.org/x/sys \
+                        lock    d61c044b1678 \
+                        rmd160  b3da17ada529d63e668a3e6da95a51357f8c71c0 \
+                        sha256  b71db193f16fcab5265fcd060a66b475dcf7fa0f4a0247b637df2f1158f5947f \
+                        size    1211022 \
+                    golang.org/x/oauth2 \
+                        lock    2bc19b11175f \
+                        rmd160  c9df20100b53e8a7ecee251aa9c62292996e9e0e \
+                        sha256  8fe1df422742e2d1b07b36bd22c7eaeb8f8a9ae1c34aa464d364491e49660a89 \
+                        size    85656 \
+                    golang.org/x/net \
+                        lock    7fd8e65b6420 \
+                        rmd160  09278a1680f862fc7d0d4e6e03ad1c1a0ab99858 \
+                        sha256  4d5bae205669acdee2cf080d728a9961bca74d8141d606416c9c3197b00fa734 \
+                        size    1249759 \
+                    golang.org/x/crypto \
+                        lock    75b288015ac9 \
+                        rmd160  d0df189672060fb880ac1bd440bfe94a5fc3e6d9 \
+                        sha256  290dc7a301e9ad139c8a5bd91bc0fd9936c60e2d7e7f9361eb3766e8b5947e86 \
+                        size    1729939 \
+                    go.opencensus.io \
+                        repo    github.com/census-instrumentation/opencensus-go \
+                        lock    v0.23.0 \
+                        rmd160  9d77906343a59654c68ceb858891e4070d663d3f \
+                        sha256  55d38d8243e32277b848b3d9ac5858ffd08e82b54c165e7bfbeaed7f4dc408ff \
+                        size    176412 \
+                    github.com/stretchr/testify \
+                        lock    v1.6.1 \
+                        rmd160  7e5b798212a8f15cd58a63985ae0b928eede8e6b \
+                        sha256  44d77d9b5c1dc08fa710eac9bb324898210660458085cdf965b78a39b1010f2a \
+                        size    84248 \
+                    github.com/pseudomuto/protokit \
+                        lock    v0.2.0 \
+                        rmd160  c968246e4f79bc6753dbec55eb5ca6a93d019cf1 \
+                        sha256  6a3489c22a5d77a79863c5f804963a6a8b90b13ce5f9132bf49e15841043c6ff \
+                        size    47082 \
+                    github.com/pmezard/go-difflib \
+                        lock    v1.0.0 \
+                        rmd160  fc879bfbdef9e3ff50844def58404e2b5a613ab8 \
+                        sha256  7cd492737641847266115f3060489a67f63581e521a8ec51efbc280c33fc991f \
+                        size    11409 \
+                    github.com/mwitkow/go-proto-validators \
+                        lock    0950a7990007 \
+                        rmd160  f1887d7ac6b0b728b762718e8279b36613c98de4 \
+                        sha256  48c3048b725abe7570fe4413c11f2779cd2c54aba9cb296df12b391d6981b498 \
+                        size    21157 \
+                    github.com/imdario/mergo \
+                        lock    v0.3.4 \
+                        rmd160  262dd19b5bff4837939e9d3e1edb56f1ca1c3c56 \
+                        sha256  79253ff3e0295ba1355f7fda2241407c0f9275372f4b537807cfa941b2c0da7f \
+                        size    15486 \
+                    github.com/huandu/xstrings \
+                        lock    v1.0.0 \
+                        rmd160  06d9db0631a185b8389691a2be7c43c22db332bf \
+                        sha256  bb67fda01887581847fcec8698c56b3811ada2e06bf7f7d6b56803a0479e1943 \
+                        size    16191 \
+                    github.com/googleapis/gax-go/v2 \
+                        lock    v2.1.1 \
+                        rmd160  aeaa07a395820f1d6a94b21fb39c2abd04c832d9 \
+                        sha256  565a8ea94ce80fe38479c1c10b2f774a0b46297000748525a7e099ec1e406418 \
+                        size    70036 \
+                    github.com/google/uuid \
+                        lock    v1.1.2 \
+                        rmd160  2ace514f2f004e26bb7c968c851cff14ea67b975 \
+                        sha256  106d573bd1a01ebf7a5171a962b4b1f9d368bc9fb43b1e03bd7622950d3b27ae \
+                        size    13884 \
+                    github.com/golang/protobuf \
+                        lock    v1.5.2 \
+                        rmd160  9924f66e6525b49769f4ef61f7196387185b2f9b \
+                        sha256  d7b5f7c44e324b3f510fec1b79de20bd8d7537229b23ad7236769cf3974ce0c7 \
+                        size    171736 \
+                    github.com/golang/groupcache \
+                        lock    8c9f03a8e57e \
+                        rmd160  b2514822acfad511ef9c9909f251cf18a3347ccd \
+                        sha256  ba910d9b0c49b9e15e605c6f5f373e2a2eeae2e7c59ed72bd6866446f6a5f94e \
+                        size    26050 \
+                    github.com/gogo/protobuf \
+                        lock    v1.1.1 \
+                        rmd160  71086a467a47129a1932d8502170ad5d58b83a84 \
+                        sha256  ff99aac8091263f4053491ccd874ca4d6ef0aa7e90b3120b1875cd4dcc2c2e4b \
+                        size    1868511 \
+                    github.com/envoyproxy/protoc-gen-validate \
+                        lock    v0.3.0-java \
+                        rmd160  36645344ee7dd3121b820643b5e7cb08efdfa791 \
+                        sha256  34c2a485f8b7b1cba1237982e9d6c4a49300e22c46a250f629531ed0b60d5b89 \
+                        size    9638267 \
+                    github.com/davecgh/go-spew \
+                        lock    v1.1.0 \
+                        rmd160  0303eae19a01f38fe314921fd965e4d09b9ef3ad \
+                        sha256  810a597004388d68bb92d8aa612375419ba1080dd5fc2c66dd41b58f0ba4442c \
+                        size    42348 \
+                    github.com/aokoli/goutils \
+                        lock    v1.0.1 \
+                        rmd160  477e9b97663d3e405772f6367aa2ef97e87e8c27 \
+                        sha256  e8f8a8fc76ef327c19a5ef41844f89f603456989eeb6fa54e07294937dbe3d89 \
+                        size    13528 \
+                    github.com/Masterminds/sprig \
+                        lock    v2.15.0 \
+                        rmd160  229babff166bfd64b802c1ff849fd760a709c6f8 \
+                        sha256  22135b85bb5aeb003931206131e54f752e3bcbd77cc074b8b9f6d37ae02365dd \
+                        size    39058 \
+                    github.com/Masterminds/semver \
+                        lock    v1.4.2 \
+                        rmd160  44cd009860ab2905e17f730d35ba93358f5c81c2 \
+                        sha256  0ff3a26c8c0f77c0538385e3af3636cce2b442fb9e2d149eba77d32375d3fdf0 \
+                        size    15917 \
+                    cloud.google.com/go \
+                        repo    github.com/googleapis/google-cloud-go \
+                        lock    v0.94.1 \
+                        rmd160  2de71db71836b88cc1351afc5b38c719e5e8cb9e \
+                        sha256  6d7464664bad185ea4bd0103fc7f08cf6407454f2fcc23f2e9d4c6266b6e0dd9 \
+                        size    6294971
+
+depends_run-append  path:bin/protoc:protobuf3-cpp
+
+build.args          -o ${name} ./cmd/${name}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+test.run            yes
+test.target         ./...
