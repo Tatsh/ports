@@ -22,6 +22,9 @@ checksums           rmd160  643316a533774225c538a7972cfeabdb74da8dbf \
 
 depends_run         port:python314
 
+# py-deltona's deltona port also installs bin/gogextract.
+conflicts           deltona
+
 post-patch {
     reinplace "1s|^#!.*|#!${prefix}/bin/python3.14|" ${worksrcpath}/gogextract.py
 }
