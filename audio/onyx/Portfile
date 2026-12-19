@@ -1,0 +1,40 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        mtolly onyx 20261111
+github.tarball_from releases
+revision            0
+categories          audio games
+license             GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Converts songs between Rock Band, Guitar Hero, Clone Hero and other rhythm games.
+long_description    Onyx Music Game Toolkit converts and edits songs for rhythm games such as \
+                    Rock Band, Guitar Hero, Clone Hero, Rocksmith and YARG, imports and exports \
+                    their package formats and checks charts for problems. This installs \
+                    upstream's prebuilt macOS application (the Haskell sources are not built).
+supported_archs     x86_64 arm64
+platforms           {darwin >= 20}
+
+set zip_arch        [expr {${configure.build_arch} eq "arm64" ? "arm64" : "x64"}]
+distname            ${name}-${version}-macos-${zip_arch}
+use_zip             yes
+dist_subdir         ${name}/${version}
+
+if {${configure.build_arch} eq "arm64"} {
+    checksums       rmd160  fd98e690e37424a851546f6dd0bd470fd581def3 \
+                    sha256  2ec3054f7c0bf8a52db7d8cce7103fd7efbc81b7a0718dcd38c6ad1f1d5d7b3f \
+                    size    72127237
+} else {
+    checksums       rmd160  5808c4b6672a0e4df7eb77d1cbd9faa9845b6825 \
+                    sha256  311f57dee1443813f3762e3f48888529b92518bfae1ff15c0a0cf6aab503e0c7 \
+                    size    55088544
+}
+
+use_configure       no
+build {}
+
+destroot {
+    copy ${worksrcpath}/Onyx.app ${destroot}${applications_dir}/Onyx.app
+}
