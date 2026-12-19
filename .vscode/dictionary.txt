@@ -294,6 +294,7 @@ buildinfo
 buildmakejobs
 buildservices
 buildtype
+bulletphysics
 bumpalo
 bunyan
 burnrariso
@@ -749,6 +750,7 @@ docopt
 docpath
 docstrfmt
 docstrings
+doctest
 donfs
 donnx
 donnxruntime
@@ -1738,6 +1740,7 @@ libsmacker
 libsndfile
 libspa
 libsqlite
+libsquish
 libsrmdnv
 libsrtp
 libssh
@@ -1815,6 +1818,7 @@ lldap
 llength
 llhttp
 lmap
+lmichaelis
 lminizip
 lncursesw
 loaderwv
