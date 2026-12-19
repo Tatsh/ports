@@ -1,0 +1,67 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           python 1.0
+
+github.setup        AloneMonkey frida-ios-dump 42c933a0f57ab1da4d26e111e5f4890118777549
+github.tarball_from archive
+version             0.20261102
+revision            0
+categories          security devel
+platforms           {darwin any}
+supported_archs     noarch
+# frida-objc-bridge is wxWindows Library Licence 3.1.
+license             MIT wxwidgets-3.1
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Pull a decrypted IPA from a jailbroken iOS device using Frida
+long_description    frida-ios-dump attaches to an app on a jailbroken iOS device with Frida, \
+                    dumps its decrypted binaries and copies them back over SSH (scp) into \
+                    a decrypted IPA.
+
+set bridge_version  8.0.6
+set bridge_distfile frida-objc-bridge-${bridge_version}.tgz
+master_sites-append https://registry.npmjs.org/frida-objc-bridge/-/:bridge
+distfiles-append    ${bridge_distfile}:bridge
+dist_subdir         ${name}/${version}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  a1e0b6fabcf34bf7247d5dc7e19c89a1fad3dcc9 \
+                    sha256  cb66ec915031f2f147b57ccde60fd6dd5a272218cda8c56a32bc297e71943b46 \
+                    size    528939 \
+                    ${bridge_distfile} \
+                    rmd160  d8d55512b6b9d3e64aa03d5f9c2b78a0e645d64c \
+                    sha256  087338a3306b5ff6818f91a3a2aac1ff8df5b1418a4b1a3938650ac71f9a2ee6 \
+                    size    22744
+
+# Same Python as frida-tools and py-frida.
+python.default_version  313
+python.pep517       no
+
+depends_run-append  port:frida-tools \
+                    port:py${python.version}-frida \
+                    port:py${python.version}-paramiko \
+                    port:py${python.version}-scp \
+                    port:py${python.version}-tqdm
+
+post-patch {
+    reinplace "1s|^#!.*|#!${python.bin}|" ${worksrcpath}/dump.py
+}
+
+build {}
+
+# dump.py looks for dump.js and node_modules/frida-objc-bridge next to its real path, so they all
+# stay together in share/ with a symbolic link in bin/.
+destroot {
+    set sharedir ${prefix}/share/${name}
+    xinstall -d ${destroot}${sharedir}/node_modules
+    xinstall -m 0644 ${worksrcpath}/dump.js ${worksrcpath}/package.json ${destroot}${sharedir}
+    xinstall -m 0755 ${worksrcpath}/dump.py ${destroot}${sharedir}
+    copy ${workpath}/package ${destroot}${sharedir}/node_modules/frida-objc-bridge
+    ln -s ${sharedir}/dump.py ${destroot}${prefix}/bin/${name}
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${worksrcpath}/LICENSE \
+        ${destroot}${prefix}/share/doc/${name}
+}
+
+livecheck.type      none
