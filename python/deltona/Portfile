@@ -22,6 +22,9 @@ set py_branch       3.14
 
 depends_lib         port:py${py_ver}-deltona
 
+# Both install bin/gogextract.
+conflicts           gogextract
+
 use_configure       no
 
 build {}
