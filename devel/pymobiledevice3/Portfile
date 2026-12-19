@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                pymobiledevice3
-version             11.77.5
+version             11.78.1
 platforms           darwin linux freebsd
 license             GPL-3+
 supported_archs     noarch
@@ -17,9 +17,9 @@ master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
 
 distname            pymobiledevice3-${version}
 
-checksums           rmd160  5dcc8d1b5ebc94ce4b4cb638d817e9823a0e2ba9 \
-                    sha256  e5439c652ed916cbef63128685d3e282cc2182751e66f424b5b37df9c75ee667 \
-                    size    1988876
+checksums           rmd160  69c5dfe892dcdb86c3d139497a289c960c2fff4f \
+                    sha256  b57302137834ad68fe03d988f17ae0a97a5a366ebd15a41b326b73d8ff5c903e \
+                    size    1990921
 
 python.default_version  313
 python.pep517_backend   setuptools
@@ -74,6 +74,13 @@ depends_run-append \
     port:py${python.version}-pmd-net-addr \
     port:py${python.version}-asgiwebdav \
     port:py${python.version}-backports-zstd
+
+# The sdist's misc (developer scripts) and overrides (mkdocs theme) directories are installed as
+# top-level packages; they are not part of the module and conflict with other ports that do the
+# same.
+post-destroot {
+    delete ${destroot}${python.pkgd}/misc ${destroot}${python.pkgd}/overrides
+}
 
 test.run            yes
 # anyio's auto-loaded plugin uses a pytest API that now warns, and warnings are errors here.
