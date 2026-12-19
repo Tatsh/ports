@@ -1,0 +1,49 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           nodejs 1.0
+
+name                webcrack
+version             2.16.0
+revision            0
+
+license             Apache-2 CC-BY-4 ISC MIT
+description         Deobfuscate, unminify and unpack bundled JavaScript
+long_description    webcrack deobfuscates code made by obfuscator.io, unminifies it, and \
+                    unpacks webpack and browserify bundles into modules.
+homepage            https://webcrack.netlify.app/
+
+# isolated-vm is compiled against the V8 of Node.js. The tarball has isolated-vm 7, which needs
+# Node.js 24; use webcrack's own pin, isolated-vm 6, which builds against Node.js 22.
+set ivm_version     6.2.0
+master_sites-append https://registry.npmjs.org/isolated-vm/-/:ivm
+distfiles-append    isolated-vm-${ivm_version}.tgz:ivm
+
+checksums           webcrack-2.16.0-node_modules.tar.xz \
+                    rmd160  711882743d572f298e760fe5e05021b2b8b0215c \
+                    sha256  b6da10d5b1242b6f7ed4f36395a82519a2694feac6e1af859c87a37e9d633769 \
+                    size    9563432 \
+                    node-v22.23.4-headers.tar.gz \
+                    rmd160  ccca04ffa26af32e30709dd3ce057de52ea225af \
+                    sha256  dc4028dc105e27e5295119dd9da076fca71d5216113e097813f0fb30f59241a5 \
+                    size    9936937 \
+                    isolated-vm-${ivm_version}.tgz \
+                    rmd160  fe50678aa892a599a92ac683ad293ea16a3d7890 \
+                    sha256  da556a6d89eb13086a7d2660f5464372dcc80e7aee8534da14e3e1a87ad08f32 \
+                    size    10379232
+
+nodejs.native       yes
+nodejs.bins         {webcrack node_modules/webcrack/src/cli-wrapper.js}
+
+# timer.h uses uint64_t without including <cstdint>.
+patchfiles          patch-isolated-vm-cstdint.diff
+
+post-extract {
+    # Build the addon here instead of using the bundled prebuilt ones, and skip the example
+    # addon, which would otherwise be built too.
+    set ivm ${worksrcpath}/node_modules/isolated-vm
+    delete ${ivm}
+    file mkdir ${ivm}
+    system -W ${ivm} "/usr/bin/tar -xzf [shellescape ${distpath}/isolated-vm-${ivm_version}.tgz] --strip-components 1"
+    delete ${ivm}/native-example ${ivm}/prebuilds {*}[glob -nocomplain ${ivm}/isolated-vm-*.tgz]
+}
