@@ -1,0 +1,46 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-ida-packs
+version             0.1.0
+revision            0
+categories-append   devel
+license             Restrictive/Distributable
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Hex-Rays data pack support library.
+long_description    Support library for Hex-Rays data packs, used by Hex-Rays tools such as \
+                    ida-hcli. Hex-Rays only distributes it as a prebuilt wheel.
+homepage            https://pypi.org/project/ida-packs/
+supported_archs     x86_64 arm64
+
+master_sites        https://files.pythonhosted.org/packages/cp39/i/ida_packs/
+if {${configure.build_arch} eq "arm64"} {
+    distfiles       ida_packs-${version}-cp39-abi3-macosx_11_0_arm64.whl
+    checksums       rmd160  fa1947b555dd0fc84b6ca96f54dfdefd941a76c8 \
+                    sha256  20f287d9d7ebdd60f94c56bb7671ecb10ec628527e5271221be51b79288ee546 \
+                    size    1807661
+} else {
+    distfiles       ida_packs-${version}-cp39-abi3-macosx_10_12_x86_64.whl
+    checksums       rmd160  2bd33c593f5353e4311138ad29a77eaa54cd203b \
+                    sha256  2bba0b92a38f209591046d41822e0aab42b8c8790e8f0efaa1e16be61098eb6e \
+                    size    1944899
+}
+
+python.versions     313 314
+
+if {$subport ne $name} {
+    # The wheel is prebuilt: install it as is.
+    python.pep517   yes
+    extract.only
+    post-extract {
+        copy ${distpath}/${distfiles} ${workpath}
+    }
+    build {}
+    livecheck.type  none
+} else {
+    livecheck.type  regex
+    livecheck.url   https://pypi.org/pypi/ida-packs/json
+    livecheck.regex {"version": *"([0-9.]+)"}
+}
