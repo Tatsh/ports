@@ -1,0 +1,11 @@
+--- curated_tokenizers/_bbpe.pyx.orig
++++ curated_tokenizers/_bbpe.pyx
+@@ -55,7 +55,7 @@
+     cdef dict _piece_to_id
+     cdef dict _id_to_piece
+ 
+-    def __init__(self, vocab: Dict[str, int], merges: List[Tuple[str, str]]):
++    def __init__(self, vocab, merges):
+         self._byte_encoder = bytes_to_unicode()
+         self._byte_decoder = {v.decode("utf-8"): k for k, v in self._byte_encoder.items()}
+         self._split_pattern = regex.compile(SPLIT_PATTERN)
