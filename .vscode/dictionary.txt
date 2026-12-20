@@ -596,6 +596,7 @@ danielpaulus
 dannav
 danwakefield
 dargparse
+darhkfox
 darkdetect
 dary
 dashcam
@@ -639,6 +640,7 @@ dcmd
 dcoastline
 dcompiler
 dconfig
+dconfiguration
 dcontra
 dcpmutil
 dcpp
@@ -692,6 +694,7 @@ defmt
 defusedxml
 degrain
 deinterlacer
+dejavu
 deka
 delanczos
 deltae
@@ -730,7 +733,9 @@ dflac
 dfmderainbow
 dfmt
 dforce
+dfork
 dfoster
+dggml
 dglslang
 dgraph
 dgryski
@@ -853,6 +858,7 @@ dougn
 dpackage
 dpatches
 dpdfjs
+dperl
 dphysics
 dpir
 dplatform
@@ -901,6 +907,7 @@ dtiff
 dtls
 dtool
 dtracy
+dtrellis
 dtype
 dubhater
 dubhater's
@@ -926,6 +933,7 @@ dwarvesf
 dwasm
 dwebgl
 dwebp
+dwebview
 dwith
 dxbox
 dxboxrecomp
@@ -1150,6 +1158,7 @@ fontdb
 fontique
 fopenmp
 fordpass
+forkawesome
 forkinfo
 formatron
 fosterframework
@@ -1253,7 +1262,9 @@ gexf
 gflags
 gfxdis
 ggdb
+ggml
 ggrs
+gguf
 ghash
 ghid
 ghidra
@@ -1290,6 +1301,7 @@ gjson
 glanceapp
 glankk
 glebarez
+gles
 glew
 glfw
 gliden
@@ -1860,6 +1872,7 @@ libgomp
 libguicommon
 libhsl
 libiberty
+libicns
 libiconv
 libimagequant
 libimobiledevice
@@ -1979,6 +1992,7 @@ libvszip
 libvulkan
 libwayshot
 libweaver
+libwebp
 libwebsockets
 libwgpu
 libyaml
@@ -2779,6 +2793,7 @@ puremagic
 pushd
 pvrt
 pvrtc
+pwilkin
 pwnage
 pxfm
 pxfw
@@ -2869,6 +2884,7 @@ qtconnectivity
 qtdbus
 qtdeclarative
 qtdoc
+qtforkawesome
 qtgraphs
 qthttpserver
 qtimageformats
@@ -2891,6 +2907,7 @@ qtspeech
 qtsvg
 qttools
 qttranslations
+qtutilities
 qtvirtualkeyboard
 qtwebchannel
 qtwebsockets
@@ -3420,6 +3437,7 @@ superfamicheck
 superfamiconv
 superfx
 superg
+supermarioallstars
 superseriousbusiness
 sveinbjornt
 svgtypes
@@ -3452,6 +3470,7 @@ sysutil
 sysutils
 sysv
 tadglines
+tageditor
 taglib
 tagparser
 tagptr
