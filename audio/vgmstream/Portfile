@@ -1,0 +1,54 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        vgmstream vgmstream 2168 r
+github.tarball_from archive
+revision            0
+categories          audio
+platforms           darwin linux freebsd
+license             ISC
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Decoder for streamed audio formats used in video games.
+long_description    vgmstream decodes hundreds of streamed (prerecorded) audio formats used in \
+                    video games. This port installs the command line decoder, vgmstream-cli.
+homepage            https://vgmstream.org/
+
+checksums           rmd160  a3ad2f0ea5be0392623e686b6ee1cd4480e7b2a8 \
+                    sha256  6390ac616c4a248616f1b9bf6352fe949fcf2350a84844ba9416feac94f02225 \
+                    size    8927108
+
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  path:lib/libavcodec.dylib:ffmpeg \
+                    port:libogg \
+                    port:libvorbis \
+                    port:mpg123 \
+                    port:speex
+
+# src/base/codec_info.c puts declarations right after case labels, which needs C23 (clang 18).
+# An empty statement after each label makes it valid C99.
+post-patch {
+    reinplace -E {s|^([[:space:]]*)extern const codec_info_t|\1; extern const codec_info_t|} \
+        ${worksrcpath}/src/base/codec_info.c
+}
+
+# LIBVGMSTREAM_API is __declspec(dllexport), so the shared library only builds with MSVC.
+# FSB CELT needs two ABI-incompatible celt versions built with renamed symbols, and G.719 needs
+# unlicensed ITU reference code; both would be downloaded by the build, so they stay off.
+# vgmstream123 needs libao.
+configure.args-append \
+                    -DBUILD_AUDACIOUS=OFF \
+                    -DBUILD_SHARED_LIBS=OFF \
+                    -DBUILD_V123=OFF \
+                    -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
+                    -DUSE_CELT=OFF \
+                    -DUSE_G719=OFF
+
+post-destroot {
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/COPYING ${worksrcpath}/README.md \
+        ${destroot}${prefix}/share/doc/${name}/
+}
