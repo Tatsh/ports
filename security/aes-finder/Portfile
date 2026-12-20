@@ -1,0 +1,42 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        MantechUser aes-finder a7d6c2e328a6536b39fa0fd756770a84a06a1f77
+github.tarball_from archive
+version             0.0.20201117
+revision            0
+categories          security
+platforms           darwin linux freebsd
+license             public-domain
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Find AES keys in the memory of running processes.
+long_description    aes-finder searches the memory of a running process (or a memory dump file) \
+                    for expanded AES-128, AES-192 and AES-256 key schedules. memdump writes the \
+                    memory of a process to files. Inspecting another process requires root, and \
+                    System Integrity Protection blocks hardened and platform processes.
+
+checksums           rmd160  ee35ba409bec7d8f216fe9dc0f5dcdb44c766afb \
+                    sha256  0200c6c4b7de9486a1ddeed381b0606d522f4403c0544429c7a7684ac78f1084 \
+                    size    21190
+
+compiler.cxx_standard 2011
+
+use_configure       no
+
+# The Makefile builds with fixed debug flags and -march=native.
+build {
+    foreach f {aes-finder memdump} {
+        system -W ${worksrcpath} "${configure.cxx} ${configure.cxxflags} \
+            [get_canonical_archflags cxx] -std=c++11 ${configure.ldflags} -o ${f} ${f}.cpp"
+    }
+}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/aes-finder ${worksrcpath}/memdump ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+livecheck.type      none
