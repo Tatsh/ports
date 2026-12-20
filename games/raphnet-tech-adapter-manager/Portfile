@@ -1,0 +1,51 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        raphnet gcn64tools 2.1.29 v
+github.tarball_from archive
+name                raphnet-tech-adapter-manager
+revision            0
+categories          games
+platforms           darwin linux freebsd
+license             GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Graphical user interface and command line tools to manage raphnet adapters.
+long_description    Tools to configure raphnet USB controller adapters (GameCube, N64, SNES, \
+                    PlayStation and others), update their firmware and manage N64 Controller Pak \
+                    and Transfer Pak contents. gcn64ctl_gui is the GTK 3 front end, gcn64ctl and \
+                    the mempak_* programs are the command line tools.
+homepage            https://www.raphnet.net/programmation/gcn64tools/index_en.php
+
+checksums           rmd160  a6794712bb345d39386ceed54396c0ca31ea4b40 \
+                    sha256  ca0c0d67a5e04deb01ea969adaad0a8d3d99f74f49df94cd70ebf79786c7f41a \
+                    size    2778136
+
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig \
+                    path:bin/xmllint:libxml2
+depends_lib-append  path:lib/pkgconfig/glib-2.0.pc:glib2 \
+                    path:lib/pkgconfig/gtk+-3.0.pc:gtk3 \
+                    port:hidapi \
+                    port:zlib
+
+use_configure       no
+
+build.dir           ${worksrcpath}/src
+build.args-append   CC="${configure.cc}" \
+                    PLATFORM_CFLAGS="${configure.cflags} [get_canonical_archflags cc]" \
+                    PLATFORM_LDFLAGS="${configure.ldflags} [get_canonical_archflags ld]"
+
+destroot.dir        ${build.dir}
+destroot.args-append \
+                    PREFIX=${destroot}${prefix}
+pre-destroot {
+    xinstall -d ${destroot}${prefix}/bin
+}
+
+post-destroot {
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${worksrcpath}/changelog.txt \
+        ${destroot}${prefix}/share/doc/${name}/
+}
