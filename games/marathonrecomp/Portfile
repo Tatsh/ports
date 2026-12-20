@@ -1,0 +1,42 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        sonicnext-dev MarathonRecomp 1.0.1 v
+github.tarball_from releases
+name                marathonrecomp
+revision            0
+categories          games
+license             GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Static recompilation of Sonic the Hedgehog (2006) for Xbox 360.
+long_description    Marathon Recompiled is a native port of the Xbox 360 version of Sonic the \
+                    Hedgehog (2006), made by statically recompiling the game's code. This \
+                    installs upstream's prebuilt app, which is built for Apple Silicon only. Its \
+                    installer asks for the game files from your own copy of the game when it \
+                    first starts.
+supported_archs     arm64
+platforms           {darwin >= 24}
+
+distname            MarathonRecomp-macOS-arm64
+use_zip             yes
+dist_subdir         ${name}/${version}
+
+checksums           rmd160  3c04fcf8380bb2183134e94b4e4eb3e617dee2c0 \
+                    sha256  874e56f594fca85ca9b5d9db3f03286b2722ef2215ecd775e091259059d5af26 \
+                    size    41460870
+
+extract.mkdir       yes
+
+# The release zip holds a tarball with the app.
+post-extract {
+    system -W ${worksrcpath} "tar -xzf ${distname}-macos-release.tar.gz"
+}
+
+use_configure       no
+build {}
+
+destroot {
+    copy "${worksrcpath}/Marathon Recompiled.app" ${destroot}${applications_dir}/
+}
