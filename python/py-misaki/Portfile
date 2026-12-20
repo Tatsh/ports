@@ -1,0 +1,74 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-misaki
+version             0.9.4
+revision            0
+license             Apache-2
+supported_archs     noarch
+platforms           {darwin any}
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         G2P engine designed for Kokoro models.
+long_description    Misaki is a grapheme-to-phoneme (G2P) engine designed for the Kokoro \
+                    text-to-speech models. Language support is selected with variants.
+homepage            https://github.com/hexgrad/misaki
+
+checksums           rmd160  9f4c9e6e86eeae1542b9e893f6f9e6f4a5230ebf \
+                    sha256  3960fa3e6de179a90ee8e628446a4a4f6b8c730b6e3410999cf396189f4d9c40 \
+                    size    3756765
+
+python.versions         313 314
+python.pep517_backend   hatch
+
+if {$subport ne $name} {
+    depends_lib-append  port:py${python.version}-addict \
+                        port:py${python.version}-regex
+
+    # The default Japanese backend (cutlet) needs fugashi with a UniDic dictionary, which
+    # MacPorts does not have for current Python versions. Default to pyopenjtalk instead.
+    post-patch {
+        reinplace "s/def __init__(self, version='cutlet'/def __init__(self, version='pyopenjtalk'/" \
+            ${worksrcpath}/misaki/ja.py
+    }
+
+    variant en description {Add English support} {
+        depends_run-append  port:py${python.version}-en-core-web-sm \
+                            port:py${python.version}-espeakng-loader \
+                            port:py${python.version}-num2words \
+                            port:py${python.version}-phonemizer-fork \
+                            port:py${python.version}-spaCy \
+                            port:py${python.version}-spacy-curated-transformers
+    }
+
+    variant ja description {Add Japanese support} {
+        depends_run-append  port:py${python.version}-jaconv \
+                            port:py${python.version}-mojimoji \
+                            port:py${python.version}-pyopenjtalk
+    }
+
+    # The Korean G2P also needs python-mecab-ko, which MacPorts does not have.
+    variant ko description {Add Korean support} {
+        depends_run-append  port:py${python.version}-jamo \
+                            port:py${python.version}-nltk
+    }
+
+    variant vi requires en description {Add Vietnamese support} {
+        depends_run-append  port:py${python.version}-underthesea \
+                            port:py${python.version}-vietnam-number
+    }
+
+    # py-ordered-set is not available for Python 3.14.
+    if {${python.version} < 314} {
+        variant zh description {Add Chinese support} {
+            depends_run-append  port:py${python.version}-cn2an \
+                                port:py${python.version}-jieba \
+                                port:py${python.version}-ordered-set \
+                                port:py${python.version}-pypinyin \
+                                port:py${python.version}-pypinyin-dict
+        }
+    }
+
+    default_variants    +en
+}
