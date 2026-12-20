@@ -1,0 +1,611 @@
+--- src/nnedi3.cpp
++++ src/nnedi3.cpp
+@@ -31,9 +31,11 @@
+ #include <string>
+ #include <type_traits>
+ 
+-#include <VapourSynth.h>
+-#include <VSHelper.h>
++#include <VapourSynth4.h>
++#include <VSHelper4.h>
+ 
++using namespace vsh;
++
+ #include "cpufeatures.h"
+ 
+ #ifdef _WIN32
+@@ -134,7 +136,7 @@
+ 
+ 
+ struct nnedi3Data {
+-    VSNodeRef *node;
++    VSNode *node;
+     VSVideoInfo vi;
+ 
+     float *weights0;
+@@ -162,7 +164,7 @@
+ 
+     int max_value;
+ 
+-    void (*copyPad)(const VSFrameRef *, FrameData *, const nnedi3Data *, int, const VSAPI *);
++    void (*copyPad)(const VSFrame *, FrameData *, const nnedi3Data *, int, const VSAPI *);
+     void (*evalFunc_0)(const nnedi3Data *, FrameData *);
+     void (*evalFunc_1)(const nnedi3Data *, FrameData *);
+ 
+@@ -180,10 +182,10 @@
+ 
+ 
+ template <typename PixelType>
+-static void copyPad(const VSFrameRef *src, FrameData *frameData, const nnedi3Data *d, int fn, const VSAPI *vsapi) {
++static void copyPad(const VSFrame *src, FrameData *frameData, const nnedi3Data *d, int fn, const VSAPI *vsapi) {
+     const int off = 1 - fn;
+ 
+-    for (int plane = 0; plane < d->vi.format->numPlanes; ++plane) {
++    for (int plane = 0; plane < d->vi.format.numPlanes; ++plane) {
+         if (!d->process[plane])
+             continue;
+ 
+@@ -438,7 +440,7 @@
+     uint8_t *tempu = (uint8_t *)temp;
+ 
+     // And now the actual work.
+-    for (int plane = 0; plane < d->vi.format->numPlanes; ++plane) {
++    for (int plane = 0; plane < d->vi.format.numPlanes; ++plane) {
+         if (!d->process[plane])
+             continue;
+ 
+@@ -632,7 +634,7 @@
+     const int ydia = d->ydia;
+     const float scale = 1.0f / (float)qual;
+ 
+-    for (int plane = 0; plane < d->vi.format->numPlanes; ++plane) {
++    for (int plane = 0; plane < d->vi.format.numPlanes; ++plane) {
+         if (!d->process[plane])
+             continue;
+ 
+@@ -721,7 +723,7 @@
+         d->opt = 0;
+ #endif
+ 
+-    if (d->vi.format->sampleType == stInteger && d->vi.format->bitsPerSample == 8) {
++    if (d->vi.format.sampleType == stInteger && d->vi.format.bitsPerSample == 8) {
+         d->copyPad = copyPad<uint8_t>;
+         d->evalFunc_0 = evalFunc_0<uint8_t>;
+         d->evalFunc_1 = evalFunc_1<uint8_t>;
+@@ -834,7 +836,7 @@
+                 d->dotProd = dotProd_neon;
+         }
+ #endif
+-    } else if (d->vi.format->sampleType == stInteger && d->vi.format->bitsPerSample <= 16) {
++    } else if (d->vi.format.sampleType == stInteger && d->vi.format.bitsPerSample <= 16) {
+         d->copyPad = copyPad<uint16_t>;
+         d->evalFunc_0 = evalFunc_0<uint16_t>;
+         d->evalFunc_1 = evalFunc_1<uint16_t>;
+@@ -844,14 +846,14 @@
+ 
+         if (d->pscrn < 2) {
+             if (d->int16_prescreener) {
+-                d->readPixels = d->vi.format->bitsPerSample == 16 ? word2word_C<48, true> : word2word_C<48, false>;
++                d->readPixels = d->vi.format.bitsPerSample == 16 ? word2word_C<48, true> : word2word_C<48, false>;
+                 d->computeNetwork0 = computeNetwork0_i16_C;
+             } else {
+                 d->readPixels = pixel2float48_C<uint16_t>;
+                 d->computeNetwork0 = computeNetwork0_C;
+             }
+         } else {
+-            d->readPixels = d->vi.format->bitsPerSample == 16 ? word2word_C<64, true> : word2word_C<64, false>;
++            d->readPixels = d->vi.format.bitsPerSample == 16 ? word2word_C<64, true> : word2word_C<64, false>;
+             d->computeNetwork0 = computeNetwork0new_C;
+         }
+ 
+@@ -936,7 +938,7 @@
+             }
+         }
+ #endif
+-    } else if (d->vi.format->sampleType == stFloat && d->vi.format->bitsPerSample == 32) {
++    } else if (d->vi.format.sampleType == stFloat && d->vi.format.bitsPerSample == 32) {
+         d->copyPad = copyPad<float>;
+         d->evalFunc_0 = evalFunc_0<float>;
+         d->evalFunc_1 = evalFunc_1<float>;
+@@ -997,12 +999,6 @@
+         }
+ #endif
+     }
+-}
+-
+-
+-static void VS_CC nnedi3Init(VSMap *in, VSMap *out, void **instanceData, VSNode *node, VSCore *core, const VSAPI *vsapi) {
+-    nnedi3Data *d = (nnedi3Data *) * instanceData;
+-    vsapi->setVideoInfo(&d->vi, 1, node);
+ }
+ 
+ 
+@@ -1026,19 +1022,19 @@
+ } VSField;
+ 
+ 
+-static const VSFrameRef *VS_CC nnedi3GetFrame(int n, int activationReason, void **instanceData, void **fData, VSFrameContext *frameCtx, VSCore *core, const VSAPI *vsapi) {
+-    const nnedi3Data *d = (const nnedi3Data *) * instanceData;
++static const VSFrame *VS_CC nnedi3GetFrame(int n, int activationReason, void *instanceData, void **fData, VSFrameContext *frameCtx, VSCore *core, const VSAPI *vsapi) {
++    const nnedi3Data *d = (const nnedi3Data *)instanceData;
+ 
+     if (activationReason == arInitial) {
+         vsapi->requestFrameFilter(d->field > 1 ? n / 2 : n, d->node, frameCtx);
+     } else if (activationReason == arAllFramesReady) {
+-        const VSFrameRef *src = vsapi->getFrameFilter(d->field > 1 ? n / 2 : n, d->node, frameCtx);
++        const VSFrame *src = vsapi->getFrameFilter(d->field > 1 ? n / 2 : n, d->node, frameCtx);
+ 
+         int err;
+-        const VSMap *src_props = vsapi->getFramePropsRO(src);
++        const VSMap *src_props = vsapi->getFramePropertiesRO(src);
+ 
+         // Maybe process only combed frames.
+-        if (d->combed_only && !vsapi->propGetInt(src_props, "_Combed", 0, &err))
++        if (d->combed_only && !vsapi->mapGetInt(src_props, "_Combed", 0, &err))
+             return src;
+ 
+         int effective_field = d->field;
+@@ -1046,7 +1042,7 @@
+             effective_field -= 2;
+ 
+         if (d->dh) {
+-            int field = int64ToIntS(vsapi->propGetInt(src_props, "_Field", 0, &err));
++            int field = int64ToIntS(vsapi->mapGetInt(src_props, "_Field", 0, &err));
+             if (!err) {
+                 if (field == VSFieldBottom)
+                     effective_field = 0;
+@@ -1054,7 +1050,7 @@
+                     effective_field = 1;
+             }
+         } else {
+-            int fieldbased = int64ToIntS(vsapi->propGetInt(src_props, "_FieldBased", 0, &err));
++            int fieldbased = int64ToIntS(vsapi->mapGetInt(src_props, "_FieldBased", 0, &err));
+ 
+             if (fieldbased == VSFieldBasedBFF)
+                 effective_field = 0;
+@@ -1073,13 +1069,13 @@
+             field_n = effective_field;
+         }
+ 
+-        VSFrameRef *dst = vsapi->newVideoFrame(d->vi.format, d->vi.width, d->vi.height, src, core);
++        VSFrame *dst = vsapi->newVideoFrame(&d->vi.format, d->vi.width, d->vi.height, src, core);
+ 
+ 
+         FrameData *frameData = (FrameData *)malloc(sizeof(FrameData));
+         memset(frameData, 0, sizeof(FrameData));
+ 
+-        for (int plane = 0; plane < d->vi.format->numPlanes; plane++) {
++        for (int plane = 0; plane < d->vi.format.numPlanes; plane++) {
+             if (!d->process[plane])
+                 continue;
+ 
+@@ -1091,23 +1087,23 @@
+ 
+             frameData->padded_width[plane]  = dst_width + 64;
+             frameData->padded_height[plane] = dst_height + 12;
+-            frameData->padded_stride[plane] = modnpf(frameData->padded_width[plane] * d->vi.format->bytesPerSample + min_pad, min_alignment); // TODO: maybe min_pad is in pixels too?
+-            frameData->paddedp[plane] = vs_aligned_malloc<uint8_t>((size_t)frameData->padded_stride[plane] * (size_t)frameData->padded_height[plane], min_alignment);
++            frameData->padded_stride[plane] = modnpf(frameData->padded_width[plane] * d->vi.format.bytesPerSample + min_pad, min_alignment); // TODO: maybe min_pad is in pixels too?
++            frameData->paddedp[plane] = vsh_aligned_malloc<uint8_t>((size_t)frameData->padded_stride[plane] * (size_t)frameData->padded_height[plane], min_alignment);
+ 
+             frameData->dstp[plane] = vsapi->getWritePtr(dst, plane);
+             frameData->dst_stride[plane] = vsapi->getStride(dst, plane);
+ 
+-            frameData->lcount[plane] = vs_aligned_malloc<int32_t>(dst_height * sizeof(int32_t), 16);
++            frameData->lcount[plane] = vsh_aligned_malloc<int32_t>(dst_height * sizeof(int32_t), 16);
+             memset(frameData->lcount[plane], 0, dst_height * sizeof(int32_t));
+ 
+             frameData->field[plane] = field_n;
+         }
+ 
+-        frameData->input = vs_aligned_malloc<float>(512 * sizeof(float), 16);
++        frameData->input = vsh_aligned_malloc<float>(512 * sizeof(float), 16);
+         // evalFunc_0 requires at least padded_width[0] bytes.
+         // evalFunc_1 requires at least 512 floats.
+         size_t temp_size = std::max((size_t)frameData->padded_width[0], 512 * sizeof(float));
+-        frameData->temp = vs_aligned_malloc<float>(temp_size, 16);
++        frameData->temp = vsh_aligned_malloc<float>(temp_size, 16);
+ 
+         // Copy src to a padded "frame" in frameData and mirror the edges.
+         d->copyPad(src, frameData, d, field_n, vsapi);
+@@ -1122,34 +1118,34 @@
+ 
+ 
+         // Clean up.
+-        for (int plane = 0; plane < d->vi.format->numPlanes; plane++) {
++        for (int plane = 0; plane < d->vi.format.numPlanes; plane++) {
+             if (!d->process[plane])
+                 continue;
+ 
+-            vs_aligned_free(frameData->paddedp[plane]);
+-            vs_aligned_free(frameData->lcount[plane]);
++            vsh_aligned_free(frameData->paddedp[plane]);
++            vsh_aligned_free(frameData->lcount[plane]);
+         }
+-        vs_aligned_free(frameData->input);
+-        vs_aligned_free(frameData->temp);
++        vsh_aligned_free(frameData->input);
++        vsh_aligned_free(frameData->temp);
+ 
+         free(frameData);
+ 
+         vsapi->freeFrame(src);
+ 
+-        VSMap *dst_props = vsapi->getFramePropsRW(dst);
++        VSMap *dst_props = vsapi->getFramePropertiesRW(dst);
+ 
+         if (d->field > 1) {
+             int err_num, err_den;
+-            int64_t duration_num = vsapi->propGetInt(dst_props, "_DurationNum", 0, &err_num);
+-            int64_t duration_den = vsapi->propGetInt(dst_props, "_DurationDen", 0, &err_den);
++            int64_t duration_num = vsapi->mapGetInt(dst_props, "_DurationNum", 0, &err_num);
++            int64_t duration_den = vsapi->mapGetInt(dst_props, "_DurationDen", 0, &err_den);
+             if (!err_num && !err_den) {
+                 muldivRational(&duration_num, &duration_den, 1, 2); // Divide duration by 2.
+-                vsapi->propSetInt(dst_props, "_DurationNum", duration_num, paReplace);
+-                vsapi->propSetInt(dst_props, "_DurationDen", duration_den, paReplace);
++                vsapi->mapSetInt(dst_props, "_DurationNum", duration_num, maReplace);
++                vsapi->mapSetInt(dst_props, "_DurationDen", duration_den, maReplace);
+             }
+         }
+ 
+-        vsapi->propSetInt(dst_props, "_FieldBased", VSFieldBasedProgressive, paReplace);
++        vsapi->mapSetInt(dst_props, "_FieldBased", VSFieldBasedProgressive, maReplace);
+ 
+         return dst;
+     }
+@@ -1162,10 +1158,10 @@
+     nnedi3Data *d = (nnedi3Data *)instanceData;
+     vsapi->freeNode(d->node);
+ 
+-    vs_aligned_free(d->weights0);
++    vsh_aligned_free(d->weights0);
+ 
+     for (int i = 0; i < 2; i++)
+-        vs_aligned_free(d->weights1[i]);
++        vsh_aligned_free(d->weights1[i]);
+ 
+     free(d);
+ }
+@@ -1177,40 +1173,40 @@
+     int err;
+ 
+     // Get a clip reference from the input arguments. This must be freed later.
+-    d.node = vsapi->propGetNode(in, "clip", 0, 0);
++    d.node = vsapi->mapGetNode(in, "clip", 0, 0);
+     d.vi = *vsapi->getVideoInfo(d.node);
+ 
+-    if (!d.vi.format ||
+-        (d.vi.format->sampleType == stInteger && d.vi.format->bitsPerSample > 16) ||
+-        (d.vi.format->sampleType == stFloat && d.vi.format->bitsPerSample != 32)) {
+-        vsapi->setError(out, "nnedi3: only constant format 8..16 bit integer or 32 bit float input supported");
++    if (!isConstantVideoFormat(&d.vi) ||
++        (d.vi.format.sampleType == stInteger && d.vi.format.bitsPerSample > 16) ||
++        (d.vi.format.sampleType == stFloat && d.vi.format.bitsPerSample != 32)) {
++        vsapi->mapSetError(out, "nnedi3: only constant format 8..16 bit integer or 32 bit float input supported");
+         vsapi->freeNode(d.node);
+         return;
+     }
+ 
+     // Get the parameters.
+-    d.field = int64ToIntS(vsapi->propGetInt(in, "field", 0, 0));
++    d.field = int64ToIntS(vsapi->mapGetInt(in, "field", 0, 0));
+ 
+     // Defaults to 0.
+-    d.dh = int64ToIntS(vsapi->propGetInt(in, "dh", 0, &err));
++    d.dh = int64ToIntS(vsapi->mapGetInt(in, "dh", 0, &err));
+ 
+-    int n = d.vi.format->numPlanes;
+-    int m = vsapi->propNumElements(in, "planes");
++    int n = d.vi.format.numPlanes;
++    int m = vsapi->mapNumElements(in, "planes");
+ 
+     for (int i = 0; i < 3; i++)
+         d.process[i] = (m <= 0);
+ 
+     for (int i = 0; i < m; i++) {
+-        int o = int64ToIntS(vsapi->propGetInt(in, "planes", i, 0));
++        int o = int64ToIntS(vsapi->mapGetInt(in, "planes", i, 0));
+ 
+         if (o < 0 || o >= n) {
+-            vsapi->setError(out, "nnedi3: plane index out of range");
++            vsapi->mapSetError(out, "nnedi3: plane index out of range");
+             vsapi->freeNode(d.node);
+             return;
+         }
+ 
+         if (d.process[o]) {
+-            vsapi->setError(out, "nnedi3: plane specified twice");
++            vsapi->mapSetError(out, "nnedi3: plane specified twice");
+             vsapi->freeNode(d.node);
+             return;
+         }
+@@ -1218,29 +1214,29 @@
+         d.process[o] = 1;
+     }
+ 
+-    d.nsize = int64ToIntS(vsapi->propGetInt(in, "nsize", 0, &err));
++    d.nsize = int64ToIntS(vsapi->mapGetInt(in, "nsize", 0, &err));
+     if (err)
+         d.nsize = 6;
+ 
+-    d.nnsparam = int64ToIntS(vsapi->propGetInt(in, "nns", 0, &err));
++    d.nnsparam = int64ToIntS(vsapi->mapGetInt(in, "nns", 0, &err));
+     if (err)
+         d.nnsparam = 1;
+ 
+-    d.qual = int64ToIntS(vsapi->propGetInt(in, "qual", 0, &err));
++    d.qual = int64ToIntS(vsapi->mapGetInt(in, "qual", 0, &err));
+     if (err)
+         d.qual = 1;
+ 
+-    d.etype = int64ToIntS(vsapi->propGetInt(in, "etype", 0, &err));
++    d.etype = int64ToIntS(vsapi->mapGetInt(in, "etype", 0, &err));
+ 
+-    d.pscrn = int64ToIntS(vsapi->propGetInt(in, "pscrn", 0, &err));
++    d.pscrn = int64ToIntS(vsapi->mapGetInt(in, "pscrn", 0, &err));
+     if (err) {
+-        if (d.vi.format->sampleType == stInteger)
++        if (d.vi.format.sampleType == stInteger)
+             d.pscrn = 2;
+         else
+             d.pscrn = 1;
+     }
+ 
+-    d.opt = !!vsapi->propGetInt(in, "opt", 0, &err);
++    d.opt = !!vsapi->mapGetInt(in, "opt", 0, &err);
+ #if defined(NNEDI3_X86) || defined(NNEDI3_ARM)
+     if (err)
+         d.opt = 1;
+@@ -1248,23 +1244,23 @@
+     d.opt = 0;
+ #endif
+ 
+-    d.int16_prescreener = !!vsapi->propGetInt(in, "int16_prescreener", 0, &err);
++    d.int16_prescreener = !!vsapi->mapGetInt(in, "int16_prescreener", 0, &err);
+     if (err)
+         d.int16_prescreener = 1;
+ 
+-    d.int16_predictor = !!vsapi->propGetInt(in, "int16_predictor", 0, &err);
++    d.int16_predictor = !!vsapi->mapGetInt(in, "int16_predictor", 0, &err);
+     if (err)
+         d.int16_predictor = 1;
+ 
+-    d.exp = int64ToIntS(vsapi->propGetInt(in, "exp", 0, &err));
++    d.exp = int64ToIntS(vsapi->mapGetInt(in, "exp", 0, &err));
+ 
+-    d.show_mask = !!vsapi->propGetInt(in, "show_mask", 0, &err);
++    d.show_mask = !!vsapi->mapGetInt(in, "show_mask", 0, &err);
+ 
+-    d.combed_only = !!vsapi->propGetInt(in, "combed_only", 0, &err);
++    d.combed_only = !!vsapi->mapGetInt(in, "combed_only", 0, &err);
+ 
+     // Check the values.
+     if (d.field < 0 || d.field > 3) {
+-        vsapi->setError(out, "nnedi3: field must be between 0 and 3 (inclusive)");
++        vsapi->mapSetError(out, "nnedi3: field must be between 0 and 3 (inclusive)");
+         vsapi->freeNode(d.node);
+         return;
+     }
+@@ -1272,57 +1268,57 @@
+     d.dh = !!d.dh; // Just consider any nonzero value true.
+ 
+     if (d.dh && d.field > 1) {
+-        vsapi->setError(out, "nnedi3: field must be 0 or 1 when dh is true");
++        vsapi->mapSetError(out, "nnedi3: field must be 0 or 1 when dh is true");
+         vsapi->freeNode(d.node);
+         return;
+     }
+ 
+     if (d.dh && d.combed_only) {
+-        vsapi->setError(out, "nnedi3: dh and combed_only cannot both be true");
++        vsapi->mapSetError(out, "nnedi3: dh and combed_only cannot both be true");
+         vsapi->freeNode(d.node);
+         return;
+     }
+ 
+     if (d.nsize < 0 || d.nsize >= NUM_NSIZE) {
+-        vsapi->setError(out, "nnedi3: nsize must be between 0 and 6 (inclusive)");
++        vsapi->mapSetError(out, "nnedi3: nsize must be between 0 and 6 (inclusive)");
+         vsapi->freeNode(d.node);
+         return;
+     }
+ 
+     if (d.nnsparam < 0 || d.nnsparam >= NUM_NNS) {
+-        vsapi->setError(out, "nnedi3: nns must be between 0 and 4 (inclusive)");
++        vsapi->mapSetError(out, "nnedi3: nns must be between 0 and 4 (inclusive)");
+         vsapi->freeNode(d.node);
+         return;
+     }
+ 
+     if (d.qual < 1 || d.qual > 2) {
+-        vsapi->setError(out, "nnedi3: qual must be between 1 and 2 (inclusive)");
++        vsapi->mapSetError(out, "nnedi3: qual must be between 1 and 2 (inclusive)");
+         vsapi->freeNode(d.node);
+         return;
+     }
+ 
+     if (d.etype < 0 || d.etype > 1) {
+-        vsapi->setError(out, "nnedi3: etype must be between 0 and 1 (inclusive)");
++        vsapi->mapSetError(out, "nnedi3: etype must be between 0 and 1 (inclusive)");
+         vsapi->freeNode(d.node);
+         return;
+     }
+ 
+-    if (d.vi.format->sampleType == stInteger) {
++    if (d.vi.format.sampleType == stInteger) {
+         if (d.pscrn < 0 || d.pscrn > 4) {
+-            vsapi->setError(out, "nnedi3: pscrn must be between 0 and 4 (inclusive)");
++            vsapi->mapSetError(out, "nnedi3: pscrn must be between 0 and 4 (inclusive)");
+             vsapi->freeNode(d.node);
+             return;
+         }
+     } else {
+         if (d.pscrn < 0 || d.pscrn > 1) {
+-            vsapi->setError(out, "nnedi3: pscrn must be between 0 and 1 (inclusive)");
++            vsapi->mapSetError(out, "nnedi3: pscrn must be between 0 and 1 (inclusive)");
+             vsapi->freeNode(d.node);
+             return;
+         }
+     }
+ 
+     if (d.exp < 0 || d.exp > 2) {
+-        vsapi->setError(out, "nnedi3: exp must be between 0 and 2 (inclusive)");
++        vsapi->mapSetError(out, "nnedi3: exp must be between 0 and 2 (inclusive)");
+         vsapi->freeNode(d.node);
+         return;
+     }
+@@ -1330,7 +1326,7 @@
+     // Changing the video info probably has to be done before createFilter.
+     if (d.field > 1) {
+         if (d.vi.numFrames > INT_MAX / 2) {
+-            vsapi->setError(out, "nnedi3: output clip would be too long");
++            vsapi->mapSetError(out, "nnedi3: output clip would be too long");
+             vsapi->freeNode(d.node);
+             return;
+         }
+@@ -1342,13 +1338,13 @@
+     if (d.dh)
+         d.vi.height *= 2;
+ 
+-    d.max_value = 65535 >> (16 - d.vi.format->bitsPerSample);
++    d.max_value = 65535 >> (16 - d.vi.format.bitsPerSample);
+ 
+-    if (d.vi.format->sampleType == stFloat)
++    if (d.vi.format.sampleType == stFloat)
+         d.int16_prescreener = 0;
+ 
+     // int16 dotProd can be used with up to 15 bits input
+-    if (d.vi.format->bitsPerSample > 15)
++    if (d.vi.format.bitsPerSample > 15)
+         d.int16_predictor = 0;
+ 
+     selectFunctions(&d);
+@@ -1356,7 +1352,7 @@
+ 
+     std::string weights_name("nnedi3_weights.bin");
+ 
+-    VSPlugin *nnedi3Plugin = vsapi->getPluginById("com.deinterlace.nnedi3", core);
++    VSPlugin *nnedi3Plugin = vsapi->getPluginByID("com.deinterlace.nnedi3", core);
+     std::string plugin_path(vsapi->getPluginPath(nnedi3Plugin));
+     std::string weights_path(plugin_path.substr(0, plugin_path.find_last_of('/')) + "/" + weights_name);
+ 
+@@ -1378,13 +1374,13 @@
+     }
+ #endif
+     if (!weights_file) {
+-        vsapi->setError(out, ("nnedi3: Couldn't open file '" + weights_path + "'. Error message: " + strerror(errno)).c_str());
++        vsapi->mapSetError(out, ("nnedi3: Couldn't open file '" + weights_path + "'. Error message: " + strerror(errno)).c_str());
+         vsapi->freeNode(d.node);
+         return;
+     }
+ 
+     if (fseek(weights_file, 0, SEEK_END)) {
+-        vsapi->setError(out, ("nnedi3: Failed to seek to the end of '" + weights_path + "'. Error message: " + strerror(errno)).c_str());
++        vsapi->mapSetError(out, ("nnedi3: Failed to seek to the end of '" + weights_path + "'. Error message: " + strerror(errno)).c_str());
+         fclose(weights_file);
+         vsapi->freeNode(d.node);
+         return;
+@@ -1393,19 +1389,19 @@
+     long expected_size = 13574928; // Version 0.9.4 of the Avisynth plugin.
+     long weights_size = ftell(weights_file);
+     if (weights_size == -1) {
+-        vsapi->setError(out, ("nnedi3: Failed to determine the size of '" + weights_path + "'. Error message: " + strerror(errno)).c_str());
++        vsapi->mapSetError(out, ("nnedi3: Failed to determine the size of '" + weights_path + "'. Error message: " + strerror(errno)).c_str());
+         fclose(weights_file);
+         vsapi->freeNode(d.node);
+         return;
+     } else if (weights_size != expected_size) {
+-        vsapi->setError(out, ("nnedi3: '" + weights_path + "' has the wrong size. Expected " + std::to_string(expected_size) + " bytes, got " + std::to_string(weights_size) + " bytes.").c_str());
++        vsapi->mapSetError(out, ("nnedi3: '" + weights_path + "' has the wrong size. Expected " + std::to_string(expected_size) + " bytes, got " + std::to_string(weights_size) + " bytes.").c_str());
+         fclose(weights_file);
+         vsapi->freeNode(d.node);
+         return;
+     }
+ 
+     if (fseek(weights_file, 0, SEEK_SET)) {
+-        vsapi->setError(out, ("nnedi3: Failed to seek back to the beginning of '" + weights_path + "'. Error message: " + strerror(errno)).c_str());
++        vsapi->mapSetError(out, ("nnedi3: Failed to seek back to the beginning of '" + weights_path + "'. Error message: " + strerror(errno)).c_str());
+         fclose(weights_file);
+         vsapi->freeNode(d.node);
+         return;
+@@ -1415,7 +1411,7 @@
+     size_t bytes_read = fread(bdata, 1, expected_size, weights_file);
+ 
+     if (bytes_read != (size_t)expected_size) {
+-        vsapi->setError(out, ("nnedi3: Expected to read " + std::to_string(expected_size) + " bytes from '" + weights_path + "', read " + std::to_string(bytes_read) + " bytes instead.").c_str());
++        vsapi->mapSetError(out, ("nnedi3: Expected to read " + std::to_string(expected_size) + " bytes from '" + weights_path + "', read " + std::to_string(bytes_read) + " bytes instead.").c_str());
+         fclose(weights_file);
+         free(bdata);
+         vsapi->freeNode(d.node);
+@@ -1442,10 +1438,10 @@
+         }
+     }
+ 
+-    d.weights0 = vs_aligned_malloc<float>(std::max(dims0, dims0new) * sizeof(float), 16);
++    d.weights0 = vsh_aligned_malloc<float>(std::max(dims0, dims0new) * sizeof(float), 16);
+ 
+     for (int i = 0; i < 2; ++i)
+-        d.weights1[i] = vs_aligned_malloc<float>(dims1 * sizeof(float), 16);
++        d.weights1[i] = vsh_aligned_malloc<float>(dims1 * sizeof(float), 16);
+ 
+ 
+     // Adjust prescreener weights
+@@ -1467,7 +1463,7 @@
+         }
+ 
+         // 16 bit pixels will be shifted by 1 for the prescreener.
+-        const int prescreener_bits = std::min(d.vi.format->bitsPerSample, 15);
++        const int prescreener_bits = std::min(d.vi.format.bitsPerSample, 15);
+         const double half = ((1 << prescreener_bits) - 1) / 2.0;
+ 
+         // Factor mean removal and 1.0/half scaling
+@@ -1497,7 +1493,7 @@
+             float *wf = (float *)&ws[4 * 48];
+ 
+             // 16 bit pixels will be shifted by 1 for the prescreener.
+-            const int prescreener_bits = std::min(d.vi.format->bitsPerSample, 15);
++            const int prescreener_bits = std::min(d.vi.format.bitsPerSample, 15);
+             const double half = ((1 << prescreener_bits) - 1) / 2.0;
+ 
+             // Factor mean removal and 1.0/half scaling
+@@ -1522,8 +1518,8 @@
+                 free(rs);
+             }
+         } else {// use float dot products in first layer
+-            double half = (1 << d.vi.format->bitsPerSample) - 1;
+-            if (d.vi.format->sampleType == stFloat)
++            double half = (1 << d.vi.format.bitsPerSample) - 1;
++            if (d.vi.format.sampleType == stFloat)
+                 half = 1.0;
+             half /= 2;
+ 
+@@ -1631,14 +1627,15 @@
+     data = (nnedi3Data *)malloc(sizeof(d));
+     *data = d;
+ 
+-    vsapi->createFilter(in, out, "nnedi3", nnedi3Init, nnedi3GetFrame, nnedi3Free, fmParallel, 0, data, core);
++    VSFilterDependency deps[] = { { data->node, data->field > 1 ? rpGeneral : rpStrictSpatial } };
++    vsapi->createVideoFilter(out, "nnedi3", &data->vi, nnedi3GetFrame, nnedi3Free, fmParallel, deps, 1, data, core);
+ }
+ 
+ 
+-VS_EXTERNAL_API(void) VapourSynthPluginInit(VSConfigPlugin configFunc, VSRegisterFunction registerFunc, VSPlugin *plugin) {
+-    configFunc("com.deinterlace.nnedi3", "nnedi3", "Neural network edge directed interpolation (3rd gen.), v" PACKAGE_VERSION, VAPOURSYNTH_API_VERSION, 1, plugin);
+-    registerFunc("nnedi3",
+-            "clip:clip;"
++VS_EXTERNAL_API(void) VapourSynthPluginInit2(VSPlugin *plugin, const VSPLUGINAPI *vspapi) {
++    vspapi->configPlugin("com.deinterlace.nnedi3", "nnedi3", "Neural network edge directed interpolation (3rd gen.), v" PACKAGE_VERSION, VS_MAKE_VERSION(12, 0), VAPOURSYNTH_API_VERSION, 0, plugin);
++    vspapi->registerFunction("nnedi3",
++            "clip:vnode;"
+             "field:int;"
+             "dh:int:opt;"
+             "planes:int[]:opt;"
+@@ -1653,6 +1650,6 @@
+             "exp:int:opt;"
+             "show_mask:int:opt;"
+             "combed_only:int:opt;"
+-            , nnedi3Create, 0, plugin);
++            , "clip:vnode;", nnedi3Create, 0, plugin);
+ }
+ 
