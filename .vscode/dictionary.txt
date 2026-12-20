@@ -632,6 +632,7 @@ dcompiler
 dconfig
 dcontra
 dcpmutil
+dcpp
 dcpu
 dcrc
 dcrecomp
@@ -667,6 +668,7 @@ decancer
 deckoder
 declang
 decli
+declspec
 decomp
 decompollaborate
 deconvolvers
@@ -747,6 +749,7 @@ disasm
 disasmtool
 disassemblies
 discid
+discimagecreator
 discordrpc
 discutils
 diskv
@@ -781,6 +784,7 @@ dlinux
 dlisr
 dlith
 dlive
+dllexport
 dllvm
 dlmalloc
 dlog
@@ -884,6 +888,7 @@ dtgr
 dtiff
 dtls
 dtool
+dtracy
 dtype
 dubhater
 dubhater's
@@ -1157,6 +1162,7 @@ fsspec
 fsst
 fsutil
 fsutils
+fsyntax
 ftdetect
 ftello
 ftplugin
@@ -1761,8 +1767,10 @@ libada
 libadrenotools
 libadwaita
 libakarin
+libao
 libappindicator
 libatomic
+libatrac
 libav
 libavcodec
 libavif
@@ -1917,6 +1925,7 @@ liburiparser
 libusb
 libuv
 libvaqua
+libvgmstream
 libvideo
 libvips
 libvmaf
@@ -2066,6 +2075,7 @@ mandir
 mangen
 mangerlahn
 manifoldco
+mantech
 manualindexfile
 manymouse
 mapfile
@@ -2115,13 +2125,16 @@ mednafen
 meetecho
 melbahja
 memchr
+memdump
 memfd
 memmap
 memmem
 memoffset
 memoizer
 memononen
+mempak
 mergo
+merryhime
 mesen
 mesence
 mesenflags
@@ -2593,6 +2606,7 @@ pitmairen
 pixbuf
 pjbgf
 pkgd
+pkgdata
 pkgdir
 pkgdocdir
 pkgname
@@ -3048,6 +3062,7 @@ samplerate
 sansio
 santhosh
 saptapper
+saramibreak
 sarif
 sascha
 sasl
@@ -3121,6 +3136,7 @@ setproctitle
 setuid
 setuptools
 sevenz
+sflags
 shaderc
 shadpkg
 shadps
@@ -3153,6 +3169,7 @@ sideload
 sideloading
 sideloadly
 siedit
+sigsegv
 sigurasg
 simba
 simde
@@ -3411,6 +3428,7 @@ texttemplating
 texttospeech
 textwrap
 tfslabs
+thealexbarney
 themida
 themida's
 theora
@@ -3603,6 +3621,7 @@ vergen
 verifyer
 verifysign
 versioningit
+vgmstream
 vgmtrans
 vhsdecode
 vimfiles
