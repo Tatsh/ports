@@ -1780,6 +1780,7 @@ lameguy
 lancedb
 lanczos
 landlock
+langcodes
 langid
 langneg
 lapack
@@ -3417,6 +3418,7 @@ strfmt
 strftime
 stringprep
 stringutils
+stromnov
 strsed
 strsim
 strtab
