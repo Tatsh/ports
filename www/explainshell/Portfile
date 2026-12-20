@@ -1,0 +1,96 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           python 1.0
+
+github.setup        idank explainshell 827ebe38da9822a10e89946551e377330a9de35e
+github.tarball_from archive
+version             20260826
+revision            0
+categories          www python
+platforms           {darwin any}
+# The bundled database holds the text of man pages from Ubuntu and Arch Linux, each under its own
+# licence.
+license             GPL-3
+supported_archs     noarch
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Web app matching command-line arguments to their man page help text.
+long_description    explainshell parses a shell command line with bashlex and shows, for every \
+                    program and option in it, the matching help text from its man page. This \
+                    port includes upstream's processed database of about 61,000 man pages and a \
+                    startup item that serves the app on http://127.0.0.1:5000.
+homepage            https://explainshell.com/
+
+# Upstream's processed man page database, from its rolling db-latest release.
+set db_date         20260622
+set db_file         ${name}-db-${db_date}.db.zst
+master_sites        ${github.master_sites}:main \
+                    https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/:db
+distfiles           ${distname}${extract.suffix}:main \
+                    ${db_file}:db
+extract.only        ${distname}${extract.suffix}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  591c296e15a41cdf44654449964444a5d531db30 \
+                    sha256  a4ece97d8739dd6fa07d8651520c612dc66e21b2ee98001c2f07b9047e38600a \
+                    size    3573498 \
+                    ${db_file} \
+                    rmd160  66e0520aafcc8012ffdb5428a5a12a5f9486a8da \
+                    sha256  9c6286d533f7f52e07b2420555b9cff93cf4754380c379747166e1f20374ebc6 \
+                    size    230155054
+
+# py-waitress (the WSGI server used here; MacPorts' py-gunicorn is Python 3.12 only) has no
+# Python 3.14 subport.
+python.default_version  313
+# Nothing to build: the app is copied into site-packages.
+python.add_dependencies no
+
+depends_build-append \
+                    port:zstd
+
+depends_lib-append  port:python${python.version}
+
+depends_run-append \
+                    port:py${python.version}-bashlex \
+                    port:py${python.version}-cachetools \
+                    port:py${python.version}-cmarkgfm \
+                    port:py${python.version}-flask \
+                    port:py${python.version}-humanize \
+                    port:py${python.version}-pydantic \
+                    port:py${python.version}-waitress
+
+build {}
+
+destroot {
+    xinstall -d ${destroot}${python.pkgd}
+    copy ${worksrcpath}/${name} ${destroot}${python.pkgd}/
+    system "${python.bin} -m compileall -q -s ${destroot} -p / ${destroot}${python.pkgd}/${name}"
+    system "${python.bin} -O -m compileall -q -s ${destroot} -p / ${destroot}${python.pkgd}/${name}"
+
+    xinstall -d ${destroot}${prefix}/share/${name}
+    system "${prefix}/bin/zstd -q -d -o ${destroot}${prefix}/share/${name}/${name}.db\
+        ${distpath}/${db_file}"
+
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${worksrcpath}/LICENSE \
+        ${destroot}${prefix}/share/doc/${name}/
+}
+
+add_users           _explainshell group=_explainshell realname=explainshell
+
+startupitem.create  yes
+startupitem.user    _explainshell
+startupitem.group   _explainshell
+startupitem.executable \
+                    /usr/bin/env DB_PATH=${prefix}/share/${name}/${name}.db DEBUG=false \
+                    GIT_SHA=[string range ${github.version} 0 6] \
+                    ${python.prefix}/bin/waitress-serve --listen=127.0.0.1:5000 \
+                    --threads=4 --call ${name}.web:create_app
+
+livecheck.type      none
+
+notes "
+Start the explainshell web app on http://127.0.0.1:5000 with:
+    sudo port load ${name}
+"
