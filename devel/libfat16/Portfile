@@ -1,0 +1,27 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        Vita3K libfat16 d9a890b712dcdb46d3d33230997efc59f5ad8d62
+github.tarball_from archive
+version             20250103
+revision            0
+categories          devel
+platforms           darwin linux freebsd
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         C++ FAT16 read library.
+long_description    libfat16 is a small C++ library for reading FAT16 file system images, used by \
+                    the Vita3K emulator.
+
+checksums           rmd160  9857aa32a62f002113d9e2069a4d7e6848bb5ee9 \
+                    sha256  1c47e925adc685a4c42bbac5c11eba41dbcbbb94a63fe327dca786c42d929f8f \
+                    size    5573
+
+# Upstream has no install rules. This installs the static library, the headers and a CMake
+# package (FAT16::FAT16).
+patchfiles          patch-install.diff
+
+livecheck.type      none
