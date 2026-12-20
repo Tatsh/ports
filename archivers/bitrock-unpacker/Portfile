@@ -1,0 +1,42 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+
+name                bitrock-unpacker
+version             20160622
+revision            0
+categories          archivers
+# The gist has no licence.
+license             Restrictive
+supported_archs     noarch
+platforms           any
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Unpacks BitRock InstallBuilder installers.
+long_description    A Tcl script that extracts the files from a BitRock InstallBuilder installer \
+                    without running it. It runs on tclkit and uses sdx.
+homepage            https://gist.github.com/mickael9/0b902da7c13207d1b86e
+
+set gist_rev        ef65b6583c5cf077fb897a9a028781f577fed9ac
+master_sites        https://gist.githubusercontent.com/mickael9/0b902da7c13207d1b86e/raw/${gist_rev}/
+distfiles           ${name}.tcl
+dist_subdir         ${name}/${version}
+extract.only
+
+checksums           rmd160  c01763ef0e882094799ec612d665b608c7954acb \
+                    sha256  28e12e0584bd02dd79644f5da87b71a6471a7117ce92cfcc25d2ce191ccd31aa \
+                    size    3368
+
+depends_run-append  port:sdx \
+                    port:tclkit
+
+use_configure       no
+build {}
+
+destroot {
+    set script ${destroot}${prefix}/bin/${name}
+    xinstall -m 0755 ${distpath}/${name}.tcl ${script}
+    reinplace "s|^#!/usr/bin/env tclkit|#!${prefix}/bin/tclkit|" ${script}
+    reinplace "s|/usr/bin/sdx.kit|${prefix}/bin/sdx.kit|" ${script}
+}
+
+livecheck.type      none
