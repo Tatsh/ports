@@ -1,0 +1,40 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+
+name                sdx
+version             20110317
+revision            0
+categories          devel lang
+license             MIT
+supported_archs     noarch
+platforms           any
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         A utility for making and unpacking starkits.
+long_description    SDX (Starkit Developer eXtension) wraps Tcl applications into starkits and \
+                    starpacks, and lists and unpacks existing ones. It runs on tclkit.
+homepage            https://www.equi4.com/starkit/sdx.html
+
+set kit_hash        1a77b0b5bc8cfcf2df2ef051a511e9187103ce0c
+master_sites        https://chiselapp.com/user/aspect/repository/sdx/raw/${name}-${version}.kit?name=${kit_hash}&dummy=
+distfiles           ${name}-${version}.kit
+extract.only
+
+checksums           rmd160  ef54b74d63d05212a40b982bfec4dabb7f3695da \
+                    sha256  04dc85d4503c037f26c2b8719e45e4e20385674fbc7404481f3c171fce0a26c3 \
+                    size    119312
+
+depends_run-append  port:tclkit
+
+use_configure       no
+build {}
+
+destroot {
+    xinstall -m 0755 ${distpath}/${name}-${version}.kit ${destroot}${prefix}/bin/${name}.kit
+    xinstall -m 0755 ${filespath}/sdx.sh ${destroot}${prefix}/bin/${name}
+    reinplace "s|@PREFIX@|${prefix}|g" ${destroot}${prefix}/bin/${name}
+}
+
+livecheck.type      regex
+livecheck.url       https://chiselapp.com/user/aspect/repository/sdx/home
+livecheck.regex     >sdx-(\[0-9\]+)\\.kit</a>
