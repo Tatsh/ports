@@ -1,0 +1,53 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           compilers 1.0
+PortGroup           fetch_restrict 1.0
+PortGroup           github 1.0
+
+github.setup        coin-or-tools ThirdParty-HSL 2.2.6 releases/
+github.tarball_from archive
+name                coinhsl
+revision            0
+categories          science math
+license             EPL-2
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Harwell Subroutine Library (HSL) solvers for Ipopt.
+long_description    ThirdParty-HSL builds the Coin-HSL Archive sparse linear solvers (MA27, MA28, \
+                    MA57, MC19 and others) into libcoinhsl, for use by Ipopt. The HSL sources \
+                    are licensed by STFC and must be downloaded by hand.
+homepage            https://github.com/coin-or-tools/ThirdParty-HSL
+
+checksums           rmd160  9c3e5db36a2b85772fefa7f671bca0ee2d1f232b \
+                    sha256  71f382f537f076c30fffc08b120796d48c766e41bb91576b4566e437f048b98c \
+                    size    334099
+
+set hsl_archive     coinhsl-archive-2024.05.15
+fetch_restrict.files {coinhsl-archive-2024.05.15.tar.gz sha512 8efa2dc24215ee8dd67895c5ebf9bf25d839c958b5a03c13e016ecc4fa42362a17811660794787e0d4b79e691592a47df9e8629345f0c0197610d326d152a2d8}
+fetch_restrict.instructions {
+    The Coin-HSL Archive sources are licensed by STFC and cannot be downloaded automatically.
+    Register and download coinhsl-archive-2024.05.15.tar.gz (other versions are not supported)
+    from https://licences.stfc.ac.uk/product/coin-hsl-archive and copy it into the directory
+    below.
+}
+
+compilers.setup     require_fortran
+
+depends_lib-append  path:lib/libopenblas.dylib:OpenBLAS
+
+post-extract {
+    system -W ${workpath} "tar -xzf [shellescape [fetch_restrict::path ${hsl_archive}.tar.gz]]"
+    # The archive unpacks to coinhsl-archive-<version>; ThirdParty-HSL expects coinhsl.
+    move [lindex [glob -type d ${workpath}/coinhsl-archive-*] 0] ${worksrcpath}/coinhsl
+}
+
+configure.args-append \
+                    --enable-shared \
+                    --disable-static \
+                    --with-lapack-lflags=-lopenblas \
+                    --without-metis
+
+# Ipopt loads the HSL solvers at run time from libhsl.
+post-destroot {
+    ln -s libcoinhsl.dylib ${destroot}${prefix}/lib/libhsl.dylib
+}
