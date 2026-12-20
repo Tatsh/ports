@@ -36,6 +36,7 @@ checksums           ${distname}${extract.suffix} \
                     sha256  e1e6cd02f56be8571d06df1bc1c1ac761641497bfeb98572c56fd9d5a61fb6a7 \
                     size    47821026 \
                     ${weights_file} \
+                    rmd160  41e8fe6b551294f560633b4e5f19464bccfda710 \
                     sha256  496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4 \
                     size    327212226
 
