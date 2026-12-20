@@ -14,6 +14,7 @@ acompress
 activityserve
 actix
 actool
+adaptix
 addonapi
 addopts
 addrs
@@ -468,6 +469,7 @@ colors
 colorstring
 comkey
 commandlineparser
+commandlines
 commitgraph
 commitizen
 commoncrypto
@@ -770,6 +772,7 @@ dlibdeflate
 dlibretro
 dlibrw
 dlichii
+dlinfo
 dlinux
 dlisr
 dlith
@@ -1080,6 +1083,7 @@ fixups
 fjxmlzn
 flacted
 flagset
+flakefinder
 flaldf
 flamewing
 flashcarts
@@ -1365,6 +1369,8 @@ hactool
 hajimehoshi
 halfbrown
 handoff
+hangul
+hanzi
 hardfp
 harens
 harf
@@ -1516,6 +1522,7 @@ inotify
 inout
 inscriptis
 insta
+instafail
 installbuilder
 installdir
 instanceconnectcli
@@ -1565,6 +1572,7 @@ iwyu
 ixdtf
 jackc
 jakcron
+jamo
 jansson
 janusoverlord
 jaraco
@@ -2532,6 +2540,7 @@ permuter
 peterbourgon
 petermattis
 petgraph
+petsafe
 petscii
 pexpect
 pfim
@@ -2626,6 +2635,7 @@ printpdf
 prips
 priv
 proc
+proces
 processorspec
 procexp
 procmacros
@@ -2678,6 +2688,7 @@ pvrtc
 pwnage
 pxfm
 pxfw
+pyaaf
 pyaes
 pyarrow
 pybind
@@ -2720,6 +2731,7 @@ pypdfium
 pype's
 pyperclip
 pypi
+pypinyin
 pypkg
 pypng
 pyppeteer
@@ -2918,6 +2930,7 @@ revealjs
 reversebox
 revwalk
 rewise
+rewx
 rgba
 rgbds
 rgvs
@@ -3280,6 +3293,8 @@ subosito
 subpackages
 subport
 subports
+subtag
+subtags
 sulix
 sunau
 supabase
@@ -3501,6 +3516,7 @@ unlzexe
 unminifies
 unminify
 unmutate
+unparse
 unprototyped
 unshield
 unspok
@@ -3723,6 +3739,7 @@ wuffs
 wwylele
 wxconfig
 wxmedit
+wxpython
 wxwidgets
 xanzy
 xapk
