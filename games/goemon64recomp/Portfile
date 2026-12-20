@@ -1,0 +1,42 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+# Upstream tags this release v0.2.0-dev.
+github.setup        klorfmorf Goemon64Recomp 0.2.0 v -dev
+github.tarball_from releases
+name                goemon64recomp
+revision            0
+categories          games
+license             GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Static recompilation of Mystical Ninja Starring Goemon.
+long_description    Goemon64Recompiled is a native port of Mystical Ninja Starring Goemon, made \
+                    by statically recompiling the N64 game's code. This installs upstream's \
+                    prebuilt universal app. It asks for your own copy of the game's NTSC-U ROM \
+                    when it first starts.
+supported_archs     x86_64 arm64
+platforms           {darwin >= 20}
+
+distname            Goemon64Recompiled-macOS-Release
+use_zip             yes
+dist_subdir         ${name}/${version}
+
+checksums           rmd160  9ed3c0387be611af51e2932e3bdd0c9dcfa27f0b \
+                    sha256  1c2e89a02580da024bdd2f18e2457aaaaf9864120745c04f67778794508717be \
+                    size    23882360
+
+extract.mkdir       yes
+
+# The release zip holds another zip with the app.
+post-extract {
+    system -W ${worksrcpath} "/usr/bin/ditto -x -k Goemon64Recompiled.zip ."
+}
+
+use_configure       no
+build {}
+
+destroot {
+    copy ${worksrcpath}/Goemon64Recompiled.app ${destroot}${applications_dir}/Goemon64Recompiled.app
+}
