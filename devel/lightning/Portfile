@@ -1,0 +1,36 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+
+name                lightning
+version             2.2.3
+revision            0
+categories          devel
+license             LGPL-3+
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         GNU lightning run-time code generation (JIT) library.
+long_description    GNU lightning is a library that generates assembly language code at run-time. \
+                    It is very fast, making it ideal for Just-In-Time compilers, and it abstracts \
+                    over the target CPU, as it exposes to the clients a standardized RISC \
+                    instruction set inspired by the MIPS and SPARC chips.
+homepage            https://www.gnu.org/software/lightning/
+master_sites        gnu
+
+checksums           rmd160  87abeb1486d89173446202cc3eaeea7680f5f2a2 \
+                    sha256  c045c7a33a00affbfeb11066fa502c03992e474a62ba95977aad06dbc14c6829 \
+                    size    1778392
+
+# Upstream only makes the code executable when assertions are on (the mprotect call sits inside
+# #ifndef NDEBUG); macOS maps the buffer without PROT_EXEC, so release builds crash.
+patchfiles          patch-mprotect-ndebug.diff
+
+# Shared library for consumers such as lightrec; keep the static archive too. The disassembler
+# needs binutils' libopcodes.
+configure.args-append \
+                    --enable-shared \
+                    --enable-static \
+                    --disable-devel-disassembler \
+                    --disable-disassembler
+
+test.run            yes
+test.target         check
