@@ -1,0 +1,37 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        libretro slang-shaders 04d615b86b236e391a12306cb5feefc68d408e3c
+github.tarball_from archive
+version             20261204
+revision            0
+
+license             GPL-2 GPL-3 LGPL-3 MIT public-domain
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+categories          emulators games
+platforms           any
+supported_archs     noarch
+description         Slang GPU shader collection for RetroArch.
+long_description    {*}${description} These shaders are written in Vulkan GLSL and used by \
+                    RetroArch's Vulkan, Metal, Direct3D and OpenGL 3 video drivers (*.slang and \
+                    *.slangp presets).
+
+checksums           rmd160  8eb769c2cbed14255aaef5e3391679eb1cd5df30 \
+                    sha256  96685b024a0b05334ea94d7c368d4f9f1c8320e1bc7b16a3ded1f0830d98459e \
+                    size    50530609
+
+depends_run         port:libretro-info
+
+use_configure       no
+build {}
+
+destroot.args       PREFIX=${prefix}
+
+livecheck.type      none
+
+notes "
+The shaders are in ${prefix}/share/libretro/shaders/shaders_slang. To browse them in RetroArch,\
+ set Settings > Directory > Video Shaders (video_shader_dir) to ${prefix}/share/libretro/shaders.
+"
