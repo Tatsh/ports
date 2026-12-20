@@ -1,0 +1,39 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-marisa-trie
+version             1.4.2
+revision            0
+categories-append   devel
+license             MIT {BSD LGPL-2.1+}
+
+python.versions     310 311 312 313 314
+python.pep517_backend \
+                    setuptools
+
+maintainers         {stromnov @stromnov} openmaintainer
+
+description         Static memory-efficient & fast Trie structures for Python (based on marisa-trie \
+                    C++ library).
+long_description    ${description}
+
+homepage            https://github.com/pytries/marisa-trie
+
+distname            marisa_trie-${version}
+
+checksums           rmd160  edb420c3c4a66385cb72f5f636b9cc003045320f \
+                    sha256  036bea00b28251e9842d91c3cd1a065038b3cd2c499a65c4201c454388d2eb5f \
+                    size    283447
+
+if {${name} ne ${subport}} {
+    depends_build-append \
+                    port:py${python.version}-cython
+
+    depends_test-append \
+                    port:py${python.version}-hypothesis \
+                    port:py${python.version}-readme_renderer
+
+    test.run        yes
+}
