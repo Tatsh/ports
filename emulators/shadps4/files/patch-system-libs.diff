@@ -1,0 +1,119 @@
+diff --git CMakeLists.txt CMakeLists.txt
+--- CMakeLists.txt
++++ CMakeLists.txt
+@@ -60,9 +60,7 @@ else()
+ endif()
+ 
+ if (ARCHITECTURE STREQUAL "x86_64")
+-    # Target x86-64-v3 CPU architecture as this is a good balance between supporting performance critical
+-    # instructions like AVX2 and maintaining support for older CPUs.
+-    add_compile_options(-march=x86-64-v3)
++    # MacPorts: the ISA level comes from the build flags.
+ endif()
+ 
+ cmake_host_system_information(RESULT PROC_INFO QUERY PROCESSOR_DESCRIPTION)
+@@ -233,12 +231,13 @@ endif()
+ 
+ if (ENABLE_SYSTEM_LIBRARIES)
+     list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
++    find_package(PkgConfig REQUIRED)
+     find_package(Boost 1.84.0 CONFIG)
+     find_package(CLI11 2.6.1 CONFIG)
+     find_package(FFmpeg 5.1.2 MODULE)
+     find_package(fmt 12.0.0 CONFIG)
+     find_package(Freetype 2.14.1 MODULE)
+-    find_package(glslang 15 CONFIG)
++    find_package(glslang CONFIG)
+     find_package(half 1.12.0 MODULE)
+     find_package(magic_enum 0.9.7 CONFIG)
+     find_package(miniupnpc 2.3.3 MODULE)
+@@ -259,12 +258,20 @@ if (ENABLE_SYSTEM_LIBRARIES)
+     find_package(ZArchive 0.1.2 MODULE)
+     find_package(ZLIB 1.3 MODULE)
+     find_package(Zydis 5.0.0 MODULE)
+-    find_package(zstd 1.5.6 CONFIG)
++    find_package(OpenSSL)
++    find_package(Protobuf CONFIG)
++    find_package(httplib CONFIG)
++    find_package(libusb MODULE)
++    pkg_check_modules(ZSTD IMPORTED_TARGET libzstd>=1.5.6)
++    if (TARGET PkgConfig::ZSTD)
++        add_library(zstd::libzstd INTERFACE IMPORTED GLOBAL)
++        set_target_properties(zstd::libzstd PROPERTIES INTERFACE_LINK_LIBRARIES PkgConfig::ZSTD)
++    endif()
+     find_package(pugixml 1.14 CONFIG)
+-    find_package(absl 20250512.1 CONFIG)
++    find_package(absl CONFIG)
+     if (APPLE)
+         find_package(date 3.0.1 CONFIG)
+-        find_package(epoll-shim 3.14 CONFIG)
++        find_package(epoll-shim CONFIG)
+     endif()
+     list(POP_BACK CMAKE_MODULE_PATH)
+ endif()
+@@ -1343,12 +1350,15 @@ add_executable(shadps4
+ 
+ create_target_directory_groups(shadps4)
+ 
+-target_link_libraries(shadps4 PRIVATE spdlog::spdlog)
++# Boost first: its headers must come before the other ones in ${prefix}/include.
++target_link_libraries(shadps4 PRIVATE Boost::headers spdlog::spdlog)
+ target_link_libraries(shadps4 PRIVATE magic_enum::magic_enum fmt::fmt toml11::toml11 tsl::robin_map xbyak::xbyak Tracy::TracyClient RenderDoc::API FFmpeg::ffmpeg Dear_ImGui ImGuiFileDialog gcn half::half ZLIB::ZLIB PNG::PNG minimp3 dr_flac)
+ target_link_libraries(shadps4 PRIVATE Boost::headers GPUOpen::VulkanMemoryAllocator LibAtrac9 sirit Vulkan::Headers xxHash::xxhash Zydis::Zydis SDL3::SDL3 pugixml::pugixml)
+ target_link_libraries(shadps4 PRIVATE stb::headers lfreist-hwinfo::hwinfo nlohmann_json::nlohmann_json miniz::miniz fdk-aac CLI11::CLI11 OpenAL::OpenAL Cpp_Httplib miniupnpc::miniupnpc)
+ target_link_libraries(shadps4 PRIVATE Freetype::Freetype)
+-target_link_libraries(shadps4 PRIVATE libprotobuf)
++target_link_libraries(shadps4 PRIVATE protobuf::libprotobuf)
++# The texture cache uses Abseil's hash maps, which a protobuf older than 22 does not bring in.
++target_link_libraries(shadps4 PRIVATE absl::flat_hash_map absl::flat_hash_set)
+ target_link_libraries(shadps4 PRIVATE ZArchive::zarchive)
+ target_link_libraries(shadps4 PRIVATE zstd::libzstd)
+ target_include_directories(shadps4 PRIVATE "${SHADNET_PROTO_OUT}")
+@@ -1361,6 +1371,9 @@ else()
+ endif()
+ 
+ target_compile_definitions(shadps4 PRIVATE IMGUI_USER_CONFIG="imgui/imgui_config.h")
++# magic_enum 0.10 would treat the enums with operator| as flags and reject their named multi-bit
++# values, and rejects the shader opcode enum, whose range upstream limits to part of its values.
++target_compile_definitions(shadps4 PRIVATE MAGIC_ENUM_NO_AUTO_IS_FLAGS MAGIC_ENUM_NO_CHECK_OUT_OF_RANGE)
+ target_compile_definitions(Dear_ImGui PRIVATE IMGUI_USER_CONFIG="${PROJECT_SOURCE_DIR}/src/imgui/imgui_config.h")
+ 
+ if (ENABLE_DISCORD_RPC)
+diff --git externals/CMakeLists.txt externals/CMakeLists.txt
+--- externals/CMakeLists.txt
++++ externals/CMakeLists.txt
+@@ -256,7 +256,10 @@ if (APPLE OR ${CMAKE_SYSTEM_NAME} STREQUAL "FreeBSD")
+         option(USE_SYSTEM_TZ_DB "" ON)
+         add_subdirectory(date)
+     endif()
+-    if (NOT TARGET epoll-shim)
++    if (TARGET epoll-shim::epoll-shim)
++        add_library(epoll-shim INTERFACE)
++        target_link_libraries(epoll-shim INTERFACE epoll-shim::epoll-shim)
++    elseif (NOT TARGET epoll-shim)
+         add_subdirectory(epoll-shim)
+     endif()
+ endif()
+@@ -358,7 +361,11 @@ endif()
+ 
+ # cpp-httplib
+ add_library(Cpp_Httplib INTERFACE)
+-target_include_directories(Cpp_Httplib INTERFACE cpp-httplib/)
++if (TARGET httplib::httplib)
++    target_link_libraries(Cpp_Httplib INTERFACE httplib::httplib)
++else()
++    target_include_directories(Cpp_Httplib INTERFACE cpp-httplib/)
++endif()
+ 
+ if (TARGET ZLIB::ZLIB)
+     target_link_libraries(Cpp_Httplib INTERFACE ZLIB::ZLIB)
+@@ -403,7 +410,9 @@ set(protobuf_FORCE_FETCH_DEPENDENCIES OFF CACHE INTERNAL "")
+ if(MSVC)
+ set(protobuf_MSVC_STATIC_RUNTIME OFF CACHE BOOL "" FORCE)
+ endif()
++if (NOT TARGET protobuf::libprotobuf)
+ add_subdirectory(protobuf EXCLUDE_FROM_ALL)
++endif()
+ 
+ if (NOT TARGET zstd::libzstd)
+     # zstd (dependency of ZArchive)

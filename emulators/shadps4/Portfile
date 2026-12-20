@@ -1,0 +1,301 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+PortGroup           qt6 1.0
+
+github.setup        shadps4-emu shadPS4 0.21.0 v.
+github.tarball_from archive
+name                shadps4
+revision            0
+categories          emulators games
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+homepage            https://shadps4.net/
+# The guest code is x86-64 and runs natively (upstream's Apple Silicon builds run under Rosetta 2).
+supported_archs     x86_64
+platforms           {darwin >= 22}
+
+# spdlog as upstream pins it; MacPorts' is built against another fmt.
+set spdlog_commit   b8944a4bcd478ee03375c9c50dc8d6c741f43f7b
+set spdlog_checksums \
+                    [list spdlog-${spdlog_commit}.tar.gz \
+                    rmd160  a16b357453259b2b9deb47d05fbb3939d9f2811d \
+                    sha256  7861800c146ae4ee5f3651d8bc858af70b6a16abdd90c7167b98fc4c1429dbd8 \
+                    size    105446]
+
+# C++23 with newer library features than Xcode 15's libc++; libc++'s availability markup keeps the
+# code to what macOS 13's libc++ provides.
+compiler.whitelist  macports-clang-20
+
+# Keep the bundled spdlog's headers ahead of MacPorts' (built against another fmt).
+configure.cppflags-delete -I${prefix}/include
+# Upstream only builds with NDEBUG; without it debug-only code breaks with fmt 12.
+configure.cppflags-append -DNDEBUG
+
+cmake.build_type    Release
+# Upstream's Release builds use -O3; -Os costs the emulator speed.
+configure.optflags  -O3
+cmake.generator     Ninja
+
+# Only the launcher uses Qt.
+qt6.find_method     none
+
+subport shadps4-qtlauncher {
+    # The emulator version the launcher registers.
+    set shadps4_version ${version}
+    github.setup    shadps4-emu shadps4-qtlauncher 3d4f8d2ec00b830c6fb5459f2de6213168370c17
+    github.tarball_from archive
+    version         2026.10.17
+    revision        0
+    # GPL-2+; the bundled spdlog is MIT.
+    license         GPL-2+ MIT
+    description     Qt launcher for the shadPS4 PlayStation 4 emulator.
+    long_description \
+                    ${description} It manages the game list, settings, patches and trophies and \
+                    starts games with the shadps4 emulator from MacPorts.
+    homepage        https://github.com/shadps4-emu/shadps4-qtlauncher
+
+    master_sites-append \
+                    https://github.com/gabime/spdlog/archive/${spdlog_commit}.tar.gz?dummy=:spdlog
+    distfiles-append spdlog-${spdlog_commit}.tar.gz:spdlog
+    checksums       ${distname}${extract.suffix} \
+                    rmd160  c512bf3fb892a90142c0da6907ae6474c7790d90 \
+                    sha256  ead5d995fcee5c40e7480e21f955083e6eaf4f5f66d520054eb8165fed0edcf7 \
+                    size    3452254 \
+                    {*}${spdlog_checksums}
+
+    qt6.find_method qt_dirs
+    qt6.depends_build qttools
+    qt6.depends_lib qtbase qtmultimedia
+    depends_build-append \
+                    port:nlohmann-json \
+                    path:bin/pkg-config:pkgconfig \
+                    port:toml11
+    depends_lib-append \
+                    port:libfmt12 \
+                    port:openal-soft \
+                    port:SDL3 \
+                    port:zarchive \
+                    port:zstd
+    depends_run-append \
+                    port:shadps4
+
+    post-extract {
+        file delete -force ${worksrcpath}/externals/spdlog
+        file rename ${workpath}/spdlog-${spdlog_commit} ${worksrcpath}/externals/spdlog
+    }
+
+    # After tatsh-overlay's ebuild: system nlohmann-json, and the shadps4 port registered as the
+    # default emulator version (also when ${prefix}/bin is not in PATH, as for apps started from
+    # the Finder). For macOS 13 and Qt 6.7: no forced macOS 26 deployment target, no Rosetta 2
+    # check on Intel, quick_exit() replacement, fmt instead of std::format for floating point
+    # values (macOS 13.3), a QString comparison Qt 6.7 lacks, zstd for MacPorts' static ZArchive,
+    # and the bundled spdlog's headers ahead of MacPorts'.
+    patchfiles      patch-qtlauncher.diff
+
+    configure.args-append \
+                    -Wno-dev \
+                    -DCMAKE_SKIP_INSTALL_RPATH=ON \
+                    -DENABLE_UPDATER=OFF \
+                    -DLAUNCHER_APP_VERSION=${version} \
+                    -DLAUNCHER_GIT_BRANCH=main \
+                    -DLAUNCHER_GIT_DESC=[string range ${github.version} 0 6] \
+                    -DSHADPS4_SYSTEM_VERSION=${shadps4_version} \
+                    -DSHADPS4_SYSTEM_BINDIR=${prefix}/bin \
+                    -Dfmt_DIR=${prefix}/lib/libfmt12/cmake/fmt
+
+    post-destroot {
+        xinstall -d ${destroot}${applications_dir}
+        move ${destroot}${prefix}/shadPS4QtLauncher.app \
+            ${destroot}${applications_dir}/shadPS4QtLauncher.app
+        set docdir ${destroot}${prefix}/share/doc/${subport}
+        xinstall -d ${docdir}
+        xinstall -m 0644 -W ${worksrcpath} README.md LICENSE ${docdir}
+    }
+
+    livecheck.type  none
+}
+
+if {${subport} ne ${name}} {
+    return
+}
+
+# shadPS4 is GPL-2+; the bundled sources are BSD (sirit, xbyak, tracy, CLI11), MIT (Dear ImGui,
+# ImGuiFileDialog, LibAtrac9, half, hwinfo, spdlog, Zydis, miniz, date), CC0 (minimp3, listed as
+# public-domain) and the Fraunhofer FDK AAC licence (Restrictive); the embedded fonts are OFL-1.1.
+license             GPL-2+ BSD MIT public-domain OFL-1.1 Restrictive
+description         PlayStation 4 emulator.
+long_description    shadPS4 is an early PlayStation 4 emulator written in C++. It runs the \
+                    x86-64 code of games natively and renders with Vulkan (MoltenVK on macOS). \
+                    This installs the command-line emulator, which also has a Big Picture mode \
+                    (-b). The shadps4-qtlauncher port adds a Qt launcher.
+
+# Bundled git submodules as directory under externals, owner/repo and commit; MacPorts has none
+# of these (or, for spdlog and CLI11, not the version upstream needs).
+set bundled [subst {
+    aacdec/fdk-aac  mstorsjo/fdk-aac                ee76460efbdb147e26d804c798949c23f174460b
+    half            ROCm/half                       1ddada225144cac0de8f6b5c0dd9acffd99a2e68
+    hwinfo          shadps4-emu/ext-hwinfo          8660006e0ca4aae5dda7a29e585968b50b0273b7
+    imgui           shadexternals/imgui             7e1b65d26d52e9dd199d889c148c72184de647b4
+    ImGuiFileDialog shadexternals/ImGuiFileDialog   57a1c6a6d44bd99e844e3642d27851f6c065af62
+    LibAtrac9       shadps4-emu/ext-LibAtrac9       946e05a9212976626a9f5e52f29c0a7202871f29
+    minimp3         lieff/minimp3                   7b590fdcfa5a79c033e76eacc05d0c3e4c79f536
+    sirit           shadps4-emu/sirit               fc2b42d5e57ee2f638676c0c02f7fd71934b596a
+    spdlog          gabime/spdlog                   ${spdlog_commit}
+    xbyak           herumi/xbyak                    44a72f369268f7d552650891b296693e91db86bb
+    zydis           zyantific/zydis                 120e0e705f8e3b507dc49377ac2879979f0d545c
+    zydis/dependencies/zycore zyantific/zycore-c    38d4f0285e6157ee840ea82a9b90aba71c8a705d
+    miniz           richgel999/miniz                174573d60290f447c13a2b1b3405de2b96e27d6c
+    date            HowardHinnant/date              a45ea7c17b4a7f320e199b71436074bd624c9e15
+    tracy           shadps4-emu/tracy               143a53d1985b8e52a7590a0daca30a0a7c653b42
+    CLI11           shadexternals/CLI11             12ba4ac4dbaa6489cb07e01be796e2bc074ef4f4
+}]
+worksrcdir          ${github.project}-${github.tag_prefix}${version}
+
+set i 0
+foreach {path repo rev} ${bundled} {
+    incr i
+    master_sites-append https://github.com/${repo}/archive/${rev}.tar.gz?dummy=:s${i}
+    distfiles-append    [file tail ${repo}]-${rev}.tar.gz:s${i}
+}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  0b7b90a200ce5984301123228572a9bc18f5c9a1 \
+                    sha256  0e7cde791ca7bd4187ae8a8e6d434e148c712bdef7ed2d9859b3da39e3e574c6 \
+                    size    31046241 \
+                    fdk-aac-ee76460efbdb147e26d804c798949c23f174460b.tar.gz \
+                    rmd160  08e945c23779ff01abe5989fed9f04c6b306e04f \
+                    sha256  bf9ddb46074a70db7ef635691996824f043ba856287bec00d8e5664334113a42 \
+                    size    2497396 \
+                    half-1ddada225144cac0de8f6b5c0dd9acffd99a2e68.tar.gz \
+                    rmd160  5ae7ef5efcf14b4f981d0ec5e8d7855ddf3ad1ed \
+                    sha256  2d40de093038026aa30cc703faf897d290cd1f6dc0ca11bb6dc3562ab65619ea \
+                    size    113371 \
+                    ext-hwinfo-8660006e0ca4aae5dda7a29e585968b50b0273b7.tar.gz \
+                    rmd160  e97fcc3f696c547c2fe7f3af802328abb29606e6 \
+                    sha256  aba536fa2ffdd6d6ddced9492c1df2e85122e79594e0d46151e6d83fbcdc77be \
+                    size    679988 \
+                    imgui-7e1b65d26d52e9dd199d889c148c72184de647b4.tar.gz \
+                    rmd160  4683d497c3a1eb3a24c6175616520b7b7c30362d \
+                    sha256  322d0e762e5ad22b688f66f8df2773b4f23d6bca591364641065f7c0918577f0 \
+                    size    2327659 \
+                    ImGuiFileDialog-57a1c6a6d44bd99e844e3642d27851f6c065af62.tar.gz \
+                    rmd160  d125b2a27153bd7034aebf8c2e8110f575e9e5d4 \
+                    sha256  e5746b5d0aa0cd89f14eb57eac5e712f47aa6af58fbfd1751d42f02cc8942fa1 \
+                    size    178228 \
+                    ext-LibAtrac9-946e05a9212976626a9f5e52f29c0a7202871f29.tar.gz \
+                    rmd160  278d8749d7d3455a48e474989e2fa12abad63a11 \
+                    sha256  2aea7cbd7d493c5a280a5f573aee307c56524d4eacc7aaa712339925690e90ae \
+                    size    65497 \
+                    minimp3-7b590fdcfa5a79c033e76eacc05d0c3e4c79f536.tar.gz \
+                    rmd160  2ce3bf8d70fbe375b1c4e16c894537757a36ef84 \
+                    sha256  f7ae40b3574f004bc85773218c2873ffc67b7b1ef5c86ea0474b9e8a2ee6b260 \
+                    size    19744452 \
+                    sirit-fc2b42d5e57ee2f638676c0c02f7fd71934b596a.tar.gz \
+                    rmd160  e40bc46f44561275257625133cf2a29ef3cd3337 \
+                    sha256  9f6c14c46aabcde87b4e829c481b127d1dc07331deb45bbe562fe87a41267d2d \
+                    size    26448 \
+                    xbyak-44a72f369268f7d552650891b296693e91db86bb.tar.gz \
+                    rmd160  a3430fca7929b0947e3792c2a791a545e5a68e06 \
+                    sha256  b5ff11ffdbcdb2fe8c7a441a25a6ed63c2ef2760a018b5ebb81969eaad96fafb \
+                    size    294442 \
+                    zydis-120e0e705f8e3b507dc49377ac2879979f0d545c.tar.gz \
+                    rmd160  508a671f69c1dbc440d6060ce0754031158a4c7b \
+                    sha256  2ed57a3bd77a2a10fe354638ea5a487582bb944b0d897b58c0e4d2acf466c126 \
+                    size    813994 \
+                    zycore-c-38d4f0285e6157ee840ea82a9b90aba71c8a705d.tar.gz \
+                    rmd160  d1c830eae4ebf41f2f3e839f8767091f503c89fa \
+                    sha256  fcc8de568292cf8f1793bf62e9fcf12bc70ea661a54c932690607f5ac2a8cb5c \
+                    size    65239 \
+                    miniz-174573d60290f447c13a2b1b3405de2b96e27d6c.tar.gz \
+                    rmd160  64430690239d798adfc0cb878916394d16a29b5a \
+                    sha256  3cb61250e4ec1890423273fe58752f1e63d9a6d0c3b58dea61e6fe6c82d6d349 \
+                    size    287460 \
+                    date-a45ea7c17b4a7f320e199b71436074bd624c9e15.tar.gz \
+                    rmd160  41c8d6a205122977d4452107087c2fc9e60fe6a3 \
+                    sha256  fad35c806b7595983211ac46310386a854e27e83130dad3cad7208979957a54a \
+                    size    831158 \
+                    tracy-143a53d1985b8e52a7590a0daca30a0a7c653b42.tar.gz \
+                    rmd160  4314e7658594df015c8a9bc806ba910c56117eec \
+                    sha256  ab18bc57f0e129bb19e64f326433e17043340d856a932a27f48d7403c7c0440c \
+                    size    329569 \
+                    CLI11-12ba4ac4dbaa6489cb07e01be796e2bc074ef4f4.tar.gz \
+                    rmd160  e591ebe2d19c884a67bb92fcba28a5e82f0b3bde \
+                    sha256  71f51784989c10ba74f061d05abc18a5e71f7193fe5da07b577a5b475a8d35b8 \
+                    size    1388795 \
+                    {*}${spdlog_checksums}
+
+depends_build-append \
+                    port:boost188 \
+                    port:magic_enum \
+                    port:nlohmann-json \
+                    path:bin/pkg-config:pkgconfig \
+                    port:robin-map \
+                    port:spirv-headers \
+                    port:stb \
+                    port:toml11 \
+                    port:vulkan-headers \
+                    port:vulkan-memory-allocator
+depends_lib-append  port:abseil \
+                    port:cpp-httplib \
+                    port:epoll-shim \
+                    port:ffmpeg8 \
+                    port:freetype \
+                    port:glslang \
+                    port:libfmt12 \
+                    port:libpng \
+                    port:libusb \
+                    port:miniupnpc \
+                    port:openal-soft \
+                    path:lib/libssl.dylib:openssl \
+                    port:protobuf3-cpp \
+                    port:pugixml \
+                    port:SDL3 \
+                    port:vulkan-loader \
+                    port:xxhashlib \
+                    port:zarchive \
+                    port:zlib \
+                    port:zstd
+depends_run-append  port:MoltenVK
+
+post-extract {
+    foreach {path repo rev} ${bundled} {
+        file delete -force ${worksrcpath}/externals/${path}
+        set dir [lindex [glob -directory ${workpath} -types d "*-${rev}"] 0]
+        file rename ${dir} ${worksrcpath}/externals/${path}
+    }
+}
+
+# Libraries from MacPorts instead of the git submodules (after tatsh-overlay's ebuild).
+patchfiles          patch-system-libs.diff
+# macOS 13 and Xcode 15: MacPorts' Vulkan loader and MoltenVK instead of the bundled KosmicKrisp
+# driver, which needs macOS 26 (and no Apple Silicon check when using them); ld64 before Xcode 15.3
+# has no -no_huge, so the guest address space segments are linked as placeholders and grown
+# afterwards; no quick_exit() in the C library before the macOS 15 SDK.
+patchfiles-append   patch-macos13.diff
+
+# Upstream targets x86-64-v3; the audio code needs at least SSE4.1.
+if {${build_arch} eq "x86_64"} {
+    configure.cflags-append     -msse4.1
+    configure.cxxflags-append   -msse4.1
+}
+
+configure.pkg_config_path-append ${prefix}/libexec/ffmpeg8/lib/pkgconfig
+configure.args-append \
+                    -Wno-dev \
+                    -DENABLE_DISCORD_RPC=OFF \
+                    -DENABLE_SYSTEM_LIBRARIES=ON \
+                    -DENABLE_SYSTEM_VULKAN=ON \
+                    -DENABLE_UPDATER=OFF \
+                    -DSIRIT_USE_SYSTEM_SPIRV_HEADERS=ON \
+                    -DVULKAN_LOADER_LIBRARY=${prefix}/lib/libvulkan.1.dylib \
+                    -DBoost_DIR=${prefix}/libexec/boost/1.88/lib/cmake/Boost-1.88.0 \
+                    -Dfmt_DIR=${prefix}/lib/libfmt12/cmake/fmt
+
+destroot {
+    xinstall -m 0755 ${build.dir}/shadps4 ${destroot}${prefix}/bin/
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} README.md LICENSE ${docdir}
+}

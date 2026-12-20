@@ -1,0 +1,516 @@
+diff --git CMakeLists.txt CMakeLists.txt
+--- CMakeLists.txt
++++ CMakeLists.txt
+@@ -9,8 +9,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
+ 
+ if(APPLE)
+     list(APPEND ADDITIONAL_LANGUAGES OBJC)
+-    # Minimum OS version for KosmicKrisp
+-    set(CMAKE_OSX_DEPLOYMENT_TARGET 26.0 CACHE STRING "")
++    if (NOT ENABLE_SYSTEM_VULKAN)
++        # Minimum OS version for KosmicKrisp
++        set(CMAKE_OSX_DEPLOYMENT_TARGET 26.0 CACHE STRING "")
++    endif()
+ endif()
+ 
+ if (NOT CMAKE_BUILD_TYPE)
+@@ -804,6 +806,8 @@ set(COMMON src/common/logging/classes.cpp
+            src/common/alignment.h
+            src/common/arch.h
+            src/common/assert.cpp
++           src/common/quick_exit.cpp
++           src/common/quick_exit.h
+            src/common/assert.h
+            src/common/bit_field.h
+            src/common/bounded_threadsafe_queue.h
+@@ -1385,7 +1389,13 @@ if (${CMAKE_SYSTEM_NAME} STREQUAL "Linux")
+ endif()
+ 
+ if (APPLE)
+-    if (NOT ENABLE_SYSTEM_VULKAN)
++    if (ENABLE_SYSTEM_VULKAN)
++        target_compile_definitions(shadps4 PRIVATE ENABLE_SYSTEM_VULKAN)
++        # Load this Vulkan loader instead of searching the default dyld paths.
++        if (VULKAN_LOADER_LIBRARY)
++            target_compile_definitions(shadps4 PRIVATE VULKAN_LOADER_LIBRARY="${VULKAN_LOADER_LIBRARY}")
++        endif()
++    else()
+         # Bundle Vulkan loader and KosmicKrisp driver with the emulator.
+         set_property(TARGET shadps4 APPEND PROPERTY BUILD_RPATH "@executable_path")
+ 
+@@ -1412,9 +1422,27 @@ if (APPLE)
+ 
+     if (ARCHITECTURE STREQUAL "x86_64")
+         # Reserve system-managed memory space.
+-        target_link_options(shadps4 PRIVATE -Wl,-ld_classic,-no_pie,-no_fixup_chains,-no_huge,-pagezero_size,0x4000,-segaddr,TCB_SPACE,0x4000,-segaddr,SYSTEM_MANAGED,0x400000,-segaddr,SYSTEM_RESERVED,0x7FFFFC000,-segaddr,USER_AREA,0x7000000000,-image_base,0x700000000000)
++        include(CheckLinkerFlag)
++        check_linker_flag(CXX "-Wl,-ld_classic,-no_huge" LINKER_HAS_NO_HUGE)
++        if (LINKER_HAS_NO_HUGE)
++            target_link_options(shadps4 PRIVATE -Wl,-ld_classic,-no_pie,-no_fixup_chains,-no_huge,-pagezero_size,0x4000,-segaddr,TCB_SPACE,0x4000,-segaddr,SYSTEM_MANAGED,0x400000,-segaddr,SYSTEM_RESERVED,0x7FFFFC000,-segaddr,USER_AREA,0x7000000000,-image_base,0x700000000000)
++        else()
++            # ld64 before Xcode 15.3 has no -no_huge and would move the zero-fill sections above
++            # 2 GB into __DATA,__huge. Link one-page placeholders and grow them afterwards.
++            target_link_options(shadps4 PRIVATE -Wl,-ld_classic,-no_pie,-no_fixup_chains,-pagezero_size,0x4000,-segaddr,TCB_SPACE,0x4000,-segaddr,SYSTEM_MANAGED,0x400000,-segaddr,SYSTEM_RESERVED,0x7FFFFC000,-segaddr,USER_AREA,0x7000000000,-image_base,0x700000000000)
++            target_compile_definitions(shadps4 PRIVATE GROW_GUEST_SEGMENTS)
++            add_executable(macho_grow_segments src/tools/macho_grow_segments.cpp)
++            add_dependencies(shadps4 macho_grow_segments)
++            add_custom_command(TARGET shadps4 POST_BUILD
++                COMMAND macho_grow_segments $<TARGET_FILE:shadps4>
++                    SYSTEM_MANAGED 0x7FFBFC000 SYSTEM_RESERVED 0x7C0004000 USER_AREA 0x5F9000000000
++                VERBATIM)
++        endif()
+     endif()
+ 
++    # sdl_window_apple.mm uses AppKit, which the bundled static SDL brought in.
++    target_link_libraries(shadps4 PRIVATE "-framework AppKit")
++
+     # Replacement for std::chrono::time_zone
+     target_link_libraries(shadps4 PRIVATE date::date-tz epoll-shim)
+ 
+diff --git src/common/logging/log.cpp src/common/logging/log.cpp
+--- src/common/logging/log.cpp
++++ src/common/logging/log.cpp
+@@ -26,6 +26,7 @@ using spdlog_stdout = spdlog::sinks::stdout_color_sink_mt;
+ #include <Windows.h>
+ #endif
+ 
++#include "common/quick_exit.h"
+ #include "common/assert.h"
+ #include "common/logging/log.h"
+ #include "common/logging/log_file_sink.h"
+@@ -112,7 +113,7 @@ void Setup(std::string_view shadps4_filename) {
+ 
+     std::call_once(already_registered, []() {
+         std::atexit(Shutdown);
+-        std::at_quick_exit(Flush);
++        Common::AtQuickExit(Flush);
+     });
+ 
+     for (u32 i = 0; i < ALL_LOGGERS.size(); ++i) {
+diff --git src/common/quick_exit.cpp src/common/quick_exit.cpp
+new file mode 100644
+--- /dev/null
++++ src/common/quick_exit.cpp
+@@ -0,0 +1,44 @@
++// SPDX-FileCopyrightText: Copyright 2026 shadPS4 Emulator Project
++// SPDX-License-Identifier: GPL-2.0-or-later
++
++#include "common/quick_exit.h"
++
++#if defined(__APPLE__)
++#include <array>
++#include <mutex>
++
++namespace Common {
++
++namespace {
++// The C standard guarantees room for at least 32 handlers.
++std::array<void (*)(), 32> handlers{};
++std::size_t handler_count = 0;
++std::mutex handler_mutex;
++} // namespace
++
++int AtQuickExit(void (*func)()) noexcept {
++    std::scoped_lock lock{handler_mutex};
++    if (handler_count == handlers.size()) {
++        return -1;
++    }
++    handlers[handler_count++] = func;
++    return 0;
++}
++
++void QuickExit(int code) noexcept {
++    // Run the handlers in reverse order of registration, then exit without running atexit
++    // handlers or static destructors.
++    std::size_t count;
++    {
++        std::scoped_lock lock{handler_mutex};
++        count = handler_count;
++        handler_count = 0;
++    }
++    while (count > 0) {
++        handlers[--count]();
++    }
++    std::_Exit(code);
++}
++
++} // namespace Common
++#endif
+diff --git src/common/quick_exit.h src/common/quick_exit.h
+new file mode 100644
+--- /dev/null
++++ src/common/quick_exit.h
+@@ -0,0 +1,23 @@
++// SPDX-FileCopyrightText: Copyright 2026 shadPS4 Emulator Project
++// SPDX-License-Identifier: GPL-2.0-or-later
++
++#pragma once
++
++#include <cstdlib>
++
++namespace Common {
++
++#if defined(__APPLE__)
++// quick_exit() and at_quick_exit() are missing from the C library of macOS SDKs before 15.
++int AtQuickExit(void (*func)()) noexcept;
++[[noreturn]] void QuickExit(int code) noexcept;
++#else
++inline int AtQuickExit(void (*func)()) noexcept {
++    return std::at_quick_exit(func);
++}
++[[noreturn]] inline void QuickExit(int code) noexcept {
++    std::quick_exit(code);
++}
++#endif
++
++} // namespace Common
+diff --git src/core/address_space.cpp src/core/address_space.cpp
+--- src/core/address_space.cpp
++++ src/core/address_space.cpp
+@@ -25,10 +25,17 @@
+ 
+ #if defined(__APPLE__) && defined(ARCH_X86_64)
+ // Reserve space for the system address space using a zerofill section.
++#if defined(GROW_GUEST_SEGMENTS)
++// One-page placeholders; macho_grow_segments sets the real sizes after linking.
++asm(".zerofill SYSTEM_MANAGED,SYSTEM_MANAGED,__SYSTEM_MANAGED,0x4000");
++asm(".zerofill SYSTEM_RESERVED,SYSTEM_RESERVED,__SYSTEM_RESERVED,0x4000");
++asm(".zerofill USER_AREA,USER_AREA,__USER_AREA,0x4000");
++#else
+ asm(".zerofill SYSTEM_MANAGED,SYSTEM_MANAGED,__SYSTEM_MANAGED,0x7FFBFC000");
+ asm(".zerofill SYSTEM_RESERVED,SYSTEM_RESERVED,__SYSTEM_RESERVED,0x7C0004000");
+ asm(".zerofill USER_AREA,USER_AREA,__USER_AREA,0x5F9000000000");
+ #endif
++#endif
+ 
+ namespace Core {
+ 
+diff --git src/core/emulator_settings.cpp src/core/emulator_settings.cpp
+--- src/core/emulator_settings.cpp
++++ src/core/emulator_settings.cpp
+@@ -8,6 +8,7 @@
+ #include <common/path_util.h>
+ #include <common/scm_rev.h>
+ #include <toml.hpp>
++#include "common/quick_exit.h"
+ #include "common/assert.h"
+ #include "common/logging/formatter.h"
+ #include "common/logging/log.h"
+@@ -413,7 +414,7 @@ bool EmulatorSettingsImpl::Load(const std::string& serial) {
+                             SDL_ShowSimpleMessageBox(0, "Config Migration",
+                                                      "Error transferring settings, exiting.",
+                                                      nullptr);
+-                            std::quick_exit(1);
++                            Common::QuickExit(1);
+                         }
+                     }
+                 }
+diff --git src/core/libraries/system/systemservice.cpp src/core/libraries/system/systemservice.cpp
+--- src/core/libraries/system/systemservice.cpp
++++ src/core/libraries/system/systemservice.cpp
+@@ -2,6 +2,7 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+ #include <cstdlib>
++#include "common/quick_exit.h"
+ #include "common/elf_info.h"
+ #include "common/singleton.h"
+ #include "core/emulator_settings.h"
+@@ -1880,7 +1881,7 @@ int PS4_SYSV_ABI sceSystemServiceLoadExec(const char* path, const char* argv[])
+     // Validate through the mount stack so archive-backed targets resolve.
+     if (!mnt->Exists(std::string_view(path))) {
+         LOG_INFO(Lib_SystemService, "Restart called with invalid file '{}', exiting.", path);
+-        std::quick_exit(0);
++        Common::QuickExit(0);
+     }
+     std::filesystem::path exec_path;
+     if (auto handle = mnt->Open(std::string_view(path), /*writable=*/false)) {
+diff --git src/core/signals.cpp src/core/signals.cpp
+--- src/core/signals.cpp
++++ src/core/signals.cpp
+@@ -2,6 +2,7 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+ #include <fmt/format.h>
++#include "common/quick_exit.h"
+ #include "common/arch.h"
+ #include "common/assert.h"
+ #include "common/decoder.h"
+@@ -351,7 +352,7 @@ void SignalDispatch::RemoveHandlers() {
+ #if defined(_WIN32)
+     if (!(RemoveVectoredExceptionHandler(handle))) {
+         LOG_CRITICAL(Core, "Failed to remove exception handler.");
+-        std::quick_exit(1);
++        Common::QuickExit(1);
+     }
+ #else
+     struct sigaction action{};
+@@ -365,7 +366,7 @@ void SignalDispatch::RemoveHandlers() {
+           sigaction(SIGUSR1, &action, nullptr) == 0 && sigaction(SIGABRT, &action, nullptr) == 0 &&
+           sigaction(SIGSLEEP, &action, nullptr) == 0)) {
+         LOG_CRITICAL(Core, "Failed to remove signal handlers.");
+-        std::quick_exit(1);
++        Common::QuickExit(1);
+     }
+ #endif
+ }
+diff --git src/emulator.cpp src/emulator.cpp
+--- src/emulator.cpp
++++ src/emulator.cpp
+@@ -12,6 +12,7 @@
+ #include <fmt/xchar.h>
+ #include <hwinfo/hwinfo.h>
+ 
++#include "common/quick_exit.h"
+ #include "common/debug.h"
+ #include "common/logging/log.h"
+ #include "common/string_util.h"
+@@ -81,7 +82,7 @@ Emulator::Emulator() {
+     WSADATA wsaData;
+     WSAStartup(versionWanted, &wsaData);
+ #endif
+-    std::at_quick_exit([]() { Common::Singleton<Core::Emulator>::Instance()->Shutdown(); });
++    Common::AtQuickExit([]() { Common::Singleton<Core::Emulator>::Instance()->Shutdown(); });
+ }
+ 
+ Emulator::~Emulator() {}
+@@ -690,7 +691,7 @@ void Emulator::Run(std::filesystem::path file, std::vector<std::string> args,
+     // Load the module with the linker.
+     if (linker->LoadModule(guest_eboot_path) == -1) {
+         LOG_CRITICAL(Loader, "Failed to load game's eboot.bin: {}", guest_eboot_path);
+-        std::quick_exit(0);
++        Common::QuickExit(0);
+     }
+ 
+ #ifdef ENABLE_DISCORD_RPC
+@@ -725,7 +726,7 @@ void Emulator::Run(std::filesystem::path file, std::vector<std::string> args,
+         window->WaitEvent();
+     }
+ 
+-    std::quick_exit(0);
++    Common::QuickExit(0);
+ }
+ 
+ void Emulator::Restart(std::filesystem::path eboot_path,
+@@ -828,7 +829,7 @@ void Emulator::Restart(std::filesystem::path eboot_path,
+ 
+     if (!success) {
+         std::cerr << "Failed to restart game: {}" << GetLastError() << std::endl;
+-        std::quick_exit(1);
++        Common::QuickExit(1);
+     }
+ 
+     CloseHandle(pi.hProcess);
+@@ -849,14 +850,14 @@ void Emulator::Restart(std::filesystem::path eboot_path,
+         // Child process - execute the new instance
+         execvp(executableName, argv.data());
+         std::cerr << "Failed to restart game: execvp failed" << std::endl;
+-        std::quick_exit(1);
++        Common::QuickExit(1);
+     } else if (pid < 0) {
+         std::cerr << "Failed to restart game: fork failed" << std::endl;
+-        std::quick_exit(1);
++        Common::QuickExit(1);
+     }
+ #endif
+ 
+-    std::quick_exit(0);
++    Common::QuickExit(0);
+ }
+ 
+ void Emulator::UpdatePlayTime(const std::string_view serial) {
+diff --git src/imgui/renderer/imgui_core.cpp src/imgui/renderer/imgui_core.cpp
+--- src/imgui/renderer/imgui_core.cpp
++++ src/imgui/renderer/imgui_core.cpp
+@@ -8,6 +8,7 @@
+ #include <SDL3/SDL_events.h>
+ #include <imgui.h>
+ 
++#include "common/quick_exit.h"
+ #include "common/path_util.h"
+ #include "core/debug_state.h"
+ #include "core/devtools/layer.h"
+@@ -145,7 +146,7 @@ void Initialize(const ::Vulkan::Instance& instance, const Frontend::WindowSDL& w
+         GetIO().FontGlobalScale *= dpi;
+     }
+ 
+-    std::at_quick_exit([] { SaveIniSettingsToDisk(GetIO().IniFilename); });
++    Common::AtQuickExit([] { SaveIniSettingsToDisk(GetIO().IniFilename); });
+ }
+ 
+ void OnResize() {
+diff --git src/main.cpp src/main.cpp
+--- src/main.cpp
++++ src/main.cpp
+@@ -37,7 +37,7 @@ int main(int argc, char* argv[]) {
+     SetConsoleOutputCP(CP_UTF8);
+ #endif
+ 
+-#if defined(__APPLE__) && defined(ARCH_X86_64)
++#if defined(__APPLE__) && defined(ARCH_X86_64) && !defined(ENABLE_SYSTEM_VULKAN)
+     // KosmicKrisp only supports Apple Silicon. Check that we are not running on an Intel Mac.
+     int sysctl_ret = 0;
+     size_t sysctl_size = sizeof(sysctl_ret);
+diff --git src/tools/macho_grow_segments.cpp src/tools/macho_grow_segments.cpp
+new file mode 100644
+--- /dev/null
++++ src/tools/macho_grow_segments.cpp
+@@ -0,0 +1,79 @@
++// SPDX-FileCopyrightText: Copyright 2026 shadPS4 Emulator Project
++// SPDX-License-Identifier: GPL-2.0-or-later
++
++// Sets the size of zero-fill segments in a linked x86_64 Mach-O executable.
++//
++// Usage: macho_grow_segments FILE SEGMENT SIZE [SEGMENT SIZE]...
++//
++// The linker is given one-page placeholders for the guest address space segments: ld64 before
++// version 954 has no -no_huge, and its huge pass moves zero-fill sections above 2 GB into
++// __DATA,__huge, away from their fixed addresses. Zero-fill segments take no file space, so
++// growing them afterwards only changes their load commands.
++
++#include <mach-o/loader.h>
++
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <fstream>
++#include <iterator>
++#include <vector>
++
++int main(int argc, char* argv[]) {
++	if (argc < 4 || (argc - 2) % 2 != 0) {
++		std::fprintf(stderr, "usage: %s FILE SEGMENT SIZE [SEGMENT SIZE]...\n", argv[0]);
++		return 2;
++	}
++	std::vector<char> data;
++	{
++		std::ifstream in(argv[1], std::ios::binary);
++		data.assign(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
++	}
++	if (data.size() < sizeof(mach_header_64)) {
++		std::fprintf(stderr, "%s: too small\n", argv[1]);
++		return 1;
++	}
++	mach_header_64 header {};
++	std::memcpy(&header, data.data(), sizeof(header));
++	if (header.magic != MH_MAGIC_64) {
++		std::fprintf(stderr, "%s: not a thin 64-bit Mach-O file\n", argv[1]);
++		return 1;
++	}
++	int    remaining = (argc - 2) / 2;
++	size_t offset    = sizeof(mach_header_64);
++	for (uint32_t i = 0; i < header.ncmds && offset + sizeof(load_command) <= data.size(); i++) {
++		load_command lc {};
++		std::memcpy(&lc, data.data() + offset, sizeof(lc));
++		if (lc.cmd == LC_SEGMENT_64) {
++			segment_command_64 seg {};
++			std::memcpy(&seg, data.data() + offset, sizeof(seg));
++			for (int arg = 2; arg + 1 < argc; arg += 2) {
++				if (std::strncmp(seg.segname, argv[arg], sizeof(seg.segname)) != 0) {
++					continue;
++				}
++				if (seg.filesize != 0 || seg.nsects != 1) {
++					std::fprintf(stderr, "%s: segment %s is not a single zero-fill section\n", argv[1],
++					             argv[arg]);
++					return 1;
++				}
++				const uint64_t size = std::strtoull(argv[arg + 1], nullptr, 0);
++				seg.vmsize          = size;
++				std::memcpy(data.data() + offset, &seg, sizeof(seg));
++				section_64 sect {};
++				std::memcpy(&sect, data.data() + offset + sizeof(seg), sizeof(sect));
++				sect.size = size;
++				std::memcpy(data.data() + offset + sizeof(seg), &sect, sizeof(sect));
++				remaining--;
++			}
++		}
++		offset += lc.cmdsize;
++	}
++	if (remaining != 0) {
++		std::fprintf(stderr, "%s: not all segments were found\n", argv[1]);
++		return 1;
++	}
++	std::ofstream out(argv[1], std::ios::binary | std::ios::trunc);
++	out.write(data.data(), static_cast<std::streamsize>(data.size()));
++	return out ? 0 : 1;
++}
+diff --git src/video_core/renderer_vulkan/vk_instance.cpp src/video_core/renderer_vulkan/vk_instance.cpp
+--- src/video_core/renderer_vulkan/vk_instance.cpp
++++ src/video_core/renderer_vulkan/vk_instance.cpp
+@@ -273,6 +273,11 @@ bool Instance::CreateDevice() {
+     ASSERT_MSG(robustness2_features.nullDescriptor,
+                "Required Vulkan feature unavailable: nullDescriptor");
+ 
++#if defined(__APPLE__) && defined(ENABLE_SYSTEM_VULKAN)
++    // Portability drivers such as MoltenVK require this extension to be enabled.
++    add_extension("VK_KHR_portability_subset");
++#endif
++
+     // Optional
+     maintenance_5 = add_extension(VK_KHR_MAINTENANCE_5_EXTENSION_NAME);
+     maintenance_6 = add_extension(VK_KHR_MAINTENANCE_6_EXTENSION_NAME);
+diff --git src/video_core/renderer_vulkan/vk_platform.cpp src/video_core/renderer_vulkan/vk_platform.cpp
+--- src/video_core/renderer_vulkan/vk_platform.cpp
++++ src/video_core/renderer_vulkan/vk_platform.cpp
+@@ -13,6 +13,8 @@
+ #define VK_USE_PLATFORM_XLIB_KHR
+ #endif
+ 
++#include <algorithm>
++#include <cstring>
+ #include <vector>
+ #include <fmt/ranges.h>
+ 
+@@ -204,6 +206,11 @@ std::vector<const char*> GetInstanceExtensions(Frontend::WindowSystemType window
+         extensions.push_back(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
+     }
+ 
++#if defined(__APPLE__) && defined(ENABLE_SYSTEM_VULKAN)
++    // The loader only lists portability drivers such as MoltenVK when asked to.
++    extensions.push_back(VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME);
++#endif
++
+     // Sanitize extension list
+     std::erase_if(extensions, [&](const char* extension) -> bool {
+         const auto it =
+@@ -258,7 +265,7 @@ vk::UniqueInstance CreateInstance(Frontend::WindowSystemType window_type, bool e
+                                   bool enable_crash_diagnostic) {
+     LOG_INFO(Render_Vulkan, "Creating vulkan instance");
+ 
+-#if defined(__APPLE__)
++#if defined(__APPLE__) && !defined(ENABLE_SYSTEM_VULKAN)
+     // Initialize the environment with the path to the included ICD, so that the loader will
+     // find it.
+     static const auto icd_path = [] {
+@@ -270,7 +277,11 @@ vk::UniqueInstance CreateInstance(Frontend::WindowSystemType window_type, bool e
+     setenv("VK_DRIVER_FILES", icd_path.c_str(), true);
+ #endif
+ 
++#ifdef VULKAN_LOADER_LIBRARY
++    static vk::detail::DynamicLoader dl(VULKAN_LOADER_LIBRARY);
++#else
+     static vk::detail::DynamicLoader dl;
++#endif
+     VULKAN_HPP_DEFAULT_DISPATCHER.init(
+         dl.getProcAddress<PFN_vkGetInstanceProcAddr>("vkGetInstanceProcAddr"));
+ 
+@@ -399,8 +410,18 @@ vk::UniqueInstance CreateInstance(Frontend::WindowSystemType window_type, bool e
+         },
+     };
+ 
++    vk::InstanceCreateFlags instance_flags{};
++#if defined(__APPLE__) && defined(ENABLE_SYSTEM_VULKAN)
++    if (std::ranges::any_of(extensions, [](const char* extension) {
++            return std::strcmp(extension, VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME) == 0;
++        })) {
++        instance_flags |= vk::InstanceCreateFlagBits::eEnumeratePortabilityKHR;
++    }
++#endif
++
+     vk::StructureChain<vk::InstanceCreateInfo, vk::LayerSettingsCreateInfoEXT> instance_ci_chain = {
+         vk::InstanceCreateInfo{
++            .flags = instance_flags,
+             .pApplicationInfo = &application_info,
+             .enabledLayerCount = static_cast<u32>(layers.size()),
+             .ppEnabledLayerNames = layers.data(),
