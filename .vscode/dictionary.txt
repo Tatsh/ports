@@ -952,6 +952,7 @@ ebogdum
 eboreg
 eclass
 ecolor
+edid
 eedi
 efidecompress
 eframe
@@ -966,6 +967,7 @@ elementpath
 eleonore
 elfio
 elfsharp
+elgato
 eliasnaur
 eliben
 elif
@@ -1633,6 +1635,7 @@ jhdev
 jieba
 jinja
 jinzhu
+jkcoxson
 jkdansereau
 jktcp
 jlhonora
@@ -1845,6 +1848,7 @@ libguicommon
 libiberty
 libiconv
 libimagequant
+libimobiledevice
 libird
 libjpeg
 libjq
@@ -2359,6 +2363,7 @@ netcoreapp
 netfs
 netgames
 netlink
+netmuxd
 netnode
 netns
 netp
@@ -2454,6 +2459,7 @@ numpy
 numtoa
 nupkgs
 nurio
+nusb
 nvme
 nvmrc
 nvscaler
@@ -2640,6 +2646,7 @@ pkgdocdir
 pkgname
 pkgs
 pklite
+pktinfo
 planetbeing
 planetscale
 platflags
@@ -3063,10 +3070,12 @@ runewidth
 runfiles
 runpy
 runtimeinformation
+rusb
 rusqlite
 rusqlite's
 russross
 rustc
+rustcrypto
 rustfft
 rustflags
 rusticata
@@ -3759,6 +3768,7 @@ webp
 webpki
 webpush
 webrtc
+webusb
 weezl
 werkzeug
 werror
