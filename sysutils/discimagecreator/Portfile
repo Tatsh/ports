@@ -1,0 +1,43 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           meson 1.0
+
+github.setup        saramibreak DiscImageCreator 20260101
+github.tarball_from archive
+name                discimagecreator
+revision            0
+categories          sysutils
+platforms           darwin linux
+license             Apache-2
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Dump optical discs with subchannel and error correction data.
+long_description    DiscImageCreator dumps CD, GD, DVD, HD DVD and Blu-ray discs (and some floppy \
+                    and tape media) to image files, including subchannel data, C2 error \
+                    information and drive offsets. The disc must be unmounted so the program has \
+                    exclusive access to the drive.
+
+checksums           rmd160  ab8dd80876a4750e873fa829ccd6bedd237fd733 \
+                    sha256  bfb5e2917deb5a3b1e7d52233cd82eba0402294ed06b1c0c77620317bb1153c4 \
+                    size    795541
+
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  path:lib/libssl.dylib:openssl \
+                    port:libarchive \
+                    port:zlib
+
+compiler.cxx_standard 2011
+
+# driveOffset.txt and default.dat are looked up in /usr/local/share and /usr/share.
+post-patch {
+    reinplace "s|/usr/local/share/DiscImageCreator/|${prefix}/share/DiscImageCreator/|g" \
+        ${worksrcpath}/DiscImageCreator/get.cpp \
+        ${worksrcpath}/DiscImageCreator/xml.cpp
+}
+
+post-destroot {
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
