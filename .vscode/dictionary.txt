@@ -194,6 +194,7 @@ azdls
 azidentity
 azul
 babelfish
+backblaze
 backgroundremover
 backon
 backupdir
@@ -202,6 +203,7 @@ bankpack
 barebones
 bascom
 baserom
+bashlex
 bbolt
 bcder
 bcnencoder
@@ -337,6 +339,7 @@ bytestruct
 byteswap
 byuu's
 cacheprovider
+cachetools
 caitsith
 callfs
 calloop
@@ -547,6 +550,7 @@ cssq
 cstdint
 cstdlib
 cstring
+csvw
 ctest
 ctgen
 ctmf
@@ -1011,6 +1015,7 @@ exmc
 exoddus
 exok
 expanduser
+explainshell
 extensionmanager
 extern
 extism
@@ -1362,6 +1367,7 @@ guidocella
 guillotiere
 guinpin
 gulrak
+gunicorn
 guregu
 gvisor
 hackerb
@@ -1370,6 +1376,7 @@ hajimehoshi
 halfbrown
 handoff
 hangul
+hankaku
 hanzi
 hardfp
 harens
@@ -1398,6 +1405,7 @@ headerpad
 healthcheck
 heapify
 heapless
+hepburn
 hephaest
 herbygillot
 herumi
@@ -1474,6 +1482,7 @@ iconutil
 icudata
 icza
 idalib
+idank
 idapro
 idevice
 idna
@@ -1527,6 +1536,7 @@ installbuilder
 installdir
 instanceconnectcli
 intellivision
+interconverter
 interner
 internetarchive
 interopservices
@@ -1571,6 +1581,7 @@ itunesnp
 iwyu
 ixdtf
 jackc
+jaconv
 jakcron
 jamo
 jansson
@@ -1639,6 +1650,7 @@ justfile
 kagefunc
 kageru
 kaitai
+kakasi
 kalmanfilt
 kamadak
 kamilburda
@@ -1647,6 +1659,8 @@ kamstrup
 kanaria
 kapil
 kasuari
+katepart
+kateversion
 kazzmir
 kcat
 kconfig
@@ -1703,6 +1717,7 @@ ksni
 kstring
 ktool
 ktrysmt
+kunrei
 kurbo
 kwargs
 kylelemons
@@ -1729,6 +1744,7 @@ ldmakit
 ldopt
 lebe
 leethomason
+lemmatizer
 leodido
 lestrrat
 lettre
@@ -1967,6 +1983,7 @@ locid
 lodepng
 logdir
 logfmt
+logfury
 logiqx
 logr
 logrus
@@ -2111,6 +2128,7 @@ mesenflags
 meshoptimizer
 messagebox
 messagediff
+metaclass
 metaflac
 metainfo
 metalbindings
@@ -2383,6 +2401,7 @@ ntapi
 ntempest
 ntest
 ntlmssp
+ntuser
 nuanceur
 nucleo
 nugets
@@ -2495,6 +2514,7 @@ oyvindln
 packagecache
 packagefiles
 packetline
+padd
 pagable
 paho
 palera
@@ -2569,6 +2589,7 @@ pinmame
 pipcl
 pipewire
 pipx
+pitmairen
 pixbuf
 pjbgf
 pkgd
@@ -2711,9 +2732,11 @@ pygls
 pygmentize
 pygments
 pygnuutils
+pygtrie
 pyhamcrest
 pyimg
 pyiosbackup
+pykakasi
 pykdebugparser
 pylibyaml
 pylupdate
@@ -2873,6 +2896,7 @@ redumplib
 redux
 reedsolomon
 reent
+reentrant
 refcell
 reflectwalk
 refspec
@@ -2935,6 +2959,7 @@ rgba
 rgbds
 rgvs
 richgel
+richtextconsole
 ridl
 rifflock
 rigelengine
@@ -3081,6 +3106,7 @@ sekrit
 selur
 selur's
 sendgmail
+senter
 septag
 serde
 serdect
@@ -3161,6 +3187,7 @@ skrooge
 skyconv
 skypjack
 slafile
+slangp
 slaspec
 slib
 slint
@@ -3444,6 +3471,7 @@ torchvision
 torrentcheck
 toupper
 toxiproxy
+tput
 tqdm
 tracelogging
 tradchinese
@@ -3504,8 +3532,10 @@ unhappychoice
 uniabis
 unic
 unicase
+unicodecsv
 unidecode
 unigram
+unihandecode
 uniseg
 unistd
 unityextract
@@ -3863,6 +3893,7 @@ zedsearch
 zeebo
 zeldaret
 zenity
+zenkaku
 zenyd
 zeroauthy
 zeroconf
