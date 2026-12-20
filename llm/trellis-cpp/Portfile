@@ -1,0 +1,86 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        pwilkin trellis.cpp 0.8.1 v
+github.tarball_from archive
+name                trellis-cpp
+revision            0
+categories          llm graphics
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         TRELLIS.2 image to 3D in C++ and GGML.
+long_description    trellis.cpp is a C++ and GGML implementation of Microsoft's TRELLIS.2 image to \
+                    3D mesh pipeline. It provides trellis-cli and the resident HTTP server \
+                    trellis-server. The GGUF weights (several GB) are not included\; download them \
+                    from https://huggingface.co/ilintar/trellis2-gguf into \
+                    ${prefix}/share/${name}/models or pass --models DIR.
+
+# thirdparty/ggml is a submodule pointing at a fork carrying the patches trellis.cpp needs, so
+# the ggml port cannot be used in its place.
+set ggml_commit     737e88f25d4f62254f3b7a726fd9663036cc94da
+master_sites-append https://github.com/pwilkin/ggml/archive/:ggml
+distfiles-append    ${ggml_commit}.tar.gz:ggml
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  e02b2391df158fa9fc8a49a57f8a1d96e31f8668 \
+                    sha256  a9bfe6cdfd279630207c0a92874b95e450862452a3827d3a96ed970caf691fe7 \
+                    size    91248479 \
+                    ${ggml_commit}.tar.gz \
+                    rmd160  67ec3b9414d0e68fc1bb6d6ed8c8edb8300c1b20 \
+                    sha256  ad5835701b8dfb7b5ee3a5d357287af31c83810b19967bc94ce909c0520e121e \
+                    size    3170613
+
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:webp
+
+# libwebp was fetched with FetchContent at configure time; use the webp port instead.
+patchfiles          patch-system-libwebp.diff
+
+compiler.cxx_standard 2017
+
+post-extract {
+    delete ${worksrcpath}/thirdparty/ggml
+    move ${workpath}/ggml-${ggml_commit} ${worksrcpath}/thirdparty/ggml
+}
+
+# trellis-cli and trellis-server share this relative default ("models").
+post-patch {
+    reinplace "s|std::string models = \"models\";|std::string models = \"${prefix}/share/${name}/models\";|" \
+        ${worksrcpath}/include/trellis_args.h
+}
+
+# ggml is built static into the executables, so there is no $ORIGIN RPATH to arrange. Metal is
+# off by default as upstream only verified it on Apple Silicon.
+configure.args-append \
+                    -DBUILD_SHARED_LIBS=OFF \
+                    -DGGML_NATIVE=OFF \
+                    -DGGML_METAL=OFF \
+                    -DGGML_BLAS=OFF \
+                    -DGGML_OPENMP=OFF \
+                    -DGGML_CCACHE=OFF \
+                    -DTRELLIS_WEBP=ON
+
+variant metal description {Use the GGML Metal backend} {
+    configure.args-replace \
+                    -DGGML_METAL=OFF \
+                    -DGGML_METAL=ON
+    configure.args-append \
+                    -DGGML_METAL_EMBED_LIBRARY=ON
+}
+
+# Upstream defines no install rules and builds many test and debugging tools.
+build.target        trellis-cli trellis-server
+
+destroot.keepdirs-append \
+                    ${destroot}${prefix}/share/${name}/models
+
+destroot {
+    xinstall -m 0755 ${build.dir}/trellis-cli ${build.dir}/trellis-server ${destroot}${prefix}/bin
+    xinstall -d ${destroot}${prefix}/share/${name}/models
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/LICENSE ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}
+}
