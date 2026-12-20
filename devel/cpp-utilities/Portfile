@@ -1,0 +1,35 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        Martchus cpp-utilities 5.38.0 v
+github.tarball_from archive
+revision            0
+categories          devel
+license             GPL-2+
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Useful C++ classes and routines such as argument parser, IO and conversion \
+                    utilities.
+long_description    {*}${description} It also provides the CMake modules shared by Martchus' \
+                    projects such as tagparser, qtutilities and tageditor.
+
+checksums           rmd160  ee583713ef106b4b7edf85222afc29176357bee7 \
+                    sha256  3d3aac45e9cdc4c98a3e2b260e1aa9e479c4f4287f4e4d579490d7905916df78 \
+                    size    246950
+
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:libiconv
+
+compiler.cxx_standard 2017
+
+# Static library like the MacPorts port; newer releases add CMake modules (e.g. Sphinx) required
+# by tageditor 3.9. The iconv.h of libiconv defines iconv_open as a macro, so the check for iconv
+# in the C library passes but the static library then needs libiconv's symbols; link libiconv
+# explicitly so that the exported CMake targets carry it.
+configure.args-append \
+                    -DEXCLUDE_TESTS_FROM_ALL=ON \
+                    -DFORCE_EXTERNAL_ICONV=ON \
+                    -DUSE_STANDARD_FILESYSTEM=OFF
