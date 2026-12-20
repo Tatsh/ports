@@ -1,0 +1,161 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           meson 1.0
+
+name                feis
+version             2.0.3
+revision            0
+categories          games
+# MIT: F.E.I.S., PlatformFolders, vendored imgui/fmt/json/hsluv/whereami. Boost-1: nowide.
+# zlib: SFML, tinyfiledialogs. public-domain (CC0): minimp3. OFL-1.1: Noto fonts.
+license             MIT Boost-1 zlib public-domain OFL-1.1
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Jubeat chart editor.
+long_description    F.E.I.S. (Jubeat Chart Editor) is an editor for jubeat charts in the memon \
+                    format, with a playfield preview, waveform and linear views, and tempo \
+                    detection.
+homepage            https://gitlab.com/square-game-liberation-front/F.E.I.S
+
+# F.E.I.S. needs the SFML 2 API while MacPorts has SFML 3, so SFML 2 is built privately into
+# ${prefix}/lib/${name}. nowide and PlatformFolders are pinned in subprojects/*.wrap.
+set sfml_version    2.6.2
+set nowide_commit   960c2016a259275fa9dda68f34624bde87d887bd
+set pf_version      4.2.0
+
+master_sites        https://gitlab.com/square-game-liberation-front/F.E.I.S/-/archive/v${version}/:main \
+                    https://github.com/SFML/SFML/archive/refs/tags/${sfml_version}.tar.gz?dummy=:sfml \
+                    https://github.com/boostorg/nowide/archive/${nowide_commit}.tar.gz?dummy=:nowide \
+                    https://github.com/sago007/PlatformFolders/archive/refs/tags/${pf_version}.tar.gz?dummy=:pf
+distname            F.E.I.S-v${version}
+distfiles           ${distname}.tar.bz2:main \
+                    SFML-${sfml_version}.tar.gz:sfml \
+                    nowide-${nowide_commit}.tar.gz:nowide \
+                    PlatformFolders-${pf_version}.tar.gz:pf
+
+checksums           ${distname}.tar.bz2 \
+                    rmd160  074670f1899ad6ffc03c87c1edf7de5e0c9a0b2e \
+                    sha256  09ac1f762156c6f47328e408cb336aaf4989e378e260274a31495ae1610411fd \
+                    size    12740468 \
+                    SFML-${sfml_version}.tar.gz \
+                    rmd160  23bef1cdf28ec9db9cae482ffd46bc975f9f38d7 \
+                    sha256  15ff4d608a018f287c6a885db0a2da86ea389e516d2323629e4d4407a7ce047f \
+                    size    28624288 \
+                    nowide-${nowide_commit}.tar.gz \
+                    rmd160  4c7b856ab7dcaa7f5294fb271d9e3400610a4c4e \
+                    sha256  eae21a41fcd5edc832e07d69f7a3fdde255c799a16ead3a4b5ce33404d929c5b \
+                    size    68464 \
+                    PlatformFolders-${pf_version}.tar.gz \
+                    rmd160  905114b2ff2a407cd9eab88e7e7b5fb99c299d76 \
+                    sha256  31bb0f64a27315aec8994f226332aaafe9888d00bb69a2ff2dff9912e2f4ccf4 \
+                    size    42767
+
+depends_build-append \
+                    port:cmake \
+                    port:eigen3 \
+                    port:pkgconfig \
+                    port:tomlplusplus
+depends_lib-append  port:aubio \
+                    port:fftw-3 \
+                    port:flac \
+                    port:freetype \
+                    port:gmp \
+                    port:libogg \
+                    port:libvorbis \
+                    port:mpdecimal \
+                    port:openal-soft
+
+compiler.cxx_standard 2020
+
+# patch-libcxx.diff: missing includes, size_t is not uint64_t on macOS, and Apple's libc++ cannot
+# emplace_back aggregates.
+patch.pre_args      -p1
+patchfiles          patch-system-mpdecimal.diff \
+                    patch-tomlplusplus.diff \
+                    patch-folders-macos.diff \
+                    patch-libcxx.diff
+
+post-extract {
+    # meson only applies patch_directory overlays to wraps it downloads itself.
+    move ${workpath}/nowide-${nowide_commit} ${worksrcpath}/subprojects/nowide
+    move ${workpath}/PlatformFolders-${pf_version} ${worksrcpath}/subprojects/platform_folders
+    foreach sub {nowide platform_folders} {
+        foreach f [glob -directory ${worksrcpath}/subprojects/packagefiles/${sub} *] {
+            system "cp -R [shellescape ${f}] [shellescape ${worksrcpath}/subprojects/${sub}/]"
+        }
+    }
+}
+
+post-patch {
+    reinplace "s|@PREFIX@|${prefix}|g" ${worksrcpath}/src/folders.cpp
+    # libstdc++ internal header; <algorithm> is the standard one.
+    foreach f {src/better_timing.cpp src/clipboard.cpp src/guess_tempo.cpp
+               src/widgets/linear_view.cpp} {
+        reinplace "s|<bits/ranges_algo.h>|<algorithm>|" ${worksrcpath}/${f}
+    }
+    # Use the OpenGL framework, not Mesa's X11 libGL found by pkg-config.
+    reinplace "s|dependency('gl')|dependency('gl', method : 'system')|" ${worksrcpath}/meson.build
+}
+
+set sfml_src        ${workpath}/SFML-${sfml_version}
+set sfml_build      ${workpath}/SFML-build
+set sfml_prefix     ${workpath}/sfml
+
+pre-configure {
+    # MacPorts' SFML 3 headers in ${prefix}/include would be picked up instead of SFML 2's.
+    if {![catch {registry_active sfml}]} {
+        return -code error "deactivate sfml (SFML 3) while building ${name}"
+    }
+    file mkdir ${sfml_build}
+    set cmake_args [list \
+        -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_C_COMPILER=${configure.cc} \
+        -DCMAKE_CXX_COMPILER=${configure.cxx} \
+        -DCMAKE_OSX_ARCHITECTURES=[join [get_canonical_archs] {;}] \
+        -DCMAKE_OSX_DEPLOYMENT_TARGET=${macosx_deployment_target} \
+        -DCMAKE_OSX_SYSROOT=${configure.sdkroot} \
+        -DCMAKE_INSTALL_PREFIX=${sfml_prefix} \
+        -DCMAKE_INSTALL_NAME_DIR=${prefix}/lib/${name} \
+        -DCMAKE_PREFIX_PATH=${prefix} \
+        -DBUILD_SHARED_LIBS=ON \
+        -DSFML_BUILD_DOC=OFF \
+        -DSFML_BUILD_EXAMPLES=OFF \
+        -DSFML_INSTALL_PKGCONFIG_FILES=ON \
+        -DSFML_PKGCONFIG_INSTALL_PREFIX=${sfml_prefix}/lib/pkgconfig \
+        -DSFML_USE_SYSTEM_DEPS=ON \
+        -DWARNINGS_AS_ERRORS=OFF \
+        -DOPENAL_INCLUDE_DIR=${prefix}/include/AL \
+        -DOPENAL_LIBRARY=${prefix}/lib/libopenal.dylib \
+        -DOPENAL_FULL_PATH=${prefix}/lib/libopenal.dylib]
+    system -W ${sfml_build} "${prefix}/bin/cmake [join [lmap a ${cmake_args} {shellescape ${a}}]] [shellescape ${sfml_src}]"
+    system -W ${sfml_build} "${prefix}/bin/ninja -j${build.jobs} install"
+}
+
+configure.env-append \
+                    PKG_CONFIG_PATH=${sfml_prefix}/lib/pkgconfig
+configure.args-append \
+                    --wrap-mode=nodownload \
+                    -Dtests=false
+
+destroot {
+    set libdir ${destroot}${prefix}/lib/${name}
+    xinstall -d ${libdir}
+    foreach lib [glob ${sfml_prefix}/lib/libsfml-*.dylib] {
+        copy ${lib} ${libdir}/
+    }
+    xinstall -m 0755 ${build.dir}/FEIS ${destroot}${prefix}/bin/f.e.i.s
+    set sharedir ${destroot}${prefix}/share/f.e.i.s
+    xinstall -d ${sharedir}
+    copy {*}[glob ${worksrcpath}/assets/*] ${sharedir}/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 -W ${worksrcpath} CHANGELOG.md README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+notes "
+Settings are kept in ~/Library/Application Support/f.e.i.s.
+"
+
+livecheck.type      regex
+livecheck.url       ${homepage}/-/tags
+livecheck.regex     {v([0-9.]+)\.tar}
