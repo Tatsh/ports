@@ -6,7 +6,7 @@ PortGroup           github 1.0
 
 github.setup        Martchus tagparser 12.5.4 v
 github.tarball_from archive
-revision            0
+revision            1
 categories          audio multimedia devel
 license             GPL-2+
 maintainers         {gmail.com:audvare @Tatsh} openmaintainer
@@ -23,6 +23,7 @@ depends_build-append \
                     port:iso-codes \
                     path:bin/pkg-config:pkgconfig
 depends_lib-append  port:cpp-utilities \
+                    port:libiconv \
                     port:zlib
 
 compiler.cxx_standard 2017
