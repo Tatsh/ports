@@ -352,6 +352,7 @@ capa's
 capi
 captncraig
 carmageddon
+cartesia
 cascadia
 catimg
 catppuccin
@@ -1568,6 +1569,7 @@ inih
 iniparser
 inkscape
 inlinable
+inno
 inolen
 inotify
 inout
@@ -3008,6 +3010,7 @@ relw
 rembg
 remotezip
 removegrain
+remsky
 remyoudompheng
 renderbag
 renderdoc
@@ -3618,6 +3621,7 @@ twitchyliquid
 twox
 typedparts
 typeextensions
+typeguard
 typenum
 typer
 typeurl
