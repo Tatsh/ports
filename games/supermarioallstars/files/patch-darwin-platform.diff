@@ -1,0 +1,61 @@
+--- src/platform/linux/app_linux.cpp.orig
++++ src/platform/linux/app_linux.cpp
+@@ -7,6 +7,10 @@
+ #define SDL_MAIN_HANDLED
+ #include <SDL.h>
+ #include <unistd.h>
++#ifdef __APPLE__
++#include <mach-o/dyld.h>
++#include <climits>
++#endif
+ #include <algorithm>
+ #include <atomic>
+ #include <cmath>
+@@ -33,10 +37,19 @@
+ // The folder the program is in (inside an AppImage: its usr/bin) and the one
+ // the AppImage file itself is in (where a "roms" folder may be put beside it).
+ std::string programDir() {
++#ifdef __APPLE__
++  // macOS has no /proc; resolve the executable (through the bin symlink).
++  char raw[4096];
++  uint32_t size = sizeof raw;
++  if (_NSGetExecutablePath(raw, &size) != 0) return ".";
++  char buf[PATH_MAX];
++  if (!realpath(raw, buf)) return ".";
++#else
+   char buf[4096];
+   ssize_t n = readlink("/proc/self/exe", buf, sizeof buf - 1);
+   if (n <= 0) return ".";
+   buf[n] = 0;
++#endif
+   std::string p(buf);
+   size_t s = p.find_last_of('/');
+   return s == std::string::npos ? "." : p.substr(0, s);
+@@ -229,7 +242,14 @@
+   // Sound through PulseAudio first (on PipeWire systems, the Steam Deck's,
+   // its PulseAudio side): a tester's crackling was far less that way than
+   // through SDL's PipeWire output. SDL_AUDIODRIVER still overrides it.
++#ifdef __APPLE__
++  // OpenGL ES 3 comes from ANGLE; point SDL's EGL loader at its libraries.
++  setenv("SDL_VIDEO_EGL_DRIVER", "@PREFIX@/lib/libEGL.dylib", 0);
++  setenv("SDL_VIDEO_GL_DRIVER", "@PREFIX@/lib/libGLESv2.dylib", 0);
++  SDL_SetHint(SDL_HINT_OPENGL_ES_DRIVER, "1");
++#else
+   if (!getenv("SDL_AUDIODRIVER")) SDL_SetHint(SDL_HINT_AUDIODRIVER, "pulseaudio,pipewire,alsa");
++#endif
+   if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER | SDL_INIT_EVENTS) != 0) {
+     fprintf(stderr, "SDL_Init failed: %s\n", SDL_GetError());
+     return false;
+--- src/platform/android/video_gles.cpp.orig
++++ src/platform/android/video_gles.cpp
+@@ -33,7 +33,9 @@
+   auto it = faces.find(file);
+   if (it != faces.end()) return it->second;
+   FT_Face face = nullptr;
+-  for (const std::string& dir : {g_fontDir, std::string("/usr/share/fonts/truetype/dejavu"),
++  for (const std::string& dir : {g_fontDir,
++                                 std::string("@PREFIX@/share/fonts/dejavu-fonts"),
++                                 std::string("/usr/share/fonts/truetype/dejavu"),
+                                  std::string("/usr/share/fonts/TTF"), std::string("/usr/share/fonts/dejavu")}) {
+     if (dir.empty()) continue;
+     if (FT_New_Face(lib, (dir + "/" + file).c_str(), 0, &face) == 0) break;

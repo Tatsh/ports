@@ -1,0 +1,55 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        Darhkfox SuperMarioAllStars 1.1.1 v
+github.tarball_from archive
+name                supermarioallstars
+revision            0
+categories          games
+# Luckiest Guy font: Apache-2
+license             MIT Apache-2
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Widescreen port of Super Mario All-Stars with co-op (needs the USA ROM).
+long_description    A native port of Super Mario All-Stars with widescreen, co-op and quality of \
+                    life features. It needs your own Super Mario All-Stars (USA) ROM, which it \
+                    asks for on first start. Settings and saves go to \
+                    ~/.local/share/SuperMarioAllStars.
+
+checksums           rmd160  8757b3ad72061ea5c21e4ba3fdb66d993fc1426a \
+                    sha256  437a86f92c5992b028eb97d7de972393ab58f65e9c9388c5deb464f066dba55c \
+                    size    6318352
+
+depends_lib-append  port:angle \
+                    port:freetype \
+                    port:libsdl2
+depends_run-append  port:dejavu-fonts
+
+# The renderer is OpenGL ES 3.0 only; it uses the desktop Linux SDL layer, with ANGLE providing
+# EGL and GLES. The patch replaces /proc/self/exe, points SDL's EGL loader at ANGLE, leaves the
+# audio driver to SDL (the Linux build forces PulseAudio/PipeWire/ALSA) and adds the DejaVu
+# directory of the dejavu-fonts port.
+patchfiles          patch-darwin-platform.diff
+
+compiler.cxx_standard 2017
+
+post-patch {
+    reinplace "s|@PREFIX@|${prefix}|g" \
+        ${worksrcpath}/src/platform/linux/app_linux.cpp \
+        ${worksrcpath}/src/platform/android/video_gles.cpp
+    # Respect the MacPorts optimisation flags.
+    reinplace "s| -O2||" ${worksrcpath}/CMakeLists.txt
+}
+
+# The title font is looked up next to the program.
+destroot {
+    set dir ${prefix}/libexec/${name}
+    xinstall -d ${destroot}${dir}
+    xinstall -m 0755 ${build.dir}/SuperMarioAllStars ${destroot}${dir}
+    xinstall -m 0644 ${worksrcpath}/third_party/fonts/LuckiestGuy-Regular.ttf ${destroot}${dir}
+    ln -s ${dir}/SuperMarioAllStars ${destroot}${prefix}/bin/SuperMarioAllStars
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${worksrcpath}/LICENSE ${destroot}${prefix}/share/doc/${name}
+}
