@@ -1,0 +1,21 @@
+--- config.sh.orig
++++ config.sh
+@@ -49,18 +49,6 @@
+       echo "LDFLAGS    = -framework CoreFoundation"
+       echo "LDSTRIP    = -x"
+ 
+-      case $b64-$univ-$ppc-$x86 in
+-        0-0-0-0) ;;
+-        0-0-1-0) echo "CFLAGS    += -arch ppc" ;;
+-        0-0-0-1) echo "CFLAGS    += -arch x86" ;;
+-        0-?-?-?) echo "CFLAGS    += -arch ppc -arch i386" ;;
+-        1-0-1-0) echo "CFLAGS    += -arch ppc64" ;;
+-        1-0-0-1) echo "CFLAGS    += -arch x86_64" ;;
+-        1-?-?-?) echo "CFLAGS    += -arch ppc64 -arch x86_64" ;;
+-      esac
+-      echo "CFLAGS    += -isysroot /Developer/SDKs/MacOSX10.4u.sdk" \
+-                          "-mmacosx-version-min=10.4"
+-
+       case $aqua in 1)
+         echo "TK_OPTS    = --enable-aqua"
+         echo "TKDYN_OPTS = --enable-aqua" ;;

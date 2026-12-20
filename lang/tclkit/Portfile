@@ -1,0 +1,63 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        stiefel40k kitgen 8.6.4-9
+github.tarball_from archive
+name                tclkit
+version             [string map {- .} ${github.version}]
+revision            0
+categories          lang
+license             BSD
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Single file executable that provides a complete Tcl runtime.
+long_description    Tclkit is a single file executable with a complete Tcl runtime, built with \
+                    kitgen. It runs starkits, such as sdx. This port builds the command-line kit \
+                    only (no Tk).
+
+set tcl_version     8.6.11
+master_sites-append sourceforge:project/tcl/Tcl/${tcl_version}:tcl
+distfiles-append    tcl${tcl_version}-src.tar.gz:tcl
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  cc2c3f11a1975d0175d6ed7e060deb693e673920 \
+                    sha256  6a78963842e6810f85ba81a01866ba705b470feee8c0bb25a86992560b215150 \
+                    size    2408145 \
+                    tcl${tcl_version}-src.tar.gz \
+                    rmd160  e36d8455f656b12006c3fe29a5240c7ccae2b133 \
+                    sha256  8c0486668586672c5693d7d95817cb05a18c5ecca2f40e2836b9578064088258 \
+                    size    10259009
+
+# Drop the hard-coded -arch and 10.4 SDK flags; MacPorts supplies its own.
+patchfiles          patch-config.sh-darwin.diff
+
+post-extract {
+    file mkdir ${worksrcpath}/build
+    move ${workpath}/tcl${tcl_version} ${worksrcpath}/build/tcl
+}
+
+post-patch {
+    reinplace {/(\$(LDCONFIG) || true)/d} ${worksrcpath}/8.x/zlib/Makefile.in
+}
+
+use_configure       no
+use_parallel_build  no
+
+set kitdir          ${worksrcpath}/build/kit
+build.dir           ${kitdir}
+build.env-append    CC=${configure.cc} \
+                    "CFLAGS=${configure.cflags} [get_canonical_archflags cc]"
+build.args-append   UPX=: STRIP=:
+build.target        all
+
+pre-build {
+    system -W ${worksrcpath} "sh ./config.sh build/kit thread allenc cli b64"
+}
+
+destroot {
+    xinstall -m 0755 ${kitdir}/tclkit-cli ${destroot}${prefix}/bin/
+    ln -s tclkit-cli ${destroot}${prefix}/bin/tclkit
+}
+
+livecheck.type      none
