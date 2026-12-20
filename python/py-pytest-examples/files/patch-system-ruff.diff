@@ -1,0 +1,17 @@
+--- pytest_examples/lint.py.orig
++++ pytest_examples/lint.py
+@@ -7,8 +7,13 @@
+ 
+ from black import format_str as black_format_str
+ from black.output import diff as black_diff
+-from ruff.__main__ import find_ruff_bin
+ 
++
++def find_ruff_bin() -> str:
++    # Use the ruff executable from MacPorts instead of the ruff module of the PyPI wheel.
++    return '@PREFIX@/bin/ruff'
++
++
+ from .config import ExamplesConfig
+ 
+ if TYPE_CHECKING:
