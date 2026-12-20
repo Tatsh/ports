@@ -1,0 +1,31 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-inflect
+version             7.6.0
+revision            0
+license             MIT
+maintainers         nomaintainer
+
+description         Correctly generate plurals, singular nouns, ordinals, \
+                    indefinite articles\; convert numbers to words
+long_description    {*}${description}
+
+homepage            https://github.com/jaraco/inflect
+checksums           rmd160  fb1fe3538cdbae4052ca88ee7093438f5386fb15 \
+                    sha256  b46875b50534a7cd5fcfb5a7c971bb93fe68948c43ca53e9833bd1e1a69221bd \
+                    size    83035
+
+python.versions     310 311 312 313 314
+
+if {${name} ne ${subport}} {
+    depends_build-append \
+                    port:py${python.version}-setuptools_scm \
+                    port:py${python.version}-coherent.licensed
+    depends_lib-append \
+                    port:py${python.version}-jaraco.functools \
+                    port:py${python.version}-more-itertools \
+                    port:py${python.version}-typeguard
+}
