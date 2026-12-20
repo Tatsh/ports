@@ -1,3 +1,4 @@
+aacdec
 aanand
 aapt
 aarch
@@ -794,6 +795,7 @@ djkaty
 djpeg
 djyt
 dlanguage
+dlauncher
 dlazy
 dlclark
 dldchroma
@@ -900,6 +902,8 @@ dsafeint
 dsalescompel
 dsdl
 dsfml
+dshadps
+dsirit
 dskip
 dspirv
 dstatic
@@ -1024,6 +1028,7 @@ envrc
 eout
 epaint
 epezent
+epoll
 epub
 errdefs
 errlist
@@ -1223,6 +1228,7 @@ fvsfunc
 fvwrite
 fxamacker
 fxhash
+gabime
 gabomdq
 gambatte
 gamecontrollerdb
@@ -1518,6 +1524,7 @@ humanify
 humansize
 humantime
 hustcc
+hwinfo
 hwview
 hydr
 hyperframe
@@ -1775,11 +1782,13 @@ kolor
 konovalov
 konst
 kosinski
+kosmic
 kotlinc
 koun
 kqueue
 krecomp
 krig
+krisp
 ksni
 kstring
 ktool
@@ -2027,6 +2036,7 @@ lichii
 lichiiroom
 liconv
 lide
+lieff
 lightgun
 lightningcss
 lightrec
@@ -2333,8 +2343,10 @@ msgspec
 mslnk
 msmoosh
 msplit
+msse
 mssh
 mssola
+mstorsjo
 msvc
 mtolly
 mtree
@@ -2920,6 +2932,7 @@ qthttpserver
 qtimageformats
 qtkeychain
 qtlanguageserver
+qtlauncher
 qtlocation
 qtlottie
 qtmultimedia
@@ -3253,6 +3266,7 @@ sevenz
 sflags
 sfml
 shaderc
+shadexternals
 shadpkg
 shadps
 sharedir
