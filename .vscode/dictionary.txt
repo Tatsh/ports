@@ -236,6 +236,7 @@ bethington
 bfcodec
 bforest
 bgreenwell
+biblatex
 bidi
 bidict
 bigdecimal
@@ -423,6 +424,7 @@ chzyer
 cicm
 cindex
 circl
+citationberg
 citra
 citraroom
 cksum
@@ -460,6 +462,7 @@ codegen
 codepages
 codesign
 codespan
+codspeed
 coff
 cogentcore
 coincurve
@@ -477,6 +480,7 @@ colorlog
 colorpicker
 colors
 colorstring
+comemo
 comkey
 commandlineparser
 commandlines
@@ -569,6 +573,7 @@ ctypes
 cuda
 cuetools
 cugan
+cuid
 cunet
 cupaloy
 customtkinter
@@ -966,6 +971,7 @@ ebogdum
 eboreg
 eclass
 ecolor
+ecow
 edid
 eedi
 efidecompress
@@ -1180,6 +1186,7 @@ fromstring
 frostem
 frostwork
 frozendict
+frunk
 fsclient
 fseek
 fsevent
@@ -1438,6 +1445,7 @@ hashstructure
 hashtable
 hasura
 havsfunc
+hayagriva
 hcli
 hclog
 hcsshim
@@ -1512,6 +1520,7 @@ hyperium
 hyperloglog
 hyperloglogplus
 hyperupcall
+hypher
 hypseus
 hyscaler
 hyscribe
@@ -1789,6 +1798,7 @@ lapack
 lappend
 lassign
 launchable
+lazycell
 lber
 lbfgs
 lbotan
@@ -1852,6 +1862,7 @@ libdsp
 libdxcompiler
 libefidecompress
 libepoxy
+libertinus
 libevent's
 libexec
 libexecdir
@@ -1899,6 +1910,7 @@ libmagic
 libmanatools
 libmbedtls
 libmdns
+libmdpdf
 libmicrohttpd
 libmimalloc
 libmpc
@@ -2026,6 +2038,7 @@ linkflags
 linktime
 linq
 linuxkms
+lipsum
 listdir
 litejq
 litellm
@@ -2272,6 +2285,7 @@ mmapio
 mmccextr
 mmcdole
 mnamer
+mobc
 mockall
 mockoidc
 modelcontextprotocol
@@ -2356,6 +2370,7 @@ nalgebra
 namco
 nameresolution
 nanoarrow
+nanoid
 nanolib
 nanomdm
 nanomsg
@@ -2564,6 +2579,7 @@ openpgp
 openps
 openpyxl
 openrw
+opentls
 openvcl
 openw
 openxr
@@ -2575,6 +2591,8 @@ opusfile
 opusic
 orbclient
 orbis
+ordermap
+ordinalize
 orjson
 osascript
 osbgui
@@ -2652,6 +2670,7 @@ pexpect
 pfim
 pflag
 pfsshell
+pgbouncer
 pgconfig
 pgdata
 pgdsat
@@ -2873,6 +2892,7 @@ pyvboxmanage
 pyver
 pyxbld
 pyximport
+qcms
 qcng
 qcoro
 qlutgemm
@@ -3186,6 +3206,7 @@ sdkroot
 sdldir
 sdlmain
 sdlpop
+seahash
 seancfoley
 sebastianbiallas
 seccompiler
@@ -3364,6 +3385,7 @@ spvt
 sqlalchemy
 sqlar
 sqlfluff
+sqlformat
 sqlitedict
 sqlitepclraw
 sqlparser
@@ -3426,12 +3448,14 @@ strsed
 strsim
 strtab
 struc
+structopt
 stylesheet
 subclassing
 subosito
 subpackages
 subport
 subports
+subsetter
 subtag
 subtags
 sulix
@@ -3627,6 +3651,7 @@ typer
 typeurl
 typeutils
 typewit
+typst
 tyrquake
 tzdata
 tzdb
@@ -3671,6 +3696,7 @@ unminify
 unmutate
 unparse
 unprototyped
+unscanny
 unshield
 unspok
 unty
@@ -3799,6 +3825,7 @@ washi
 wasi
 wasip
 wasite
+wasmi
 wasmparser
 wasmprinter
 wasmtime
@@ -3847,6 +3874,7 @@ willems
 williballenthin
 wimgt
 winapi
+winauth
 wincon
 windowfunctions
 winegoginstall
