@@ -1,0 +1,14 @@
+Upstream installs the modules under api/src as top-level packages (core, inference, routers, ...),
+which would collide with unrelated distributions in site-packages. post-patch moves api/src to
+kokoro_fastapi, so point setuptools at that instead. The package list is explicit because api/src
+also holds the builds, models and voices data directories, which are installed under
+share/kokoro-fastapi instead.
+
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -136,3 +136,3 @@
+ [tool.setuptools]
+-package-dir = { "" = "api/src" }
+-packages.find = { where = ["api/src"], namespaces = true }
++packages = ["kokoro_fastapi", "kokoro_fastapi.core", "kokoro_fastapi.inference", "kokoro_fastapi.routers", "kokoro_fastapi.services", "kokoro_fastapi.services.text_processing", "kokoro_fastapi.services.text_processing.normalization", "kokoro_fastapi.structures"]
++package-data = { "kokoro_fastapi.core" = ["*.json", "*.txt"] }
