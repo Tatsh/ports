@@ -1009,6 +1009,8 @@ esaxx
 esbonio
 esbuild
 esimov
+espeak
+espeakng
 esrgan
 estargz
 estree
@@ -1141,6 +1143,7 @@ fontique
 fopenmp
 fordpass
 forkinfo
+formatron
 fosterframework
 fourcc
 fpath
@@ -1158,6 +1161,7 @@ frida
 fromstring
 frostem
 frostwork
+frozendict
 fsclient
 fseek
 fsevent
@@ -1177,6 +1181,7 @@ ftdetect
 ftello
 ftplugin
 ftruncate
+fugashi
 fullwidth
 funcs
 functools
@@ -1723,6 +1728,7 @@ knownhosts
 knqyf
 koanf
 kokke
+kokoro
 kolor
 konovalov
 konst
@@ -2135,6 +2141,7 @@ mdobak
 mdpdf
 mdstool
 mdutils
+mecab
 mechacon
 mediatek
 mednafen
@@ -2201,6 +2208,7 @@ mintplex
 mipsdisasm
 mipsel
 mirli
+misaki
 miscfilters
 misshexa
 mistifyio
@@ -2380,6 +2388,7 @@ njpgdsp
 nkeys
 nlibvszip
 nlohmann
+nltk
 nlzy
 nmicmpd
 nnedi
@@ -2609,6 +2618,7 @@ phasher
 phhusson
 philhofer
 phoboslab
+phonemizer
 picodrive
 picofe
 pidfile
@@ -2798,6 +2808,7 @@ pyrate
 pyrdfa
 pyrescene
 pyscenedetect
+pyside
 pytcp
 pytcpd
 pytest
@@ -2935,6 +2946,7 @@ reflectwalk
 refspec
 regalloc
 regdump
+registryspy
 regsub
 regularexpressions
 reinplace
@@ -3455,6 +3467,7 @@ themida
 themida's
 theora
 thilojaeggi
+thinc
 thirdparty
 thiserror
 thome
