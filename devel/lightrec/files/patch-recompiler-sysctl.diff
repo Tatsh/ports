@@ -1,0 +1,13 @@
+--- recompiler.c.orig
++++ recompiler.c
+@@ -18,6 +18,10 @@
+ #include <pthread.h>
+ #ifdef __linux__
+ #include <unistd.h>
++#endif
++#if defined(__APPLE__) || defined(__FreeBSD__)
++#include <sys/types.h>
++#include <sys/sysctl.h>
+ #endif
+ 
+ struct block_rec {
