@@ -1,0 +1,38 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        merryhime mp b50053cef50385419c59fb3aebb78974547318bc
+github.tarball_from archive
+version             1.0.20210810
+revision            0
+categories          devel
+platforms           any
+supported_archs     noarch
+license             0BSD
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Small metaprogramming library for C++17.
+long_description    mp is a small header-only template metaprogramming library for C++17, \
+                    providing type lists, meta-values and function traits.
+
+checksums           rmd160  431f6387a2a946d64da8f82767d90932866c82c6 \
+                    sha256  fb585be9bda1b2689d3fe43fd348a4e5f35930a5bd17c1e3f8d06938fdf7ff7f \
+                    size    8274
+
+compiler.cxx_standard 2017
+
+use_configure       no
+
+# The tests are static_asserts: compiling them is the check.
+build {
+    system -W ${worksrcpath} "${configure.cxx} -std=c++17 -Iinclude -fsyntax-only \
+        tests/all_tests.cpp"
+}
+
+destroot {
+    copy ${worksrcpath}/include/mp ${destroot}${prefix}/include/mp
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${worksrcpath}/LICENSE-0BSD \
+        ${destroot}${prefix}/share/doc/${name}/
+}
