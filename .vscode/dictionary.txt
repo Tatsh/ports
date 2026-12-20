@@ -1080,6 +1080,7 @@ fixups
 fjxmlzn
 flacted
 flagset
+flaldf
 flamewing
 flashcarts
 flashplayer
@@ -1283,6 +1284,7 @@ godebug
 godot
 godot's
 godotenv
+goemon
 gofeed
 goflags
 gofrs
@@ -1673,6 +1675,7 @@ kittest
 kiyamou
 kkdai
 klauspost
+klorfmorf
 knadh
 knightynite
 knownhosts
@@ -2141,6 +2144,7 @@ minsizerel
 mintplex
 mipsdisasm
 mipsel
+mirli
 miscfilters
 misshexa
 mistifyio
