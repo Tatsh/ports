@@ -21,6 +21,7 @@ addrs
 adminpwd
 adoc
 adoxa
+adpcm
 adubbz
 adwaita
 adworacz
@@ -41,6 +42,7 @@ ajstarks
 akarin
 akarin's
 akratch
+alac
 alecthomas
 alegreya
 aleks
@@ -360,6 +362,7 @@ ccleste
 cctools
 cddb
 cdecrypt
+cdef
 cdest
 cdirip
 cdparanoia
@@ -403,6 +406,7 @@ cheevos
 cheke
 chenzhuoyu
 cheynewallace
+chfft
 chgrp
 chiapos
 chlayout
@@ -528,6 +532,7 @@ cpuguy
 cpuid
 cpython
 craftlibs
+cramjam
 cranelift
 crccheck
 crcmod
@@ -535,6 +540,7 @@ createdb
 createsuperuser
 createuser
 creds
+crfsuite
 cristoper
 crlbuilder
 crosire
@@ -592,6 +598,7 @@ darkdetect
 dary
 dashcam
 dashmap
+dask
 dasp
 dataclass
 dataclasses
@@ -700,6 +707,7 @@ depklite
 deprotect
 deque
 derainbow
+derivre
 derkoun
 descope
 desed
@@ -1041,6 +1049,7 @@ fastdmg
 fasthttp
 fastjsonschema
 fastmcp
+fastparquet
 fastrand
 fatfs
 fatih
@@ -1160,6 +1169,7 @@ fsrcnn
 fsrcnnx
 fsspec
 fsst
+fsuite
 fsutil
 fsutils
 fsyntax
@@ -1588,6 +1598,7 @@ iwyu
 ixdtf
 jackc
 jaconv
+jaggedarray
 jakcron
 jamo
 jansson
@@ -1647,6 +1658,7 @@ jsonutils
 jsonwebtoken
 jsonxf
 jstyleson
+jtalk
 jthread
 jtolds
 jtool
@@ -1668,6 +1680,7 @@ kasuari
 katepart
 kateversion
 kazzmir
+kbnf
 kcat
 kconfig
 kcrawford
@@ -1741,6 +1754,7 @@ lappend
 lassign
 launchable
 lber
+lbfgs
 lbotan
 ldconfig
 ldefs
@@ -1832,6 +1846,7 @@ libjsonnet
 libkeystone
 libkeywindowpatch
 liblancedb
+liblbfgs
 liblego
 liblinkernsbypass
 libloading
@@ -1977,6 +1992,7 @@ livecheck
 liveupdate
 lldap
 llength
+llguidance
 llhttp
 lmap
 lmichaelis
@@ -2158,6 +2174,7 @@ mgree
 miasm
 michaeldfallen
 microcom
+micromap
 micromdm
 microprofile
 mido
@@ -2214,6 +2231,7 @@ modeldir
 modeline
 modernc
 moggsplit
+mojimoji
 mojo
 moka
 moltenvk
@@ -2761,6 +2779,7 @@ pymobiledevice
 pymupdf
 pynacl
 pyobjc
+pyopenjtalk
 pypackages
 pyparsebluray
 pypdf
@@ -3036,6 +3055,7 @@ rusqlite
 rusqlite's
 russross
 rustc
+rustfft
 rustflags
 rusticata
 rustix
@@ -3145,6 +3165,7 @@ sharpcompress
 sharpgen
 sharpgltf
 shazam
+shazamio
 shellcode
 shellcodes
 shellcoding
@@ -3253,6 +3274,7 @@ soundtouch
 sourceforge
 soversion
 soxr
+spacy
 spaghettify
 spaghettikart
 spantrace
@@ -3442,6 +3464,7 @@ threadpool
 threecreepio
 tiano
 tidwall
+tiktoken
 tikv
 tilemap
 timeago
@@ -3543,8 +3566,10 @@ umpv
 unarray
 uncc
 underscorize
+underthesea
 undmg
 unecm
+unescaper
 unfloader
 unhappychoice
 uniabis
