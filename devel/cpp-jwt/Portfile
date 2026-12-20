@@ -1,0 +1,29 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        arun11299 cpp-jwt 1.5.1 v
+github.tarball_from archive
+revision            0
+categories          devel security
+platforms           any
+supported_archs     noarch
+license             MIT
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         JSON Web Token library for C++.
+long_description    cpp-jwt is a header-only C++14 library for encoding, decoding and verifying \
+                    JSON Web Tokens, using OpenSSL for the cryptography.
+
+checksums           rmd160  a0bb7b3721e4ef1ce6862e4322489b2aff83e8bf \
+                    sha256  7e5ec6891254c8f00128952ed6b9a73d827539136c3b804563521a0042abe72c \
+                    size    1246730
+
+depends_lib-append  path:lib/libssl.dylib:openssl \
+                    port:nlohmann-json
+
+configure.args-append \
+                    -DCPP_JWT_BUILD_EXAMPLES=OFF \
+                    -DCPP_JWT_BUILD_TESTS=OFF \
+                    -DCPP_JWT_USE_VENDORED_NLOHMANN_JSON=OFF
