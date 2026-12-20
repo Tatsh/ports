@@ -1,0 +1,20 @@
+--- a/unihandecode/unidecoder.py
++++ b/unihandecode/unidecoder.py
+@@ -62,7 +62,7 @@
+ import re
+ from six.moves import cPickle
+ 
+-from pkg_resources import resource_stream
++from importlib.resources import files
+ 
+ class Unidecoder(object):
+ 
+@@ -111,7 +111,7 @@
+     def _load_codepoints(self, lang):
+         loc_resource = '%scodepoints.pickle.bz2' % lang
+         for c in ['unicodepoints.pickle.bz2', loc_resource]:
+-            with resource_stream(__name__, c) as f:
++            with files('unihandecode').joinpath(c).open('rb') as f:
+                 buf = f.read()
+                 buf = bz2.decompress(buf)
+                 (dic, dlen) = cPickle.loads(buf)
