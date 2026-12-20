@@ -1,0 +1,48 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        mirli-ai soundbox 0.10.0 v
+github.tarball_from releases
+name                mirli
+revision            0
+categories          audio
+license             MIT 0BSD Apache-2 BSD ISC MPL-2 OFL-1.1
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Local AI sound effects, music, text-to-speech and voice cloning.
+long_description    Mirli (formerly Soundbox) generates sound effects, music and speech, and \
+                    clones voices, with models that run locally. This installs \
+                    upstream's prebuilt, notarized Soundbox.app.
+homepage            https://mirli.app/
+supported_archs     x86_64 arm64
+platforms           {darwin >= 20}
+
+set app_arch        [expr {${configure.build_arch} eq "arm64" ? "aarch64" : "x64"}]
+distname            Mirli_${version}_${app_arch}.app
+extract.suffix      .tar.gz
+dist_subdir         ${name}/${version}
+
+if {${configure.build_arch} eq "arm64"} {
+    checksums       rmd160  d013223def539ce664027f92e30b742efe327339 \
+                    sha256  a8378876ece5a76cc23ede78cd1363a9ee83dbc7eca67ebd35877851df80a170 \
+                    size    59081854
+} else {
+    checksums       rmd160  eb945cca7b24be3a083603f9d670eec9b4080656 \
+                    sha256  90c04803c9f332d53942a69acc0a4515ca291cfe74151f494e215af81916097b \
+                    size    61116020
+}
+
+extract.mkdir       yes
+
+use_configure       no
+build {}
+
+destroot {
+    copy ${worksrcpath}/Soundbox.app ${destroot}${applications_dir}/Soundbox.app
+}
+
+# Upstream tags releases before it uploads their builds.
+livecheck.type      regex
+livecheck.url       https://api.github.com/repos/mirli-ai/soundbox/releases/latest
+livecheck.regex     {"tag_name": *"v([0-9.]+)"}
