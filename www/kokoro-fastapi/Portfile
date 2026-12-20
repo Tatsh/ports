@@ -133,7 +133,8 @@ notes "
 Start the Kokoro-FastAPI server on http://127.0.0.1:8880 (web player at /web/) with:
     sudo port load ${name}
 
-Only English is enabled by default. Japanese and Korean voices need py${python.version}-misaki with\
-the ja or ko variant. Chinese voices (misaki zh) and the optional Inno voice tuner\
-(ENABLE_INNO_TUNER, needs inno-kokoro) are not packaged.
+English voices work out of the box, and Spanish, French, Hindi, Italian and Portuguese use\
+espeak-ng. Japanese voices need py${python.version}-misaki with the ja variant. Chinese voices\
+(misaki zh) and the optional Inno voice tuner (ENABLE_INNO_TUNER, needs inno-kokoro) are not\
+packaged.
 "
