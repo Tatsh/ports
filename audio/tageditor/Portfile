@@ -1,0 +1,51 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        Martchus tageditor 3.9.12 v
+github.tarball_from archive
+revision            0
+categories          audio multimedia
+license             GPL-2+
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Tag editor for MP4, MP3, FLAC, Ogg and Matroska files with Qt GUI and CLI.
+long_description    Tag Editor is a tag editor with Qt GUI and command-line interface supporting \
+                    iTunes-style MP4/M4A tags, ID3v1 and ID3v2 tags, Vorbis, Opus and FLAC \
+                    comments and Matroska/WebM tags. It can also rename files using JavaScript \
+                    based renaming scripts.
+
+checksums           rmd160  e9a163344676fbf0effb84aba2bdc67cef598d45 \
+                    sha256  e1db1260b53f60a53a53612ba0fcff4683bcdc7b4feedc7d366ef1b94a2efdaf \
+                    size    933524
+
+# cpp-utilities, qtutilities-qt6 and qtforkawesome are static libraries.
+depends_build-append \
+                    port:cpp-utilities \
+                    port:libicns \
+                    port:qt67-qttools \
+                    port:qtforkawesome \
+                    port:qtutilities-qt6
+depends_lib-append  port:qt67-qtbase \
+                    port:qt67-qtdeclarative \
+                    port:tagparser
+
+compiler.cxx_standard 2017
+
+# The file renaming scripts run on the QML JavaScript engine. Qt WebEngine is not used.
+configure.args-append \
+                    -DCMAKE_PREFIX_PATH=${prefix}/libexec/qt6 \
+                    -DQT_PACKAGE_PREFIX=Qt6 \
+                    -DCONFIGURATION_PACKAGE_SUFFIX_QTUTILITIES=-qt6 \
+                    -DCONFIGURATION_PACKAGE_SUFFIX_QTFORKAWESOME= \
+                    -DEXCLUDE_TESTS_FROM_ALL=ON \
+                    -DJS_PROVIDER=qml \
+                    -DWEBVIEW_PROVIDER=none \
+                    -DBUNDLE_INSTALL_DESTINATION=${applications_dir}
+
+# The bundle executable also provides the command-line interface.
+post-destroot {
+    xinstall -d ${destroot}${prefix}/bin
+    ln -s ${applications_dir}/tageditor.app/Contents/MacOS/tageditor ${destroot}${prefix}/bin/tageditor
+}
