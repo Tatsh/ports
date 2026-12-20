@@ -20,7 +20,7 @@ checksums           rmd160  f7c30ecbfaef9ade216afcc6ee238bf939eb5fe1 \
                     sha256  99185f67d5601be3e7843e55902d5769aea1740869b0882f34ff1bd4b43b1eb2 \
                     size    20336
 
-python.versions         313 314
+python.versions         312 313 314
 python.pep517_backend   setuptools
 
 # enum-compat is a shim for the standard library enum module and unicodecsv is not used by the
