@@ -61,6 +61,7 @@ aloader
 alsa
 alti
 altserver
+altsound
 alucryd
 aluedeke
 amiri
@@ -199,6 +200,7 @@ azidentity
 azul
 babelfish
 backblaze
+backglasses
 backgroundremover
 backon
 backupdir
@@ -236,6 +238,8 @@ beorn
 bethington
 bfcodec
 bforest
+bgfx
+bgfxcmake
 bgreenwell
 biblatex
 bidi
@@ -243,6 +247,7 @@ bidict
 bigdecimal
 bigfft
 biggustave
+bimg
 binarycookies
 binaryinternals
 binaryobjectscanner
@@ -355,6 +360,7 @@ capa
 capa's
 capi
 captncraig
+cargs
 carmageddon
 cartesia
 cascadia
@@ -606,6 +612,7 @@ dalsoft
 danielpaulus
 dannav
 danwakefield
+darch
 dargparse
 darhkfox
 darkdetect
@@ -632,6 +639,7 @@ davidmz
 davif
 dbdd
 dbeaver
+dbgfx
 dboost
 dbuild
 dbundle
@@ -831,6 +839,7 @@ dmlc
 dmsc
 dmupenplusapi
 dmusic
+dmysofa
 dnapi
 dncil
 dncine
@@ -876,6 +885,7 @@ dpir
 dplatform
 dplutosvg
 dpng
+dpost
 dproject
 dpybind
 dpython
@@ -1128,6 +1138,7 @@ findmy
 findmyhistory
 findshlibs
 finl
+fipl
 fium
 fixbaserom
 fixedbitset
@@ -1179,8 +1190,10 @@ forkinfo
 formatron
 fosterframework
 fourcc
+fpagliughi
 fpath
 fpermissive
+frameutil
 frankban
 freeband
 freeblocks
@@ -1236,6 +1249,7 @@ gamecube
 gamedat
 gamedata
 gamedb
+gamedefs
 gamemode
 gamepath
 gandarez
@@ -1494,6 +1508,7 @@ hotdir
 howett
 hpke
 hqdn
+hrtf
 hrydgard
 hschmidt
 hsluv
@@ -1779,6 +1794,7 @@ koanf
 kokke
 kokoro
 kolor
+komihash
 konovalov
 konst
 kosinski
@@ -1841,6 +1857,7 @@ libada
 libadrenotools
 libadwaita
 libakarin
+libaltsound
 libao
 libappindicator
 libatomic
@@ -1850,11 +1867,14 @@ libavcodec
 libavif
 libb
 libbass
+libbgfx
+libbimg
 libbotan
 libbz
 libc
 libcambi
 libcapstone
+libcargs
 libcc
 libcdio
 libchdr
@@ -1870,6 +1890,8 @@ libcst
 libcxx
 libdbus
 libdeflate
+libdmdutil
+libdof
 libdragon
 libdragon's
 libdsp
@@ -1885,6 +1907,8 @@ libfat
 libfl
 libflate
 libfmt
+libframeutil
+libfreeimage
 libfreemkv
 libfrida
 libftdi
@@ -1932,6 +1956,7 @@ libmpeg
 libmpv
 libmspack
 libmwaw
+libmysofa
 libname
 libncnn
 libnice
@@ -1948,6 +1973,7 @@ libpcap
 libpg
 libpicofe
 libpietendo
+libpinmame
 libpixman
 libplacebo
 libplist
@@ -1955,6 +1981,7 @@ libplugin
 libps
 libpsl
 libpulse
+libpupdmd
 libquadmath
 libquassel
 libquasselc
@@ -1977,12 +2004,16 @@ libsamplerate
 libscriptlua
 libsdl
 libseat
+libserialport
+libserum
 libsfml
 libshared
 libslirp
 libsmacker
 libsndfile
+libsockpp
 libspa
+libspatialaudio
 libsqlite
 libsquish
 libsrmdnv
@@ -2013,6 +2044,7 @@ libvgmstream
 libvideo
 libvips
 libvmaf
+libvni
 libvorbis
 libvpx
 libvs
@@ -2024,9 +2056,11 @@ libweaver
 libwebp
 libwebsockets
 libwgpu
+libwinevbs
 libyaml
 libyaz
 libz
+libzedmd
 libzip
 libzrif
 libzsmooth
@@ -2041,6 +2075,7 @@ lightgun
 lightningcss
 lightrec
 liji
+likle
 linalg
 lindenb
 lindera
@@ -2219,6 +2254,7 @@ memchr
 memdump
 memfd
 memmap
+memmaps
 memmem
 memoffset
 memoizer
@@ -2446,6 +2482,7 @@ networksetup
 networkx
 neverpanic
 newlib
+newlocale
 newtonsoft
 newtype
 nextgeniuspro
@@ -2772,6 +2809,7 @@ ppcle
 ppmd
 pppps
 ppsspp
+ppuc
 prboom
 prdp
 prebuilts
@@ -2829,6 +2867,7 @@ pugixml
 pulldown
 pulseaudio
 pumpkinos
+pupdmd
 purego
 puremagic
 pushd
@@ -3365,6 +3404,7 @@ snowballstem
 snowpark
 snowsql
 socketio
+sockpp
 soffes
 softbuffer
 softcane
@@ -3389,6 +3429,7 @@ spaghettify
 spaghettikart
 spantrace
 sparserestore
+spatialaudio
 speedrun
 speedrunning
 speex
@@ -3459,6 +3500,7 @@ stormlib
 storytold
 strck
 strcpy
+strequal
 strerror
 stretchr
 strfmt
@@ -3623,6 +3665,7 @@ tomcrypt
 tomli
 tomlkit
 tomllib
+tomlogic
 tomlplusplus
 tommath
 toolbelt
@@ -3636,6 +3679,7 @@ torchrun
 torchvision
 torrentcheck
 toupper
+toxieainc
 toxiproxy
 tput
 tqdm
@@ -3777,6 +3821,7 @@ versioningit
 vgmstream
 vgmtrans
 vhsdecode
+videolan
 vimfiles
 vimg
 vimrc
@@ -3899,6 +3944,7 @@ wimgt
 winapi
 winauth
 wincon
+windef
 windowfunctions
 winegoginstall
 wineprefixes
@@ -3997,6 +4043,7 @@ xkeysym
 xlenore
 xlib
 xlinker
+xlocale
 xlrd
 xmldocument
 xmlparser
