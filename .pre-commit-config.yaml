@@ -31,12 +31,12 @@ repos:
       - files: '\.pyi?$'
         id: 'ruff-check'
     repo: 'https://github.com/astral-sh/ruff-pre-commit'
-    rev: 'v0.17.7'
+    rev: 'v0.17.8'
   - hooks:
       - files: '\.pyi?$'
         id: 'isort'
     repo: 'https://github.com/PyCQA/isort'
-    rev: '10.0.0b3'
+    rev: '10.0.0b4'
   - hooks:
       - files: '\.pyi?$'
         id: 'yapf'
@@ -49,7 +49,7 @@ repos:
         files: '^_resources/bin/(.+2port|liveupdate)$'
         id: 'mypy'
     repo: 'https://github.com/pre-commit/mirrors-mypy'
-    rev: 'v2.4.1'
+    rev: 'v2.5.0'
   - hooks:
       - id: 'check-github-workflows'
     repo: 'https://github.com/python-jsonschema/check-jsonschema'
