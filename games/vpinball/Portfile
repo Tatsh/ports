@@ -1,0 +1,398 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+set vpx_rev         7267
+set vpx_hash        6a54969e2
+github.setup        vpinball vpinball 10.9.0-${vpx_rev}-${vpx_hash} v
+github.tarball_from archive
+version             10.9.0.${vpx_rev}
+revision            0
+categories          games
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+# Visual Pinball X is GPL-3+, with older files under its MAME-style licence (Restrictive). Bundled:
+# PinMAME (MAME licence, Restrictive), libserum and libvni (GPL-2), libframeutil, libzedmd,
+# libpupdmd, libdmdutil and libdof (GPL-3+), libwinevbs (LGPL-2.1+, from Wine), libspatialaudio
+# (LGPL-2.1+), FreeImage (GPL-2, GPL-3 or FIPL), bgfx and libaltsound (BSD), sockpp (BSD),
+# cargs and the PinMAME game definitions (MIT), bgfx.cmake (CC0, listed as public-domain) and the
+# pinball memory maps (ODbL and DbCL, listed as Permissive).
+license             GPL-3+ Restrictive GPL-2 LGPL-2.1+ BSD MIT public-domain Permissive
+description         Visual Pinball X, a pinball table simulator.
+long_description    Visual Pinball X plays pinball tables (.vpx files) with physics simulation \
+                    and BGFX rendering (Metal on macOS). This is the standalone player with \
+                    plugins for PinMAME, DMD devices, Serum and VNI colourisations, PUP, B2S \
+                    backglasses and DirectOutput (DOF).
+homepage            https://github.com/vpinball/vpinball
+supported_archs     x86_64 arm64
+universal_variant   no
+platforms           {darwin >= 22}
+
+# Pinned in platforms/config.sh and in the platforms/config.sh of libdmdutil, libzedmd, libserum
+# and libvni, as directory under ${workpath}/ext, owner/repo and commit. Libraries MacPorts has
+# come from MacPorts instead.
+set bgfx_cmake_version 1.175.9677-624
+set bundled {
+    bgfx            vpinball/bgfx                   46768e6623c921cdb743929bc3d7529f4945e67f
+    cargs           likle/cargs                     0698c3f90333446d0fc2745c1e9ce10dd4a9497a
+    freeimage       toxieainc/freeimage             ef35850f9a0beab7dfa3b7d5e68e2592988a7be7
+    frameutil       PPUC/libframeutil               711ab21dcf9ad33d8db8339dfd3b1548bcc34cdb
+    frameutil-vni   PPUC/libframeutil               28f2bae0dabcbd5c599e6f62211f009e078c1f96
+    libaltsound     vpinball/libaltsound            36e4a5442a06be1e4d9cff11e8e323ef0d959b83
+    libdmdutil      vpinball/libdmdutil             6b8f711a5346cf2e70562872ebc1a57b210906df
+    libdof          vpinball/libdof                 087c636eb8d3c97596757f3c2f3df56514263507
+    libpupdmd       PPUC/libpupdmd                  64f98eab4713d6c20e11dc552a3147e6de90635d
+    libserum        PPUC/libserum                   295cba2a752eda790cb53c28a5fd6419897bf395
+    libspatialaudio videolan/libspatialaudio        d149ed9744fd399b835c6f2920511f8cbcfce5ea
+    libvni          PPUC/libvni                     c878f7dbfd9e9cec33bcbf0e896f1188a01933b8
+    libwinevbs      vpinball/libwinevbs             47d6341ecb9e6e78ee0a8bdfa22b253a111a4345
+    libzedmd        PPUC/libzedmd                   ed69d499d87d4d328bd328773cc6bbd3dadd64c3
+    gamedefs        vpinball/pinmame-game-defs      47f78fea24a3a8750984c1126454708956d3bf55
+    memmaps         tomlogic/pinball-memory-maps    62075eb72c6a6fbf158f9dc0b2e181a27417acd4
+    pinmame         vpinball/pinmame                22e78fd5d1a800ca4e12eb5caccbc47fc257d6b3
+    sockpp          fpagliughi/sockpp               e6c4688a576d95f42dd7628cefe68092f6c5cd0f
+}
+
+master_sites-append \
+    https://github.com/bkaradzic/bgfx.cmake/releases/download/v${bgfx_cmake_version}/:bgfxcmake
+distfiles-append    bgfx.cmake.v${bgfx_cmake_version}.tar.gz:bgfxcmake
+set i 0
+foreach {dir repo rev} ${bundled} {
+    incr i
+    master_sites-append https://github.com/${repo}/archive/${rev}.tar.gz?dummy=:s${i}
+    distfiles-append    [file tail ${repo}]-${rev}.tar.gz:s${i}
+}
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  df0d9480080907698505577c83710edf6793563e \
+                    sha256  dd60449b5c23d1655267e9b23b266d2960633df45a9fd66823509b675c8ff899 \
+                    size    75759589 \
+                    bgfx.cmake.v${bgfx_cmake_version}.tar.gz \
+                    rmd160  1826dfd2107d929a58bcfa5594f45d250a1551cb \
+                    sha256  edd70c7ce29d5d9dc5929401de2c43c408238ff2557253534f4e96bc981ba7da \
+                    size    130060391 \
+                    bgfx-46768e6623c921cdb743929bc3d7529f4945e67f.tar.gz \
+                    rmd160  f8df86c5cc0fd9180959cfd1f77eff0a14868e2e \
+                    sha256  249e2669c661f3d780c8aefad90ffbbe4da5d71924436ffa1b7db5216e503fff \
+                    size    126101327 \
+                    cargs-0698c3f90333446d0fc2745c1e9ce10dd4a9497a.tar.gz \
+                    rmd160  9c9dcb55b46f093d3b0387c9fb2a4a8a22bded6c \
+                    sha256  c948f6d3a4f347ed6440d474a82d1a5ce7201c5e6c87df1f3fd9399581a0914a \
+                    size    45604 \
+                    freeimage-ef35850f9a0beab7dfa3b7d5e68e2592988a7be7.tar.gz \
+                    rmd160  a95c0c05590cc444b2001badec03a41ce5d17c39 \
+                    sha256  92fb59540a06a1c657b7d432b4b1a6e21fff6d3e5d3d486f673b723d352539d4 \
+                    size    7221231 \
+                    libframeutil-711ab21dcf9ad33d8db8339dfd3b1548bcc34cdb.tar.gz \
+                    rmd160  7465a3e31756b8df30c0ae1715228002959aab62 \
+                    sha256  3dd0809ace8353fbd1f1b070f4665461ed5acae11578808a0112a0676c811dfe \
+                    size    29813 \
+                    libframeutil-28f2bae0dabcbd5c599e6f62211f009e078c1f96.tar.gz \
+                    rmd160  10968ca2356e81a54bf82d1518a211c836473562 \
+                    sha256  eca4f5954738d5648311f6875d2699600a33a0e372ab919e8b46acadb2b9eca3 \
+                    size    21769 \
+                    libaltsound-36e4a5442a06be1e4d9cff11e8e323ef0d959b83.tar.gz \
+                    rmd160  5a35dd64477f46159e648edae3573f9c51193300 \
+                    sha256  bba465045339d21d4c36427ac9e8022acd460535aee2abca33f0f78ea6f02e19 \
+                    size    816728 \
+                    libdmdutil-6b8f711a5346cf2e70562872ebc1a57b210906df.tar.gz \
+                    rmd160  c6be671aca73330ef9fb7e08d72cc3fbc6d61713 \
+                    sha256  9c3589e173a8c882f6fcb22ceba6accc05762afc22652f971e9b7750f7b0283a \
+                    size    180722 \
+                    libdof-087c636eb8d3c97596757f3c2f3df56514263507.tar.gz \
+                    rmd160  0b1ed2a59ed703c525916c4b434257112fd027d6 \
+                    sha256  0ed653695fc33e5c420bf57d5c2a612555701180b5b36781880dbd71515cdde9 \
+                    size    482755 \
+                    libpupdmd-64f98eab4713d6c20e11dc552a3147e6de90635d.tar.gz \
+                    rmd160  c43938545180ef08b9c5cb28231381e44e30b7e4 \
+                    sha256  9f2e05423ee6cf181e6468a5092e1cffc00bc94104d2f354a90ffbc095b7e830 \
+                    size    29449 \
+                    libserum-295cba2a752eda790cb53c28a5fd6419897bf395.tar.gz \
+                    rmd160  360eb1fe8fc728be3ded64d70e6acb5867313301 \
+                    sha256  74eb97367b231e27d98b66508eb9607223f3ae9771938a3a908f4b228c210906 \
+                    size    651642 \
+                    libspatialaudio-d149ed9744fd399b835c6f2920511f8cbcfce5ea.tar.gz \
+                    rmd160  b68bead69f05feca12d0c3d621627a1d4197eace \
+                    sha256  1975a916f9913cdd002154a011358e52f76f88110991553ec489496fe0856a65 \
+                    size    10595661 \
+                    libvni-c878f7dbfd9e9cec33bcbf0e896f1188a01933b8.tar.gz \
+                    rmd160  f967feb0eef6715b09727a0ba23f2d26ed7420f7 \
+                    sha256  522d3584e33b626ba67f1fbe2fd12f1717266520e685f091ed5f1f67d36c5e31 \
+                    size    30198 \
+                    libwinevbs-47d6341ecb9e6e78ee0a8bdfa22b253a111a4345.tar.gz \
+                    rmd160  d7efb3c449d4ae933d77cc594c9047e2313aca9f \
+                    sha256  a62ee12f47d0705dfb7a6d2cfbcaf74cb65f0454aa56231a7639a6d77701cdf3 \
+                    size    1411892 \
+                    libzedmd-ed69d499d87d4d328bd328773cc6bbd3dadd64c3.tar.gz \
+                    rmd160  fd79ff923a8e57c15eb67d1c22288778efbed9b6 \
+                    sha256  9a278ce2bd08b0fab79d791c815ce5f2cade04bf18bccf6689a02c5a874137bb \
+                    size    6728819 \
+                    pinmame-game-defs-47f78fea24a3a8750984c1126454708956d3bf55.tar.gz \
+                    rmd160  eb24e019e40409dd5b128a63bb3e50f713dd50c5 \
+                    sha256  a6eeeff3675b212b040db1145a988ef64239d7c1589bf8e6c75c503203fdf7e3 \
+                    size    162183712 \
+                    pinball-memory-maps-62075eb72c6a6fbf158f9dc0b2e181a27417acd4.tar.gz \
+                    rmd160  5a1f0961bcce3673b646ed8e12486ecff9f32054 \
+                    sha256  700e5707ccf6cb600af24aeea47bc78dd97b43929792598ac9d5f05069095654 \
+                    size    837620 \
+                    pinmame-22e78fd5d1a800ca4e12eb5caccbc47fc257d6b3.tar.gz \
+                    rmd160  c3de025602c927c9bbb12fd8a923942212555aae \
+                    sha256  d7b20353f28ec169790a523b905bf1a474541fee904f051ad5a47b6177b3ced8 \
+                    size    20898238 \
+                    sockpp-e6c4688a576d95f42dd7628cefe68092f6c5cd0f.tar.gz \
+                    rmd160  22cb03406c2d29d87a7a963d6b4927e76f78cdc6 \
+                    sha256  fabb73eb4a86a3314b0639740e1d77073775d8c98960654b0e9f2e4474695491 \
+                    size    114434
+
+depends_build-append \
+                    port:bison \
+                    port:ninja \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:ffmpeg \
+                    port:hidapi \
+                    port:libftdi1 \
+                    port:libmysofa \
+                    port:libogg \
+                    port:libopus \
+                    port:libserialport \
+                    port:libusb \
+                    port:opusfile \
+                    port:SDL3 \
+                    port:SDL3_image \
+                    port:SDL3_ttf \
+                    port:zlib
+
+post-extract {
+    xinstall -d ${workpath}/ext
+    foreach {dir repo rev} ${bundled} {
+        file rename ${workpath}/[file tail ${repo}]-${rev} ${workpath}/ext/${dir}
+    }
+    file rename ${workpath}/bgfx.cmake ${workpath}/ext/bgfx.cmake
+    # bgfx.cmake builds the vpinball fork of bgfx, as platforms/macos-x64/external.sh does.
+    file delete -force ${workpath}/ext/bgfx.cmake/bgfx
+    file rename ${workpath}/ext/bgfx ${workpath}/ext/bgfx.cmake/bgfx
+    file copy ${workpath}/ext/pinmame/cmake/libpinmame/CMakeLists.txt ${workpath}/ext/pinmame/
+}
+
+post-patch {
+    # Upstream CI fills these in from git.
+    reinplace -E "s/^#define GIT_REVISION .*/#define GIT_REVISION ${vpx_rev}/" \
+        ${worksrcpath}/src/core/git_version.h
+    reinplace -E "s/^#define GIT_SHA .*/#define GIT_SHA      \"${vpx_hash}\"/" \
+        ${worksrcpath}/src/core/git_version.h
+
+    # The deployment target comes from MacPorts (upstream forces macOS 14).
+    foreach f [list ${worksrcpath}/CMakeLists.txt ${workpath}/ext/freeimage/CMakeLists.txt \
+            ${workpath}/ext/pinmame/CMakeLists.txt] {
+        reinplace {/set(CMAKE_OSX_DEPLOYMENT_TARGET 14.0)/d} ${f}
+    }
+
+    # No -Werror, and no LTO forced over the MacPorts flags.
+    reinplace {/-Werror=return-local-addr/d} ${worksrcpath}/CMakeLists.txt
+    reinplace {/CMAKE_INTERPROCEDURAL_OPTIMIZATION_/d} ${workpath}/ext/pinmame/CMakeLists.txt
+    reinplace {s/ -Werror//} ${workpath}/ext/cargs/cmake/EnableWarnings.cmake
+
+    # locale_t and newlocale() are declared in xlocale.h on macOS (the C library does not include
+    # it from locale.h).
+    reinplace "s|^ #include <locale.h>\$|&\\\n #include <xlocale.h>|" \
+        ${workpath}/ext/libwinevbs/wine/include/windef.h
+
+    # MacPorts' hidapi does not install hidapi_darwin.h; the function is in the library.
+    reinplace [join {{s|#include <hidapi/hidapi_darwin.h>|}
+        {extern "C" void hid_darwin_set_open_exclusive(int);|}} ""] \
+        ${workpath}/ext/libdof/src/general/IOConfigurator.cpp
+
+    # The bundled FreeImage (with its fp16 additions), not MacPorts' freeimage, which the
+    # -L${prefix}/lib in the linker flags would otherwise pick.
+    reinplace -E [join {{/^elseif\(PLATFORM STREQUAL "macos"\)/,/^elseif/}
+        {s|^( +)freeimage$|\1${RUNTIME_LIBS_DIR}/libfreeimage.dylib|}} ""] \
+        ${worksrcpath}/make/CMakeLists_app.txt
+}
+
+# C++20 with library parts newer than Xcode 15's (the shaderc tool's Tint needs class template
+# argument deduction for aggregates); libc++'s availability markup keeps the code to what the
+# macOS libc++ provides. std::format's floating point conversions need macOS 13.3.
+compiler.whitelist  macports-clang-20
+if {${os.platform} eq "darwin" && ${os.major} == 22} {
+    macosx_deployment_target 13.3
+}
+
+configure.cppflags-append -I${prefix}/include/opus
+
+if {${configure.build_arch} eq "x86_64"} {
+    set vpx_arch    x64
+} else {
+    set vpx_arch    arm64
+}
+
+# Configure and build one bundled dependency in ${workpath}/ext/<dir>_build.
+proc vpx_dep {dir args} {
+    global workpath prefix configure.cc configure.cxx configure.cflags configure.cxxflags \
+        configure.cppflags configure.ldflags configure.build_arch configure.sdkroot \
+        macosx_deployment_target build.jobs
+    set cmd [list ${prefix}/bin/cmake -S ${workpath}/ext/${dir} -B ${workpath}/ext/${dir}_build \
+        -G Ninja -DCMAKE_MAKE_PROGRAM=${prefix}/bin/ninja -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_C_COMPILER=${configure.cc} -DCMAKE_CXX_COMPILER=${configure.cxx} \
+        "-DCMAKE_C_FLAGS=${configure.cflags} ${configure.cppflags}" \
+        "-DCMAKE_CXX_FLAGS=${configure.cxxflags} ${configure.cppflags}" \
+        "-DCMAKE_EXE_LINKER_FLAGS=${configure.ldflags}" \
+        "-DCMAKE_SHARED_LINKER_FLAGS=${configure.ldflags} -Wl,-headerpad_max_install_names" \
+        -DCMAKE_OSX_ARCHITECTURES=${configure.build_arch} \
+        -DCMAKE_OSX_DEPLOYMENT_TARGET=${macosx_deployment_target} \
+        -DCMAKE_OSX_SYSROOT=${configure.sdkroot} \
+        -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_PREFIX_PATH=${prefix} \
+        -DCMAKE_INSTALL_NAME_DIR=@rpath -DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON \
+        -Wno-dev {*}${args}]
+    set quoted {}
+    foreach a ${cmd} {
+        lappend quoted [shellescape ${a}]
+    }
+    system -W ${workpath}/ext [join ${quoted}]
+    system -W ${workpath}/ext \
+        "${prefix}/bin/cmake --build [shellescape ${workpath}/ext/${dir}_build] -j${build.jobs}"
+}
+
+# Build the bundled libraries and stage them in third-party/ as the copy section of
+# platforms/macos-x64/external.sh does, minus everything taken from MacPorts.
+pre-configure {
+    set w ${workpath}/ext
+    set common [list -DPLATFORM=macos -DARCH=${vpx_arch} -DBUILD_STATIC=OFF]
+
+    vpx_dep bgfx.cmake -DBGFX_LIBRARY_TYPE=SHARED -DBGFX_BUILD_TOOLS=OFF \
+        -DBGFX_BUILD_EXAMPLES=OFF -DBGFX_CONFIG_MULTITHREADED=ON -DBGFX_CONFIG_MAX_FRAME_BUFFERS=256
+    # shaderc, the host tool that compiles the embedded shaders.
+    file mkdir ${w}/bgfx-tools
+    file link -symbolic ${w}/bgfx-tools/src ${w}/bgfx.cmake
+    vpx_dep bgfx-tools/src -DBGFX_BUILD_TOOLS=ON -DBGFX_BUILD_TOOLS_SHADER=ON \
+        -DBGFX_BUILD_TOOLS_BIN2C=OFF -DBGFX_BUILD_TOOLS_GEOMETRY=OFF \
+        -DBGFX_BUILD_TOOLS_TEXTURE=OFF -DBGFX_BUILD_EXAMPLES=OFF
+
+    vpx_dep freeimage {*}${common}
+    vpx_dep pinmame {*}${common}
+    vpx_dep libwinevbs -DPLATFORM=macos -DARCH=${vpx_arch} -DENABLE_LTO=OFF
+    vpx_dep libspatialaudio -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=OFF \
+        -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DMYSOFA_INCLUDE_DIRS=${prefix}/include \
+        -DMYSOFA_LIBRARIES=${prefix}/lib/libmysofa.dylib
+
+    # libzedmd and libdmdutil expect their dependencies staged in their own third-party trees.
+    vpx_dep cargs -DBUILD_SHARED_LIBS=ON
+    vpx_dep sockpp
+    set rl runtime-libs/macos/${vpx_arch}
+    set z ${w}/libzedmd
+    file mkdir ${z}/third-party/include ${z}/third-party/${rl}
+    foreach f [concat ${w}/cargs/include/cargs.h [glob ${w}/frameutil/include/*]] {
+        file copy -force ${f} ${z}/third-party/include/
+    }
+    file delete -force ${z}/third-party/include/sockpp
+    file copy ${w}/sockpp/include/sockpp ${z}/third-party/include/
+    system "cp -a ${w}/cargs_build/libcargs*.dylib ${w}/sockpp_build/libsockpp*.dylib \
+        ${z}/third-party/${rl}/"
+    vpx_dep libzedmd {*}${common} -DBUILD_SHARED=ON -DPOST_BUILD_COPY_EXT_LIBS=OFF
+
+    set d ${w}/libdmdutil
+    file mkdir ${d}/third-party/include ${d}/third-party/${rl}
+    foreach f [list ${z}/src/ZeDMD.h ${z}/third-party/include/cargs.h \
+            ${z}/third-party/include/FrameUtil.h] {
+        file copy -force ${f} ${d}/third-party/include/
+    }
+    foreach f {komihash sockpp} {
+        file delete -force ${d}/third-party/include/${f}
+        file copy ${z}/third-party/include/${f} ${d}/third-party/include/
+    }
+    system "cp -a ${z}/third-party/${rl}/* ${z}_build/libzedmd*.dylib ${d}/third-party/${rl}/"
+    vpx_dep libdmdutil {*}${common} -DENABLE_SERUM=OFF -DENABLE_VNI=OFF -DENABLE_PUP=OFF \
+        -DPOST_BUILD_COPY_EXT_LIBS=OFF
+
+    file mkdir ${w}/libserum/third-party/include ${w}/libvni/third-party/include
+    foreach f [glob ${w}/frameutil/include/*] {
+        file copy -force ${f} ${w}/libserum/third-party/include/
+    }
+    foreach f [glob ${w}/frameutil-vni/include/*] {
+        file copy -force ${f} ${w}/libvni/third-party/include/
+    }
+    vpx_dep libserum {*}${common} -DBUILD_SHARED=ON
+    vpx_dep libpupdmd {*}${common} -DBUILD_SHARED=ON
+    vpx_dep libvni {*}${common} -DBUILD_SHARED=ON
+    vpx_dep libaltsound {*}${common}
+    vpx_dep libdof {*}${common} -DPOST_BUILD_COPY_EXT_LIBS=OFF
+
+    set t ${worksrcpath}/third-party
+    set r ${t}/runtime-libs/macos-${vpx_arch}
+    set b ${t}/build-libs/macos-${vpx_arch}
+    set i ${t}/include
+    file mkdir ${r} ${b} ${t}/tools/macos-${vpx_arch} ${t}/memmaps ${t}/gamedefs ${i}/pinmame \
+        ${i}/spatialaudio ${i}/libwinevbs/wine/include ${i}/libwinevbs/atl/include
+
+    system "cp -a ${w}/freeimage_build/libfreeimage*.dylib ${r}/"
+    file copy -force ${w}/freeimage/Source/FreeImage.h ${i}/
+
+    system "cp -a ${w}/bgfx.cmake_build/cmake/bgfx/libbgfx*.dylib ${r}/"
+    file copy -force ${w}/bgfx.cmake_build/cmake/bimg/libbimg_encode.a ${b}/
+    file copy -force ${w}/bgfx-tools/src_build/cmake/bgfx/shaderc ${t}/tools/macos-${vpx_arch}/
+    foreach f {bgfx/include/bgfx bimg/include/bimg bx/include/bx} {
+        file copy -force ${w}/bgfx.cmake/${f} ${i}/
+    }
+
+    system "cp -a ${w}/pinmame_build/libpinmame*.dylib ${r}/"
+    foreach f {libpinmame.h PinMAMEPlugin.h} {
+        file copy -force ${w}/pinmame/src/libpinmame/${f} ${i}/pinmame/
+    }
+    foreach f {index.json maps platforms} {
+        file copy -force ${w}/memmaps/${f} ${t}/memmaps/
+    }
+    foreach f {catalog machines controllers} {
+        file copy -force ${w}/gamedefs/${f} ${t}/gamedefs/
+    }
+
+    system "cp -a ${d}_build/libdmdutil*.dylib ${d}/third-party/${rl}/* ${r}/"
+    file copy -force ${d}/include/DMDUtil ${d}/third-party/include/ZeDMD.h ${i}/
+
+    foreach {lib headers} {
+        libserum    {src/serum.h src/serum-decode.h}
+        libpupdmd   {src/pupdmd.h}
+        libvni      {src/vni.h}
+        libaltsound {src/altsound.h}
+        libdof      {include/DOF}
+    } {
+        system "cp -a ${w}/${lib}_build/${lib}*.dylib ${r}/"
+        foreach h ${headers} {
+            file copy -force ${w}/${lib}/${h} ${i}/
+        }
+    }
+
+    set v ${w}/libwinevbs
+    system "cp -a ${v}_build/libwinevbs*.dylib ${r}/"
+    file copy -force ${v}/include/libwinevbs.h ${i}/libwinevbs/
+    system "cp -R ${v}/wine/include/. ${i}/libwinevbs/wine/include/"
+    system "cp -R ${v}/atl/include/. ${i}/libwinevbs/atl/include/"
+
+    set a ${w}/libspatialaudio
+    file copy -force ${a}_build/libspatialaudio.a ${b}/
+    system "cp -R ${a}/include/*.h ${a}/include/adm ${a}/include/dsp ${a}/include/hrtf \
+        ${a}/include/kiss_fft ${a}_build/include/SpatialaudioConfig.h ${i}/spatialaudio/"
+}
+
+cmake.build_type    Release
+configure.args-append \
+                    -Wno-dev \
+                    -DPLATFORM=macos \
+                    -DARCH=${vpx_arch} \
+                    -DENABLE_XR=OFF
+
+destroot {
+    copy ${build.dir}/VPinballX_BGFX.app ${destroot}${applications_dir}/VPinballX_BGFX.app
+    # A wrapper, so that the program still finds its bundle.
+    set wrapper ${destroot}${prefix}/bin/vpinball
+    set fd [open ${wrapper} w]
+    puts ${fd} "#!/bin/sh"
+    set exe ${applications_dir}/VPinballX_BGFX.app/Contents/MacOS/VPinballX_BGFX
+    puts ${fd} "exec \"${exe}\" \"\$@\""
+    close ${fd}
+    file attributes ${wrapper} -permissions 0755
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${docdir}
+}
+
+github.livecheck.regex {(10\.[0-9.]+-[0-9]+-[0-9a-f]+)}
