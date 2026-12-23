@@ -1,0 +1,35 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        subdiox UnFairPlay 6bfae0c82c1b865c24532241ecd8da25f9a04090
+github.tarball_from archive
+name                unfairplay
+version             20220921
+categories          security
+# The repository has no licence.
+license             Restrictive
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Decrypt FairPlay-encrypted Mach-O binaries on macOS with SIP enabled.
+long_description    UnFairPlay maps an executable read-execute, decrypts its encrypted pages with \
+                    mremap_encrypted and writes them back out to a new file. It works on macOS \
+                    11.2.3 and earlier and must be run as root.
+
+checksums           rmd160  5cadfd2b90ba6abfc0ab9e40671e2a96a69a263d \
+                    sha256  007fa61ae3fc6ae50a032f81bb4b298533d701de4d028b23222c9959bb34afa9 \
+                    size    2270
+
+use_configure       no
+
+build {
+    system -W ${worksrcpath} "${configure.cc} [get_canonical_archflags cc] ${configure.cflags} ${configure.ldflags} -o unfairplay unfairplay.c"
+}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/unfairplay ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 0644 ${worksrcpath}/README.md ${destroot}${prefix}/share/doc/${name}/
+}
+
+livecheck.type      none
