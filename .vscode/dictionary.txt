@@ -915,6 +915,7 @@ dsfml
 dshadps
 dsirit
 dskip
+dsmos
 dspirv
 dstatic
 dstaticdeps
@@ -1189,6 +1190,7 @@ forkawesome
 forkinfo
 formatron
 fosterframework
+foulplay
 fourcc
 fpagliughi
 fpath
@@ -1756,6 +1758,8 @@ kddockwidgets
 kdebug
 kdev
 kdir
+kdumpd
+kdumpsubs
 keccak
 keepdirs
 keirf
@@ -1832,6 +1836,7 @@ lazycell
 lber
 lbfgs
 lbotan
+lcrypto
 ldconfig
 ldefs
 ldflags
@@ -2369,6 +2374,7 @@ mpfr
 mpls
 mprotect
 mqtt
+mremap
 mschoch
 msdf
 msdfgen
