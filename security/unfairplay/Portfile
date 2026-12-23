@@ -16,6 +16,16 @@ long_description    UnFairPlay maps an executable read-execute, decrypts its enc
                     mremap_encrypted and writes them back out to a new file. It works on macOS \
                     11.2.3 and earlier and must be run as root.
 
+# mremap_encrypted no longer decrypts FairPlay pages after macOS 11.2.3.
+platforms           {darwin <= 20}
+if {${os.platform} eq "darwin" && [vercmp ${macos_version} 11.2.3] > 0} {
+    known_fail      yes
+    pre-fetch {
+        ui_error "${name} works only on macOS 11.2.3 and earlier."
+        return -code error "incompatible macOS version"
+    }
+}
+
 checksums           rmd160  5cadfd2b90ba6abfc0ab9e40671e2a96a69a263d \
                     sha256  007fa61ae3fc6ae50a032f81bb4b298533d701de4d028b23222c9959bb34afa9 \
                     size    2270
