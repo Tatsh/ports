@@ -1,0 +1,99 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           boost 1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+PortGroup           qt6 1.0
+
+# Qt 6 port of Quassel from the feat/qt6-migration branch
+# (https://github.com/quassel/quassel/pull/631), the same snapshot as Gentoo's
+# net-irc/quassel-0.14.50_pre20260525. The default tree's quassel 0.14.0 needs Qt 5.
+github.setup        johu quassel 6b8343eeffa291be941fd18d637210f048495318
+github.tarball_from archive
+version             0.14.50.20260525
+revision            0
+categories          irc
+license             GPL-2 GPL-3
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+homepage            https://quassel-irc.org
+
+checksums           rmd160  2f301a56e042fc524ad8dbf5e12a7916c9bedf17 \
+                    sha256  81ec141af6bbbf338d4c5f6230ab4deec83aadc8c6eb18192e45994e53e3af0b \
+                    size    4503045
+
+depends_lib-append  path:lib/libssl.dylib:openssl \
+                    port:zlib
+
+qt6.depends_lib     qt5compat \
+                    qtmultimedia
+qt6.depends_build-append \
+                    qttools
+
+compiler.cxx_standard 2017
+
+# Use MacPorts' architectures and deployment target, and link against the installed Qt
+# frameworks and plugins instead of copying them into the bundle and building a DMG.
+patchfiles          patch-macports.diff
+
+# Static Quassel libraries, as in the default tree's port, so nothing goes in ${prefix}/lib.
+# Optional KDE Frameworks, D-Bus and LDAP support are not picked up from the prefix. The
+# snapshot has no translations (Gentoo fetches them separately).
+configure.args-append \
+                    -DWANT_CORE=OFF \
+                    -DWANT_QTCLIENT=OFF \
+                    -DWANT_MONO=OFF \
+                    -DWITH_KDE=OFF \
+                    -DWITH_LDAP=OFF \
+                    -DWITH_WEBENGINE=OFF \
+                    -DUSE_CCACHE=OFF \
+                    -DBUNDLE=ON \
+                    -DENABLE_SHARED=OFF \
+                    -DBUILD_TESTING=OFF \
+                    -DCMAKE_DISABLE_FIND_PACKAGE_ECM=ON \
+                    -DCMAKE_DISABLE_FIND_PACKAGE_Qt6DBus=ON
+
+variant urlpreview description {Show previews of links with Qt WebEngine} {
+    qt6.depends_lib-append qtwebengine
+    configure.args-replace -DWITH_WEBENGINE=OFF -DWITH_WEBENGINE=ON
+}
+
+if {${name} eq ${subport}} {
+    description     Qt 6 IRC client
+    long_description \
+        Quassel IRC is a modern, cross-platform IRC client. This port installs the \
+        monolithic variant, which does not require a separate Quassel core.
+
+    qt6.depends_run-append sqlite-plugin
+
+    # QCA is needed for chat encryption (/keyx and friends).
+    depends_lib-append port:qca-qt6-ossl
+
+    configure.args-replace -DWANT_MONO=OFF -DWANT_MONO=ON
+
+    set app_name    Quassel.app
+}
+
+subport ${name}-client {
+    description     Qt 6 IRC client - client component
+    long_description \
+        Quassel IRC is a modern, cross-platform, distributed IRC client, meaning that one \
+        (or multiple) client(s) can attach to and detach from a central core - much like \
+        the popular combination of screen and a text-based IRC client such as WeeChat, but \
+        graphical.
+
+    configure.args-replace -DWANT_QTCLIENT=OFF -DWANT_QTCLIENT=ON
+
+    set app_name    {Quassel Client.app}
+}
+
+# The install step puts the bundle in the prefix root.
+post-destroot {
+    move ${destroot}${prefix}/${app_name} ${destroot}${applications_dir}/
+    xinstall -d ${destroot}${prefix}/share/doc/${subport}
+    xinstall -m 0644 -W ${worksrcpath} AUTHORS ChangeLog README.md \
+        ${destroot}${prefix}/share/doc/${subport}/
+}
+
+# Tracks a development branch snapshot; update by hand.
+livecheck.type      none

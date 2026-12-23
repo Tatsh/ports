@@ -1,0 +1,98 @@
+--- cmake/QuasselCompileSettings.cmake.orig
++++ cmake/QuasselCompileSettings.cmake
+@@ -118,15 +118,7 @@
+ 
+ # Mac build stuff
+ if (APPLE)
+-  if(CMAKE_HOST_SYSTEM_PROCESSOR MATCHES "arm64")
+-    set(CMAKE_OSX_ARCHITECTURES "arm64")
+-    message(STATUS "Building for Apple Silicon Mac")
+-  else()
+-    set(CMAKE_OSX_ARCHITECTURES "x86_64")
+-    message(STATUS "Building for Intel Mac")
+-  endif()
+     add_compile_options(
+-        -mmacosx-version-min=12.0
+         -stdlib=libc++
+     )
+     add_definitions(-DQT_MAC_USE_COCOA -D_DARWIN_C_SOURCE)
+--- cmake/QuasselMacros.cmake.orig
++++ cmake/QuasselMacros.cmake
+@@ -158,74 +158,14 @@
+ 
+     # Once the bundle skeleton has been created and the main executable installed, finalize bundle creation and build DMGs
+     if(APPLE AND BUNDLE)
+-        # We cannot rely on Qt's macdeployqt for deploying plugins, because it will unconditionally install a bunch of unneeded ones,
+-        # dragging in unwanted dependencies.
+-        # Instead, transitively determine all Qt modules that the Quassel executable links against, and deploy only the plugins belonging
+-        # to those modules.
+-        # macdeployqt will take care of fixing up dependencies afterwards.
+-        function(find_transitive_link_deps target var)
+-            if(TARGET ${target})
+-                get_target_property(libs ${target} LINK_LIBRARIES)
+-                if(libs)
+-                    foreach(lib IN LISTS libs)
+-                        if(NOT lib IN_LIST ${var})
+-                            list(APPEND ${var} ${lib})
+-                            find_transitive_link_deps(${lib} ${var})
+-                        endif()
+-                    endforeach()
+-                endif()
+-                set(${var} ${${var}} PARENT_SCOPE)
+-            endif()
+-        endfunction()
+-
+-        find_transitive_link_deps(${_target} link_deps)
+-        # TODO CMake 3.6: use list(FILTER...)
+-        foreach(dep IN LISTS link_deps)
+-            if(${dep} MATCHES "^Qt6::.*")
+-                list(APPEND qt_deps ${dep})
+-            endif()
+-        endforeach()
+-
+-        foreach(module IN LISTS qt_deps)
+-            string(REPLACE "::" "" module ${module})
+-            foreach(plugin ${${module}_PLUGINS})
+-                install(
+-                    FILES $<TARGET_PROPERTY:${plugin},LOCATION>
+-                    DESTINATION ${BUNDLE_PATH}/Contents/PlugIns/$<TARGET_PROPERTY:${plugin},QT_PLUGIN_TYPE>
+-                    COMPONENT ${ARG_COMPONENT}
+-                )
+-            endforeach()
+-        endforeach()
+-
+-        # Generate iconset and deploy it as well as a qt.conf enabling plugins
++        # Use the Qt frameworks and plugins of the Qt installation rather than copying them into the
++        # bundle, so only the icon is added to the skeleton.
+         add_dependencies(${_target} MacOsIcons)
+         install(
+-            FILES ${CMAKE_SOURCE_DIR}/data/qt.conf ${CMAKE_BINARY_DIR}/pics/quassel.icns
++            FILES ${CMAKE_BINARY_DIR}/pics/quassel.icns
+             DESTINATION ${BUNDLE_PATH}/Contents/Resources
+             COMPONENT ${ARG_COMPONENT}
+         )
+-
+-        # Determine the location of macdeployqt. Prefer Qt's tool target if present, otherwise fall back to PATH lookup.
+-        if (TARGET ${QUASSEL_QT_QMAKE_TARGET})
+-            get_target_property(QMAKE_EXECUTABLE ${QUASSEL_QT_QMAKE_TARGET} IMPORTED_LOCATION)
+-            get_filename_component(qt_bin_dir ${QMAKE_EXECUTABLE} DIRECTORY)
+-        endif()
+-        find_program(MACDEPLOYQT_EXECUTABLE macdeployqt HINTS ${qt_bin_dir} REQUIRED)
+-
+-        # Generate and invoke post-install script, finalizing the bundle and creating a DMG image
+-        #set(BUNDLE_PATH $ENV{DESTDIR}/${BUNDLE_PATH})
+-        configure_file(${CMAKE_SOURCE_DIR}/cmake/FinalizeBundle.cmake.in ${CMAKE_BINARY_DIR}/FinalizeBundle_${ARG_COMPONENT}.cmake @ONLY)
+-        install(CODE "
+-                execute_process(
+-                    COMMAND ${CMAKE_COMMAND} -P ${CMAKE_BINARY_DIR}/FinalizeBundle_${ARG_COMPONENT}.cmake
+-                    RESULT_VARIABLE result
+-                )
+-                if(NOT result EQUAL 0)
+-                    message(FATAL_ERROR \"Finalizing bundle failed.\")
+-                endif()
+-            "
+-            COMPONENT ${ARG_COMPONENT}
+-        )
+     endif()
+ endfunction()
+ 
