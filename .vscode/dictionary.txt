@@ -144,6 +144,7 @@ asound
 aspnetcore
 assetcatalog
 assetmgr
+assocs
 astc
 astd
 astdr
@@ -566,6 +567,7 @@ crossflash
 crossplatformbuild
 crossterm
 cryoglyph
+cryptenroll
 cryptopp
 cspec
 csrbuilder
@@ -1255,6 +1257,7 @@ gamedb
 gamedefs
 gamemode
 gamepath
+gamescope
 gandarez
 gaussfilt
 gbcompress
@@ -2157,6 +2160,7 @@ luaver
 lucide
 lufia
 lugaresi
+luks
 luma
 lunasvg
 lunchy
@@ -3529,6 +3533,7 @@ struc
 structopt
 stylesheet
 subclassing
+subdiox
 subosito
 subpackages
 subport
@@ -3755,6 +3760,7 @@ underthesea
 undmg
 unecm
 unescaper
+unfairplay
 unfloader
 unhappychoice
 uniabis
