@@ -1,0 +1,65 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           openssl 1.0
+
+github.setup        meme apple-tools c9998d72270d376c347b5eb0530c9e3114b5088f
+github.tarball_from archive
+version             20210224
+categories          devel security
+# kdumpd is under the APSL and the 4-clause BSD licence. Everything else is public domain.
+license             public-domain APSL-1 BSD-old
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+description         Collection of tools for working with Apple software and hardware.
+long_description    ${description} Includes cache-strings (find strings in an arm64e dyld shared \
+                    cache), dsmos-dump (unprotect protected macOS executables), foulplay (decrypt \
+                    FairPlay-encrypted binaries with SIP enabled), and kdumpd (remote kernel core \
+                    dump server).
+
+checksums           rmd160  c546e272cc036640784cf6f2aa9619007e99eb62 \
+                    sha256  bbc9b23387019ba2a2b2ee8d9f26c8d4e8e66781ee6be803a67b2bf9f2ba4c94 \
+                    size    36541
+
+# Avoid redefining a structure the system headers already provide.
+patchfiles          patch-x86-thread-state.diff
+patch.pre_args      -p1
+
+use_configure       no
+
+build {
+    set cc "${configure.cc} [get_canonical_archflags cc] ${configure.cppflags} ${configure.cflags}"
+    foreach {tool sources libs} {
+        cache-strings   main.c                  {}
+        dsmos-dump      main.c                  -lcrypto
+        foulplay        main.c                  {}
+        kdumpd          {kdumpd.c kdumpsubs.c}  {}
+    } {
+        system -W ${worksrcpath}/${tool} \
+            "${cc} -o ${tool} ${sources} ${configure.ldflags} ${libs}"
+    }
+}
+
+destroot {
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md ${docdir}
+    foreach tool {cache-strings dsmos-dump foulplay} {
+        xinstall -m 0755 ${worksrcpath}/${tool}/${tool} ${destroot}${prefix}/bin/
+    }
+    foreach tool {dsmos-dump foulplay kdumpd} {
+        xinstall -m 0644 ${worksrcpath}/${tool}/README.md ${docdir}/README.${tool}.md
+    }
+    xinstall -m 0644 ${worksrcpath}/kdumpd/LICENSE ${docdir}/LICENSE.kdumpd
+    xinstall -d ${destroot}${prefix}/sbin
+    xinstall -m 0755 ${worksrcpath}/kdumpd/kdumpd ${destroot}${prefix}/sbin/
+    xinstall -m 0644 ${worksrcpath}/kdumpd/kdumpd.8 ${destroot}${prefix}/share/man/man8/
+    reinplace "s|/usr/libexec/kdumpd|${prefix}/sbin/kdumpd|g" \
+        ${destroot}${prefix}/share/man/man8/kdumpd.8
+}
+
+notes "
+foulplay relies on mremap_encrypted, which no longer decrypts FairPlay pages after macOS 11.2.3.
+"
+
+livecheck.type      none
