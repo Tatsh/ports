@@ -953,6 +953,7 @@ dversion
 dvideo
 dvita
 dvulkan
+dwant
 dwarnings
 dwarvesf
 dwasm
@@ -1705,6 +1706,7 @@ jmoiron
 joblib
 jobserver
 joho
+johu
 jonasmr
 joserfc
 josharian
@@ -1777,6 +1779,7 @@ keymap
 keysounds
 keysources
 keyutils
+keyx
 khronos
 killall
 kilrathi
@@ -1987,6 +1990,7 @@ libps
 libpsl
 libpulse
 libpupdmd
+libqalculate
 libquadmath
 libquassel
 libquasselc
@@ -2660,6 +2664,7 @@ osbgui
 oschwald
 oscrypt
 oscrypto
+ossl
 ostree
 ostreedev
 osxfuse
@@ -2956,6 +2961,7 @@ pyvboxmanage
 pyver
 pyxbld
 pyximport
+qalculate
 qcms
 qcng
 qcoro
@@ -2967,6 +2973,7 @@ qscan
 qscand
 qtbase
 qtcharts
+qtclient
 qtconnectivity
 qtdbus
 qtdeclarative
@@ -2998,6 +3005,7 @@ qttranslations
 qtutilities
 qtvirtualkeyboard
 qtwebchannel
+qtwebengine
 qtwebsockets
 qtwidgets
 quantette
@@ -3784,6 +3792,7 @@ uritemplate
 urldecode
 urlencoding
 urllib
+urlpreview
 usbfluxctl
 usbfluxd
 usbfluxd's
@@ -3919,6 +3928,7 @@ webbrowser
 webcrack
 webcrack's
 webdav
+webengine
 webfinger
 webgpu
 webone
