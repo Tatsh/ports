@@ -5,7 +5,7 @@ PortGroup           python 1.0
 
 name                py-deltona
 version             0.7.0
-revision            0
+revision            1
 platforms           darwin linux freebsd
 license             MIT
 supported_archs     noarch
@@ -43,6 +43,107 @@ if {$subport ne $name} {
         port:py${python.version}-rich \
         port:py${python.version}-tomlkit \
         port:py${python.version}-typing_extensions
+
+    # deltona's optional extras, one variant each, all on by default. A port name without port:
+    # means py${python.version}-<name>.
+    set extras {
+        admin   {keyring paramiko platformdirs watchdog}
+        chrome  {cryptography keyring platformdirs}
+        desktop {pyperclip}
+        git     {gidgethub gitpython keyring platformdirs}
+        media   {keyring mutagen platformdirs send2trash}
+        string  {yaml unidecode port:yt-dlp}
+        wine    {pexpect platformdirs psutil python-xz}
+        www     {beautifulsoup4 html5lib keyring Pillow}
+    }
+    if {${os.platform} eq "linux"} {
+        dict lappend extras desktop pydbus gobject3
+    }
+    foreach {extra deps} ${extras} {
+        set specs [lmap d ${deps} {
+            expr {[string match port:* ${d}] ? ${d} : "port:py${python.version}-${d}"}
+        }]
+        variant ${extra} description "Dependencies of the ${extra} commands" \
+            "depends_run-append ${specs}"
+        default_variants-append +${extra}
+    }
+
+    # The optional packages each command imports (from deltona 0.7.0's source, including imports
+    # inside function bodies); a command is left out unless the variants chosen provide all of
+    # them. Commands not listed need none. chrome-dump lists what its secrets subcommands need.
+    set command_needs {
+        cddb-query                      {keyring}
+        check-bookmarks-html            {beautifulsoup4 platformdirs}
+        chrome-dump                     {cryptography keyring platformdirs}
+        clean-old-kernels-modules       {keyring platformdirs watchdog}
+        connect-g603                    {gobject3 pydbus}
+        cssq                            {beautifulsoup4}
+        encode-dashcam                  {send2trash}
+        fix-pwa-icon                    {Pillow}
+        git-checkout-default-branch     {gidgethub gitpython keyring}
+        git-co-default-branch           {gidgethub gitpython keyring}
+        git-open                        {gidgethub gitpython keyring}
+        git-rebase-default-branch       {gidgethub gitpython keyring}
+        hlg2sdr                         {send2trash}
+        htmltree                        {keyring platformdirs watchdog}
+        json2yaml                       {yaml}
+        kconfig-to-commands             {keyring platformdirs watchdog}
+        kconfig-to-json                 {keyring platformdirs watchdog}
+        ke-ebook-ex                     {send2trash}
+        kill-gamescope                  {psutil}
+        kill-wine                       {psutil}
+        list-luks-dead-disks            {keyring platformdirs watchdog}
+        merge-dependabot-prs            {gidgethub keyring}
+        merge-pre-commit-prs            {gidgethub keyring}
+        mvid-rename                     {send2trash}
+        patch-bundle                    {keyring platformdirs watchdog}
+        rclone-bisyncd                  {keyring platformdirs watchdog}
+        rclone-download                 {keyring platformdirs watchdog}
+        rclone-drive-changes            {keyring platformdirs watchdog}
+        retry-gh-jobs                   {gidgethub keyring}
+        sanitize                        {port:yt-dlp}
+        show-disks                      {keyring platformdirs watchdog}
+        slug-rename                     {keyring platformdirs watchdog}
+        smv                             {keyring paramiko platformdirs watchdog}
+        systemd-reset-tpm-cryptenroll   {keyring platformdirs watchdog}
+        tbc2srt                         {send2trash}
+        umpv                            {platformdirs}
+        unregister-wine-assocs          {psutil}
+        upload-to-imgbb                 {keyring pyperclip}
+        wineshell                       {pexpect}
+    }
+    # Linux-only commands: _LINUX_ONLY in deltona/commands/main.py, and unregister-wine-assocs,
+    # which works on XDG desktop files with update-mime-database.
+    set linux_only {
+        clean-old-kernels-modules connect-g603 fix-mime-assocs inhibit-notifications
+        kill-gamescope list-luks-dead-disks show-disks systemd-reset-tpm-cryptenroll
+        unregister-wine-assocs wait-for-disc
+    }
+    post-destroot {
+        set omit [list]
+        if {${os.platform} ne "linux"} {
+            lappend omit {*}${linux_only}
+        }
+        set provided [list]
+        foreach {extra deps} ${extras} {
+            if {[variant_isset ${extra}]} {
+                lappend provided {*}${deps}
+            }
+        }
+        foreach {cmd needs} ${command_needs} {
+            foreach need ${needs} {
+                if {${need} ni ${provided}} {
+                    ui_debug "${cmd} needs ${need}, which no chosen variant provides: leaving it out"
+                    lappend omit ${cmd}
+                    break
+                }
+            }
+        }
+        foreach cmd [lsort -unique ${omit}] {
+            delete ${destroot}${python.prefix}/bin/${cmd} \
+                ${destroot}${prefix}/bin/${cmd}-${python.branch}
+        }
+    }
 }
 
 if {${name} ne ${subport}} {
