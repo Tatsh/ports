@@ -10,7 +10,6 @@ acabey
 accesscontrol
 accesskit
 acconut
-aclocal
 acompress
 activityserve
 actix
@@ -150,7 +149,6 @@ astd
 astdr
 astrelsky
 asyncband
-asyncer
 asyncinterfaces
 asyncio
 asynk
@@ -177,7 +175,6 @@ autocfg
 autoenv
 autograd
 automagic
-autopoint
 autoreconf
 autotools
 autovenv
@@ -334,7 +331,6 @@ buildfromsource
 buildinfo
 buildmakejobs
 buildservices
-buildtype
 bulletphysics
 bumpalo
 bunyan
@@ -389,7 +385,6 @@ cdvd
 cdvdcontrol
 cemu
 cenkalti
-certbuilder
 certifi
 cespare
 cesu
@@ -422,7 +417,6 @@ chenzhuoyu
 cheynewallace
 chfft
 chgrp
-chiapos
 chlayout
 chlumsky
 choco
@@ -518,7 +512,6 @@ containerregistry
 contrarecomp
 contrib
 conv
-cooldown
 coopdx
 cooperspencer
 coopnet
@@ -533,7 +526,6 @@ corecrypto
 corellium
 coreml
 coremltools
-coreutils
 corlett's
 corosensei
 countme
@@ -553,7 +545,6 @@ cpython
 craftlibs
 cramjam
 cranelift
-crccheck
 crcmod
 createdb
 createsuperuser
@@ -561,7 +552,6 @@ createuser
 creds
 crfsuite
 cristoper
-crlbuilder
 crosire
 crossflash
 crossplatformbuild
@@ -570,7 +560,6 @@ cryoglyph
 cryptenroll
 cryptopp
 cspec
-csrbuilder
 csscolorparser
 cssq
 cstdint
@@ -635,10 +624,8 @@ datasetextensions
 datasketches
 datetimes
 dateutil
-daudio
 davecgh
 davidmz
-davif
 dbdd
 dbeaver
 dbgfx
@@ -709,7 +696,6 @@ decrunch
 decustom
 dedot
 deen
-deepsize
 defaultdb
 defmt
 defusedxml
@@ -761,7 +747,6 @@ dglslang
 dgraph
 dgryski
 dgst
-dgstreamer
 dhaval
 dhave
 dheadless
@@ -828,14 +813,12 @@ dlog
 dlopen
 dlopened
 dlpack
-dlpark
 dlsym
 dlua
 dlvfx
 dlzma
 dmacos
 dmagic
-dmediafoundation
 dmio
 dmlc
 dmsc
@@ -880,7 +863,6 @@ douceur
 dougn
 dpackage
 dpatches
-dpdfjs
 dperl
 dphysics
 dpir
@@ -936,7 +918,6 @@ dtool
 dtracy
 dtrellis
 dtype
-dubhater
 dubhater's
 dubhatervapoursynth
 duktape
@@ -958,8 +939,6 @@ dvulkan
 dwant
 dwarnings
 dwarvesf
-dwasm
-dwebgl
 dwebp
 dwebview
 dwith
@@ -1024,7 +1003,6 @@ emplacing
 emscripten
 emutype
 emux
-enctype
 endi
 endswith
 enet
@@ -1046,7 +1024,6 @@ epoll
 epub
 errdefs
 errlist
-errno
 errorprone
 errwrap
 esac
@@ -1126,7 +1103,6 @@ fgprof
 fiber
 fidb
 fidbf
-fiddlesoft
 filedescriptor
 filelock
 filesdir
@@ -1207,8 +1183,8 @@ freeintv
 freem
 freemkv
 freetype
-fribidi
 frida
+frida's
 fromstring
 frostem
 frostwork
@@ -1339,6 +1315,7 @@ giwty
 gjson
 glanceapp
 glankk
+glankk's
 glebarez
 gles
 glew
@@ -1498,7 +1475,6 @@ hfsplus
 hhatto
 hicolorgb
 hidpi
-hifijson
 highperformance
 highwayhash
 hinnant
@@ -1717,7 +1693,6 @@ jpype
 jroimartin
 jrpc
 jsha
-jsoncpp
 jsonmerge
 jsonname
 jsonnet
@@ -1738,9 +1713,8 @@ jtool
 jubeat
 juju
 julesverne
-justfile
 kagefunc
-kageru
+kageru's
 kaitai
 kakasi
 kalmanfilt
@@ -1830,7 +1804,6 @@ ladislav
 lameguy
 lancedb
 lanczos
-landlock
 langcodes
 langid
 langneg
@@ -1855,7 +1828,6 @@ lemmatizer
 leodido
 lestrrat
 lettre
-lexbor
 lexlib
 lfgfx
 lfind
@@ -1873,9 +1845,9 @@ libao
 libappindicator
 libatomic
 libatrac
+libattachdmg
 libav
 libavcodec
-libavif
 libb
 libbass
 libbgfx
@@ -1937,10 +1909,12 @@ libhsl
 libiberty
 libicns
 libiconv
+libiconv's
 libimagequant
 libimobiledevice
 libird
 libjpeg
+libjpeg's
 libjq
 libjsonnet
 libkeystone
@@ -1990,7 +1964,6 @@ libplacebo
 libplist
 libplugin
 libps
-libpsl
 libpulse
 libpupdmd
 libqalculate
@@ -2035,7 +2008,6 @@ libssp
 libstdc
 libstdcxx
 libtess
-libthai
 libtheora
 libtom
 libtomcrypt
@@ -2058,7 +2030,6 @@ libvips
 libvmaf
 libvni
 libvorbis
-libvpx
 libvs
 libvsw
 libvszip
@@ -2074,6 +2045,7 @@ libyaz
 libz
 libzedmd
 libzip
+libzip's
 libzrif
 libzsmooth
 libzstd
@@ -2095,7 +2067,6 @@ lindex
 linebender
 linecast
 linesweeper
-linguas
 linkflags
 linktime
 linq
@@ -2201,7 +2172,6 @@ makemkv
 makemkvcon
 makenes
 makeps
-makevars
 malcommac
 malloc
 mame
@@ -2287,7 +2257,6 @@ metaflac
 metainfo
 metalbindings
 metalcpp
-metaprogramming
 metavar
 meteorjson
 metroid
@@ -2320,6 +2289,7 @@ minitel
 miniupnpc
 miniz
 minizip
+minizip's
 minlz
 minsizerel
 mintplex
@@ -2327,6 +2297,7 @@ mipsdisasm
 mipsel
 mirli
 misaki
+misaki's
 miscfilters
 misshexa
 mistifyio
@@ -2442,7 +2413,6 @@ nanoid
 nanolib
 nanomdm
 nanomsg
-nanorand
 nanosleep
 napi
 nareix
@@ -2548,9 +2518,7 @@ nonewline
 nonmax
 nonzero
 noods
-nordstjernen
 normpath
-northstar
 nosystem
 noteskins
 noto
@@ -2625,6 +2593,7 @@ onedev
 oneshot
 onig
 onnx
+onnx's
 onnxruntime
 onsi
 oorandom
@@ -2638,7 +2607,6 @@ opendrop
 opendune
 openglbindings
 opengothic
-openh
 openlara
 openloco
 openmaintainer
@@ -2667,7 +2635,6 @@ osascript
 osbgui
 oschwald
 oscrypt
-oscrypto
 ossl
 ostree
 ostreedev
@@ -2684,7 +2651,6 @@ oxps
 oxygenproject
 oxyromon
 oyvindln
-packagecache
 packagefiles
 packetline
 padd
@@ -2709,7 +2675,6 @@ pathdiff
 pathops
 pathspec
 pathtype
-patrickmn
 pawelmalak
 pbkdf
 pbxproj
@@ -2782,9 +2747,7 @@ planetscale
 platflags
 platformabstractions
 platformdirs
-platomav
 plistlib
-pltable
 pluggy
 plugindir
 plumeimpactor
@@ -2812,6 +2775,7 @@ porterstemmer
 portfile
 portfiles
 portgroup
+portgroup's
 porthier
 portindex
 portname
@@ -2860,7 +2824,6 @@ protracker
 pruten
 pscoverdl
 pseudomuto
-pseudorand
 psimd
 pspec
 psql
@@ -2939,6 +2902,7 @@ pype's
 pyperclip
 pypi
 pypinyin
+pypinyin's
 pypkg
 pypng
 pyppeteer
@@ -3020,7 +2984,6 @@ quattroplay
 quazip
 quic
 quickcheck
-quickjs
 quickpvr
 quicktest
 rabbitizer
@@ -3050,12 +3013,10 @@ rbuild
 rccl
 rcgen
 rcheevos
-rclone
 rcnv
 rdfa
 rdflib
 rdparty
-rdst
 reactiveui
 reactivex
 readerwriter
@@ -3279,6 +3240,7 @@ sdcc
 sdccman
 sdir
 sdist
+sdist's
 sdkroot
 sdldir
 sdlmain
@@ -3602,7 +3564,6 @@ tclsp
 tdigest
 tdir
 teakra
-teardown
 tekuri
 teletextintegration
 teletextviewerdialog
@@ -3680,13 +3641,11 @@ tmpl
 tnfoview
 tocref
 tolower
-tomcrypt
 tomli
 tomlkit
 tomllib
 tomlogic
 tomlplusplus
-tommath
 toolbelt
 toolinfo
 toorop
@@ -3852,7 +3811,6 @@ virtualwebauthn
 vishen
 vishvananda
 vitasdk
-vitc
 vite
 viuer
 vivserver
@@ -3898,7 +3856,6 @@ vusec
 wabin
 wadgen
 waifu
-waitgroup
 wakapi
 wakapi's
 wakatime
@@ -3907,7 +3864,6 @@ wakepy
 waker
 walkdir
 wallycore
-wamr
 wario
 warnflags
 washi
@@ -3997,7 +3953,6 @@ wordwrap
 workpath
 worksrcdir
 worksrcpath
-worktree
 wpatt
 wrapt
 writable
@@ -4010,10 +3965,8 @@ wstrt
 wszst
 wtforms
 wuff
-wuffs
 wwylele
 wxconfig
-wxmedit
 wxpython
 wxwidgets
 xanzy
@@ -4096,7 +4049,6 @@ xxhash
 xxhashlib
 xyproto
 yabause
-yada
 yadpcm
 yamls
 yamlutils
