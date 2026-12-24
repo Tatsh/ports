@@ -1,10 +1,11 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
+PortGroup           active_variants 1.1
 
 name                deltona
 version             1.0
-revision            2
+revision            3
 categories          python sysutils
 platforms           any
 supported_archs     noarch
@@ -21,6 +22,15 @@ set py_ver          314
 set py_branch       3.14
 
 depends_lib         port:py${py_ver}-deltona
+
+# py-deltona's variants (its optional extras), all on by default. Each needs the same variant of
+# py314-deltona, which leaves out the commands whose packages no chosen variant provides; only the
+# commands it installed are linked.
+foreach extra {admin chrome desktop git media string wine www} {
+    variant ${extra} description "Commands that need the ${extra} extra" \
+        "require_active_variants port:py\${py_ver}-deltona ${extra}"
+    default_variants-append +${extra}
+}
 
 # Both install bin/gogextract.
 conflicts           gogextract
@@ -101,8 +111,12 @@ set commands {
 destroot {
     xinstall -d ${destroot}${prefix}/bin
     foreach cmd ${commands} {
-        ln -s ${frameworks_dir}/Python.framework/Versions/${py_branch}/bin/${cmd} \
-            ${destroot}${prefix}/bin/${cmd}
+        set script ${frameworks_dir}/Python.framework/Versions/${py_branch}/bin/${cmd}
+        if {![file exists ${script}]} {
+            ui_debug "py${py_ver}-deltona has no ${cmd} with its variants: not linking it"
+            continue
+        }
+        ln -s ${script} ${destroot}${prefix}/bin/${cmd}
     }
 }
 
