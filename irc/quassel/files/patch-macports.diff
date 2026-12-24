@@ -96,3 +96,16 @@
      endif()
  endfunction()
  
+--- src/common/quassel.cpp.orig
++++ src/common/quassel.cpp
+@@ -56,9 +56,7 @@
+     : Singleton<Quassel>{this}
+     , _logger{new Logger{this}}
+ {
+-#ifdef EMBED_DATA
+-    Q_INIT_RESOURCE(i18n);
+-#endif
++    // The source snapshot has no translations, so there is no i18n resource to initialise.
+ }
+ 
+ void Quassel::init(RunMode runMode)

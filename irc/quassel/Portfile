@@ -37,7 +37,7 @@ compiler.cxx_standard 2017
 patchfiles          patch-macports.diff
 
 # Static Quassel libraries, as in the default tree's port, so nothing goes in ${prefix}/lib.
-# Optional KDE Frameworks, D-Bus and LDAP support are not picked up from the prefix. The
+# Optional KDE Frameworks and LDAP support are not picked up from the prefix. The
 # snapshot has no translations (Gentoo fetches them separately).
 configure.args-append \
                     -DWANT_CORE=OFF \
@@ -50,8 +50,7 @@ configure.args-append \
                     -DBUNDLE=ON \
                     -DENABLE_SHARED=OFF \
                     -DBUILD_TESTING=OFF \
-                    -DCMAKE_DISABLE_FIND_PACKAGE_ECM=ON \
-                    -DCMAKE_DISABLE_FIND_PACKAGE_Qt6DBus=ON
+                    -DCMAKE_DISABLE_FIND_PACKAGE_ECM=ON
 
 variant urlpreview description {Show previews of links with Qt WebEngine} {
     qt6.depends_lib-append qtwebengine
