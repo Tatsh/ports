@@ -1,0 +1,11 @@
+# go2rtc service configuration. See https://github.com/AlexxIT/go2rtc#configuration
+#
+# The API can run arbitrary commands (exec and echo sources), so it is only reachable from this
+# machine by default. Set a username and password before listening on other addresses.
+api:
+  listen: '127.0.0.1:1984'
+
+rtsp:
+  listen: '127.0.0.1:8554'
+
+streams:

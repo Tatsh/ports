@@ -1,0 +1,249 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/AlexxIT/go2rtc 1.11.0 v
+revision            0
+categories          multimedia net
+maintainers         {gmail.com:audvare @Tatsh} openmaintainer
+license             MIT
+
+description         Camera streaming server for RTSP, WebRTC, HomeKit, RTMP, HLS and more.
+
+long_description    go2rtc reads streams from IP cameras and many other sources (RTSP, RTMP, ONVIF, \
+                    HomeKit, FFmpeg and vendor protocols) and serves them with low latency over \
+                    WebRTC, RTSP, MSE, HLS, MJPEG and HomeKit. It includes a web interface and \
+                    supports two-way audio.
+
+checksums           ${distname}${extract.suffix} \
+                        rmd160  562251e466110acab22a7876d144daf340453093 \
+                        sha256  3f34bccbaf4f33fe2b53a886159611546064e51bd63ae83b0573b886a3885fcd \
+                        size    1687663
+
+depends_run-append  path:bin/ffmpeg:ffmpeg
+
+post-patch {
+    # There is no module version in GOPATH mode, which would be reported as a development build.
+    reinplace "s|info.Main.Version != \"v\"+Version|info.Main.Version != \"\" \\&\\& &|" \
+        ${worksrcpath}/internal/app/app.go
+    # GOPATH mode otherwise selects the runtime behaviour of Go 1.20 instead of that in go.mod.
+    reinplace "s|^package main\$|//go:debug default=go1.26\\\n&|" ${worksrcpath}/main.go
+    # launchd does not have ${prefix}/bin in PATH.
+    reinplace "s|\"bin\":     \"ffmpeg\"|\"bin\":     \"${prefix}/bin/ffmpeg\"|" \
+        ${worksrcpath}/internal/ffmpeg/ffmpeg.go
+}
+
+build.args          -trimpath -ldflags=\"-s -w\"
+
+set confdir         ${prefix}/etc/${name}
+set logfile         ${prefix}/var/log/${name}.log
+
+add_users           _go2rtc group=_go2rtc realname=go2rtc
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    xinstall -d ${destroot}${confdir}
+    xinstall -m 0644 ${filespath}/${name}.yaml ${destroot}${confdir}/${name}.yaml.sample
+    set docdir ${destroot}${prefix}/share/doc/${name}
+    xinstall -d ${docdir}
+    xinstall -m 0644 -W ${worksrcpath} LICENSE README.md SECURITY.md ${docdir}
+}
+
+# go2rtc writes to its configuration (web editor, HomeKit pairings), which may hold credentials.
+post-activate {
+    if {![file exists ${confdir}/${name}.yaml]} {
+        xinstall -m 0600 -o _go2rtc -g _go2rtc ${confdir}/${name}.yaml.sample \
+            ${confdir}/${name}.yaml
+    }
+    # launchd opens the log as the service user, who cannot create files in this directory.
+    if {![file exists ${logfile}]} {
+        xinstall -m 0640 -o _go2rtc -g _go2rtc /dev/null ${logfile}
+    }
+}
+
+startupitem.create  yes
+startupitem.name    ${name}
+startupitem.user    _go2rtc
+startupitem.group   _go2rtc
+startupitem.logfile ${logfile}
+# launchd cannot keep the system awake, and streams stop when it sleeps.
+startupitem.executable \
+                    /usr/bin/caffeinate -i -s ${prefix}/bin/${name} -config ${confdir}/${name}.yaml
+
+notes "
+Add cameras to ${confdir}/${name}.yaml, then start the service with: sudo port load ${name}
+
+The web interface is at http://127.0.0.1:1984/. The API and RTSP server only accept local connections\
+ by default; set a username and password before changing the listen addresses.
+
+The system does not idle sleep while the service is loaded. Closing the lid of a laptop or choosing\
+ Sleep still suspends it.
+"
+
+go.vendors          github.com/eclipse/paho.mqtt.golang \
+                        lock    v1.5.2 \
+                        rmd160  2a76c458f0a0423831d7d77744b94c6d64287df1 \
+                        sha256  b7dc2d23176dbc26564f6f58b30866f416cfedc8b037c5f572ab4ef121ba8c23 \
+                        size    139578 \
+                    github.com/expr-lang/expr \
+                        lock    v1.18.1 \
+                        rmd160  a95015baede1433f5521e5ef729c273db3b10ded \
+                        sha256  1e748f8dc46e3bd397fc93629c71d3a1056b7f94c06f69981ea9bd49baf711a2 \
+                        size    2071581 \
+                    github.com/google/uuid \
+                        lock    v1.6.0 \
+                        rmd160  3d4f6f95018c6313f7258805845eb2a7e717850c \
+                        sha256  72700459e75cad2b36586e8a13aa12c2d6248c45db24d1eebf41e18b1ec1c811 \
+                        size    20895 \
+                    github.com/gorilla/websocket \
+                        lock    v1.5.3 \
+                        rmd160  3c38c85e08c20fe93c0100bf884feb8fe45fbaed \
+                        sha256  bbdca57ccb9369617abde8372d36f0b2ef7cf6208debdbb9ade97808d2ce42a7 \
+                        size    54891 \
+                    github.com/mattn/go-colorable \
+                        lock    v0.1.16 \
+                        rmd160  c34337eb86dd3c5d5461520741580821974e5060 \
+                        sha256  a915543d8e405ffbb478496674baf9dfea5661c557adec62eb99109f6e45697d \
+                        size    15253 \
+                    github.com/mattn/go-isatty \
+                        lock    v0.0.24 \
+                        rmd160  06eb44028c6d8e99905f1ffbdb75a35de0ade2f2 \
+                        sha256  8b1e834f93ebe2e7f607a82bb236c8ec7bdbf2a58fe9ba29cf148d309c8ae227 \
+                        size    4960 \
+                    github.com/pion/datachannel \
+                        lock    v1.6.4 \
+                        rmd160  47110627dd0e55b1e5e8b681d5e18aa25e61106a \
+                        sha256  4884799f312fa620e3abdaae8f0fe5b46fa2ba1421386b61a044d8364f9969fb \
+                        size    19285 \
+                    github.com/pion/dtls/v3 \
+                        lock    v3.1.16 \
+                        rmd160  31569ec2c6a7ab76bb36c658a11226b46b99b43e \
+                        sha256  791d48689a8840782f491ffbe1ca93b461d0183205b47cd90202428d04fd7c0a \
+                        size    267858 \
+                    github.com/pion/ice/v4 \
+                        lock    v4.4.10 \
+                        rmd160  0b09e0c696b0425e6ace52bfd244c6e8b9624755 \
+                        sha256  53a0aee610462def7ada57e3e5d1f67ca23d5aba78f26ea61d424e3a9fb6fe9f \
+                        size    250414 \
+                    github.com/pion/interceptor \
+                        lock    v0.1.53 \
+                        rmd160  3a3710147dea73a55cc7e11084c88cc1ad10387d \
+                        sha256  d8026139cb46c9b29e3336c339cd961f0e2472a63d88976ca0e4a702c56672f4 \
+                        size    145228 \
+                    github.com/pion/logging \
+                        lock    v0.2.4 \
+                        rmd160  87d49ddb3c1d07ff8fa4d900843b94ac9444faab \
+                        sha256  99f0600540d01ee2961753c2e1701471c20d51cc1f08b9ee50c8cef4bf8287ce \
+                        size    11402 \
+                    github.com/pion/mdns/v2 \
+                        lock    v2.2.2 \
+                        rmd160  5af22cdf8ba210fe67c5503cc1c16122a5dbc958 \
+                        sha256  967d6c73074b4fccc239a66c51a340266883c2026bbe8e6047f05bd3dff6923b \
+                        size    76669 \
+                    github.com/pion/randutil \
+                        lock    v0.1.0 \
+                        rmd160  21cb9a26b493e73bc12a368981e36652c366c06b \
+                        sha256  dc6e48a6df14e670edb0bbe1f7b5a41cbdbc64757756ac0a0ff9da876d9e5c03 \
+                        size    7522 \
+                    github.com/pion/rtcp \
+                        lock    v1.2.20 \
+                        rmd160  603dba818f449aea3e99ae12a27c93cf473e90c2 \
+                        sha256  8134e3108b939e14eb5ffcd71cdacd003138c73eb957196fb950104fe7d73e7a \
+                        size    70893 \
+                    github.com/pion/rtp \
+                        lock    v1.10.6 \
+                        rmd160  3b0134e3b8b0997c41d199432455071b8e3b5110 \
+                        sha256  7f82b717ae206bceb1517b75b62d31164dfd42a62de64aaf59198635c20a98c4 \
+                        size    141944 \
+                    github.com/pion/sctp \
+                        lock    v1.12.2 \
+                        rmd160  4f486b616450fe6de59df53aa25c1f5c9deb2295 \
+                        sha256  02bdd5d4ef0392e089475210fd448c97d7933ebb89c6bb57716f94803f5dd292 \
+                        size    170423 \
+                    github.com/pion/sdp/v3 \
+                        lock    v3.0.20 \
+                        rmd160  38a6e307fb583995ef66a6c76d3818f8dcee6239 \
+                        sha256  c3fc14d149110ca516f24ba61f92431bf95849e1959df09803fcc040aa7626fc \
+                        size    39012 \
+                    github.com/pion/srtp/v3 \
+                        lock    v3.1.3 \
+                        rmd160  26112f7410c42241af1c8eb18953b435b6f5fd76 \
+                        sha256  2aa6026a2ca9f31405183b1b3594ead88110cd7072548c41ff1b7c8ba450856b \
+                        size    74859 \
+                    github.com/pion/stun/v4 \
+                        lock    v4.0.1 \
+                        rmd160  73b834902ba445c7b877223bacf8c82b11cec3d4 \
+                        sha256  e6ed3d2b1a25884a3d51a74d10bb714745720c78e1b7f85945b42802a00f2fe6 \
+                        size    87357 \
+                    github.com/pion/transport/v5 \
+                        lock    v5.1.6 \
+                        rmd160  fa72dc063c98ee025088d5a100ab72e64f8d3956 \
+                        sha256  99ee6173bb7697b48e891fdc52c138cc6c5667266633bcdd123e04f28ec6205c \
+                        size    122075 \
+                    github.com/pion/turn/v5 \
+                        lock    v5.1.4 \
+                        rmd160  2a9d911037f2cb895024b1cd04b96a16347a51b9 \
+                        sha256  adf5b8792c5f52e944ed3a671921cf8e01bcba68649aa05516a8e8fa72122fe7 \
+                        size    191370 \
+                    github.com/pion/webrtc/v4 \
+                        lock    v4.2.29 \
+                        rmd160  d7b1b3912e4d5af6b6321984a5b390c4d66139dc \
+                        sha256  d1d5a3175eb3fa69c01f0746cae24eb5cb69459b8b5a7f9c7a9953d5c97d19a9 \
+                        size    576005 \
+                    github.com/rs/zerolog \
+                        lock    v1.35.1 \
+                        rmd160  e58e4486ae87d74bdd2ef92944e10dd83879b509 \
+                        sha256  1935d3b15099bebf1c46a4517ac4d3cc7bf501626abd2df2dbc6b3077782e9d2 \
+                        size    250768 \
+                    github.com/sigurn/crc16 \
+                        lock    83fcde1e29d1 \
+                        rmd160  0e7aca630752dc1a1702b912dc5b4b22ac1bb5d1 \
+                        sha256  2aae19dcddb7040486fbeaec57cf7cd96190106780bd1b07c1a2fef994c6bf14 \
+                        size    4916 \
+                    github.com/sigurn/crc8 \
+                        lock    2243fe600f9f \
+                        rmd160  7ce83b2a5be389ae3b27532103dfd324112af7b7 \
+                        sha256  5a51d1e8f11cba7c0d2d9e49f6f55e785ff4591259433bfaadf57eb74423195a \
+                        size    3736 \
+                    github.com/tadglines/go-pkgs \
+                        lock    b983b20f54f9 \
+                        rmd160  b7221994d7c03c5ddec30d725da59eed3f9694e0 \
+                        sha256  d99384f42e39ed3cccd1b158b21dad2b564a34918fa346ea8514c73c5473d0ef \
+                        size    11831 \
+                    github.com/wlynxg/anet \
+                        lock    v0.0.5 \
+                        rmd160  55b4338a1aa803d53f17f4759a529e5f20443084 \
+                        sha256  6adff29ef61417480125cedffef6137d4e190781af576ebe08d659f287fb7d1f \
+                        size    5475920 \
+                    go.yaml.in/yaml/v3 \
+                        repo    github.com/yaml/go-yaml \
+                        lock    v3.0.6 \
+                        rmd160  fc6054cdbb6b4a635bef98e028aed4dffe17dda2 \
+                        sha256  5d31ef0d2fdc524f16467b80539288fb4cec9d91a0cc92b0e3fd1d1e381f8410 \
+                        size    94746 \
+                    golang.org/x/crypto \
+                        lock    v0.60.0 \
+                        rmd160  d4a43888f08db64a88d4048fa7a5a6bb532a3f5d \
+                        sha256  1d4ace788cf61dca5c6c06d1b061c9921a0360a6fbbdacc11f1249bea422c009 \
+                        size    2060399 \
+                    golang.org/x/net \
+                        lock    v0.63.0 \
+                        rmd160  293fcde4c2976b78ed169b62bd094d683de8dfd4 \
+                        sha256  bc149d5791a146b45923914dc8860d1671e5bc8c72a29317677bd1c80dcb3928 \
+                        size    1415133 \
+                    golang.org/x/sync \
+                        lock    v0.25.0 \
+                        rmd160  15da9dc9632e8870108f17d4aade98d004a95cc9 \
+                        sha256  b0bc7056d33250785e0de8ab6055ad0099ea97e074ebfcc669f3509411509561 \
+                        size    18309 \
+                    golang.org/x/sys \
+                        lock    v0.50.0 \
+                        rmd160  f38345c9b21f668844a67b744684cc93797946ee \
+                        sha256  52402b0d9bcfd84a1f2843565865fdc16157e2aa4d1f9d6e0aae91829f3b136f \
+                        size    1578413 \
+                    golang.org/x/time \
+                        lock    v0.16.0 \
+                        rmd160  c1864cb93013bd47de19daab93895cb19357ad1b \
+                        sha256  68c12d308fad52a71b54285dc6f8f1149c5b575847b67544b94f092f9f0de673 \
+                        size    12527
