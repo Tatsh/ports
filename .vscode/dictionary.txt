@@ -49,6 +49,7 @@ aleks
 alessio
 alexedwards
 alexheretic
+alexx
 aliasable
 aliftype
 alitto
@@ -349,6 +350,7 @@ byteswap
 byuu's
 cacheprovider
 cachetools
+caffeinate
 caitsith
 callfs
 calloop
@@ -572,7 +574,6 @@ ctmf
 ctranslate
 ctutils
 ctypes
-cuda
 cuetools
 cugan
 cuid
@@ -2306,6 +2307,7 @@ mitchellh
 mixtrics
 mizo
 mjibson
+mjpeg
 mkdocs
 mkisofs
 mklvers
@@ -2430,7 +2432,6 @@ nativelibraryloader
 natord
 naurdw
 nbgv
-nccl
 ncine
 ncnn
 ncnn's
@@ -2596,6 +2597,7 @@ onnx
 onnx's
 onnxruntime
 onsi
+onvif
 oorandom
 opack
 openal
@@ -3165,6 +3167,7 @@ rthextion
 rtkit
 rtmp
 rtoolbox
+rtsp
 rtti
 ruamel
 rubygems
@@ -3320,6 +3323,7 @@ sideloadly
 siedit
 sigsegv
 sigurasg
+sigurn
 simba
 simde
 simdutf
